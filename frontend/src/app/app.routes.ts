@@ -1,3 +1,5 @@
 import { Routes } from '@angular/router';
+import { HomePage } from './features/home/home-page/home-page';
+import { Topbar }  from './shared/topbar/topbar';
 
 export const routes: Routes = [];
