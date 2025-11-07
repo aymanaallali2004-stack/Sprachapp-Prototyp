@@ -1,0 +1,180 @@
+<!-- Wurzel: identisch zu deinem Body -->
+<div class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark min-h-screen">
+
+  <!-- Header -->
+<!--  <header class="sticky top-0 z-10 bg-white/80 dark:bg-background-dark/80 backdrop-blur-sm">-->
+<!--    <div class="px-4 md:px-10 lg:px-20">-->
+<!--      <div class="flex items-center justify-between whitespace-nowrap border-b border-slate-200 dark:border-slate-700 py-3">-->
+<!--&lt;!&ndash;        <div class="flex items-center gap-8">&ndash;&gt;-->
+<!--&lt;!&ndash;          <div class="flex items-center gap-4 text-slate-800 dark:text-white">&ndash;&gt;-->
+<!--&lt;!&ndash;            <div class="size-8 text-primary">&ndash;&gt;-->
+<!--&lt;!&ndash;              &lt;!&ndash; dein Logo-Icon &ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;              <svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">&ndash;&gt;-->
+<!--&lt;!&ndash;                <path d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z"/>&ndash;&gt;-->
+<!--&lt;!&ndash;              </svg>&ndash;&gt;-->
+<!--&lt;!&ndash;            </div>&ndash;&gt;-->
+<!--&lt;!&ndash;            <h2 class="text-slate-800 dark:text-white text-xl font-bold">Lingua</h2>&ndash;&gt;-->
+<!--&lt;!&ndash;          </div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;          &lt;!&ndash; Nav: für Angular bitte routerLink statt href &ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;          <nav class="hidden md:flex items-center gap-9">&ndash;&gt;-->
+<!--&lt;!&ndash;            <a routerLink="/courses" class="text-sm font-medium hover:text-primary">Courses</a>&ndash;&gt;-->
+<!--&lt;!&ndash;            <a routerLink="/community" class="text-sm font-medium hover:text-primary">Community</a>&ndash;&gt;-->
+<!--&lt;!&ndash;            <a routerLink="/profile" class="text-sm font-medium hover:text-primary">Profile</a>&ndash;&gt;-->
+<!--&lt;!&ndash;          </nav>&ndash;&gt;-->
+<!--&lt;!&ndash;        </div>&ndash;&gt;-->
+
+<!--        <div class="flex flex-1 justify-end gap-4 md:gap-8">-->
+<!--          <label class="hidden sm:flex flex-col min-w-40 h-10 max-w-64">-->
+<!--            <div class="flex w-full items-stretch rounded-lg h-full">-->
+<!--              <div class="text-slate-500 dark:text-slate-400 flex bg-slate-100 dark:bg-slate-700/50 items-center justify-center pl-3 rounded-l-lg">-->
+<!--                <span class="material-symbols-outlined">search</span>-->
+<!--              </div>-->
+<!--              <input class="form-input flex w-full rounded-r-lg bg-slate-100 dark:bg-slate-700/50 border-0 focus:ring-0 px-3" placeholder="Search">-->
+<!--            </div>-->
+<!--          </label>-->
+<!--          <div class="bg-center bg-cover rounded-full size-10" style='background-image:url("https://picsum.photos/100")'></div>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--    </div>-->
+<!--  </header>-->
+
+  <!-- Main -->
+  <main class="px-4 md:px-10 lg:px-20 py-8">
+    <div class="mx-auto max-w-7xl">
+
+      <!-- Welcome + CTA -->
+      <div class="flex flex-wrap justify-between gap-3 p-4 items-center">
+        <h1 class="text-slate-900 dark:text-white text-4xl font-black tracking-tight min-w-72">Welcome back, Kia!</h1>
+        <button class="bg-secondary text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-opacity-90 transition flex items-center gap-2"
+                (click)="continueLearning()">
+          Continue Learning
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </button>
+      </div>
+
+      <!-- Progress + Achievements -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 p-4 mt-6">
+        <div class="lg:col-span-2 bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm">
+          <h2 class="text-[22px] font-bold pb-3 pt-2">Overall Progress</h2>
+          <div class="flex flex-col gap-3">
+            <div class="flex gap-6 justify-between items-center">
+              <p class="text-base font-medium">You've completed 60% of your goals. Keep it up!</p>
+              <p class="text-lg font-bold">60%</p>
+            </div>
+            <div class="rounded-full bg-slate-200 dark:bg-slate-700">
+              <div class="h-3 rounded-full bg-primary" style="width: 60%"></div>
+            </div>
+          </div>
+          <div class="mt-6 grid grid-cols-2 md:grid-cols-3 gap-4 text-center">
+            <div class="bg-primary/10 dark:bg-primary/20 p-4 rounded-lg">
+              <p class="text-primary text-3xl font-bold">12</p>
+              <p class="text-sm mt-1">Lessons Completed</p>
+            </div>
+            <div class="bg-primary/10 dark:bg-primary/20 p-4 rounded-lg">
+              <p class="text-primary text-3xl font-bold">150</p>
+              <p class="text-sm mt-1">Words Learned</p>
+            </div>
+            <div class="bg-primary/10 dark:bg-primary/20 p-4 rounded-lg">
+              <p class="text-primary text-3xl font-bold">21</p>
+              <p class="text-sm mt-1">Day Streak</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm">
+          <h2 class="text-[22px] font-bold pb-3 pt-2">Achievements</h2>
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center gap-4">
+              <div class="bg-secondary/20 text-secondary p-2 rounded-full">
+                <span class="material-symbols-outlined">star</span>
+              </div>
+              <div>
+                <p class="font-medium">Speedy Learner</p>
+                <p class="text-sm opacity-80">Completed 5 lessons in a day</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="bg-secondary/20 text-secondary p-2 rounded-full">
+                <span class="material-symbols-outlined">local_fire_department</span>
+              </div>
+              <div>
+                <p class="font-medium">Hot Streak</p>
+                <p class="text-sm opacity-80">3-week learning streak</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="bg-secondary/20 text-secondary p-2 rounded-full">
+                <span class="material-symbols-outlined">military_tech</span>
+              </div>
+              <div>
+                <p class="font-medium">Verb Virtuoso</p>
+                <p class="text-sm opacity-80">Mastered 50 new verbs</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- My Courses -->
+      <div class="p-4 mt-6">
+        <h2 class="text-[22px] font-bold pb-3 pt-5">My Courses</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Karte 1 -->
+          <div class="flex flex-col gap-3 pb-3 bg-white dark:bg-slate-800 rounded-xl shadow-sm overflow-hidden transition-transform hover:scale-[1.02]">
+            <div class="w-full bg-center bg-cover aspect-video" style='background-image:url("https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?q=80&w=1200&auto=format&fit=crop")'></div>
+            <div class="p-4">
+              <p class="text-lg font-bold">Spanish for Beginners</p>
+              <div class="flex flex-col gap-2 mt-2">
+                <div class="rounded-full bg-slate-200 dark:bg-slate-700">
+                  <div class="h-2 rounded-full bg-secondary" style="width:25%"></div>
+                </div>
+                <p class="text-sm opacity-80">25% complete</p>
+              </div>
+            </div>
+          </div>
+          <!-- Karte 2 -->
+          <div class="flex flex-col gap-3 pb-3 bg-white dark:bg-slate-800 rounded-xl shadow-sm overflow-hidden transition-transform hover:scale-[1.02]">
+            <div class="w-full bg-center bg-cover aspect-video" style='background-image:url("https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=1200&auto=format&fit=crop")'></div>
+            <div class="p-4">
+              <p class="text-lg font-bold">Advanced French</p>
+              <div class="flex flex-col gap-2 mt-2">
+                <div class="rounded-full bg-slate-200 dark:bg-slate-700">
+                  <div class="h-2 rounded-full bg-secondary" style="width:75%"></div>
+                </div>
+                <p class="text-sm opacity-80">75% complete</p>
+              </div>
+            </div>
+          </div>
+          <!-- Karte 3 -->
+          <div class="flex flex-col gap-3 pb-3 bg-white dark:bg-slate-800 rounded-xl shadow-sm overflow-hidden transition-transform hover:scale-[1.02]">
+            <div class="w-full bg-center bg-cover aspect-video" style='background-image:url("https://images.unsplash.com/photo-1541844053589-346841d0b34a?q=80&w=1200&auto=format&fit=crop")'></div>
+            <div class="p-4">
+              <p class="text-lg font-bold">Conversational German</p>
+              <div class="flex flex-col gap-2 mt-2">
+                <div class="rounded-full bg-slate-200 dark:bg-slate-700">
+                  <div class="h-2 rounded-full bg-secondary" style="width:50%"></div>
+                </div>
+                <p class="text-sm opacity-80">50% complete</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Time -->
+      <div class="p-4 mt-6 bg-white dark:bg-slate-800 rounded-xl shadow-sm">
+        <h2 class="text-[22px] font-bold pb-3 pt-2">Review Time</h2>
+        <p class="mb-4 opacity-80">Let's practice some words you've learned.</p>
+        <div class="flex flex-wrap gap-3">
+          <span class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full">Bonjour</span>
+          <span class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full">Gracias</span>
+          <span class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full">Auf Wiedersehen</span>
+          <span class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full">Merci</span>
+          <span class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full">Por favor</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
