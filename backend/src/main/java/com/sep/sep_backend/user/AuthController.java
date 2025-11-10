@@ -1,0 +1,37 @@
+package com.sep.sep_backend.user;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+// was macht der controller?
+// Controller, der vom Client (Postman/Frontend) die Daten nimmt und den Service aufruft
+
+// damit habe ich einen Endpoint --> POST http://localhost:8080/api/auth/register
+
+// sagt zu Spring --> Das ist eine REST-API-Klasse
+@RestController
+// basis-URL für diese Klasse --> /api/auth
+@RequestMapping("/api/auth")
+public class AuthController {
+    private final UserService userService;
+
+    public AuthController(UserService userService) {
+        this.userService = userService;
+    }
+
+    @PostMapping("/register")
+    public ResponseEntity<?> register(@RequestBody RegisterRequest request) {
+        try {
+            userService.register(request);
+            // 201 = Created
+            return ResponseEntity.status(HttpStatus.CREATED).build();
+        } catch (IllegalArgumentException e) {
+            // z.B. Username schon vergeben
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+}
