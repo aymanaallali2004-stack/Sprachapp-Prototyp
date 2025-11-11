@@ -1,0 +1,40 @@
+<div class = "Progress">
+ <div class="Progress-Bar" [style.width.%] = "berechneFortschritt(wort)"> Das ist dein Fortschritt der Lektion :)</div>
+</div>
+
+<div> @for(wort of fragen; track wort.fr){
+<div class = "quiz-box">
+  <div class = "quiz-container">
+
+    <div class = "Frage">
+      <h2> Welche Übersetzungen sind falsch?
+        "{{ wort.de }}" </h2>
+    </div>
+
+    <div class="optionen-container">
+        @for (option of optionen[fragen.indexOf(wort)]; track option.fr) {
+          <label class="checkbox-label">
+           <input
+            class="checkbox"
+            type = "checkbox"
+            [value] = "option"
+            (change)="toggleAuswahl(option.fr, fragen.indexOf(wort), $event)">
+
+          <span class = "custom-checkbox"></span>
+          {{option.fr}}
+          </label>
+        }
+      <button
+        type="button"
+        class="pruef-button"
+        (click)="pruefeDieEingabe
+        (wort.fr, fragen.indexOf(wort), optionen[fragen.indexOf(wort)])">
+        Antwort prüfen</button>
+
+      <p class="ergebnis"> {{ergebnis[fragen.indexOf(wort)]}} </p>
+    </div>
+  </div>
+  </div>
+  }
+</div>
+

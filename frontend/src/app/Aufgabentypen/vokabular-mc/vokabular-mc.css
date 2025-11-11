@@ -1,0 +1,97 @@
+.Frage {
+  text-decoration-style: wavy;
+  text-align: center;
+}
+
+.quiz-box {
+  border: grey;
+  border-radius: 10px;
+  padding: 25px 30px;
+  background-color: aliceblue;
+  box-shadow: orange;
+  max-width: 500px;
+  max-height: 500px;
+  margin: 40px auto;
+  text-align: center;
+}
+
+.quiz-container {
+  text-align: center;
+  background-color: white;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+
+.optionen-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.checkbox-label{
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  background-color: #f0f4ff;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 500;
+  color: #003366;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.checkbox-label:hover {
+  background-color: #dbe4ff;
+  border-color: #007bff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+
+
+.pruef-button{
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.pruef-button:hover{
+  background-color: #007bff;
+}
+
+.ergebnis{
+  font-weight: bold;
+  margin-top: 12px;
+  font-size: 16px;
+}
+
+.Progress{
+  position: fixed;
+  width: 80%;
+  top: 15px;
+  left: 150px;
+  height: 20px;
+  background-color: lightgray;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: black;
+}
+
+.Progress-Bar{
+  height: 100%;
+  background: linear-gradient(90deg, lightblue, blue);
+  color: white;
+  border-radius: 10px;
+  transition: width 0.4s ease;
+  font-weight: bold;
+  line-height: 25px;
+  text-align: center;
+}
