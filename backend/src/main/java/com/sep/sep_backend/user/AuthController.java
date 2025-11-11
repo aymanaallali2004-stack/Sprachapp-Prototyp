@@ -2,10 +2,7 @@ package com.sep.sep_backend.user;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 // was macht der controller?
 // Controller, der vom Client (Postman/Frontend) die Daten nimmt und den Service aufruft
@@ -14,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 // sagt zu Spring --> Das ist eine REST-API-Klasse
 @RestController
+@CrossOrigin(origins = "http://localhost:4200")
 // basis-URL für diese Klasse --> /api/auth
 @RequestMapping("/api/auth")
 public class AuthController {
