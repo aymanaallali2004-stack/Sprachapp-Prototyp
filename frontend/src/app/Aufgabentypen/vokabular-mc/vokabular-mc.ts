@@ -99,7 +99,7 @@ export class VokabularMc implements OnInit{
   }
 
   /*
-  * Diese Methode prüft die Eingabe die sie als Parameter entgegen nimmt, dabei ruft sie den Service auf, die
+  * Diese Methode prüft die Eingabe, die sie als Parameter entgegennimmt, dabei ruft sie den Service auf, die
   * die eigentliche Logik implementiert.*/
   pruefeDieEingabe(richtigeAntwort: string, index: number, dieOptionen : { de: string , fr: string} []) {
    const antwort =
