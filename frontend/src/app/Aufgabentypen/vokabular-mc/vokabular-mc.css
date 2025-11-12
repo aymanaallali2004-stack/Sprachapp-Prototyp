@@ -1,3 +1,24 @@
+.Progress{
+  display: flex;
+  max-width: 80%;
+  background-color: #eee;
+  border-radius: 10px;
+  height: 25px;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.Progress-Bar{
+  height: 100%;
+  background: linear-gradient(90deg, lightblue, blue);
+  color: white;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+  font-weight: bold;
+  line-height: 25px;
+  text-align: center;
+}
+
 .Frage {
   text-decoration-style: wavy;
   text-align: center;
@@ -27,6 +48,8 @@
 .optionen-container {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-start;
+  flex-direction: column;
   gap: 10px;
   margin-top: 10px;
 }
@@ -36,12 +59,12 @@
   align-items: center;
   cursor: pointer;
   background-color: #f0f4ff;
-  padding: 10px 16px;
+  padding: 10px 20px;
   border-radius: 12px;
   font-weight: 500;
   color: #003366;
   border: 2px solid transparent;
-  transition: all 0.2s ease;
+  transition: all 0.5s ease;
 }
 
 .checkbox-label:hover {
@@ -49,7 +72,6 @@
   border-color: #007bff;
   box-shadow: 0 2px 6px rgba(0,0,0,0.1);
 }
-
 
 
 .pruef-button{
@@ -64,34 +86,57 @@
 }
 
 .pruef-button:hover{
-  background-color: #007bff;
+  background-color: darkblue;
+}
+
+.korrekt {
+  background-color: limegreen;
+  color: white;
+  transform: scale(1.08);
+}
+
+.falsch {
+  background-color: red;
+  color: white;
+  transform: scale(1.08);
 }
 
 .ergebnis{
   font-weight: bold;
   margin-top: 12px;
   font-size: 16px;
+  padding: 5px 8px;
+  border-radius: 30px;
+  transition: background-color 2s ease, transform 0.1s ease;
+}
+.button-reihe{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
 }
 
-.Progress{
-  position: fixed;
-  width: 80%;
-  top: 15px;
-  left: 150px;
-  height: 20px;
-  background-color: lightgray;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: black;
-}
-
-.Progress-Bar{
-  height: 100%;
-  background: linear-gradient(90deg, lightblue, blue);
+.zurück-button,
+.weiter-button{
+  background-color: #007bff;
   color: white;
-  border-radius: 10px;
-  transition: width 0.4s ease;
   font-weight: bold;
-  line-height: 25px;
-  text-align: center;
+  margin-top: 1px;
+  font-size: 15px;
+  padding: 5px 8px;
+  border-radius: 15px;
 }
+
+.zurück-button:hover,
+.weiter-button:hover{
+  background-color: #003366;
+  transform: scale(1.05);
+}
+
+.zurück-button:disabled,
+.weiter-button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  transform: none;
+}
+
