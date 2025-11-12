@@ -11,61 +11,82 @@ import {VokabularService} from '../vok-service/vokabular';
 })
 export class VokabularMc implements OnInit{
 
-  wort: any;
-  fragen: {de: string, fr: string} [] = [];
-  optionen:  {de: string, fr: string} [] [] = [];
-  ausgewaehlt: string [] [] = [];
-  Fortschritt: number = 70 // Nur erstmal für das viuelle,
-                            // muss mir eine Lösung überlegen wie ich den Fortschritt dynamissch an die Aufgaben
-                            // anbinden kann.
-  istKorrekt :boolean [] = [];
-  istFalsch: boolean [] = [];
-  ergebnis: string [] = [];
+  fragen: {de: string, fr: string} [] = []; // Array mit allen möglichen Fragen/Vokabeln
+  optionen:  {de: string, fr: string} [] [] = []; // Array mit allen möglichen Antworten
+  ausgewaehlt: string [] [] = []; // array das ausgewählte Antworten managt
+  istKorrekt :boolean [] = []; //speichert an der Stelle im Laufe des Programms, ob es richtig ist an der Stelle Index
+  istFalsch: boolean [] = []; //speichert an der Stelle im Laufe des Programms, ob es falsch ist an der Stelle Index
+  ergebnis: string [] = []; //Für das Feedback
+  abgeschlossene: boolean [] = []; // Array für das Markieren von Fragen, es verhält sich in Methoden synchron wegen Index.
+  aktuelleFrageIndex: number = 0; // Ein Index der das aktuelle Wort darstellt
+  antwortGeprueft = false; //Variabel die überprüft, ob Antwort geprüft worden ist
 
-  aktuelleFrageIndex: number = 0;
+  //Aufruf von der Service-Komponente
   constructor(private vokabService: VokabularService) {
   }
 
+  // Initialisierung der Multiple-Choice-Aufgabe bzw. der Fragen und Antwortmöglichkeiten
   ngOnInit() {
     this.fragen = [
       ...this.vokabService.getArray(0),
       ...this.vokabService.getArray(1)
     ];
-
     this.fragen.forEach((wort, i) => {
       this.optionen[i] = this.vokabService.holeOptionen(wort.fr);
       this.ausgewaehlt[i] = [];
+      this.abgeschlossene[i]=false;
     });
   }
 
   naechsteFrage() {
-    if(this.aktuelleFrageIndex < this.fragen.length-1) {
-      this.aktuelleFrageIndex++;
+
+    if(this.istKorrekt[this.aktuelleFrageIndex]) {
+      this.abgeschlossene[this.aktuelleFrageIndex] = true;
+    }
+
+    let naechsterIndex = this.aktuelleFrageIndex+1;
+
+    while(naechsterIndex < this.fragen.length && this.abgeschlossene[naechsterIndex]) {
+      naechsterIndex++;
+    }
+    if(naechsterIndex < this.fragen.length) {
+      this.aktuelleFrageIndex = naechsterIndex;
+      this.antwortGeprueft = false;
     }
     else {
-      alert('Du bist fertig mit der Lektion.')
+      console.log("Alle Fragen wurden abgeschlossen!")
     }
   }
 
   frageDavor() {
-    if(this.aktuelleFrageIndex > 0) {
-      this.aktuelleFrageIndex--;
+    let vorherigerIndex = this.aktuelleFrageIndex-1;
+
+    while(vorherigerIndex >= 0 && this.abgeschlossene[vorherigerIndex]) {
+      vorherigerIndex--;
     }
-    else{
-      alert('Du bist wieder am Anfang der Übung');
+    if(vorherigerIndex >= 0) {
+      this.aktuelleFrageIndex = vorherigerIndex;
+      this.antwortGeprueft = false;
     }
   }
 
-  berechneFortschritt(): number {
+  berechneFortschritt(): number { // Diese Methode berechnet den Fortschritt, aber anhand der Aufgaben nicht, ob sie richtig sind.
     if(!this.fragen || this.fragen.length === 0)
       return 0;
-    return ((this.aktuelleFrageIndex)/ this.fragen.length) * 100;
+    return ((this.aktuelleFrageIndex + 1)/ this.fragen.length) * 100;
   }
 
-  getProgressContainerWidth(): string {
-    const textLength = this.fragen[this.aktuelleFrageIndex].de.length;
-    return Math.max(100, textLength * 8) + 'px';
-  }
+  /**
+   * Toggle-Auswahl für eine Multiple-Choice-Frage.
+   *
+   *   Wird aufgerufen, wenn eine Checkbox angeklickt wird.
+   *   Fügt die Option zum Array `ausgewaehlt[index]` hinzu,
+   *   wenn sie aktiviert wird.
+   *   Entfernt die Option wieder aus `ausgewaehlt[index]`,
+   *   wenn sie deaktiviert wird.
+   *   Stellt sicher, dass das Array für die Frage existiert,
+   *   bevor Elemente hinzugefügt oder entfernt werden.
+   */
   toggleAuswahl(option: string, index: number, event: any) {
     if(!this.ausgewaehlt[index]) {
       this.ausgewaehlt[index] = [];
@@ -77,8 +98,13 @@ export class VokabularMc implements OnInit{
     }
   }
 
+  /*
+  * Diese Methode prüft die Eingabe die sie als Parameter entgegen nimmt, dabei ruft sie den Service auf, die
+  * die eigentliche Logik implementiert.*/
   pruefeDieEingabe(richtigeAntwort: string, index: number, dieOptionen : { de: string , fr: string} []) {
-   const antwort = this.vokabService.pruefeDieEingabe(richtigeAntwort, index, dieOptionen, this.ausgewaehlt, this.ergebnis);
+   const antwort =
+     this.vokabService.
+   pruefeDieEingabe(richtigeAntwort, index, dieOptionen, this.ausgewaehlt, this.ergebnis);
 
    if(antwort) {
      this.istKorrekt[index] = true;
@@ -88,5 +114,6 @@ export class VokabularMc implements OnInit{
      this.istKorrekt[index] = false;
      this.istFalsch[index] = true;
    }
+   this.antwortGeprueft = true;
   }
 }

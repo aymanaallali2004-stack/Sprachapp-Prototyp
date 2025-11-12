@@ -1,4 +1,5 @@
+@if(router.url !== '/multipleChoice') {
 <a [routerLink]= "['multipleChoice']" (click)="onClickLink()">{{linkttext}} </a>
 <!-- Das ist ein Link zur Multiple-Choice-Aufgabe!> -->
-
+}
 <router-outlet />

@@ -1,5 +1,5 @@
-import {Component, isStandalone, signal} from '@angular/core';
-import { RouterOutlet,RouterLink } from '@angular/router';
+import {Component, signal} from '@angular/core';
+import {RouterOutlet, RouterLink, Router} from '@angular/router';
 import {VokabularMc} from './Aufgabentypen/vokabular-mc/vokabular-mc';
 
 @Component({
@@ -12,6 +12,8 @@ import {VokabularMc} from './Aufgabentypen/vokabular-mc/vokabular-mc';
 })
 export class App {
 
+  constructor(public router: Router) {
+  }
   protected readonly title = signal('sep');
   linkttext = 'Zum Multiple Choice'; // Das ist nur für die Anzeige
   onClickLink() { // Das ist eine Methode die, das den Linktext verschwinden lässt.

@@ -1,5 +1,7 @@
+<!--Progress-Bar-Container-->
 <div class = "Progress">
- <div class="Progress-Bar" [style.width.%] = "berechneFortschritt()"> Das ist dein Fortschritt der Lektion :)</div>
+  <!--Tatsächliche Progress-Bar -->
+ <div class="Progress-Bar" [style.width.%] = "berechneFortschritt()"> Deine Schrittanzeige der Lektion :)</div>
 </div>
 
 
@@ -8,49 +10,52 @@
 
     <div class = "Frage">
       <h2> Welche Übersetzungen sind falsch?
-        "{{ fragen[aktuelleFrageIndex].de }}" </h2>
+        "{{ fragen[aktuelleFrageIndex].de }}" </h2> <!-- Hier wird das Wort aus dem Array aufgerufen. -->
     </div>
 
-    <div class="optionen-container">
+    <div class="optionen-container">   <!-- Hier werden die Optionen aufgerufen für jede Frage.bzw Wort. -->
         @for (option of optionen[aktuelleFrageIndex]; track option.fr) {
           <label class="checkbox-label">
            <input
             class="checkbox"
             type = "checkbox"
-            [value] = "option"
-            (change)="toggleAuswahl(option.fr, aktuelleFrageIndex, $event)">
-
-          <span class = "custom-checkbox"></span>
+            [value] = "option.fr"
+            (change)="toggleAuswahl(option.fr, aktuelleFrageIndex, $event)"
+            [checked]="ausgewaehlt[aktuelleFrageIndex]?.includes(option.fr)">
+            <!-- Eine Methode die das anklicken von Antwort
+            Möglichkeiten ermöglicht!-->
           {{option.fr}}
           </label>
-        }
-
+          }
+      <!-- Button um die Eingabe zu prüfen.-->
       <button
         type="button"
         class="pruef-button"
-        (click)="pruefeDieEingabe
-        (fragen[aktuelleFrageIndex].fr, aktuelleFrageIndex, optionen[aktuelleFrageIndex])">
-        Antwort prüfen</button>
-
-      <p class="ergebnis" [ngClass]=  "{'korrekt': istKorrekt[aktuelleFrageIndex],
-                                        'falsch': istFalsch[aktuelleFrageIndex]
-                                       }"> {{ergebnis[aktuelleFrageIndex]}} </p>
-    </div>
-
-    <div class="button-reihe">
-      <button class = "zurück-button" (click)="frageDavor()"
-              [disabled] = "aktuelleFrageIndex === 0 "> <- Zurück
+        (click)="pruefeDieEingabe(fragen[aktuelleFrageIndex].fr, aktuelleFrageIndex, optionen[aktuelleFrageIndex])">
+        Antwort prüfen
       </button>
 
+      <!--Text-Anzeige die, das Ergebnis anzeigt.-->
+      <p class="ergebnis" [ngClass]=  "{'korrekt': istKorrekt[aktuelleFrageIndex],
+                                        'falsch': istFalsch[aktuelleFrageIndex]
+                                        }"> {{ergebnis[aktuelleFrageIndex]}} </p>
 
-      <button class = "weiter-button" (click)="naechsteFrage()"
-              [disabled] = "aktuelleFrageIndex === fragen.length-1"> Weiter ->
+    </div>
+
+    <!--Button-Container, um die Buttons auf selber Höhe zu managen.-->
+    <div class="button-reihe">
+      <!--Zurück-Button-->
+      <button class = "zurück-button" (click)="frageDavor()" [disabled] = "aktuelleFrageIndex === 0 "> <- Zurück
+      </button>
+      <!--Weiter-Button-->
+      <button class = "weiter-button" (click)="naechsteFrage()" [disabled]="aktuelleFrageIndex === fragen.length" > Weiter ->
       </button>
     </div>
 
   </div>
 }
-  </div>
+</div>
+
 
 
 <!-- [ngClass]=  "{'korrekt': istKorrekt[fragen.indexOf(wort)],
