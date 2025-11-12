@@ -25,4 +25,10 @@ public class UserService {
         // 4. Speichern
         return userRepository.save(user);
     }
+
+    // hilfs Methode um Username sofort zu prüfen
+    public boolean existsUsername(String username) {
+        return userRepository.existsByUsername(username);
+    }
+
 }

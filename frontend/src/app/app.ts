@@ -1,14 +1,16 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { Register } from './components/register/register';
+import { RouterOutlet, RouterLink, RouterLinkActive} from '@angular/router';
+
 
 @Component({
   selector: 'app-root',
-  standalone: true,                    // <--- wichtig
-  imports: [RouterOutlet, Register],
+  standalone: true,
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],   // RouterLink für den <a routerLink> im Template
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
   protected readonly title = signal('sep');
+
+
 }

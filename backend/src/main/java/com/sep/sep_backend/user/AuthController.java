@@ -1,5 +1,6 @@
 package com.sep.sep_backend.user;
 
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -32,4 +33,17 @@ public class AuthController {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
+
+    // um Username sofort zu prüfen
+    @GetMapping("/check-username")
+    public ResponseEntity<String> checkUsername(@RequestParam String username) {
+        if (username == null || username.isBlank()) {
+            return ResponseEntity.badRequest().body("username required");
+        }
+        boolean exists = userService.existsUsername(username.trim());
+        return exists
+                ? ResponseEntity.status(HttpStatus.CONFLICT).body("taken")
+                : ResponseEntity.ok("available");
+    }
+
 }

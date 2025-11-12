@@ -1,2 +1,13 @@
-<app-register />
+<div class="p-6">
+  <a
+    routerLink="/auth/register"
+    routerLinkActive="hidden"
+    [routerLinkActiveOptions]="{ exact: true }"
+    class="text-primary hover:underline"
+  >
+    ➜ Zur Registrierung
+  </a>
+</div>
+
+
 <router-outlet />
