@@ -1,8 +1,8 @@
 import { Routes } from '@angular/router';
-import { Profil } from './profil/profil';
+import { Profile } from './profil/profile';
 
 export const routes: Routes = [
-  { path: 'profil', component: Profil },        // /profil zeigt
-  { path: '', redirectTo: 'profil', pathMatch: 'full' }, // / -> /profil
-  { path: '**', redirectTo: 'profil' }          // alle unbekannten Routen zu /profil
+  { path: 'profile', component: Profile },                 // /profile zeigt Profilseite
+  { path: '', redirectTo: 'profile', pathMatch: 'full' }, // / -> /profile
+  { path: '**', redirectTo: 'profile' }                   // alle unbekannten Routen zu /profile
 ];

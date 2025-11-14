@@ -1,8 +1,9 @@
-package com.sep.sep_backend.Profil;
+package com.sep.sep_backend.profile;
 
-public class ProfilDto {
+public class ProfileDto {
 
-    private String fullName;
+    private String firstName;
+    private String lastName;
     private String username;
     private String location;
     private String bio;
@@ -10,18 +11,20 @@ public class ProfilDto {
     private int currentXp;
     private int levelXp;
 
-    public ProfilDto() {
-
+    public ProfileDto() {
+        // leerer Konstruktor für Jackson
     }
 
-    public ProfilDto(String fullName,
+    public ProfileDto(String firstName,
+                      String lastName,
                       String username,
                       String location,
                       String bio,
                       int level,
                       int currentXp,
                       int levelXp) {
-        this.fullName = fullName;
+        this.firstName = firstName;
+        this.lastName = lastName;
         this.username = username;
         this.location = location;
         this.bio = bio;
@@ -30,13 +33,22 @@ public class ProfilDto {
         this.levelXp = levelXp;
     }
 
+    // Getter & Setter
 
-    public String getFullName() {
-        return fullName;
+    public String getFirstName() {
+        return firstName;
     }
 
-    public void setFullName(String fullName) {
-        this.fullName = fullName;
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
     }
 
     public String getUsername() {

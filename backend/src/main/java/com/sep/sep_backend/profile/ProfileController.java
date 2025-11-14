@@ -1,4 +1,4 @@
-package com.sep.sep_backend.Profil;
+package com.sep.sep_backend.profile;
 
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -8,15 +8,15 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/profile")
 @CrossOrigin(origins = "http://localhost:4200")
-
-public class ProfilController {
+public class ProfileController {
 
     @GetMapping
-    public ProfilDto getProfil() {
+    public ProfileDto getProfile() {
         // TODO: später echte Daten aus DB / Security
-        return new ProfilDto(
-                "Ivan Dimi",
-                "Aqweivan12313",
+        return new ProfileDto(
+                "Ivan",          // firstName
+                "Dimi",          // lastName
+                "Aqweivan12313", // username
                 "DE",
                 "test Text.",
                 5,
