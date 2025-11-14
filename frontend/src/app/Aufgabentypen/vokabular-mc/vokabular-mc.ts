@@ -11,15 +11,15 @@ import {VokabularService} from '../vok-service/vokabular';
 })
 export class VokabularMc implements OnInit{
 
-  fragen: {de: string, fr: string} [] = []; // Array mit allen möglichen Fragen/Vokabeln
-  optionen:  {de: string, fr: string} [] [] = []; // Array mit allen möglichen Antworten
-  ausgewaehlt: string [] [] = []; // array das ausgewählte Antworten managt
-  istKorrekt :boolean [] = []; //speichert an der Stelle im Laufe des Programms, ob es richtig ist an der Stelle Index
-  istFalsch: boolean [] = []; //speichert an der Stelle im Laufe des Programms, ob es falsch ist an der Stelle Index
-  ergebnis: string [] = []; //Für das Feedback
-  abgeschlossene: boolean [] = []; // Array für das Markieren von Fragen, es verhält sich in Methoden synchron wegen Index.
-  aktuelleFrageIndex: number = 0; // Ein Index der das aktuelle Wort darstellt
-  antwortGeprueft = false; //Variabel die überprüft, ob Antwort geprüft worden ist
+  fragen: {de: string, fr: string} [] = [];  // Array mit allen möglichen Fragen/Vokabeln
+  optionen:  {de: string, fr: string} [] [] = [];  // Array mit allen möglichen Antworten
+  ausgewaehlt: string [] [] = [];  // array das ausgewählte Antworten managt
+  istKorrekt :boolean [] = [];  //speichert an der Stelle im Laufe des Programms, ob es richtig ist an der Stelle Index
+  istFalsch: boolean [] = [];  //speichert an der Stelle im Laufe des Programms, ob es falsch ist an der Stelle Index
+  ergebnis: string [] = [];  //Für das Feedback
+  abgeschlossene: boolean [] = [];  // Array für das Markieren von Fragen, es verhält sich in Methoden synchron wegen Index.
+  aktuelleFrageIndex: number = 0;  // Ein Index der das aktuelle Wort darstellt
+  antwortGeprueft = false;  //Variabel die überprüft, ob Antwort geprüft worden ist
 
   //Aufruf von der Service-Komponente
   constructor(private vokabService: VokabularService) {
@@ -98,7 +98,6 @@ export class VokabularMc implements OnInit{
   }
 
   naechsteFrage() {
-
     if(this.istKorrekt[this.aktuelleFrageIndex]) {
       this.abgeschlossene[this.aktuelleFrageIndex] = true;
     }

@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { Vokabular } from './vokabular';
+import {Vokabular} from './vokabular';
 
 describe('Vokabular', () => {
   let service: Vokabular;
