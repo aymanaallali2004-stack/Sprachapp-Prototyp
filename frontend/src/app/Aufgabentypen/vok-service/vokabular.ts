@@ -15,7 +15,7 @@ export class VokabularService {
     , [{de: 'Ich heiße!', fr: "Je m'appelle"},
       {de: 'Wie alt bist du?', fr: 'Quel âge as-tu?'},
       {de: 'Woher kommst du?', fr: "D'où viens-tu?"},
-      {de: 'schön', fr: 'bon'}]];
+      {de: 'schön', fr: 'beau/belle'}]];
 
 
   constructor() {

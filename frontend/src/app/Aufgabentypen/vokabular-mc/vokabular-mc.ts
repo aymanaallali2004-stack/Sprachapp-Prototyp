@@ -38,38 +38,6 @@ export class VokabularMc implements OnInit{
     });
   }
 
-  naechsteFrage() {
-
-    if(this.istKorrekt[this.aktuelleFrageIndex]) {
-      this.abgeschlossene[this.aktuelleFrageIndex] = true;
-    }
-
-    let naechsterIndex = this.aktuelleFrageIndex+1;
-
-    while(naechsterIndex < this.fragen.length && this.abgeschlossene[naechsterIndex]) {
-      naechsterIndex++;
-    }
-    if(naechsterIndex < this.fragen.length) {
-      this.aktuelleFrageIndex = naechsterIndex;
-      this.antwortGeprueft = false;
-    }
-    else {
-      console.log("Alle Fragen wurden abgeschlossen!")
-    }
-  }
-
-  frageDavor() {
-    let vorherigerIndex = this.aktuelleFrageIndex-1;
-
-    while(vorherigerIndex >= 0 && this.abgeschlossene[vorherigerIndex]) {
-      vorherigerIndex--;
-    }
-    if(vorherigerIndex >= 0) {
-      this.aktuelleFrageIndex = vorherigerIndex;
-      this.antwortGeprueft = false;
-    }
-  }
-
   berechneFortschritt(): number { // Diese Methode berechnet den Fortschritt, aber anhand der Aufgaben nicht, ob sie richtig sind.
     if(!this.fragen || this.fragen.length === 0)
       return 0;
@@ -116,4 +84,37 @@ export class VokabularMc implements OnInit{
    }
    this.antwortGeprueft = true;
   }
+
+  frageDavor() {
+    let vorherigerIndex = this.aktuelleFrageIndex-1;
+
+    while(vorherigerIndex >= 0 && this.abgeschlossene[vorherigerIndex]) {
+      vorherigerIndex--;
+    }
+    if(vorherigerIndex >= 0) {
+      this.aktuelleFrageIndex = vorherigerIndex;
+      this.antwortGeprueft = false;
+    }
+  }
+
+  naechsteFrage() {
+
+    if(this.istKorrekt[this.aktuelleFrageIndex]) {
+      this.abgeschlossene[this.aktuelleFrageIndex] = true;
+    }
+
+    let naechsterIndex = this.aktuelleFrageIndex+1;
+
+    while(naechsterIndex < this.fragen.length && this.abgeschlossene[naechsterIndex]) {
+      naechsterIndex++;
+    }
+    if(naechsterIndex < this.fragen.length) {
+      this.aktuelleFrageIndex = naechsterIndex;
+      this.antwortGeprueft = false;
+    }
+    else {
+      console.log("Alle Fragen wurden abgeschlossen!")
+    }
+  }
+
 }
