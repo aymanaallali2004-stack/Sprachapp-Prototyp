@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/sep-backend.iml" filepath="$PROJECT_DIR$/.idea/modules/sep-backend.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/SprachApp.iml" filepath="$PROJECT_DIR$/.idea/SprachApp.iml" />
     </modules>
   </component>
 </project>
