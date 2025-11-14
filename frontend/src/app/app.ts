@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import {HomePage} from './features/home/home-page/home-page';
+import {HomePage} from './home-page/home-page';
 import {Navbar} from './navbar/navbar';
 
 @Component({
