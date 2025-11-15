@@ -5,7 +5,7 @@ import { Injectable } from '@angular/core';
 })
 export class VokabularService {
 
-  private woerter = [
+  private words = [
     [{de: 'Hallo!', fr: 'Salut!'},
       {de: 'Wie geht es dir?', fr: 'Ca va?'},
       {de: 'Was machst du?', fr: 'Que fais-tu?'},
@@ -22,73 +22,64 @@ export class VokabularService {
   }
 
   public getArray(i: number): { de: string; fr: string } [] {
-    if (i >= 0 && i < this.woerter.length) {
-      return this.woerter[i];
+    if (i >= 0 && i < this.words.length) {
+      return this.words[i];
     }
     return [];
   }
 
-  public getAllArray(): { de: string, fr: string } [] [] {
-    return this.woerter;
-  }
+  getOptions(correctEntry: string) {
+    const falseEntry: { de: string, fr: string } [] = [];
 
-  holeZufaelligesWort(array: { de: string, fr: string } []) {
-    const i = Math.floor(Math.random() * array.length);
-    return array[i];
-  }
-
-  holeOptionen(korrekteEingabe: string) {
-    const falscheEingabe: { de: string, fr: string } [] = [];
-
-    for (let array of this.woerter) {
+    for (let array of this.words) {
       for (let w of array) {
-        if (w.fr !== korrekteEingabe) {
-          falscheEingabe.push(w);
+        if (w.fr !== correctEntry) {
+          falseEntry.push(w);
         }
       }
     }
-    falscheEingabe.sort(() => 0.5 - Math.random());
+    falseEntry.sort(() => 0.5 - Math.random());
 
-    const falscheAuswahl = falscheEingabe.slice(0, 2);
+    const wrongWords = falseEntry.slice(0, 2);
 
-    const alleWoerter = this.woerter.flat();
-    const richtigeOption = alleWoerter
-      .find(w => w.fr === korrekteEingabe)!;
+    const allWords = this.words.flat();
+    const rightOption = allWords
+      .find(w => w.fr === correctEntry)!;
 
-    const alleOptionen: { de: string, fr: string }[] = [
-      richtigeOption,
-      falscheAuswahl[0],
-      falscheAuswahl[1]
+    const allOptions: { de: string, fr: string }[] = [
+      rightOption,
+      wrongWords[0],
+      wrongWords[1]
     ];
 
-    return alleOptionen.sort(() => 0.5 - Math.random());
+    return allOptions.sort(() => 0.5 - Math.random());
   }
 
-  pruefeDieEingabe(richtigeAntwort: string, index: number, dieOptionen: { de: string, fr: string } [],
-                   ausgewaehlte: string [] [], ergebnis: string []): boolean {
-    if (ausgewaehlte[index].length === 0 || !ausgewaehlte[index]) {
-      ergebnis[index] = 'Wähle eine Antwort aus!';
+  checkTheResult(rightAnswer: string, index: number, theOptions: { de: string, fr: string } [],
+                   clicked: string [] [], result: string []): boolean {
+    if (clicked[index].length === 0 || !clicked[index]) {
+      result[index] = 'Wähle eine Antwort aus!';
       return false;
     }
 
-    const falscheAntworten: string [] = [];
-    for (let i = 0; i < dieOptionen.length; i++) {
-      if (dieOptionen[i].fr !== richtigeAntwort) {
-        falscheAntworten.push(dieOptionen[i].fr);
+    const falseAnswers: string [] = [];
+    for (let i = 0; i < theOptions.length; i++) {
+      if (theOptions[i].fr !== rightAnswer) {
+        falseAnswers.push(theOptions[i].fr);
       }
     }
 
-    const alleFalschausgewaehlt =
-      falscheAntworten.every(opt => ausgewaehlte[index].includes(opt));
+    const allFalseTickedAnswers =
+      falseAnswers.every(opt => clicked[index].includes(opt));
 
-    const richtigNichtAusgewaelt =
-      !ausgewaehlte[index].includes(richtigeAntwort);
+    const rightAnswers =
+      !clicked[index].includes(rightAnswer);
 
-    if (alleFalschausgewaehlt && richtigNichtAusgewaelt) {
-      ergebnis[index] = "Richtig";
+    if (allFalseTickedAnswers && rightAnswers) {
+      result[index] = "Super!";
       return true;
     } else {
-      ergebnis[index] = "Falsch";
+      result[index] = "Versuche es nochmal!";
       return false;
     }
   }

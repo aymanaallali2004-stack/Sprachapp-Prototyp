@@ -1,27 +1,27 @@
 <!--Progress-Bar-Container-->
 <div class = "Progress">
   <!--Tatsächliche Progress-Bar -->
- <div class="Progress-Bar" [style.width.%] = "berechneFortschritt()"> Deine Schrittanzeige der Lektion :)</div>
+ <div class="Progress-Bar" [style.width.%] = "calculateProgress()"> Deine Schrittanzeige der Lektion :)</div>
 </div>
 
 
-<div class = "quiz-box"> @if(fragen.length > 0) {
+<div class = "quiz-box"> @if(questions.length > 0) {
   <div class = "quiz-container">
 
     <div class = "Frage">
       <h2> Welche Übersetzungen sind falsch?
-        "{{ fragen[aktuelleFrageIndex].de }}" </h2> <!-- Hier wird das Wort aus dem Array aufgerufen. -->
+        "{{ questions[actualQuestionIndex].de }}" </h2> <!-- Hier wird das Wort aus dem Array aufgerufen. -->
     </div>
 
     <div class="optionen-container">   <!-- Hier werden die Optionen aufgerufen für jede Frage.bzw Wort. -->
-        @for (option of optionen[aktuelleFrageIndex]; track option.fr) {
+        @for (option of options[actualQuestionIndex]; track option.fr) {
           <label class="checkbox-label">
            <input
             class="checkbox"
             type = "checkbox"
             [value] = "option.fr"
-            (change)="toggleAuswahl(option.fr, aktuelleFrageIndex, $event)"
-            [checked]="ausgewaehlt[aktuelleFrageIndex]?.includes(option.fr)">
+            (change)="toggleClick(option.fr, actualQuestionIndex, $event)"
+            [checked]="clicked[actualQuestionIndex]?.includes(option.fr)">
             <!-- Eine Methode die das anklicken von Antwort
             Möglichkeiten ermöglicht!-->
           {{option.fr}}
@@ -31,39 +31,29 @@
       <button
         type="button"
         class="pruef-button"
-        (click)="pruefeDieEingabe(fragen[aktuelleFrageIndex].fr, aktuelleFrageIndex, optionen[aktuelleFrageIndex])">
+        (click)="checkAnswer(questions[actualQuestionIndex].fr, actualQuestionIndex, options[actualQuestionIndex])">
         Antwort prüfen
       </button>
 
       <!--Text-Anzeige die, das Ergebnis anzeigt.-->
-      <p class="ergebnis" [ngClass] =  "{'korrekt': istKorrekt[aktuelleFrageIndex],
-                                        'falsch': istFalsch[aktuelleFrageIndex]
-                                        }"> {{ergebnis[aktuelleFrageIndex]}} </p>
+      <p class="ergebnis" [ngClass] =  "{'korrekt': isCorrect[actualQuestionIndex],
+                                        'falsch': isFalse[actualQuestionIndex]
+                                        }"> {{result[actualQuestionIndex]}} </p>
 
     </div>
 
     <!--Button-Container, um die Buttons auf selber Höhe zu managen.-->
     <div class="button-reihe">
       <!--Zurück-Button-->
-      <button class = "zurück-button" (click)="frageDavor()" [disabled] = "aktuelleFrageIndex === 0 "> <- Zurück
+      <button class = "zurück-button" (click)="questionBefore()" [disabled] = "actualQuestionIndex === 0 "> <- Zurück
       </button>
       <!--Weiter-Button-->
-      <button class = "weiter-button" (click)="naechsteFrage()" [disabled]="aktuelleFrageIndex === fragen.length" > Weiter ->
+      @if(isCorrect[actualQuestionIndex]) {
+      <button class = "weiter-button" (click)="nextQuestion()" [disabled]="actualQuestionIndex === questions.length" > Weiter ->
       </button>
+      }
     </div>
-
   </div>
 }
 </div>
 
-
-
-<!-- [ngClass]=  "{'korrekt': istKorrekt[fragen.indexOf(wort)],
-                   'falsch': istFalsch[fragen.indexOf(wort)]
-                                       }">
-Code um Sachen zu färben, je nachdem, ob es richtig ist oder nicht.-->
-
-<!--<div> @for(wort of fragen; track wort.fr){}
-</div>
-
- Das war die Schleife die ich benutzt habe um den Wörterpool der aktuellen Frage zu iterieren.-->

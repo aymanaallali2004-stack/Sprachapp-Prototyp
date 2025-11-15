@@ -11,15 +11,15 @@ import {VokabularService} from '../vok-service/vokabular';
 })
 export class VokabularMc implements OnInit{
 
-  fragen: {de: string, fr: string} [] = [];  // Array mit allen möglichen Fragen/Vokabeln
-  optionen:  {de: string, fr: string} [] [] = [];  // Array mit allen möglichen Antworten
-  ausgewaehlt: string [] [] = [];  // array das ausgewählte Antworten managt
-  istKorrekt :boolean [] = [];  //speichert an der Stelle im Laufe des Programms, ob es richtig ist an der Stelle Index
-  istFalsch: boolean [] = [];  //speichert an der Stelle im Laufe des Programms, ob es falsch ist an der Stelle Index
-  ergebnis: string [] = [];  //Für das Feedback
-  abgeschlossene: boolean [] = [];  // Array für das Markieren von Fragen, es verhält sich in Methoden synchron wegen Index.
-  aktuelleFrageIndex: number = 0;  // Ein Index der das aktuelle Wort darstellt
-  antwortGeprueft = false;  //Variabel die überprüft, ob Antwort geprüft worden ist
+  questions: {de: string, fr: string} [] = [];  // Array mit allen möglichen Fragen/Vokabeln
+  options:  {de: string, fr: string} [] [] = [];  // Array mit allen möglichen Antworten
+  clicked: string [] [] = [];  // array das ausgewählte Antworten managt
+  isCorrect :boolean [] = [];  //speichert an der Stelle im Laufe des Programms, ob es richtig ist an der Stelle Index
+  isFalse: boolean [] = [];  //speichert an der Stelle im Laufe des Programms, ob es falsch ist an der Stelle Index
+  result: string [] = [];  //Für das Feedback
+  completed: boolean [] = [];  // Array für das Markieren von Fragen, es verhält sich in Methoden synchron wegen Index.
+  actualQuestionIndex: number = 0;  // Ein Index der das aktuelle Wort darstellt
+  answerChecked = false;  //Variabel die überprüft, ob Antwort geprüft worden ist
 
   //Aufruf von der Service-Komponente
   constructor(private vokabService: VokabularService) {
@@ -27,21 +27,21 @@ export class VokabularMc implements OnInit{
 
   // Initialisierung der Multiple-Choice-Aufgabe bzw. der Fragen und Antwortmöglichkeiten
   ngOnInit() {
-    this.fragen = [
+    this.questions = [
       ...this.vokabService.getArray(0),
       ...this.vokabService.getArray(1)
     ];
-    this.fragen.forEach((wort, i) => {
-      this.optionen[i] = this.vokabService.holeOptionen(wort.fr);
-      this.ausgewaehlt[i] = [];
-      this.abgeschlossene[i]=false;
+    this.questions.forEach((wort, i) => {
+      this.options[i] = this.vokabService.getOptions(wort.fr);
+      this.clicked[i] = [];
+      this.completed[i]=false;
     });
   }
 
-  berechneFortschritt(): number { // Diese Methode berechnet den Fortschritt, aber anhand der Aufgaben nicht, ob sie richtig sind.
-    if(!this.fragen || this.fragen.length === 0)
+  calculateProgress(): number { // Diese Methode berechnet den Fortschritt, aber anhand der Aufgaben nicht, ob sie richtig sind.
+    if(!this.questions || this.questions.length === 0)
       return 0;
-    return ((this.aktuelleFrageIndex + 1)/ this.fragen.length) * 100;
+    return ((this.actualQuestionIndex + 1)/ this.questions.length) * 100;
   }
 
   /**
@@ -55,65 +55,63 @@ export class VokabularMc implements OnInit{
    *   Stellt sicher, dass das Array für die Frage existiert,
    *   bevor Elemente hinzugefügt oder entfernt werden.
    */
-  toggleAuswahl(option: string, index: number, event: any) {
-    if(!this.ausgewaehlt[index]) {
-      this.ausgewaehlt[index] = [];
+  toggleClick(option: string, index: number, event: any) {
+    if(!this.clicked[index]) {
+      this.clicked[index] = [];
     }
     if (event.target.checked) {
-      this.ausgewaehlt[index].push(option);
+      this.clicked[index].push(option);
     } else {
-      this.ausgewaehlt[index] = this.ausgewaehlt[index].filter(a => a !== option);
+      this.clicked[index] = this.clicked[index].filter(a => a !== option);
     }
   }
 
   /*
   * Diese Methode prüft die Eingabe, die sie als Parameter entgegennimmt, dabei ruft sie den Service auf, die
   * die eigentliche Logik implementiert.*/
-  pruefeDieEingabe(richtigeAntwort: string, index: number, dieOptionen : { de: string , fr: string} []) {
-   const antwort =
+  checkAnswer(rightAnswer: string, index: number, theOptions : { de: string , fr: string} []) {
+   const answer =
      this.vokabService.
-   pruefeDieEingabe(richtigeAntwort, index, dieOptionen, this.ausgewaehlt, this.ergebnis);
+   checkTheResult(rightAnswer, index, theOptions, this.clicked, this.result);
 
-   if(antwort) {
-     this.istKorrekt[index] = true;
-     this.istFalsch[index] = false;
+   if(answer) {
+     this.isCorrect[index] = true;
+     this.isFalse[index] = false;
    }
    else {
-     this.istKorrekt[index] = false;
-     this.istFalsch[index] = true;
+     this.isCorrect[index] = false;
+     this.isFalse[index] = true;
    }
-   this.antwortGeprueft = true;
+    this.answerChecked = true;
+  }
+  updateUIForQuestion(index: number) {
+    this.answerChecked = this.completed[index];
   }
 
-  frageDavor() {
-    let vorherigerIndex = this.aktuelleFrageIndex-1;
+  questionBefore() {
+    let indexBefore = this.actualQuestionIndex-1;
 
-    while(vorherigerIndex >= 0 && this.abgeschlossene[vorherigerIndex]) {
-      vorherigerIndex--;
+    while(indexBefore>= 0 && this.completed[indexBefore]) {
+      indexBefore--;
     }
-    if(vorherigerIndex >= 0) {
-      this.aktuelleFrageIndex = vorherigerIndex;
-      this.antwortGeprueft = false;
-    }
-  }
-
-  naechsteFrage() {
-    if(this.istKorrekt[this.aktuelleFrageIndex]) {
-      this.abgeschlossene[this.aktuelleFrageIndex] = true;
-    }
-
-    let naechsterIndex = this.aktuelleFrageIndex+1;
-
-    while(naechsterIndex < this.fragen.length && this.abgeschlossene[naechsterIndex]) {
-      naechsterIndex++;
-    }
-    if(naechsterIndex < this.fragen.length) {
-      this.aktuelleFrageIndex = naechsterIndex;
-      this.antwortGeprueft = false;
-    }
-    else {
-      console.log("Alle Fragen wurden abgeschlossen!")
+    if(indexBefore >= 0) {
+      this.actualQuestionIndex = indexBefore;
+      this.updateUIForQuestion(indexBefore)
     }
   }
 
+  nextQuestion() {
+    if (!this.isFalse[this.actualQuestionIndex]) {
+
+    let nextIndex = this.actualQuestionIndex + 1;
+
+      while (nextIndex < this.questions.length && this.completed[nextIndex]) {
+        nextIndex++;
+      }
+      if (nextIndex < this.questions.length) {
+        this.actualQuestionIndex = nextIndex;
+        this.updateUIForQuestion(nextIndex);
+      }
+    }
+  }
 }

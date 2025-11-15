@@ -16,7 +16,7 @@ export class App {
   }
   protected readonly title = signal('sep');
   linkttext = 'Zum Multiple Choice'; // Das ist nur für die Anzeige
-  onClickLink() { // Das ist eine Methode die, das den Linktext verschwinden lässt.
+  onClickLink() { // Das ist eine Methode die, den Linktext verschwinden lässt.
     this.linkttext="";
   }
 }
