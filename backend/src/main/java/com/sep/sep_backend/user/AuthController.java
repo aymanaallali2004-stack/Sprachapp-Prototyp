@@ -46,4 +46,16 @@ public class AuthController {
                 : ResponseEntity.ok("available");
     }
 
+    // für Login
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestBody LoginRequest request) {
+        try {
+            User user = userService.authenticate(request);
+            // Minimal-Response ohne Token (später JWT nachrüsten)
+            return ResponseEntity.ok().body("OK");
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(e.getMessage());
+        }
+    }
+
 }
