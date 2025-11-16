@@ -9,5 +9,16 @@
   </a>
 </div>
 
+<div class="p-6">
+  <a
+    routerLink="/auth/login"
+    routerLinkActive="hidden"
+    [routerLinkActiveOptions]="{ exact: true }"
+    class="text-primary hover:underline"
+  >
+    ➜ Zum Login
+  </a>
+</div>
+
 
 <router-outlet />
