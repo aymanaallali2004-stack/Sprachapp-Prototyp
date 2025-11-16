@@ -1,12 +1,13 @@
 import {Component, OnInit} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {VokabularService} from '../vok-service/vokabular';
+import {RouterLink} from '@angular/router';
 
 @Component({
   selector: 'app-vokabular-mc',
   templateUrl: './vokabular-mc.html',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   styleUrl: './vokabular-mc.css'
 })
 export class VokabularMc implements OnInit{
@@ -20,6 +21,7 @@ export class VokabularMc implements OnInit{
   completed: boolean [] = [];  // Array für das Markieren von Fragen, es verhält sich in Methoden synchron wegen Index.
   actualQuestionIndex: number = 0;  // Ein Index der das aktuelle Wort darstellt
   answerChecked = false;  //Variabel die überprüft, ob Antwort geprüft worden ist
+  quizFinished: boolean = false; //Boolean der anzeigt, ob das Quiz fertig ist oder nicht.
 
   //Aufruf von der Service-Komponente
   constructor(private vokabService: VokabularService) {
@@ -84,6 +86,7 @@ export class VokabularMc implements OnInit{
    }
     this.answerChecked = true;
   }
+
   updateUIForQuestion(index: number) {
     this.answerChecked = this.completed[index];
   }
@@ -105,12 +108,19 @@ export class VokabularMc implements OnInit{
 
     let nextIndex = this.actualQuestionIndex + 1;
 
+    if(nextIndex >= this.questions.length) {
+      this.quizFinished = true;
+      return;
+    }
       while (nextIndex < this.questions.length && this.completed[nextIndex]) {
         nextIndex++;
       }
       if (nextIndex < this.questions.length) {
         this.actualQuestionIndex = nextIndex;
         this.updateUIForQuestion(nextIndex);
+      }
+      else{
+        this.quizFinished = true;
       }
     }
   }

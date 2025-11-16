@@ -140,3 +140,40 @@
   transform: none;
 }
 
+.Pop-UP{
+  border: grey;
+  border-radius: 10px;
+  padding: 25px 30px;
+  background-color: aliceblue;
+  box-shadow: orange;
+  max-width: 500px;
+  max-height: 500px;
+  margin: 200px auto;
+  text-align: center;
+}
+
+.Pop-UP-Box{
+  text-align: center;
+  background-color: white;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.Pop-UP-Button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: blue;
+  color: white;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+}
+
+.Pop-UP-Button:hover {
+  background: mediumblue;
+}
