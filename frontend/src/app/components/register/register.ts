@@ -1,7 +1,9 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { Router } from '@angular/router'; // ⬅️ NEU
+
 
 @Component({
   selector: 'app-register',
@@ -24,7 +26,7 @@ export class Register {
     return !!p && !!c && p !== c;
   }
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private router: Router) {}
 
   // wird bei Eingabe & Blur getriggert (siehe HTML)
   onUsernameInput(value: string) {
@@ -102,6 +104,9 @@ export class Register {
             form.resetForm();
             // nach erfolgreicher Registrierung den Status zurücksetzen
             this.usernameAvailable = null;
+
+            // Weiterleitung zur Home-Page
+            this.router.navigate(['/home']);
           }
         },
         error: (err) => {
@@ -113,5 +118,7 @@ export class Register {
           alert('Error: ' + msg);
         },
       });
+
+
   }
 }
