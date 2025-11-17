@@ -12,7 +12,10 @@ public class ProfileController {
 
     @GetMapping
     public ProfileDto getProfile() {
-        // TODO: später echte Daten aus DB / Security
+
+        // später echte Daten aus DB
+
+
         return new ProfileDto(
                 "Ivan",          // firstName
                 "Dimi",          // lastName

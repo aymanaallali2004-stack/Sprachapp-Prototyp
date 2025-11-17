@@ -6,7 +6,7 @@
       <div class="max-w-4xl mx-auto">
 
 
-        <!-- Profile Header -->
+        <!-- Profil Header -->
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 @container">
           <div class="flex w-full flex-col gap-4 @[520px]:flex-row @[520px]:justify-between @[520px]:items-center">
             <div class="flex items-center gap-6">
@@ -36,9 +36,10 @@
               <div class="flex items-center rounded-lg bg-gray-100 dark:bg-gray-700">
                 <input
                   class="form-input w-full bg-transparent border-none text-gray-800 dark:text-white h-12 p-3 focus:ring-0"
+
                   [value]="(profile?.firstName ?? '') + ' ' + (profile?.lastName ?? '')"
                 />
-                <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3 cursor-pointer">edit</span>
+                <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3">edit</span>
               </div>
             </div>
 
@@ -47,9 +48,11 @@
               <div class="flex items-center rounded-lg bg-gray-100 dark:bg-gray-700">
                 <input
                   class="form-input w-full bg-transparent border-none text-gray-800 dark:text-white h-12 p-3 focus:ring-0"
+
+
                   [value]="profile?.username ?? ''"
                 />
-                <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3 cursor-pointer">edit</span>
+                <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3">edit</span>
               </div>
             </div>
 
@@ -58,9 +61,11 @@
               <div class="flex items-center rounded-lg bg-gray-100 dark:bg-gray-700">
                 <input
                   class="form-input w-full bg-transparent border-none text-gray-800 dark:text-white h-12 p-3 focus:ring-0"
+
+
                   [value]="profile?.location ?? ''"
                 />
-                <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3 cursor-pointer">edit</span>
+                <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3">edit</span>
               </div>
             </div>
 
@@ -70,8 +75,10 @@
                 <textarea
                   class="form-textarea w-full bg-transparent border-none text-gray-800 dark:text-white p-3 focus:ring-0 resize-none"
                   rows="3"
+
+
                 >{{ profile?.bio }}</textarea>
-                <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3 cursor-pointer">edit</span>
+                <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3">edit</span>
               </div>
             </div>
           </div>
@@ -88,7 +95,10 @@
           <div class="w-full max-w-4xl px-6">
             <button
               type="button"
-              class="w-full flex min-w-[84px] items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold"
+              class="w-full flex min-w-[84px] items-center justify-center rounded-lg h-10 px-4
+              bg-primary text-white text-sm font-bold
+              dark:bg-blue-500"
+
               aria-label="Vokabeln einsehen"
             >
               <span class="truncate">Vokabeln einsehen</span>
@@ -125,7 +135,7 @@
                 <span class="material-symbols-outlined text-4xl text-green-500">local_fire_department</span>
               </div>
               <p class="text-sm font-medium text-gray-700 dark:text-gray-300">5-Day Streak</p>
-              <p class="text-xs text-gray-500 dark:text-gray-400">Jan 12, 2023</p>
+
             </div>
 
             <div class="flex flex-col items-center gap-2">
@@ -133,7 +143,7 @@
                 <span class="material-symbols-outlined text-4xl text-green-500">translate</span>
               </div>
               <p class="text-sm font-medium text-gray-700 dark:text-gray-300">100 Words</p>
-              <p class="text-xs text-gray-500 dark:text-gray-400">Jan 15, 2023</p>
+
             </div>
 
             <div class="flex flex-col items-center gap-2">
@@ -141,7 +151,7 @@
                 <span class="material-symbols-outlined text-4xl text-green-500">forum</span>
               </div>
               <p class="text-sm font-medium text-gray-700 dark:text-gray-300">First Convo</p>
-              <p class="text-xs text-gray-500 dark:text-gray-400">Jan 20, 2023</p>
+
             </div>
 
             <div class="flex flex-col items-center gap-2 opacity-50">

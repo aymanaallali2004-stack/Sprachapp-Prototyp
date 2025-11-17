@@ -12,7 +12,8 @@ public class ProfileDto {
     private int levelXp;
 
     public ProfileDto() {
-        // leerer Konstruktor für Jackson
+
+
     }
 
     public ProfileDto(String firstName,
@@ -23,17 +24,20 @@ public class ProfileDto {
                       int level,
                       int currentXp,
                       int levelXp) {
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.username = username;
-        this.location = location;
-        this.bio = bio;
-        this.level = level;
-        this.currentXp = currentXp;
-        this.levelXp = levelXp;
+
+                                        this.firstName = firstName;
+                                        this.lastName = lastName;
+                                        this.username = username;
+                                        this.location = location;
+                                        this.bio = bio;
+                                        this.level = level;
+                                        this.currentXp = currentXp;
+                                        this.levelXp = levelXp;
     }
 
-    // Getter & Setter
+
+
+    // getter und setter
 
     public String getFirstName() {
         return firstName;
