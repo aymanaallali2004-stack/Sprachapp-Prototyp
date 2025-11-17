@@ -2,8 +2,3 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-/* optionale Basiswerte */
-:root {
-  color-scheme: light dark;
-}
