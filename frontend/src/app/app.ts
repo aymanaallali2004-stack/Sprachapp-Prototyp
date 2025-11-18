@@ -1,13 +1,12 @@
 import {Component, signal} from '@angular/core';
 import {RouterOutlet, RouterLink, Router} from '@angular/router';
-import {VokabularMc} from './Aufgabentypen/vokabular-mc/vokabular-mc';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrls: ['./app.css'],
   standalone: true,
-  imports: [VokabularMc, RouterOutlet, RouterLink]
+  imports: [RouterOutlet, RouterLink]
 
 })
 export class App {
