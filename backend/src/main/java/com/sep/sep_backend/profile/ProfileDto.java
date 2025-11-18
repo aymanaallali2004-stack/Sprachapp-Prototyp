@@ -10,6 +10,7 @@ public class ProfileDto {
     private int level;
     private int currentXp;
     private int levelXp;
+    private int learnedWords;
 
     public ProfileDto() {
 
@@ -23,7 +24,8 @@ public class ProfileDto {
                       String bio,
                       int level,
                       int currentXp,
-                      int levelXp) {
+                      int levelXp,
+                      int learnedWords) {
 
                                         this.firstName = firstName;
                                         this.lastName = lastName;
@@ -33,6 +35,7 @@ public class ProfileDto {
                                         this.level = level;
                                         this.currentXp = currentXp;
                                         this.levelXp = levelXp;
+                                        this.learnedWords = learnedWords;
     }
 
 
@@ -99,7 +102,10 @@ public class ProfileDto {
         return levelXp;
     }
 
-    public void setLevelXp(int levelXp) {
-        this.levelXp = levelXp;
-    }
+    public void setLevelXp(int levelXp) {this.levelXp = levelXp; }
+
+
+    public int getLearnedWords() {return learnedWords;  }
+
+    public void setLearnedWords(int learnedWords) {this.learnedWords = learnedWords; }
 }

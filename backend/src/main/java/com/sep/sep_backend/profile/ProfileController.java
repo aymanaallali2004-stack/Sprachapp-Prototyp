@@ -24,7 +24,9 @@ public class ProfileController {
                 "test Text.",
                 5,
                 150,
+                200,
                 200
+
         );
     }
 }

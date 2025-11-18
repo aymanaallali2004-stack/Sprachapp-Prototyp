@@ -11,6 +11,8 @@ export interface Profile {
   level: number;
   currentXp: number;
   levelXp: number;
+
+  learnedWords: number;
 }
 
 @Component({
@@ -22,8 +24,14 @@ export interface Profile {
 })
 export class Profile implements OnInit {
 
-  // hier landen die Daten vom Backend
+
+
+  // hier kommen Daten von Backend
   profile?: Profile;
+
+
+  learnedWords: number = 0;                  // default: 0 → locked
+  wordLevels: number[] = [50, 100, 150, 200, 300];  //achievements
 
   // Angular 16/17 Style: inject statt Constructor
   private http = inject(HttpClient);
@@ -39,6 +47,14 @@ export class Profile implements OnInit {
     this.http.get<Profile>(this.apiUrl).subscribe({
       next: (data) => {
         this.profile = data;
+
+
+         this.learnedWords = data.learnedWords ?? 0;
+
+        // this.learnedWords = data.currentXp;  // TEMP
+
+
+
         console.log('Profile loaded:', data);
       },
       error: (err) => {
