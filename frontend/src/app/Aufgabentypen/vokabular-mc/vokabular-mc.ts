@@ -38,6 +38,7 @@ export class VokabularMc implements OnInit{
       this.clicked[i] = [];
       this.completed[i]=false;
     });
+
   }
 
   calculateProgress(): number { // Diese Methode berechnet den Fortschritt, aber anhand der Aufgaben nicht, ob sie richtig sind.
