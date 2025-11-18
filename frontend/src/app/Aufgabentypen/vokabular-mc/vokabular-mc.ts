@@ -18,7 +18,6 @@ export class VokabularMc implements OnInit{
   isCorrect :boolean [] = [];  //speichert an der Stelle im Laufe des Programms, ob es richtig ist an der Stelle Index
   isFalse: boolean [] = [];  //speichert an der Stelle im Laufe des Programms, ob es falsch ist an der Stelle Index
   result: string [] = [];  //Für das Feedback
-  completed: boolean [] = [];  // Array für das Markieren von Fragen, es verhält sich in Methoden synchron wegen Index.
   actualQuestionIndex: number = 0;  // Ein Index der das aktuelle Wort darstellt
   answerChecked = false;  //Variabel die überprüft, ob Antwort geprüft worden ist
   quizFinished: boolean = false; //Boolean der anzeigt, ob das Quiz fertig ist oder nicht.
@@ -36,7 +35,6 @@ export class VokabularMc implements OnInit{
     this.questions.forEach((wort, i) => {
       this.options[i] = this.vokabService.getOptions(wort.fr);
       this.clicked[i] = [];
-      this.completed[i]=false;
     });
 
   }
@@ -72,7 +70,7 @@ export class VokabularMc implements OnInit{
   /*
   * Diese Methode prüft die Eingabe, die sie als Parameter entgegennimmt, dabei ruft sie den Service auf, die
   * die eigentliche Logik implementiert.*/
-  checkAnswer(rightAnswer: string, index: number, theOptions : { de: string , fr: string} []) {
+  checkAnswer(rightAnswer: string, index: number, theOptions: { de: string; fr: string }[]) {
    const answer =
      this.vokabService.
    checkTheResult(rightAnswer, index, theOptions, this.clicked, this.result);
@@ -88,22 +86,27 @@ export class VokabularMc implements OnInit{
     this.answerChecked = true;
   }
 
-  updateUIForQuestion(index: number) {
-    this.answerChecked = this.completed[index];
+  //Aktualisiert, ob eine Frage geprüft worden ist oder nicht.
+  updateUIForQuestion() {
+    !this.answerChecked;
   }
 
+  // Iteriert durch unsere Fragen nach hinten und schaut,
+  // ob eine Frage nicht beantwortet worden ist und stoppt dann erstmal an der Stelle.
   questionBefore() {
     let indexBefore = this.actualQuestionIndex-1;
 
-    while(indexBefore>= 0 && this.completed[indexBefore]) {
+    while(indexBefore>= 0 && !this.answerChecked) {
       indexBefore--;
     }
     if(indexBefore >= 0) {
       this.actualQuestionIndex = indexBefore;
-      this.updateUIForQuestion(indexBefore)
+      this.updateUIForQuestion()
     }
   }
 
+  // Iteriert durch unsere Fragen mach vorne und schaut,
+  // ob eine Frage nicht beantwortet worden ist und stoppt dann erstmal an der Stelle.
   nextQuestion() {
     if (!this.isFalse[this.actualQuestionIndex]) {
 
@@ -113,12 +116,12 @@ export class VokabularMc implements OnInit{
       this.quizFinished = true;
       return;
     }
-      while (nextIndex < this.questions.length && this.completed[nextIndex]) {
+      while (nextIndex < this.questions.length && !this.answerChecked) {
         nextIndex++;
       }
       if (nextIndex < this.questions.length) {
         this.actualQuestionIndex = nextIndex;
-        this.updateUIForQuestion(nextIndex);
+        this.updateUIForQuestion();
       }
       else{
         this.quizFinished = true;
