@@ -83,11 +83,23 @@
             </div>
           </div>
 
+          <!-- save change button -->
+
+
           <div class="flex justify-end gap-4 mt-6">
-            <button class="flex min-w-[84px] items-center justify-center rounded-lg h-10 px-4 bg-blue-500 text-white text-sm font-bold">
+            <button
+              type="button"
+              (click)="onSaveChanges()"
+
+              class="flex min-w-[84px] items-center justify-center rounded-lg h-10 px-4 bg-blue-500 text-white text-sm font-bold">
               <span class="truncate">Save Changes</span>
             </button>
           </div>
+
+
+
+
+
         </div>
 
         <!-- Vokabel einsehen button -->

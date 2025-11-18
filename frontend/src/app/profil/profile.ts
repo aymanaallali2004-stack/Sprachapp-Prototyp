@@ -70,4 +70,12 @@ export class Profile implements OnInit {
     }
     return (this.profile.currentXp / this.profile.levelXp) * 100;
   }
+
+
+  // save changes button methoden
+  onSaveChanges() {
+
+    console.log('Save profile');
+    alert('Changes saved');
+  }
 }
