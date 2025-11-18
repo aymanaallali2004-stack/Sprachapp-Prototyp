@@ -1,0 +1,10 @@
+### Registrierung testen
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "Max",
+  "lastName": "Mustermann",
+  "username": "max123",
+  "password": "geheimespasswort"
+}
