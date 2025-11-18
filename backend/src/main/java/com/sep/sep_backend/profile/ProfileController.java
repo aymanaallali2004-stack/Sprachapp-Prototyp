@@ -14,8 +14,6 @@ public class ProfileController {
     public ProfileDto getProfile() {
 
         // später echte Daten aus DB
-
-
         return new ProfileDto(
                 "Ivan",          // firstName
                 "Dimi",          // lastName
@@ -26,7 +24,6 @@ public class ProfileController {
                 150,
                 200,
                 200
-
         );
     }
 }

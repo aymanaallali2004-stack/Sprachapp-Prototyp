@@ -32,11 +32,8 @@ export class Profile implements OnInit {
 
   learnedWords: number = 0;                  // default: 0 → locked
   wordLevels: number[] = [50, 100, 150, 200, 300];  //achievements
-
-  // Angular 16/17 Style: inject statt Constructor
   private http = inject(HttpClient);
-
-  // URL von deinem Spring-Boot-Backend
+  // URL von Spring-Boot-Backend
   private apiUrl = 'http://localhost:8080/api/profile';
 
   ngOnInit(): void {
@@ -47,14 +44,7 @@ export class Profile implements OnInit {
     this.http.get<Profile>(this.apiUrl).subscribe({
       next: (data) => {
         this.profile = data;
-
-
-         this.learnedWords = data.learnedWords ?? 0;
-
-        // this.learnedWords = data.currentXp;  // TEMP
-
-
-
+        this.learnedWords = data.learnedWords ?? 0;
         console.log('Profile loaded:', data);
       },
       error: (err) => {
@@ -63,18 +53,15 @@ export class Profile implements OnInit {
     });
   }
 
-  // optional: Prozent für XP-Balken
+  //  für XP Balken
   get xpPercent(): number {
     if (!this.profile || this.profile.levelXp === 0) {
       return 0;
     }
     return (this.profile.currentXp / this.profile.levelXp) * 100;
   }
-
-
   // save changes button methoden
   onSaveChanges() {
-
     console.log('Save profile');
     alert('Changes saved');
   }

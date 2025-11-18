@@ -12,10 +12,7 @@ public class ProfileDto {
     private int levelXp;
     private int learnedWords;
 
-    public ProfileDto() {
-
-
-    }
+    public ProfileDto() {    }
 
     public ProfileDto(String firstName,
                       String lastName,
@@ -37,8 +34,6 @@ public class ProfileDto {
                                         this.levelXp = levelXp;
                                         this.learnedWords = learnedWords;
     }
-
-
 
     // getter und setter
 
@@ -103,7 +98,6 @@ public class ProfileDto {
     }
 
     public void setLevelXp(int levelXp) {this.levelXp = levelXp; }
-
 
     public int getLearnedWords() {return learnedWords;  }
 
