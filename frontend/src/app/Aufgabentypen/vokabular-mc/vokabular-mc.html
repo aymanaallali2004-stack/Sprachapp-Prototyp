@@ -1,0 +1,76 @@
+<!--Progress-Bar-Container-->
+@if(!quizFinished) {
+
+<div class = "Progress">
+  <!--Tatsächliche Progress-Bar -->
+ <div class="Progress-Bar" [style.width.%] = "calculateProgress()"> Deine Schrittanzeige der Lektion :)</div>
+</div>
+
+
+  <div class = "quiz-box"> @if(questions.length > 0) {
+  <div class = "quiz-container">
+
+    <div class = "Frage">
+      <h2> Welche Übersetzungen sind falsch?
+        "{{ questions[actualQuestionIndex].de }}" </h2> <!-- Hier wird das Wort aus dem Array aufgerufen. -->
+    </div>
+
+    <div class="optionen-container">   <!-- Hier werden die Optionen aufgerufen für jede Frage.bzw Wort. -->
+        @for (option of options[actualQuestionIndex]; track option.en) {
+          <label class="checkbox-label">
+           <input
+            class="checkbox"
+            type = "checkbox"
+            [value] = "option.en"
+            (change)="toggleClick(option.en, actualQuestionIndex, $event)"
+            [checked]="clicked[actualQuestionIndex]?.includes(option.en)">
+            <!-- Eine Methode die das anklicken von Antwort
+            Möglichkeiten ermöglicht!-->
+          {{option.en}}
+          </label>
+          }
+      <!-- Button um die Eingabe zu prüfen.-->
+      <button
+        type="button"
+        class="pruef-button"
+        (click)="checkAnswer(questions[actualQuestionIndex].en, actualQuestionIndex, options[actualQuestionIndex])">
+        Antwort prüfen
+      </button>
+
+      <!--Text-Anzeige die, das Ergebnis anzeigt.-->
+      <p class="ergebnis" [ngClass] =  "{'korrekt': isCorrect[actualQuestionIndex],
+                                        'falsch': isFalse[actualQuestionIndex]
+                                        }"> {{result[actualQuestionIndex]}} </p>
+
+    </div>
+
+    <!--Button-Container, um die Buttons auf selber Höhe zu managen.-->
+    <div class="button-reihe">
+      <!--Zurück-Button-->
+      <button class = "zurück-button" (click)="questionBefore()" [disabled] = "actualQuestionIndex === 0 "> <- Zurück
+      </button>
+      <!--Weiter-Button-->
+      @if(isCorrect[actualQuestionIndex]) {
+      <button class = "weiter-button" (click)="nextQuestion()" [disabled]="actualQuestionIndex === questions.length" > Weiter ->
+      </button>
+      }
+    </div>
+  </div>
+}
+</div>
+}
+
+<!-- Dieser Absatz erscheint dann, wenn das Quiz erfolgreich abgeschlossen worden ist. -->
+@if(quizFinished) {
+<div class="Pop-UP">
+    <div class="Pop-UP-Box">
+      <h2>Glückwunsch</h2>
+      <p>Du hast das gesamte Quiz erfolgreich abgeschlossen.</p>
+
+      <a [routerLink] ="['/home']" class="Pop-UP-Button">
+        Zur Startseite
+      </a>
+    </div>
+</div>
+}
+
