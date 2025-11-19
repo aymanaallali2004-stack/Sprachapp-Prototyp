@@ -16,24 +16,24 @@
     </div>
 
     <div class="optionen-container">   <!-- Hier werden die Optionen aufgerufen für jede Frage.bzw Wort. -->
-        @for (option of options[actualQuestionIndex]; track option.fr) {
+        @for (option of options[actualQuestionIndex]; track option.en) {
           <label class="checkbox-label">
            <input
             class="checkbox"
             type = "checkbox"
-            [value] = "option.fr"
-            (change)="toggleClick(option.fr, actualQuestionIndex, $event)"
-            [checked]="clicked[actualQuestionIndex]?.includes(option.fr)">
+            [value] = "option.en"
+            (change)="toggleClick(option.en, actualQuestionIndex, $event)"
+            [checked]="clicked[actualQuestionIndex]?.includes(option.en)">
             <!-- Eine Methode die das anklicken von Antwort
             Möglichkeiten ermöglicht!-->
-          {{option.fr}}
+          {{option.en}}
           </label>
           }
       <!-- Button um die Eingabe zu prüfen.-->
       <button
         type="button"
         class="pruef-button"
-        (click)="checkAnswer(questions[actualQuestionIndex].fr, actualQuestionIndex, options[actualQuestionIndex])">
+        (click)="checkAnswer(questions[actualQuestionIndex].en, actualQuestionIndex, options[actualQuestionIndex])">
         Antwort prüfen
       </button>
 
@@ -67,7 +67,7 @@
       <h2>Glückwunsch</h2>
       <p>Du hast das gesamte Quiz erfolgreich abgeschlossen.</p>
 
-      <a [routerLink] ="['/']" class="Pop-UP-Button">
+      <a [routerLink] ="['/home']" class="Pop-UP-Button">
         Zur Startseite
       </a>
     </div>

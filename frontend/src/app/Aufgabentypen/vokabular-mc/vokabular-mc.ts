@@ -12,8 +12,8 @@ import {RouterLink} from '@angular/router';
 })
 export class VokabularMc implements OnInit{
 
-  questions: {de: string, fr: string} [] = [];  // Array mit allen möglichen Fragen/Vokabeln
-  options:  {de: string, fr: string} [] [] = [];  // Array mit allen möglichen Antworten
+  questions: {de: string, en: string} [] = [];  // Array mit allen möglichen Fragen/Vokabeln
+  options:  {de: string, en: string} [] [] = [];  // Array mit allen möglichen Antworten
   clicked: string [] [] = [];  // array das ausgewählte Antworten managt
   isCorrect :boolean [] = [];  //speichert an der Stelle im Laufe des Programms, ob es richtig ist an der Stelle Index
   isFalse: boolean [] = [];  //speichert an der Stelle im Laufe des Programms, ob es falsch ist an der Stelle Index
@@ -33,10 +33,9 @@ export class VokabularMc implements OnInit{
       ...this.vokabService.getArray(1)
     ];
     this.questions.forEach((wort, i) => {
-      this.options[i] = this.vokabService.getOptions(wort.fr);
+      this.options[i] = this.vokabService.getOptions(wort.en);
       this.clicked[i] = [];
     });
-
   }
 
   calculateProgress(): number { // Diese Methode berechnet den Fortschritt, aber anhand der Aufgaben nicht, ob sie richtig sind.
@@ -70,7 +69,7 @@ export class VokabularMc implements OnInit{
   /*
   * Diese Methode prüft die Eingabe, die sie als Parameter entgegennimmt, dabei ruft sie den Service auf, die
   * die eigentliche Logik implementiert.*/
-  checkAnswer(rightAnswer: string, index: number, theOptions: { de: string; fr: string }[]) {
+  checkAnswer(rightAnswer: string, index: number, theOptions: { de: string; en: string }[]) {
    const answer =
      this.vokabService.
    checkTheResult(rightAnswer, index, theOptions, this.clicked, this.result);
