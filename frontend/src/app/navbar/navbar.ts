@@ -6,10 +6,11 @@ import {RouterModule} from '@angular/router';
 import {CommonModule} from '@angular/common';
 
 @Component({
-  selector: 'app-navbar',
-  imports: [CommonModule, RouterModule],
-  templateUrl: './navbar.html',
-  styleUrl: './navbar.css'
+    selector: 'app-navbar',
+    imports: [CommonModule, RouterModule],
+    templateUrl: './navbar.html',
+    standalone: true,
+    styleUrl: './navbar.css'
 })
 export class Navbar {
 

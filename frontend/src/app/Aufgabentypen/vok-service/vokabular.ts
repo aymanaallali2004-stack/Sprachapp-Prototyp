@@ -7,16 +7,16 @@ export class VokabularService {
 
   // Mock-Daten
   private words = [
-    [{de: 'Hallo!', fr: 'Salut!'},
-      {de: 'Wie geht es dir?', fr: 'Ca va?'},
-      {de: 'Was machst du?', fr: 'Que fais-tu?'},
-      {de: 'Wie heißt du?', fr: "Comme tu t'appelle?"},
-      {de: 'Wo wohnst du?', fr: "Oue est-ce que tu habite?"}]
+    [{de: 'Hallo!', fr: 'Hello!'},
+      {de: 'Wie geht es dir?', fr: 'How are you?'},
+      {de: 'Was machst du?', fr: 'What are you doing?'},
+      {de: 'Wie heißt du?', fr: "What is your name?"},
+      {de: 'Wo wohnst du?', fr: "Where do you live?"}]
 
-    , [{de: 'Ich heiße!', fr: "Je m'appelle"},
-      {de: 'Wie alt bist du?', fr: 'Quel âge as-tu?'},
-      {de: 'Woher kommst du?', fr: "D'où viens-tu?"},
-      {de: 'schön', fr: 'beau/belle'}]];
+    , [{de: 'Ich heiße...!', fr: "My name is...!"},
+      {de: 'Wie alt bist du?', fr: 'How old are you?'},
+      {de: 'Woher kommst du?', fr: "Where are you from?"},
+      {de: 'schön', fr: 'beautiful'}]];
 
 
   constructor() {
