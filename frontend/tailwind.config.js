@@ -1,6 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./src/**/*.{html,ts}"],
+  darkMode: 'class',
+  content: [
+    "./src/**/*.{html,ts}"
+  ],
   theme: {
     extend: {
       colors: {
@@ -22,7 +25,8 @@ module.exports = {
       },
     },
   },
-  plugins: [require('@tailwindcss/forms'),
-    require('@tailwindcss/container-queries')],
+  plugins: [
+    require('@tailwindcss/forms'),
+    require('@tailwindcss/container-queries')
+  ],
 }
-

@@ -1,0 +1,4 @@
+:host{display:block}
+.home{padding:24px;max-width:1200px;margin:0 auto}
+.welcome{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0}
+.cta{padding:10px 16px;border:none;border-radius:12px;cursor:pointer;background:#f4a340;color:#fff;font-weight:600}
