@@ -1,10 +1,13 @@
 <div class="bg-gray-200 dark:bg-gray-600 font-display min-h-screen">
   <div class="flex min-h-screen">
 
-    <!-- Hauptseite Profil -->
+    <!-- Hauptseite Profil TODO: meldung, wenn Nutzer nicht eingelogt ist, keine Daten zeigen -->
+
     <main class="flex-1 p-4 sm:p-6 lg:p-8">
       <div class="max-w-4xl mx-auto">
+
         <!-- Profil Header -->
+
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 @container">
           <div class="flex w-full flex-col gap-4 @[520px]:flex-row @[520px]:justify-between @[520px]:items-center">
             <div class="flex items-center gap-6">
@@ -16,23 +19,28 @@
               </div>
               <div class="flex flex-col justify-center">
                 <p class="text-gray-800 dark:text-white text-2xl font-bold">
+
                   {{ profile?.firstName }} {{ profile?.lastName }}
+
                 </p>
               </div>
             </div>
           </div>
         </div>
-        <!-- Personal Information -->
+
+        <!-- Personal Information Block -->
+
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 mt-6">
           <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-6">Personal Information</h2>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="flex flex-col">
-              <label class="text-gray-800 dark:text-gray-300 text-base font-medium pb-2">Full Name</label>
+              <label class="text-gray-800 dark:text-gray-300 text-base font-medium pb-2">First Name</label>
               <div class="flex items-center rounded-lg bg-gray-100 dark:bg-gray-700">
                 <input
                   class="form-input w-full bg-transparent border-none text-gray-800 dark:text-white h-12 p-3 focus:ring-0"
 
-                  [value]="(profile?.firstName ?? '') + ' ' + (profile?.lastName ?? '')"
+                  [value]="profile?.firstName ?? '' "
+
                 />
                 <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3">edit</span>
               </div>
@@ -42,19 +50,22 @@
               <div class="flex items-center rounded-lg bg-gray-100 dark:bg-gray-700">
                 <input
                   class="form-input w-full bg-transparent border-none text-gray-800 dark:text-white h-12 p-3 focus:ring-0"
-                  [value]="profile?.username ?? ''"
+
+                  [value]="profile?.username ?? '' "
+
                 />
                 <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3">edit</span>
               </div>
             </div>
 
             <div class="flex flex-col">
-              <label class="text-gray-800 dark:text-gray-300 text-base font-medium pb-2">Location</label>
+              <label class="text-gray-800 dark:text-gray-300 text-base font-medium pb-2">Last Name</label>
               <div class="flex items-center rounded-lg bg-gray-100 dark:bg-gray-700">
                 <input
                   class="form-input w-full bg-transparent border-none text-gray-800 dark:text-white h-12 p-3 focus:ring-0"
 
-                  [value]="profile?.location ?? ''"
+                  [value]="profile?.lastName ?? '' "
+
                 />
                 <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3">edit</span>
               </div>
@@ -66,13 +77,15 @@
                 <textarea
                   class="form-textarea w-full bg-transparent border-none text-gray-800 dark:text-white p-3 focus:ring-0 resize-none"
                   rows="3"
+
                 >{{ profile?.bio }}</textarea>
+
                 <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3">edit</span>
               </div>
             </div>
           </div>
 
-          <!-- save change button -->
+          <!-- save change button mit Methode -->
 
           <div class="flex justify-end gap-4 mt-6">
             <button
@@ -84,7 +97,7 @@
           </div>
         </div>
 
-        <!-- Vokabel einsehen button -->
+        <!-- Vokabel einsehen button ohne Fkt -->
         <div class="flex justify-center mt-6">
           <div class="w-full max-w-4xl px-6">
             <button
@@ -153,7 +166,7 @@
         </div>
       </div>
 
-      <!-- Logout button -->
+      <!-- Logout button, TODO: logged-out state + weiterleitung zu login page -->
       <div class="flex justify-center mt-6">
         <div class="w-full max-w-4xl px-6">
           <button

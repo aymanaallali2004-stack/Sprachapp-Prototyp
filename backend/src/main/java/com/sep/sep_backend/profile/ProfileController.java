@@ -18,12 +18,11 @@ public class ProfileController {
                 "Ivan",          // firstName
                 "Dimi",          // lastName
                 "Aqweivan12313", // username
-                "DE",
-                "test Text.",
-                5,
-                150,
-                200,
-                200
+                "test Text.",      // bio text
+                5,                  // level
+                150,            // current xp
+                200,            // level xp
+                200             // lerned words
         );
     }
 }
