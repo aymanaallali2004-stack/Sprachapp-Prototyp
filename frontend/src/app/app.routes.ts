@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { Register } from './components/register/register';
 import { HomePage } from './home-page/home-page';
+import { VokabularMc} from './Aufgabentypen/vokabular-mc/vokabular-mc';
 import { Profile } from './profil/profile';
 
 export const routes: Routes = [
@@ -10,7 +11,8 @@ export const routes: Routes = [
   { path: 'auth/register', component: Register },
   // Startseite
   { path: '', component: HomePage },
-
+  // Multiple-Choice-Link
+  {path: 'multipleChoice' , component: VokabularMc},
   //Profil
   { path: 'profile', component: Profile },                 // /profile zeigt Profilseite
   { path: '', redirectTo: 'profile', pathMatch: 'full' }, // / -> /profile
