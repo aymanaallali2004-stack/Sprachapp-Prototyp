@@ -9,4 +9,13 @@
 ## commit 052ce8a345bc52ec115a0d9df2f939b42b9b36ce
     Merge branch '39-register' into 'main'  (Code Review)
 ## commit f3fcdcb4dd7dfb01f73b1e8b938e137c0b798c46
-    Resolve merge conflicts with main and update main menu
+    Resolve merge conflicts with main and update main menu   
+## commit 7338032c491599578bfc67abd97cf3afd5956406
+    Backend: User-Registrierung per Benutzername implementiert
+## commit 242be24f23a64ebc50760e49af90e5908cfba6b1
+    Backend und Frontend angepasst für Validation-Logik für Register
+## commit 59057345d6ba295aa57885409bea709e871ec2c2
+    Frontend-Layout für Register implementiert
+
+
+    
