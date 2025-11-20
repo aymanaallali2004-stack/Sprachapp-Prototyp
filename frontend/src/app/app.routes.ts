@@ -10,12 +10,11 @@ export const routes: Routes = [
   // eigene Route für Register (link)
   { path: 'auth/register', component: Register },
   // Startseite
-  { path: '', component: HomePage },
+  { path: 'homepage', component: HomePage },
   // Multiple-Choice-Link
   {path: 'multipleChoice' , component: VokabularMc},
   //Profil
   { path: 'profile', component: Profile },                 // /profile zeigt Profilseite
-  { path: '', redirectTo: 'profile', pathMatch: 'full' }, // / -> /profile
 
 
   // Fallback
