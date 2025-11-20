@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
-import {RouterLink} from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -14,7 +14,7 @@ import {RouterLink} from '@angular/router';
 export class Login {
   loading = false;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private router: Router) { }
 
   onSubmit(form: NgForm) {
     if (form.invalid) {
@@ -33,6 +33,8 @@ export class Login {
         this.loading = false;
         if (res.status === 200) {
           alert('Login successful!');
+
+          this.router.navigate(['/homepage']);
           // TODO: später Token speichern & weiterleiten
         }
       },
