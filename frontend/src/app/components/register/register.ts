@@ -106,7 +106,7 @@ export class Register {
             this.usernameAvailable = null;
 
             // Weiterleitung zur Home-Page
-            this.router.navigate(['/home']);
+            this.router.navigate(['/homepage']);
           }
         },
         error: (err) => {
