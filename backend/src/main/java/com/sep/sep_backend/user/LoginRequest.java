@@ -1,10 +1,8 @@
 package com.sep.sep_backend.user;
 
-
 public class LoginRequest {
 
     private String username;
-
     private String password; // Klartext vom Client
 
     public LoginRequest() {}
