@@ -26,6 +26,13 @@ public class UserService {
         return userRepository.save(user);
     }
 
+    // für Login
+    public User authenticate(LoginRequest request) {
+        return userRepository.findByUsername(request.getUsername())
+                .filter(u -> u.getPasswordHash().equals(request.getPassword())) // später ersetzen durch BCrypt
+                .orElseThrow(() -> new IllegalArgumentException("Ungültiger Benutzername oder Passwort."));
+    }
+
     // hilfs Methode um Username sofort zu prüfen
     public boolean existsUsername(String username) {
         return userRepository.existsByUsername(username);
