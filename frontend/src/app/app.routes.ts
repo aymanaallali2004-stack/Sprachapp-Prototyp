@@ -4,6 +4,7 @@ import { HomePage } from './home-page/home-page';
 import { VokabularMc} from './Aufgabentypen/vokabular-mc/vokabular-mc';
 import { Profile } from './profil/profile';
 import {Login} from './components/login/login';
+import { Lektionsauswahl } from './lektionsauswahl/lektionsauswahl';
 
 export const routes: Routes = [
   // Startseite → Redirect zu /auth/register
@@ -18,7 +19,8 @@ export const routes: Routes = [
   {path: 'multipleChoice' , component: VokabularMc},
   //Profil
   { path: 'profile', component: Profile },                 // /profile zeigt Profilseite
-
+  // Lektionsauswahl
+  { path: 'lektionsauswahl', component: Lektionsauswahl},
 
   // Fallback
   { path: '**', redirectTo: '' },
