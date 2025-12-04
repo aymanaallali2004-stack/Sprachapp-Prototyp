@@ -1,7 +1,10 @@
 package com.sep.sep_backend.user;
 
+import com.sep.sep_backend.UserVocabulary.UserVocabulary;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+
+import java.util.List;
 
 
 @Entity
@@ -32,6 +35,11 @@ public class User {
         this.username = username;
 
     }
+
+    @OneToMany(mappedBy = "user")
+    private List<UserVocabulary> userVocabularyList;
+
+
      // ---------- Getter und Setter ------------------
 
     // kein setter für Id
