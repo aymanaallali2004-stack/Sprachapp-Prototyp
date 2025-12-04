@@ -1,0 +1,26 @@
+package com.sep.sep_backend.streak;
+
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/streaks")
+public class StreakController {
+
+    private final StreakService streakService;
+
+    public StreakController(StreakService streakService) {
+        this.streakService = streakService;
+    }
+
+    // GET /api/streaks/{userId}
+    @GetMapping("/{userId}")
+    public Streak getStreak(@PathVariable Long userId) {
+        return streakService.getStreakForUser(userId);
+    }
+
+    @PostMapping("/{userId}/daily")
+    public Streak registerDaily(@PathVariable Long userId) {
+        return streakService.registerDailyActivity(userId);
+    }
+
+}
