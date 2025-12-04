@@ -1,6 +1,9 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+// Importiert grundlegende Angular-Funktionen
+import { Component, HostListener } from '@angular/core';
+// RouterModule ermöglicht routerLink, routerLinkActive usw.
+import {RouterModule} from '@angular/router';
+// CommonModule enthält Direktiven wie *ngIf, *ngFor usw.
+import {CommonModule} from '@angular/common';
 
 @Component({
   standalone: true,
