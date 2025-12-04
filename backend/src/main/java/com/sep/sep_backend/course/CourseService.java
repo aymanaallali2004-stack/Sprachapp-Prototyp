@@ -1,4 +1,4 @@
-package course;
+package com.sep.sep_backend.course;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

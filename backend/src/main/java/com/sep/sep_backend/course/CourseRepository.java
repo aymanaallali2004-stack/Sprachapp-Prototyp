@@ -1,4 +1,4 @@
-package course;
+package com.sep.sep_backend.course;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

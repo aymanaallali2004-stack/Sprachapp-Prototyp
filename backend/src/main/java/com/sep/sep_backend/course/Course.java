@@ -1,6 +1,6 @@
-package course;
+package com.sep.sep_backend.course;
 
-import courseVocabulary.CourseVocabulary;
+import com.sep.sep_backend.courseVocabulary.CourseVocabulary;
 import jakarta.persistence.*;
 
 import java.util.List;

@@ -1,6 +1,6 @@
-package courseVocabulary;
+package com.sep.sep_backend.courseVocabulary;
 
-import course.Course;
+import com.sep.sep_backend.course.Course;
 import jakarta.persistence.*;
 
 @Entity

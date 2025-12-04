@@ -1,4 +1,4 @@
-package vocabulary;
+package com.sep.sep_backend.vocabulary;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
