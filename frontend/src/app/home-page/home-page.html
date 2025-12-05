@@ -1,6 +1,5 @@
 <!-- Wurzel: identisch zu deinem Body -->
 <div class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark min-h-screen">
-
   <!-- Main -->
   <main class="px-4 md:px-10 lg:px-20 py-8">
     <div class="mx-auto max-w-7xl">
@@ -13,6 +12,17 @@
           Continue Learning
           <span class="material-symbols-outlined">arrow_forward</span>
         </button>
+
+        <div
+          *ngIf="snackbarVisible"
+          class="fixed bottom-4 left-1/2 -translate-x-1/2
+         bg-blue-500 text-white px-4 py-2 rounded-lg shadow-lg
+         animate-fade-in transition-opacity duration-300
+         hover:scale-[1.09] transition duration-200 z-[9999]"
+        >
+          {{ snackbarMessage }}
+        </div>
+
 <!--        <div class="mt-4">-->
 <!--          <a-->
 <!--            routerLink="/auth/register"-->
