@@ -14,6 +14,8 @@ import {Router, RouterLink} from '@angular/router'; // ⬅️ NEU
 })
 export class Register {
   loading = false;
+  snackbarVisible: boolean = false;
+  snackbarMessage: string = "";
 
   // State für Username-Check
   usernameAvailable: boolean | null = null; // null = noch nicht geprüft
@@ -99,26 +101,28 @@ export class Register {
       .subscribe({
         next: (res) => {
           this.loading = false;
-          if (res.status === 201 || res.status === 200) {
-            alert('Registration successful!');
+        if (res.status === 201 || res.status === 200) {
+          this.snackbarMessage = "Benutzer erfolgreich erstellt!";
+          this.snackbarVisible = true;
+
+          setTimeout(() => {
+            this.snackbarVisible = false;
+
             form.resetForm();
-            // nach erfolgreicher Registrierung den Status zurücksetzen
             this.usernameAvailable = null;
 
-            // Weiterleitung zur Home-Page
             this.router.navigate(['/homepage']);
-          }
-        },
-        error: (err) => {
-          this.loading = false;
-          const msg =
-            typeof err.error === 'string'
-              ? err.error
-              : err.error?.message || 'Unknown error';
-          alert('Error: ' + msg);
-        },
-      });
+          }, 2000);
+        }
+      },
+      error: (err) => {
+        this.loading = false;
+        const msg = typeof err.error === 'string'
+          ? err.error
+          : err.error?.message || 'Unknown error';
 
-
+        alert('Error: ' + msg);
+      }
+    });
   }
 }
