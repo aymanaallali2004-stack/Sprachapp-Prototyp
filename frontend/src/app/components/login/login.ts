@@ -52,7 +52,6 @@ export class Login {
               this.snackbarVisible = false;
                  form.resetForm();
                  this.router.navigate(['/homepage']);
-
                 }, 2000);
               }
             },
