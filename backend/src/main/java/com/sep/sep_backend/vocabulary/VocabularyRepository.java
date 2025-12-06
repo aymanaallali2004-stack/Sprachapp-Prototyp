@@ -4,6 +4,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
 
+import java.util.List;
 import java.util.Optional;
 
 public interface VocabularyRepository extends JpaRepository<Vocabulary,Long> {
@@ -12,6 +13,7 @@ public interface VocabularyRepository extends JpaRepository<Vocabulary,Long> {
 
     boolean existsByEnglishWord(String englishWord);
 
+
     //Nimmt einen String entgegen, um eine Vokabel zu finden, nach ihrer Schwierigkeit.
-    Optional<Vocabulary>  findVocabularyByDifficulty(String difficulty);
+    List<Vocabulary> findVocabularyByDifficulty(String difficulty);
 }

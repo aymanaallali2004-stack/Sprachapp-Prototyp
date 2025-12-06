@@ -15,8 +15,7 @@ public class Course {
 
     public Course() {}
 
-    public Course(Long courseId, String courseName) {
-        this.courseId = courseId;
+    public Course(String courseName) {
         this.courseName = courseName;
     }
 

@@ -31,4 +31,16 @@ public class CourseVocabulary {
         this.id=Id;
     }
 
+    public Course getCourse() {
+        return this.course;
+    }
+    public void setCourse(Course course) {
+        this.course=course;
+    }
+    public Vocabulary getVocabulary() {
+        return this.vocabulary;
+    }
+    public void setVocabulary(Vocabulary vocabulary) {
+        this.vocabulary=vocabulary;
+    }
 }
