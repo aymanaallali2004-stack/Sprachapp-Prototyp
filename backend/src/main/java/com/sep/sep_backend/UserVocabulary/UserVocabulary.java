@@ -3,7 +3,6 @@ package com.sep.sep_backend.UserVocabulary;
 import com.sep.sep_backend.user.User;
 import com.sep.sep_backend.vocabulary.Vocabulary;
 import jakarta.persistence.*;
-import org.hibernate.annotations.GeneratorType;
 
 @Entity
 public class UserVocabulary {
@@ -18,4 +17,12 @@ public class UserVocabulary {
     @ManyToOne
     @JoinColumn(name = "userID", nullable = false)
     private User user;
+
+    public long getUserVocabularyId() {
+        return UserVocabularyId;
+    }
+
+    public void setUserVocabularyId(long userVocabularyId) {
+        UserVocabularyId = userVocabularyId;
+    }
 }

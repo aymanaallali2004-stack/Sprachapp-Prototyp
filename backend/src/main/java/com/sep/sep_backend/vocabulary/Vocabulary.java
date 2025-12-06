@@ -17,7 +17,7 @@ public class Vocabulary {
 
     public Vocabulary() {}
 
-    public Vocabulary(String germanWord, String englishWord, String difficulty) {
+    public Vocabulary( String germanWord, String englishWord, String difficulty) {
 
         this.germanWord=germanWord;
         this.englishWord=englishWord;
@@ -36,16 +36,30 @@ public class Vocabulary {
         return this.vocabularyId;
     }
 
+    public void setVocabularyId(long vocabularyId) {
+        this.vocabularyId=vocabularyId;
+    }
+
     public String getGermanWord() {
         return this.germanWord;
     }
 
+    public void setGermanWord(String germanWord) {
+        this.germanWord=germanWord;
+    }
     public String getEnglishWord() {
         return this.englishWord;
+    }
+
+    public void setEnglishWord(String englishWord) {
+        this.englishWord=englishWord;
     }
 
     public String getDifficulty() {
         return this.difficulty;
     }
 
+    public void setDifficulty(String difficulty) {
+        this.difficulty=difficulty;
+    }
 }
