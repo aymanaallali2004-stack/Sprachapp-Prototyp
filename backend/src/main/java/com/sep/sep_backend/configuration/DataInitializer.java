@@ -95,22 +95,23 @@ public class DataInitializer {
         //Hier wird die Join-Tabelle erstellt von CourseVocabulary erstellt. Erstmal nur für Anfänge,
             // weil ich nur einfache Vokabeln erstellt habe. Zuerst wird Anfängerkurs gesucht und in Course Objekt gespeichert,
             // anschließend wird mittels einer Schleife alle Vokabeln auf den Kurs gejoint.
-        Optional<Course> beginner = Optional.ofNullable(courseRepository.findByCourseName("Anfängerkurs"));
-        if(beginner.isPresent()) {
-            Course course = beginner.get();
+        if(courseVocabularyRepository.findAll().isEmpty()) {
+            Optional<Course> beginner = Optional.ofNullable(courseRepository.findByCourseName("Anfängerkurs"));
+            if (beginner.isPresent()) {
+                Course course = beginner.get();
 
-            List<Vocabulary> easyVocs = vocabularyRepository.findVocabularyByDifficulty("easy");
+                List<Vocabulary> easyVocs = vocabularyRepository.findVocabularyByDifficulty("easy");
 
-            for (Vocabulary vocs : easyVocs) {
-                CourseVocabulary courseVocabulary = new CourseVocabulary();
-                courseVocabulary.setCourse(course);
-                courseVocabulary.setVocabulary(vocs);
-                courseVocabularyRepository.save(courseVocabulary);
-            }
-        }
-            else {
+                for (Vocabulary vocs : easyVocs) {
+                    CourseVocabulary courseVocabulary = new CourseVocabulary();
+                    courseVocabulary.setCourse(course);
+                    courseVocabulary.setVocabulary(vocs);
+                    courseVocabularyRepository.save(courseVocabulary);
+                }
+            } else {
                 System.out.println("Anfängerkurs existiert nicht!");
             }
-    };
+        }
+        };
     }
 }

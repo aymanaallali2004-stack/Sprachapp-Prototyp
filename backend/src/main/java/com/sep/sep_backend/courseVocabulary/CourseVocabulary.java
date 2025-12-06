@@ -11,24 +11,24 @@ import jakarta.persistence.*;
 public class CourseVocabulary {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long courseVocabularyId;
 
     @ManyToOne
     @JoinColumn(name = "course_id", nullable = false)
     private Course course;
 
     @ManyToOne
-    @JoinColumn(name = "user_id", nullable = false)
+    @JoinColumn(name = "vocabulary_id", nullable = false)
     private Vocabulary vocabulary;
 
 
     public CourseVocabulary() {}
 
 
-    public Long getId() { return id; }
+    public Long getId() { return courseVocabularyId; }
 
-    public void setId(Long Id) {
-        this.id=Id;
+    public void setId(Long courseVocabularyId) {
+        this.courseVocabularyId=courseVocabularyId;
     }
 
     public Course getCourse() {
