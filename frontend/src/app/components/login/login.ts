@@ -14,6 +14,8 @@ import { Router, RouterLink } from '@angular/router';
 export class Login {
   // Loading-State für Button/Spinner
   loading = false;
+  snackbarVisible: boolean = false;
+  snackbarMessage: string = "";
 
   // HttpClient für Backend-Request, Router für Weiterleitung nach Login
   constructor(private http: HttpClient, private router: Router) {}
@@ -43,12 +45,17 @@ export class Login {
           this.loading = false;
           // 4) Erfolgreicher Login -> Meldung & Weiterleitung zur Homepage
           if (res.status === 200) {
-            alert('Login successful!');
+            this.snackbarMessage = "Login erfolgreich!";
+            this.snackbarVisible = true;
 
-            this.router.navigate(['/homepage']);
-            //später Token speichern
-          }
-        },
+            setTimeout(() => {
+              this.snackbarVisible = false;
+                 form.resetForm();
+                 this.router.navigate(['/homepage']);
+
+                }, 2000);
+              }
+            },
         error: (err) => {
           this.loading = false;
           // 5) Fehlerfall -> Fehlermeldung (vom Backend oder Fallback) anzeigen
