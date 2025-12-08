@@ -9,6 +9,10 @@ import com.sep.sep_backend.course.Course;
 import com.sep.sep_backend.course.CourseRepository;
 import com.sep.sep_backend.courseVocabulary.CourseVocabulary;
 import com.sep.sep_backend.courseVocabulary.CourseVocabularyRepository;
+import com.sep.sep_backend.UserVocabulary.UserVocabulary;
+import com.sep.sep_backend.UserVocabulary.UserVocabularyRepository;
+import com.sep.sep_backend.user.User;
+import com.sep.sep_backend.user.UserRepository;
 
 import java.util.List;
 import java.util.Optional;
@@ -17,7 +21,8 @@ import java.util.Optional;
 public class DataInitializer {
     @Bean
     CommandLineRunner init (VocabularyRepository vocabularyRepository, CourseRepository courseRepository,
-                            CourseVocabularyRepository courseVocabularyRepository) {
+                            CourseVocabularyRepository courseVocabularyRepository, UserVocabularyRepository userVocabularyRepository,
+                            UserRepository userRepository) {
         return args -> {
 
         if(!vocabularyRepository.existsByEnglishWord("Banana")) {
@@ -95,6 +100,7 @@ public class DataInitializer {
         //Hier wird die Join-Tabelle erstellt von CourseVocabulary erstellt. Erstmal nur für Anfänge,
             // weil ich nur einfache Vokabeln erstellt habe. Zuerst wird Anfängerkurs gesucht und in Course Objekt gespeichert,
             // anschließend wird mittels einer Schleife alle Vokabeln auf den Kurs gejoint.
+
         if(courseVocabularyRepository.findAll().isEmpty()) {
             Optional<Course> beginner = Optional.ofNullable(courseRepository.findByCourseName("Anfängerkurs"));
             if (beginner.isPresent()) {

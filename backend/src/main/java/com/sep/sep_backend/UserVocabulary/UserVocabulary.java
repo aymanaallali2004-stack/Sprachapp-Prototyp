@@ -7,7 +7,7 @@ import jakarta.persistence.*;
 @Entity
 public class UserVocabulary {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long UserVocabularyId;
 
     @ManyToOne
@@ -18,6 +18,7 @@ public class UserVocabulary {
     @JoinColumn(name = "userID", nullable = false)
     private User user;
 
+    private boolean learned;
     public long getUserVocabularyId() {
         return UserVocabularyId;
     }
@@ -25,4 +26,29 @@ public class UserVocabulary {
     public void setUserVocabularyId(long userVocabularyId) {
         UserVocabularyId = userVocabularyId;
     }
+
+    public Vocabulary getVocabulary() {
+        return this.vocabulary;
+    }
+
+    public void setVocabulary(Vocabulary vocabulary) {
+        this.vocabulary = vocabulary;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public boolean isLearned() {
+        return this.learned;
+    }
+
+    public void setLearned(boolean learned) {
+        this.learned = learned;
+    }
+
 }
