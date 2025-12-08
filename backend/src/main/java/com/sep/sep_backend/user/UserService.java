@@ -5,11 +5,8 @@ import com.sep.sep_backend.vocabulary.Vocabulary;
 import org.springframework.stereotype.Service;
 import com.sep.sep_backend.UserVocabulary.UserVocabularyRepository;
 import com.sep.sep_backend.vocabulary.VocabularyRepository;
-
-import java.util.Collection;
-import java.util.Iterator;
 import java.util.List;
-import java.util.ListIterator;
+
 
 @Service
 public class UserService {
