@@ -5,9 +5,6 @@ import com.sep.sep_backend.vocabulary.Vocabulary;
 import jakarta.persistence.*;
 
 @Entity
-@Table(
-        uniqueConstraints = @UniqueConstraint(columnNames = {"course_id", "vocabulary_id"})
-    )
 public class CourseVocabulary {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -27,16 +24,13 @@ public class CourseVocabulary {
 
     public Long getId() { return courseVocabularyId; }
 
-    public void setId(Long courseVocabularyId) {
-        this.courseVocabularyId=courseVocabularyId;
-    }
-
     public Course getCourse() {
         return this.course;
     }
     public void setCourse(Course course) {
         this.course=course;
     }
+
     public Vocabulary getVocabulary() {
         return this.vocabulary;
     }

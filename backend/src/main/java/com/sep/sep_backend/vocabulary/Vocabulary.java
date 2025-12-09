@@ -1,6 +1,6 @@
 package com.sep.sep_backend.vocabulary;
 
-import com.sep.sep_backend.UserVocabulary.UserVocabulary;
+import com.sep.sep_backend.userVocabulary.UserVocabulary;
 import com.sep.sep_backend.courseVocabulary.CourseVocabulary;
 import jakarta.persistence.*;
 

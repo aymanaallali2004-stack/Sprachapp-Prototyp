@@ -9,9 +9,7 @@ import com.sep.sep_backend.course.Course;
 import com.sep.sep_backend.course.CourseRepository;
 import com.sep.sep_backend.courseVocabulary.CourseVocabulary;
 import com.sep.sep_backend.courseVocabulary.CourseVocabularyRepository;
-import com.sep.sep_backend.UserVocabulary.UserVocabulary;
-import com.sep.sep_backend.UserVocabulary.UserVocabularyRepository;
-import com.sep.sep_backend.user.User;
+import com.sep.sep_backend.userVocabulary.UserVocabularyRepository;
 import com.sep.sep_backend.user.UserRepository;
 
 import java.util.List;

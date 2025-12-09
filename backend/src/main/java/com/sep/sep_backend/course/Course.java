@@ -1,6 +1,7 @@
 package com.sep.sep_backend.course;
 
 import com.sep.sep_backend.courseVocabulary.CourseVocabulary;
+import com.sep.sep_backend.visitedCourse.VisitedCourse;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -22,6 +23,9 @@ public class Course {
 
     @OneToMany(mappedBy = "course")
     private List<CourseVocabulary> courseVocabularies;
+
+    @OneToMany(mappedBy = "course")
+    private List<VisitedCourse> visitedCourseList;
 
 
     public Long getCourseId() {

@@ -1,4 +1,4 @@
-package com.sep.sep_backend.UserVocabulary;
+package com.sep.sep_backend.userVocabulary;
 
 import com.sep.sep_backend.user.User;
 import com.sep.sep_backend.vocabulary.Vocabulary;

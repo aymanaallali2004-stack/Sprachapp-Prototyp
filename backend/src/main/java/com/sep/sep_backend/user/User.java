@@ -1,7 +1,8 @@
 package com.sep.sep_backend.user;
 
-import com.sep.sep_backend.UserVocabulary.UserVocabulary;
+import com.sep.sep_backend.userVocabulary.UserVocabulary;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.sep.sep_backend.visitedCourse.VisitedCourse;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -39,6 +40,8 @@ public class User {
     @OneToMany(mappedBy = "user")
     private List<UserVocabulary> userVocabularyList;
 
+    @OneToMany(mappedBy = "user")
+    private List<VisitedCourse>  visitedCourseList;
 
      // ---------- Getter und Setter ------------------
 

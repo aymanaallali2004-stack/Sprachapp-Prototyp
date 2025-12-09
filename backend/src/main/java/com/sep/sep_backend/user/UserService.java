@@ -1,12 +1,12 @@
 package com.sep.sep_backend.user;
 
-import com.sep.sep_backend.UserVocabulary.UserVocabulary;
+import com.sep.sep_backend.userVocabulary.UserVocabulary;
 import com.sep.sep_backend.vocabulary.Vocabulary;
 import org.springframework.stereotype.Service;
-import com.sep.sep_backend.UserVocabulary.UserVocabularyRepository;
+import com.sep.sep_backend.userVocabulary.UserVocabularyRepository;
 import com.sep.sep_backend.vocabulary.VocabularyRepository;
-import java.util.List;
 
+import java.util.List;
 
 @Service
 public class UserService {
