@@ -1,4 +1,4 @@
-package com.sep.sep_backend.userVocabulary;
+ package com.sep.sep_backend.userVocabulary;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

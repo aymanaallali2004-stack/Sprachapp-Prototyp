@@ -5,7 +5,7 @@ import com.sep.sep_backend.vocabulary.Vocabulary;
 import jakarta.persistence.*;
 
 @Entity
-public class UserVocabulary {
+ public class UserVocabulary {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long UserVocabularyId;
