@@ -3,10 +3,14 @@ package com.sep.sep_backend.course;
 import com.sep.sep_backend.courseVocabulary.CourseVocabulary;
 import com.sep.sep_backend.visitedCourse.VisitedCourse;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.List;
 
 @Entity
+@Getter
+@Setter
 public class Course {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -26,21 +30,4 @@ public class Course {
 
     @OneToMany(mappedBy = "course")
     private List<VisitedCourse> visitedCourseList;
-
-
-    public Long getCourseId() {
-        return courseId;
-    }
-
-    public void setCourseId(long courseId) {
-        this.courseId=courseId;
-    }
-
-    public String getCourseName() {
-        return courseName;
-    }
-
-    public void setCourseName(String courseName) {
-        this.courseName=courseName;
-    }
 }
