@@ -14,8 +14,12 @@ public class StreakService {
     }
 
     /**
+     *
      * Wird aufgerufen, wenn der User seine tägliche Übung erledigt hat.
      * Zählt die Streak hoch oder setzt sie zurück, je nach letztem Aktivitätsdatum.
+     *
+     * @param userId
+     * @return
      */
     public Streak registerDailyActivity(Long userId) {
         LocalDate today = LocalDate.now();

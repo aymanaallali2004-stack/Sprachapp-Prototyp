@@ -1,0 +1,15 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { ProgressDto } from './progress.dto';
+
+@Injectable({ providedIn: 'root' })
+export class ProgressService {
+  private baseUrl = 'http://localhost:8080/api/progress';
+
+  constructor(private http: HttpClient) {}
+
+  getProgress(userId: number): Observable<ProgressDto> {
+    return this.http.get<ProgressDto>(`${this.baseUrl}/${userId}`);
+  }
+}

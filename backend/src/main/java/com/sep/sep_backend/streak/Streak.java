@@ -1,11 +1,7 @@
 package com.sep.sep_backend.streak;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
-import lombok.Lombok;
 import lombok.Setter;
 
 import java.time.LocalDate;
@@ -17,6 +13,7 @@ import java.time.LocalDate;
 public class Streak {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
     @Column(nullable = false)

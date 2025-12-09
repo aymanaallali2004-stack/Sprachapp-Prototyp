@@ -7,20 +7,14 @@
 
       <!-- Welcome + CTA -->
       <div class="flex flex-wrap justify-between gap-3 p-4 items-center">
-        <h1 class="text-slate-900 dark:text-white text-4xl font-black tracking-tight min-w-72">Welcome back, Kia!</h1>
+        <h1 class="text-slate-900 dark:text-white text-4xl font-black tracking-tight min-w-72">
+          Welcome back, {{ profile?.firstName || 'Learner' }}!
+        </h1>
         <button class="bg-secondary text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-opacity-90 transition flex items-center gap-2"
                 (click)="continueLearning()">
           Continue Learning
           <span class="material-symbols-outlined">arrow_forward</span>
         </button>
-<!--        <div class="mt-4">-->
-<!--          <a-->
-<!--            routerLink="/auth/register"-->
-<!--            class="text-primary hover:underline"-->
-<!--          >-->
-<!--            ➜ Zur Registrierung-->
-<!--          </a>-->
-<!--        </div>-->
       </div>
 
       <!-- Progress + Achievements -->
@@ -45,11 +39,9 @@
               <p class="text-primary text-3xl font-bold">150</p>
               <p class="text-sm mt-1">Words Learned</p>
             </div>
-            <div class="bg-primary/10 dark:bg-primary/20 p-4 rounded-lg">
-              <p class="text-primary text-3xl font-bold">21</p>
-              <p class="text-sm mt-1">Day Streak</p>
-            </div>
+            <app-streak [userId]="userId"></app-streak>
           </div>
+
         </div>
 
         <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm">
