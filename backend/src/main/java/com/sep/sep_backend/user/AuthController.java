@@ -1,6 +1,5 @@
 package com.sep.sep_backend.user;
 
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,34 +15,31 @@ import org.springframework.web.bind.annotation.*;
 // basis-URL für diese Klasse --> /api/auth
 @RequestMapping("/api/auth")
 public class AuthController {
-    private final UserService userService;
 
-    public AuthController(UserService userService) {
+    private final UserService userService;
+    private final TokenService tokenService;
+
+    public AuthController(UserService userService, TokenService tokenService) {
         this.userService = userService;
+        this.tokenService = tokenService;
     }
 
+    // Registrierung
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody RegisterRequest request) {
         try {
-            userService.register(request);
-            // 201 = Created
-            return ResponseEntity.status(HttpStatus.CREATED).build();
+            User user = userService.register(request);
+            return ResponseEntity.status(HttpStatus.CREATED).body(user);
         } catch (IllegalArgumentException e) {
-            // z.B. Username schon vergeben
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
 
-    // um Username sofort zu prüfen
+    // Username-Verfügbarkeit
     @GetMapping("/check-username")
-    public ResponseEntity<String> checkUsername(@RequestParam String username) {
-        if (username == null || username.isBlank()) {
-            return ResponseEntity.badRequest().body("username required");
-        }
-        boolean exists = userService.existsUsername(username.trim());
-        return exists
-                ? ResponseEntity.status(HttpStatus.CONFLICT).body("taken")
-                : ResponseEntity.ok("available");
+    public ResponseEntity<Boolean> checkUsername(@RequestParam String username) {
+        boolean exists = userService.existsUsername(username);
+        return ResponseEntity.ok(exists);
     }
 
     // für Login
@@ -51,11 +47,22 @@ public class AuthController {
     public ResponseEntity<?> login(@RequestBody LoginRequest request) {
         try {
             User user = userService.authenticate(request);
-            // Minimal-Response ohne Token (später JWT nachrüsten)
-            return ResponseEntity.ok().body("OK");
+            AuthToken token = tokenService.createTokenForUser(user);
+            AuthResponse response = new AuthResponse(token.getValue(), token.getExpiresAt(), user);
+            return ResponseEntity.ok(response);
         } catch (IllegalArgumentException e) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(e.getMessage());
         }
     }
 
+    // Logout: Token invalidieren
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout(
+            @RequestHeader(name = "X-Auth-Token", required = false) String token
+    ) {
+        if (token != null && !token.isBlank()) {
+            tokenService.invalidate(token);
+        }
+        return ResponseEntity.noContent().build();
+    }
 }

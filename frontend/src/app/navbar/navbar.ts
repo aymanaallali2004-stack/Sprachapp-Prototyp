@@ -4,13 +4,14 @@ import { Component, HostListener } from '@angular/core';
 import {RouterModule} from '@angular/router';
 // CommonModule enthält Direktiven wie *ngIf, *ngFor usw.
 import {CommonModule} from '@angular/common';
+import { AuthService } from '../auth/auth.service';
 
 @Component({
-    selector: 'app-navbar',
-    imports: [CommonModule, RouterModule],
-    templateUrl: './navbar.html',
-    standalone: true,
-    styleUrl: './navbar.css'
+  selector: 'app-navbar',
+  imports: [CommonModule, RouterModule],
+  templateUrl: './navbar.html',
+  standalone: true,
+  styleUrl: './navbar.css'
 })
 export class Navbar {
 
@@ -22,8 +23,11 @@ export class Navbar {
     this.isMenuOpen = !this.isMenuOpen;
   }
 
+  constructor(public auth: AuthService) {}
+
   // Wird durch einen AuthService ersetzt
   logout() {
+    this.auth.logout();
     console.log('logout clicked');
   }
 
