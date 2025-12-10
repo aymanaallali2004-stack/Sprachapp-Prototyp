@@ -15,8 +15,6 @@ public class User {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-//    @Column(nullable = false)
-    private Long StreakId;
 
     private String firstName;
 
@@ -30,23 +28,17 @@ public class User {
     @Column(unique = true, nullable = false)
     private String username;
 
-    // Neue Felder für Dashboard
-    @Column(nullable = false)
+    @Column(name = "lessons_completed", nullable = false)
     private int lessonsCompleted = 0;
 
-    @Column(nullable = false)
+    @Column(name = "overall_progress_percent", nullable = false)
+    private int overallProgressPercent = 0;
+
+    @Column(name = "words_learned", nullable = false)
     private int wordsLearned = 0;
 
-    @Column(nullable = false)
-    private int xp = 0;   // XP als Belohnung für Streaks
-
-    /**
-     * 0–100, Prozent der Ziele / Kurse / whatever.
-     * Später kann man das auch dynamisch berechnen,
-     * vorerst speichern wir es einfach.
-     */
-    @Column(nullable = false)
-    private int overallProgressPercent = 0;
+    @Column(name = "xp", nullable = false)
+    private int xp = 0;
 
     public User() {}
 

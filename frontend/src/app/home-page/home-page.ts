@@ -13,7 +13,7 @@ import {StreakComponent} from '../streak/streak';
 })
 export class HomePage implements OnInit {
 
-  userId = 1;                     // später aus Token / Login holen
+  userId: number = Number(localStorage.getItem('userId'));                     // später aus Token / Login holen
   progress?: ProgressDto;
   profile?: ProfileDto;
 

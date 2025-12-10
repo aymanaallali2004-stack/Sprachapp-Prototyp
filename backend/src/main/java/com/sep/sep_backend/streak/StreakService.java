@@ -28,17 +28,23 @@ public class StreakService {
                 .orElseGet(() -> new Streak(userId, 0, 0, null));
 
         // Logik zum Aktualisieren der Streak basierend auf dem letzten Aktivitätsdatum
-        // (z.B. wenn gestern aktiv, dann currentStreak++, sonst reset)
         LocalDate lastActiveDate = streak.getLastActiveDate();
 
-        // Gestern aktiv?
-        if (lastActiveDate.plusDays(1).isEqual(today)) {
+        if (lastActiveDate == null) {
+            // Erster Eintrag überhaupt
+            streak.setCurrentStreak(1);
+        } else if (lastActiveDate.isEqual(today)) {
+            // Heute schon geübt? Nichts tun, streak bleibt gleich.
+            // (Optional: Activity Log update falls gewünscht)
+        } else if (lastActiveDate.plusDays(1).isEqual(today)) {
+            // Letztes Mal war gestern -> Streak erhöhen
             streak.setCurrentStreak(streak.getCurrentStreak() + 1);
         } else {
+            // Länger her als gestern -> Reset
             streak.setCurrentStreak(1);
         }
 
-        // Längste Streak erhalten?
+        // Längste Streak aktualisieren
         if (streak.getCurrentStreak() > streak.getLongestStreak()) {
             streak.setLongestStreak(streak.getCurrentStreak());
         }
