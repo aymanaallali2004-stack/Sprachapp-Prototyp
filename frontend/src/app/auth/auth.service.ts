@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { Router } from '@angular/router';
 
+// muss zu AuthResponse im Backend passen
 export interface AuthResponse {
   token: string;
   expiresAt: string;
@@ -21,6 +22,7 @@ export class AuthService {
 
   constructor(private http: HttpClient, private router: Router) {}
 
+  // Login an das Backend schicken
   login(username: string, password: string): Observable<AuthResponse> {
     return this.http
       .post<AuthResponse>('http://localhost:8080/api/auth/login', {
@@ -29,7 +31,7 @@ export class AuthService {
       })
       .pipe(
         tap((res) => {
-          // Token & User-Info im Storage speichern
+          // Token & Username im Browser speichern
           localStorage.setItem(this.TOKEN_KEY, res.token);
           localStorage.setItem(this.USERNAME_KEY, res.username);
         })
@@ -40,6 +42,7 @@ export class AuthService {
     const token = this.getToken();
 
     if (alsoBackend && token) {
+      // Backend optional informieren (Token invalidieren)
       this.http
         .post(
           'http://localhost:8080/api/auth/logout',
@@ -73,7 +76,7 @@ export class AuthService {
     return localStorage.getItem(this.USERNAME_KEY);
   }
 
-  // Wird von Interceptor bei 401/403 aufgerufen
+  // Wird vom Interceptor benutzt, wenn 401/403 kommt
   handleAuthError(): void {
     this.clearAuth();
     this.router.navigate(['/auth/login']);

@@ -11,6 +11,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 
+// Filter, der bei geschützten Endpoints das Token prüft
 @Component
 public class AuthTokenFilter extends OncePerRequestFilter {
 
@@ -23,6 +24,7 @@ public class AuthTokenFilter extends OncePerRequestFilter {
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
         String path = request.getRequestURI();
+
         // /api/auth/** bleibt öffentlich (Login, Register, Username-Check)
         if (path.startsWith("/api/auth")) {
             return true;
@@ -39,10 +41,12 @@ public class AuthTokenFilter extends OncePerRequestFilter {
             FilterChain filterChain
     ) throws ServletException, IOException {
 
+        // Token kommt vom Frontend als Header
         String tokenValue = request.getHeader("X-Auth-Token");
 
         Optional<AuthToken> tokenOpt = tokenService.verify(tokenValue);
         if (tokenOpt.isEmpty()) {
+            // kein oder ungültiges Token → 401 zurückgeben
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             response.setCharacterEncoding(StandardCharsets.UTF_8.name());
             response.setContentType("application/json");
@@ -53,8 +57,8 @@ public class AuthTokenFilter extends OncePerRequestFilter {
         }
 
         AuthToken token = tokenOpt.get();
-        // User-ID ins Request-Attribut hängen, damit Controller sie verwenden können
-        request.setAttribute("authUserId", token.getUserId());
+        // User-ID ins Request packen, falls Controller sie später brauchen
+        request.setAttribute("authUserId", token.getUser().getId());
 
         filterChain.doFilter(request, response);
     }

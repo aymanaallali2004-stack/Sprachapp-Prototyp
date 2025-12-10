@@ -2,7 +2,7 @@ package com.sep.sep_backend.user;
 
 import java.time.Instant;
 
-// Antwort-DTO für Login: enthält Token + User-Infos
+// Antwort-DTO für Login: Token + ein paar User-Daten
 public class AuthResponse {
 
     private String token;
@@ -15,19 +15,18 @@ public class AuthResponse {
     public AuthResponse() {
     }
 
-    public AuthResponse(String token, Instant expiresAt, User user) {
-        this.token = token;
-        this.expiresAt = expiresAt;
-        this.userId = user.getId();
-        this.username = user.getUsername();
-        this.firstName = user.getFirstName();
-        this.lastName = user.getLastName();
+    public AuthResponse(AuthToken token) {
+        this.token = token.getValue();
+        this.expiresAt = token.getExpiresAt();
+        this.userId = token.getUser().getId();
+        this.username = token.getUser().getUsername();
+        this.firstName = token.getUser().getFirstName();
+        this.lastName = token.getUser().getLastName();
     }
 
     public String getToken() {
         return token;
     }
-
     public void setToken(String token) {
         this.token = token;
     }
@@ -35,7 +34,6 @@ public class AuthResponse {
     public Instant getExpiresAt() {
         return expiresAt;
     }
-
     public void setExpiresAt(Instant expiresAt) {
         this.expiresAt = expiresAt;
     }
@@ -43,7 +41,6 @@ public class AuthResponse {
     public Long getUserId() {
         return userId;
     }
-
     public void setUserId(Long userId) {
         this.userId = userId;
     }
@@ -51,7 +48,6 @@ public class AuthResponse {
     public String getUsername() {
         return username;
     }
-
     public void setUsername(String username) {
         this.username = username;
     }
@@ -59,7 +55,6 @@ public class AuthResponse {
     public String getFirstName() {
         return firstName;
     }
-
     public void setFirstName(String firstName) {
         this.firstName = firstName;
     }
@@ -67,7 +62,6 @@ public class AuthResponse {
     public String getLastName() {
         return lastName;
     }
-
     public void setLastName(String lastName) {
         this.lastName = lastName;
     }

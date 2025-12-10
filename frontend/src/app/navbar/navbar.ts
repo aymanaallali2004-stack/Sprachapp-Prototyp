@@ -18,14 +18,14 @@ export class Navbar {
   // Boolean, der steuert, ob das Menü angezeigt wird
   isMenuOpen = false;
 
-  // Wird aufgerufen, wenn auf den Avatar geklickt wird
+  constructor(public auth: AuthService) {}
+
+  // Wird aufgerufen, wenn auf den Avatar / Button geklickt wird
   toggleMenu() {
     this.isMenuOpen = !this.isMenuOpen;
   }
 
-  constructor(public auth: AuthService) {}
-
-  // Wird durch einen AuthService ersetzt
+  // Logout ruft jetzt den AuthService auf
   logout() {
     this.auth.logout();
     console.log('logout clicked');

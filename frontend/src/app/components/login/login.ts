@@ -1,13 +1,14 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../auth/auth.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, HttpClientModule, RouterLink],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
@@ -15,37 +16,35 @@ export class Login {
   // Loading-State für Button/Spinner
   loading = false;
 
-  // HttpClient für Backend-Request, Router für Weiterleitung nach Login
+  // HttpClient ist jetzt in AuthService gekapselt
   constructor(private authService: AuthService, private router: Router) {}
-
-  errorMessage = '';
-
-  formData = {
-    username: '',
-    password: '',
-  };
 
   // wird beim Absenden des Login-Formulars aufgerufen
   onSubmit(form: NgForm) {
     // 1) Formular ungültig? -> Felder markieren & abbrechen
-    if (form.invalid || this.loading) {
+    if (form.invalid) {
+      form.control.markAllAsTouched();
+      alert('Please enter username and password.');
       return;
     }
 
-    this.errorMessage = '';
-    this.loading = true;
+    if (this.loading) {
+      return;
+    }
 
     // 2) Login-Daten aus dem Formular auslesen
-    // vorher: const { username, password } = this.formData;
     const { username, password } = form.value;
 
-    // 3) Login-Request an Backend schicken
+    this.loading = true;
+
+    // 3) Login-Request an Backend schicken (über AuthService)
     this.authService.login(username, password).subscribe({
       next: () => {
         this.loading = false;
         // 4) Erfolgreicher Login -> Meldung & Weiterleitung zur Homepage
-        //später Token speichern (wird im AuthService erledigt)
-        this.router.navigate(['/profile']);
+        alert('Login successful!');
+        // nach erfolgreichem Login z.B. auf die Startseite
+        this.router.navigate(['/homepage']);
       },
       error: (err) => {
         this.loading = false;
@@ -54,9 +53,7 @@ export class Login {
           typeof err.error === 'string'
             ? err.error
             : err.error?.message || 'Login failed';
-        this.errorMessage = msg;
-        // optional zusätzlich:
-        // alert(msg);
+        alert(msg);
       },
     });
   }

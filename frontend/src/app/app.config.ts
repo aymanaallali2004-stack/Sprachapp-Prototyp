@@ -10,8 +10,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
-    provideHttpClient(
-      withInterceptors([authInterceptor])
-    )
+    // HttpClient global zur Verfügung stellen + Auth-Interceptor einhängen
+    provideHttpClient(withInterceptors([authInterceptor])),
   ]
 };
