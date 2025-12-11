@@ -34,6 +34,7 @@ export class AuthService {
           // Token & Username im Browser speichern
           localStorage.setItem(this.TOKEN_KEY, res.token);
           localStorage.setItem(this.USERNAME_KEY, res.username);
+          localStorage.setItem('userId', res.userId.toString());
         })
       );
   }
@@ -62,6 +63,7 @@ export class AuthService {
   clearAuth(): void {
     localStorage.removeItem(this.TOKEN_KEY);
     localStorage.removeItem(this.USERNAME_KEY);
+    localStorage.removeItem('userId');
   }
 
   getToken(): string | null {

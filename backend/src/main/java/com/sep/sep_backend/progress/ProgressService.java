@@ -11,33 +11,39 @@ import org.springframework.web.server.ResponseStatusException;
 @Service
 public class ProgressService {
 
-    private final UserRepository userRepository;
-    private final StreakRepository streakRepository;
+        private final UserRepository userRepository;
+        private final StreakRepository streakRepository;
+        private final ProgressRepository progressRepository;
 
-    public ProgressService(UserRepository userRepository,
-                           StreakRepository streakRepository) {
-        this.userRepository = userRepository;
-        this.streakRepository = streakRepository;
-    }
+        public ProgressService(UserRepository userRepository,
+                        StreakRepository streakRepository,
+                        ProgressRepository progressRepository) {
+                this.userRepository = userRepository;
+                this.streakRepository = streakRepository;
+                this.progressRepository = progressRepository;
+        }
 
-    public ProgressDto getProgressForUser(Long userId) {
-        User user = userRepository.findById(userId)
-                .orElseThrow(() ->
-                        new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+        public ProgressDto getProgressForUser(Long userId) {
+                User user = userRepository.findById(userId)
+                                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
 
-        Streak streak = streakRepository.findByUserId(userId)
-                .orElse(null);
+                Streak streak = streakRepository.findByUserId(userId)
+                                .orElse(null);
 
-        int currentStreak = streak != null ? streak.getCurrentStreak() : 0;
-        int longestStreak = streak != null ? streak.getLongestStreak() : 0;
+                Progress progress = progressRepository.findByUserId(userId)
+                                .orElse(new Progress()); // Default empty progress if not found
 
-        return new ProgressDto(
-                user.getOverallProgressPercent(),
-                user.getLessonsCompleted(),
-                user.getWordsLearned(),
-                currentStreak,
-                longestStreak,
-                user.getXp()
-        );
-    }
+                int currentStreak = streak != null ? streak.getCurrentStreak() : 0;
+                int longestStreak = streak != null ? streak.getLongestStreak() : 0;
+
+                return new ProgressDto(
+                                progress.getOverallProgressPercent(),
+                                progress.getLessonsCompleted(),
+                                progress.getWordsLearned(),
+                                currentStreak,
+                                longestStreak,
+                                progress.getXp(),
+                                user.getFirstName(),
+                                user.getLastName());
+        }
 }

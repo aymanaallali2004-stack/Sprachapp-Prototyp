@@ -4,5 +4,8 @@ export interface ProgressDto {
   wordsLearned: number;
   currentStreak: number;
   longestStreak: number;
+  streak: number; 
   xp: number;
+  firstName: string;
+  lastName: string;
 }

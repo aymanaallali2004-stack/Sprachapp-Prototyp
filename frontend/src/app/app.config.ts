@@ -11,9 +11,8 @@ export const appConfig: ApplicationConfig = {
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
     // HttpClient global zur Verfügung stellen + Auth-Interceptor einhängen
-    provideHttpClient(withInterceptors([authInterceptor])),
-    provideRouter(routes),
-    provideHttpClient()   // <--- WICHTIG
+    // HttpClient global zur Verfügung stellen + Auth-Interceptor einhängen
+    provideHttpClient(withInterceptors([authInterceptor]))
 
   ]
 };

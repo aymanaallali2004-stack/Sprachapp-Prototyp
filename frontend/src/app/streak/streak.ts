@@ -18,6 +18,7 @@ export class StreakComponent implements OnInit {
   streak: StreakModel | null = null;
   loading = false;
   error: string | null = null;
+  showSuccess = false;
 
   constructor(private streakService: StreakService) {}
 
@@ -45,11 +46,14 @@ export class StreakComponent implements OnInit {
   markDaily(): void {
     this.loading = true;
     this.error = null;
+    this.showSuccess = false;
 
     this.streakService.registerDailyActivity(this.userId).subscribe({
       next: (s) => {
         this.streak = s;
         this.loading = false;
+        this.showSuccess = true;
+        setTimeout(() => this.showSuccess = false, 3000); // Hide after 3s
       },
       error: (err) => {
         console.error(err);

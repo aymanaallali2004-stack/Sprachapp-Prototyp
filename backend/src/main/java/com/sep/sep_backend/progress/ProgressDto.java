@@ -12,19 +12,25 @@ public class ProgressDto {
     private int wordsLearned;
     private int currentStreak;
     private int longestStreak;
-    private int xp;   // Belohnung
+    private int xp; // Belohnung
+    private String firstName;
+    private String lastName;
 
     public ProgressDto(int overallPercentage,
-                       int lessonsCompleted,
-                       int wordsLearned,
-                       int currentStreak,
-                       int longestStreak,
-                       int xp) {
+            int lessonsCompleted,
+            int wordsLearned,
+            int currentStreak,
+            int longestStreak,
+            int xp,
+            String firstName,
+            String lastName) {
         this.overallPercentage = overallPercentage;
         this.lessonsCompleted = lessonsCompleted;
         this.wordsLearned = wordsLearned;
         this.currentStreak = currentStreak;
         this.longestStreak = longestStreak;
         this.xp = xp;
+        this.firstName = firstName;
+        this.lastName = lastName;
     }
 }
