@@ -5,6 +5,7 @@ import { VokabularMc} from './Aufgabentypen/vokabular-mc/vokabular-mc';
 import { Profile } from './profil/profile';
 import {Login} from './components/login/login';
 import { authGuard } from './auth/auth.guard';
+import { Satzbau } from './Aufgabentypen/satzbau/satzbau';
 
 export const routes: Routes = [
   // Startseite → Redirect zu /auth/register
@@ -19,7 +20,8 @@ export const routes: Routes = [
   { path: 'multipleChoice' , component: VokabularMc, canActivate: [authGuard]},
   // Profil (geschützt)
   { path: 'profile', component: Profile, canActivate: [authGuard] },  // /profile zeigt Profilseite
-
+  //Satzbau (geschützt)
+    { path: 'satzbau' , component: Satzbau, canActivate: [authGuard]},
   // Fallback
   { path: '**', redirectTo: '' },
 ];
