@@ -2,6 +2,10 @@ package com.sep.sep_backend.streak;
 
 import org.springframework.web.bind.annotation.*;
 
+/**
+ * REST controller for exposure of streak-related endpoints.
+ * Allows fetching streak data and registering daily activity.
+ */
 @RestController
 @RequestMapping("/api/streaks")
 public class StreakController {

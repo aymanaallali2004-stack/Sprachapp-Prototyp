@@ -5,6 +5,11 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * Represents the learning progress of a user.
+ * Stores statistics such as overall completion percentage, lessons completed,
+ * words learned, and accumulated XP.
+ */
 @Entity
 @Table(name = "progress")
 @Getter

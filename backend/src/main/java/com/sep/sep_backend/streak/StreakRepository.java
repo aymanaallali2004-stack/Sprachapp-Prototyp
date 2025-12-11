@@ -5,6 +5,9 @@ import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
+/**
+ * Repository interface for accessing {@link Streak} entities.
+ */
 @Repository
 public interface StreakRepository extends JpaRepository<Streak, Long> {
 

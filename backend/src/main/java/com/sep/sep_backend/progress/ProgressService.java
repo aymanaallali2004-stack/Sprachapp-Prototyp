@@ -8,6 +8,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+/**
+ * Service class for managing user progress.
+ * Handles the retrieval and calculation of progress statistics.
+ */
 @Service
 public class ProgressService {
 

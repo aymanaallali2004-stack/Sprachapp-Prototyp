@@ -6,6 +6,10 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 
+/**
+ * Represents a user's learning streak.
+ * Tracks the current streak, longest streak, and the date of the last activity.
+ */
 @Entity
 @Table(name = "streaks")
 @Getter
@@ -28,7 +32,8 @@ public class Streak {
     @Column
     private LocalDate lastActiveDate;
 
-    public Streak() {}
+    public Streak() {
+    }
 
     public Streak(Long userId, int currentStreak, int longestStreak, LocalDate lastActiveDate) {
         this.userId = userId;
@@ -36,6 +41,4 @@ public class Streak {
         this.longestStreak = longestStreak;
         this.lastActiveDate = lastActiveDate;
     }
-
-
 }

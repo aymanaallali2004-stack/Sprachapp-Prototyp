@@ -3,6 +3,12 @@ package com.sep.sep_backend.progress;
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * Data Transfer Object (DTO) for transferring progress information to the
+ * frontend.
+ * Includes user details (name) and statistical data (percentage, lessons,
+ * words, XP).
+ */
 @Getter
 @Setter
 public class ProgressDto {

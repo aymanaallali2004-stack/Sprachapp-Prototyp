@@ -4,6 +4,9 @@ import { CommonModule } from '@angular/common';
 import { StreakService } from './streak.service';
 import { StreakModel } from './streak.model';
 
+/**
+ * Component to display user streak and handle daily check-ins.
+ */
 @Component({
   selector: 'app-streak',
   standalone: true,

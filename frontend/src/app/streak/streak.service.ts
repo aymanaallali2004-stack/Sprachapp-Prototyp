@@ -4,6 +4,9 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { StreakModel } from './streak.model';
 
+/**
+ * Service to handle streak operations, including fetching status and registering daily activity.
+ */
 @Injectable({
   providedIn: 'root'
 })

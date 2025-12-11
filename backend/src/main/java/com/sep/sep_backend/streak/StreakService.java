@@ -6,6 +6,10 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 
+/**
+ * Service class for managing user streaks.
+ * Handles registering daily activity, calculating streaks, and awarding XP.
+ */
 @Service
 public class StreakService {
 
@@ -77,20 +81,7 @@ public class StreakService {
             }
 
             progress.setXp(progress.getXp() + xpToAdd);
-            // Sicherstellen, dass die Beziehung gesetzt ist, falls neu
-            // (In der aktuellen Logik haben wir keine direkte User-Referenz in diesem
-            // Scope,
-            // aber wir gehen davon aus, dass Progress bereits existiert oder wir es
-            // ignorieren, wenn User fehlt.
-            // Der Einfachheit halber nehmen wir an, findByUserId findet meist etwas, oder
-            // wir müssten User laden.)
-
-            // Fix: Wenn Progress neu ist, fehlt User Referenz. Wir laden das Progress
-            // objekt meist vorfindig.
-            // Falls nicht, ignorieren wir XP update um Crash zu vermeiden oder wir müssten
-            // UserRepository injecten.
-            // Da wir nur findByUserId machen und ProgressService es erstellt, gehen wir
-            // davon aus, dass es existiert.
+            // Nur speichern, wenn ein valides Progress-Objekt aus der DB geladen wurde
             if (progress.getId() != null) {
                 progressRepository.save(progress);
             }

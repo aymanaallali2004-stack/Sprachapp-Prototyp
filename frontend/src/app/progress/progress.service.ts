@@ -3,6 +3,9 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ProgressDto } from './progress.dto';
 
+/**
+ * Service for managing user progress data.
+ */
 @Injectable({ providedIn: 'root' })
 export class ProgressService {
   private baseUrl = 'http://localhost:8080/api/progress';

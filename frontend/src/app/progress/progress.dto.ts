@@ -1,3 +1,6 @@
+/**
+ * Data Transfer Object representing user progress.
+ */
 export interface ProgressDto {
   overallPercentage: number;
   lessonsCompleted: number;
