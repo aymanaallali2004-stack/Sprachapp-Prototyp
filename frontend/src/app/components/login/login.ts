@@ -14,8 +14,6 @@ import { Router, RouterLink } from '@angular/router';
 export class Login {
   // Loading-State für Button/Spinner
   loading = false;
-  snackbarVisible: boolean = false;
-  snackbarMessage: string = "";
 
   // HttpClient für Backend-Request, Router für Weiterleitung nach Login
   constructor(private http: HttpClient, private router: Router) {}
@@ -26,6 +24,10 @@ export class Login {
     if (form.invalid) {
       form.control.markAllAsTouched();
       alert('Please enter username and password.');
+      return;
+    }
+
+    if (this.loading) {
       return;
     }
 
