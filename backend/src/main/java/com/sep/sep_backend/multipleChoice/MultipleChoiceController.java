@@ -5,6 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -19,11 +20,14 @@ public class MultipleChoiceController {
         this.multipleChoiceService = multipleChoiceService;
     }
 
-    @GetMapping("/{difficulty}")
-    public List<Vocabulary> getVocabularyByDifficulty(@PathVariable String difficulty) {
-        if(difficulty == null || difficulty.isBlank()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Difficulty darf nicht leer sein");
-        }
-        return multipleChoiceService.loadVocabularies(difficulty);
+    @PostMapping("/check")
+    public MultipleChoiceResultDTO checkAnswer(@RequestBody CheckMultipleChoiceDTO request) {
+        List<String> result = new ArrayList<>();
+        boolean correct = multipleChoiceService.checkAnswer(request.getCorrectAnswer(),
+                request.getIndex(),
+                request.getClicked(),
+                result,
+                request.getDifficulty());
+        return new MultipleChoiceResultDTO(correct, result.get(request.getIndex()));
     }
 }
