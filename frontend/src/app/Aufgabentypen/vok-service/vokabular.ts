@@ -1,10 +1,17 @@
 import { Injectable } from '@angular/core';
+import {CheckMultipleChoiceDTO} from '../../interfaces/CheckMultipleChoiceDTO';
+import {MultipleChoiceResultDTO} from '../../interfaces/MultipleChoiceResultDTO';
+import {HttpClient} from '@angular/common/http';
+import {Observable} from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class VokabularService {
 
+
+  constructor(private http: HttpClient) {
+  }
   // Mock-Daten
   private words = [
     [{de: 'Hallo!', en: 'Hello!'},
@@ -19,7 +26,11 @@ export class VokabularService {
       {de: 'schön', en: 'beautiful'}]];
 
 
-  constructor() {
+  checkAnswer(request: CheckMultipleChoiceDTO): Observable<MultipleChoiceResultDTO> {
+    return this.http.post<MultipleChoiceResultDTO>(
+      '/api/multiple-choice/check',
+      request
+    );
   }
 
   //Gibt das Array an einer Stelle im Wörter Array, nimmt ein Index entgegen, von dem er dann das Array ausgibt.
