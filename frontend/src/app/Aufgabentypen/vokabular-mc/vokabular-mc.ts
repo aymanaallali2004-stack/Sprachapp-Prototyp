@@ -2,6 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {VokabularService} from '../vok-service/vokabular';
 import {RouterLink} from '@angular/router';
+import {CheckMultipleChoiceDTO} from '../../interfaces/CheckMultipleChoiceDTO';
 
 @Component({
   selector: 'app-vokabular-mc',
@@ -70,19 +71,27 @@ export class VokabularMc implements OnInit{
   * Diese Methode prüft die Eingabe, die sie als Parameter entgegennimmt, dabei ruft sie den Service auf, die
   * die eigentliche Logik implementiert.*/
   checkAnswer(rightAnswer: string, index: number, theOptions: { de: string; en: string }[]) {
-   const answer =
-     this.vokabService.
-   checkTheResult(rightAnswer, index, theOptions, this.clicked, this.result);
+    /*const request: CheckMultipleChoiceDTO = {
+      question: rightAnswer,
+      selectedAnswers: this.clicked[index],
+      options: theOptions
+    };*/
 
-   if(answer) {
-     this.isCorrect[index] = true;
-     this.isFalse[index] = false;
-   }
-   else {
-     this.isCorrect[index] = false;
-     this.isFalse[index] = true;
-   }
-    this.answerChecked = true;
+    const temp: CheckMultipleChoiceDTO;
+    this.vokabService.checkAnswer(temp).subscribe(result => {
+
+      if (result.correct) {
+        this.isCorrect[index] = true;
+        this.isFalse[index] = false;
+        this.result[index] = "Richtig!";
+      } else {
+        this.isCorrect[index] = false;
+        this.isFalse[index] = true;
+        this.result[index] = "Falsch!";
+      }
+
+      this.answerChecked = true;
+    });
   }
 
   //Aktualisiert, ob eine Frage geprüft worden ist oder nicht.
