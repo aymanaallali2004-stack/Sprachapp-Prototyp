@@ -29,6 +29,9 @@ public class Vocabulary {
 
     }
 
+    public Vocabulary(Vocabulary vocabulary){
+    }
+
     @OneToMany(mappedBy = "vocabulary")
     private List<UserVocabulary> userVocabularies;
 

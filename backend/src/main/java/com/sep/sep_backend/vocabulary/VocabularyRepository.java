@@ -13,7 +13,9 @@ public interface VocabularyRepository extends JpaRepository<Vocabulary,Long> {
 
     boolean existsByEnglishWord(String englishWord);
 
-
     //Nimmt einen String entgegen, um eine Vokabel zu finden, nach ihrer Schwierigkeit.
     List<Vocabulary> findVocabularyByDifficulty(String difficulty);
+
+    //Zählt, wie viele Vokabeln es pro Schwierigkeit gibt.
+    int countByDifficulty(String difficulty);
 }

@@ -75,7 +75,7 @@ export class VokabularService {
   // Und zu guter Letzt ein String Array, dass die Textanzeige für jede Aufgabe enthält.
   // Die Methode prüft, ob die Eingabe richtig ist.
   checkTheResult(rightAnswer: string, index: number, theOptions: { de: string; en: string }[],
-                 clicked: string[][], result: string[]): boolean {
+                 clicked: string[] [], result: string[]): boolean {
     if (clicked[index].length === 0 || !clicked[index]) {
       result[index] = 'Wähle eine Antwort aus!';
       return false;
