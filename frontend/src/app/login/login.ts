@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { HttpClientModule } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../auth/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -15,8 +16,8 @@ export class Login {
   // Loading-State für Button/Spinner
   loading = false;
 
-  // HttpClient für Backend-Request, Router für Weiterleitung nach Login
-  constructor(private http: HttpClient, private router: Router) {}
+  // HttpClient ist jetzt in AuthService gekapselt
+  constructor(private authService: AuthService, private router: Router) {}
 
   // wird beim Absenden des Login-Formulars aufgerufen
   onSubmit(form: NgForm) {
@@ -27,37 +28,33 @@ export class Login {
       return;
     }
 
+    if (this.loading) {
+      return;
+    }
+
     // 2) Login-Daten aus dem Formular auslesen
     const { username, password } = form.value;
 
-    // 3) Login-Request an Backend schicken
     this.loading = true;
-    this.http
-      .post(
-        'http://localhost:8080/api/auth/login',
-        { username, password },
-        { observe: 'response', responseType: 'text' as 'json' }
-      )
-      .subscribe({
-        next: (res) => {
-          this.loading = false;
-          // 4) Erfolgreicher Login -> Meldung & Weiterleitung zur Homepage
-          if (res.status === 200) {
-            alert('Login successful!');
 
-            this.router.navigate(['/homepage']);
-            //später Token speichern
-          }
-        },
-        error: (err) => {
-          this.loading = false;
-          // 5) Fehlerfall -> Fehlermeldung (vom Backend oder Fallback) anzeigen
-          const msg =
-            typeof err.error === 'string'
-              ? err.error
-              : err.error?.message || 'Login failed';
-          alert(msg);
-        },
-      });
+    // 3) Login-Request an Backend schicken (über AuthService)
+    this.authService.login(username, password).subscribe({
+      next: () => {
+        this.loading = false;
+        // 4) Erfolgreicher Login -> Meldung & Weiterleitung zur Homepage
+        alert('Login successful!');
+        // nach erfolgreichem Login z.B. auf die Startseite
+        this.router.navigate(['/homepage']);
+      },
+      error: (err) => {
+        this.loading = false;
+        // 5) Fehlerfall -> Fehlermeldung (vom Backend oder Fallback) anzeigen
+        const msg =
+          typeof err.error === 'string'
+            ? err.error
+            : err.error?.message || 'Login failed';
+        alert(msg);
+      },
+    });
   }
 }
