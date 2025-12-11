@@ -6,7 +6,8 @@ public class RegisterRequest {
     private String username;
     private String password; // Klartext vom Client
 
-    public RegisterRequest() {}
+    public RegisterRequest() {
+    }
 
     public String getFirstName() {
         return firstName;
