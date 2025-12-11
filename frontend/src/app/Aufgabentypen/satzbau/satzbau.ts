@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+//import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-satzbau',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule],
   templateUrl: './satzbau.html',
   styleUrl: './satzbau.css'
 })

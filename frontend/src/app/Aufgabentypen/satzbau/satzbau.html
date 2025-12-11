@@ -1,15 +1,15 @@
 <div class="w-full max-w-3xl mx-auto p-6">
 
-  <h3> zuUbersetzen </h3>
+  <h4 class="text-xl font-bold  text-center"> Zu übersetzen: </h4>
+  <h1 class="text-3xl font-bold mb-3 text-center"> {{zuUbersetzen}} </h1>
 
   <!-- Dropzone oben -->
   <section class="mb-6">
-    <label class="block text-sm font-medium text-slate-700 mb-2">
+    <label class="block text-sm font-medium text-slate-700 mb-5">
       Baue den Satz:
     </label>
 
-    <div class="min-h-[72px] bg-white border-2 border-dashed border-slate-300
-                rounded-lg p-3 flex items-center gap-3 flex-wrap"
+    <div class="min-h-[30px] bg-white flex items-center border-b-2 border-slate-500"
          (dragover)="allowDrop($event)"
          (drop)="onDrop($event, 'gegebeneLoesung')">
 
