@@ -1,5 +1,7 @@
 package com.sep.sep_backend.streak;
 
+import com.sep.sep_backend.progress.ProgressRepository;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
@@ -18,6 +20,9 @@ class StreakServiceTest {
     @Mock
     private StreakRepository streakRepository;
 
+    @Mock
+    private ProgressRepository progressRepository;
+
     @InjectMocks
     private StreakService streakService;
 
@@ -30,7 +35,8 @@ class StreakServiceTest {
     void testRegisterDailyActivity_NewUser() {
         Long userId = 1L;
         when(streakRepository.findByUserId(userId)).thenReturn(Optional.empty());
-        when(streakRepository.save(any(Streak.class))).thenAnswer(i -> i.getArguments()[0]);
+        when(progressRepository.findByUserId(userId)).thenReturn(Optional.empty());
+        when(streakRepository.save(any(Streak.class))).thenAnswer(i -> (Streak) i.getArguments()[0]);
 
         Streak result = streakService.registerDailyActivity(userId);
 
@@ -46,7 +52,8 @@ class StreakServiceTest {
         Streak existing = new Streak(userId, 5, 10, yesterday);
 
         when(streakRepository.findByUserId(userId)).thenReturn(Optional.of(existing));
-        when(streakRepository.save(any(Streak.class))).thenAnswer(i -> i.getArguments()[0]);
+        when(progressRepository.findByUserId(userId)).thenReturn(Optional.empty());
+        when(streakRepository.save(any(Streak.class))).thenAnswer(i -> (Streak) i.getArguments()[0]);
 
         Streak result = streakService.registerDailyActivity(userId);
 
@@ -62,7 +69,7 @@ class StreakServiceTest {
         Streak existing = new Streak(userId, 5, 10, today);
 
         when(streakRepository.findByUserId(userId)).thenReturn(Optional.of(existing));
-        when(streakRepository.save(any(Streak.class))).thenAnswer(i -> i.getArguments()[0]);
+        when(streakRepository.save(any(Streak.class))).thenAnswer(i -> (Streak) i.getArguments()[0]);
 
         Streak result = streakService.registerDailyActivity(userId);
 
@@ -78,7 +85,7 @@ class StreakServiceTest {
         Streak existing = new Streak(userId, 5, 10, twoDaysAgo);
 
         when(streakRepository.findByUserId(userId)).thenReturn(Optional.of(existing));
-        when(streakRepository.save(any(Streak.class))).thenAnswer(i -> i.getArguments()[0]);
+        when(streakRepository.save(any(Streak.class))).thenAnswer(i -> (Streak) i.getArguments()[0]);
 
         Streak result = streakService.registerDailyActivity(userId);
 
@@ -94,6 +101,7 @@ class StreakServiceTest {
         Streak existing = new Streak(userId, 10, 10, yesterday);
 
         when(streakRepository.findByUserId(userId)).thenReturn(Optional.of(existing));
+        when(progressRepository.findByUserId(userId)).thenReturn(Optional.empty());
         when(streakRepository.save(any(Streak.class))).thenAnswer(i -> i.getArguments()[0]);
 
         Streak result = streakService.registerDailyActivity(userId);
