@@ -4,7 +4,6 @@ import com.sep.sep_backend.userVocabulary.UserVocabulary;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.sep.sep_backend.visitedCourse.VisitedCourse;
 import jakarta.persistence.*;
-
 import java.util.List;
 
 
@@ -19,6 +18,7 @@ public class User {
 
     private String lastName;
 
+    // Passwort-Hash (später mit BCrypt), aktuell noch Klartext
     @JsonIgnore // damit der Hash nicht im Json file vorkommt
     @Column(nullable = false)
     private String passwordHash;
@@ -50,11 +50,14 @@ public class User {
         return id;
     }
 
-    // getter & setter für firstName
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     public String getFirstName() {
         return firstName;
     }
+
     public void setFirstName(String firstName) {
         this.firstName = firstName;
     }
@@ -64,6 +67,7 @@ public class User {
     public String getLastName() {
         return lastName;
     }
+
     public void setLastName(String lastName) {
         this.lastName = lastName;
     }
@@ -73,6 +77,7 @@ public class User {
     public String getPasswordHash() {
         return passwordHash;
     }
+
     public void setPasswordHash(String passwordHash) {
         this.passwordHash = passwordHash;
     }
@@ -82,6 +87,7 @@ public class User {
     public String getUsername() {
         return username;
     }
+
     public void setUsername(String username) {
         this.username = username;
     }
