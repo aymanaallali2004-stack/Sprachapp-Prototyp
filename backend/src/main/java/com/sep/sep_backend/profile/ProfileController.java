@@ -1,5 +1,6 @@
 package com.sep.sep_backend.profile;
 
+import com.sep.sep_backend.levelsystem.LevelConfig;
 import com.sep.sep_backend.user.User;
 import com.sep.sep_backend.user.UserService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -26,18 +27,25 @@ public class ProfileController {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Nicht eingeloggt");
         }
 
-        // später echte Daten aus DB
+
         User user = userService.getById(userId);
+
+        int level = user.getLevel();
+        int currentXp = user.getCurrentXp();
+        int levelXp = LevelConfig.xpNeededForNextLevel(level);
+        int totalXp = user.getTotalXp();
+        int learnedWords = user.getLearnedWords();
 
         return new ProfileDto(
                 user.getFirstName(),       // firstName
                 user.getLastName(),        // lastName
                 user.getUsername(),        // username
                 "Noch keine Bio hinterlegt.", // bio text
-                1,                         // level (Dummy)
-                0,                         // current xp
-                100,                       // level xp
-                0                          // lerned words
+                level,                         // level
+                currentXp,                         // current xp
+                levelXp,                      // level xp
+                totalXp,
+                learnedWords                          // lerned words
         );
     }
 }

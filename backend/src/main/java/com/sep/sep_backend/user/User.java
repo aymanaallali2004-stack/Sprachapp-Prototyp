@@ -21,6 +21,21 @@ public class User {
     @JsonIgnore
     private String passwordHash;
 
+    // level system
+    @Column(nullable = false)
+    private int level = 1;
+
+    @Column(nullable = false)
+    private int currentXp = 0;
+
+    @Column(nullable = false)
+    private int totalXp = 0;
+
+    @Column(nullable = false)
+    private int learnedWords = 0;
+
+
+
     public User() {
     }
 
@@ -65,4 +80,17 @@ public class User {
     public void setUsername(String username) {
         this.username = username;
     }
+
+    //  getters und setters for level system
+    public int getLevel() { return level; }
+    public void setLevel(int level) { this.level = level; }
+
+    public int getCurrentXp() { return currentXp; }
+    public void setCurrentXp(int currentXp) { this.currentXp = currentXp; }
+
+    public int getTotalXp() { return totalXp; }
+    public void setTotalXp(int totalXp) { this.totalXp = totalXp; }
+
+    public int getLearnedWords() { return learnedWords; }
+    public void setLearnedWords(int learnedWords) { this.learnedWords = learnedWords; }
 }
