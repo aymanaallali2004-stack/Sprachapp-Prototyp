@@ -18,6 +18,9 @@ export class Login {
   // HttpClient für Backend-Request, Router für Weiterleitung nach Login
   constructor(private http: HttpClient, private router: Router) {}
 
+    snackbarVisible = false;
+    snackbarMessage = '';
+
   // wird beim Absenden des Login-Formulars aufgerufen
   onSubmit(form: NgForm) {
     // 1) Formular ungültig? -> Felder markieren & abbrechen
