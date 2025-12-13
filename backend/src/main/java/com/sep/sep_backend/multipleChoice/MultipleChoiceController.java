@@ -30,4 +30,15 @@ public class MultipleChoiceController {
                 request.getDifficulty());
         return new MultipleChoiceResultDTO(correct, result.get(request.getIndex()));
     }
+
+    @GetMapping("/vocabularies")
+    public List<Vocabulary> loadVocabularies(String correctAnswer, String difficulty) {
+        return multipleChoiceService.loadVocabularies(correctAnswer, difficulty);
+    }
+
+    @GetMapping("/randomVocabulary")
+    public Vocabulary getRandomVocabulary(String difficulty) {
+        return multipleChoiceService.loadRandomVocabulary(difficulty);
+    }
+
 }

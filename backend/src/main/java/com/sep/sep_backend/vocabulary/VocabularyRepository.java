@@ -2,6 +2,7 @@ package com.sep.sep_backend.vocabulary;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 
 import java.util.List;
@@ -18,4 +19,11 @@ public interface VocabularyRepository extends JpaRepository<Vocabulary,Long> {
 
     //Zählt, wie viele Vokabeln es pro Schwierigkeit gibt.
     int countByDifficulty(String difficulty);
+
+    //Hole eine zufällige Vokabel
+    @Query(
+            value = "SELECT * FROM vocabulary WHERE difficulty = :difficulty ORDER BY RAND() LIMIT 1",
+            nativeQuery = true
+    )
+    Vocabulary findRandomByDifficulty(@Param("difficulty") String difficulty);
 }

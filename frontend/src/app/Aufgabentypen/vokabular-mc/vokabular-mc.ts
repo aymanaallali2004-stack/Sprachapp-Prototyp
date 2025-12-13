@@ -3,6 +3,8 @@ import {CommonModule} from '@angular/common';
 import {VokabularService} from '../vok-service/vokabular';
 import {RouterLink} from '@angular/router';
 import {CheckMultipleChoiceDTO} from '../../interfaces/CheckMultipleChoiceDTO';
+import {VocabularyDTO} from '../../interfaces/VocabularyDTO';
+import {Observable} from 'rxjs';
 
 @Component({
   selector: 'app-vokabular-mc',
@@ -13,7 +15,7 @@ import {CheckMultipleChoiceDTO} from '../../interfaces/CheckMultipleChoiceDTO';
 })
 export class VokabularMc implements OnInit{
 
-  questions: {de: string, en: string} [] = [];  // Array mit allen möglichen Fragen/Vokabeln
+
   options:  {de: string, en: string} [] [] = [];  // Array mit allen möglichen Antworten
   clicked: string [] [] = [];  // array das ausgewählte Antworten managt
   isCorrect :boolean [] = [];  //speichert an der Stelle im Laufe des Programms, ob es richtig ist an der Stelle Index
@@ -23,23 +25,38 @@ export class VokabularMc implements OnInit{
   answerChecked = false;  //Variabel die überprüft, ob Antwort geprüft worden ist
   quizFinished: boolean = false; //Boolean der anzeigt, ob das Quiz fertig ist oder nicht.
 
+  answers : VocabularyDTO [];
+  Vocabulary: VocabularyDTO;
+  questions: VocabularyDTO [] = new Array(10);
+
+
+
   //Aufruf von der Service-Komponente
   constructor(private vokabService: VokabularService) {
   }
 
   // Initialisierung der Multiple-Choice-Aufgabe bzw. der Fragen und Antwortmöglichkeiten
   ngOnInit() {
-    this.questions = [
-      ...this.vokabService.getArray(0),
-      ...this.vokabService.getArray(1)
-    ];
-    this.questions.forEach((wort, i) => {
-      this.options[i] = this.vokabService.getOptions(wort.en);
-      this.clicked[i] = [];
-    });
+    this.loadRandomVocabulary('easy');
   }
 
-  calculateProgress(): number { // Diese Methode berechnet den Fortschritt, aber anhand der Aufgaben nicht, ob sie richtig sind.
+
+  loadRandomVocabulary(difficulty: string) {
+    this.questions = [];
+
+    for (let i = 0; i < this.questions.length; i++) {
+      this.vokabService.loadRandomVocabulary(difficulty)
+        .subscribe(vocab => {
+          this.questions.push(vocab);
+        }, error => {
+          console.error('Fehler beim Laden der Vokabel:', error);
+        });
+    }
+  }
+
+
+// Diese Methode berechnet den Fortschritt, aber anhand der Aufgaben nicht, ob sie richtig sind.
+  calculateProgress(): number {
     if(!this.questions || this.questions.length === 0)
       return 0;
     return ((this.actualQuestionIndex + 1)/ this.questions.length) * 100;

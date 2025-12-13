@@ -14,11 +14,11 @@ public class MultipleChoiceService {
         this.vocabularyRepository = vocabularyRepository;
     }
 
-    public List<Vocabulary> loadVocabularies(String difficulty) {
-        return vocabularyRepository.findVocabularyByDifficulty(difficulty);
+    public Vocabulary loadRandomVocabulary(String difficulty) {
+        return vocabularyRepository.findRandomByDifficulty(difficulty);
     }
 
-    public List<Vocabulary> loadAnswers(String correctAnswer, String difficulty) {
+    public List<Vocabulary> loadVocabularies(String correctAnswer, String difficulty) {
 
         List<Vocabulary> theVocs = vocabularyRepository.findVocabularyByDifficulty(difficulty);
         List<Vocabulary> falseVocs = new ArrayList<>();
@@ -32,7 +32,6 @@ public class MultipleChoiceService {
         Collections.shuffle(falseVocs);
 
         int size = Math.min(3, falseVocs.size());
-        List<Vocabulary> answersPosibilities = new ArrayList<>(falseVocs.subList(0, size));
         Vocabulary rightVoc = new Vocabulary();
 
         for(int j=0; j<theVocs.size(); j++) {
@@ -41,7 +40,7 @@ public class MultipleChoiceService {
             }
         }
 
-        List<Vocabulary> answerPool = new ArrayList<>();
+        List<Vocabulary> answerPool = new ArrayList<>(falseVocs.subList(0, size));
         answerPool.add(rightVoc);
         answerPool.add(falseVocs.get(1));
         answerPool.add(falseVocs.get(2));
