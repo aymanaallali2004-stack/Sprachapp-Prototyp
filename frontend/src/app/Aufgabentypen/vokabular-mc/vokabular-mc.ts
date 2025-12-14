@@ -4,7 +4,6 @@ import {VokabularService} from '../vok-service/vokabular';
 import {RouterLink} from '@angular/router';
 import {CheckMultipleChoiceDTO} from '../../interfaces/CheckMultipleChoiceDTO';
 import {VocabularyDTO} from '../../interfaces/VocabularyDTO';
-import {Observable} from 'rxjs';
 
 @Component({
   selector: 'app-vokabular-mc',
@@ -15,8 +14,6 @@ import {Observable} from 'rxjs';
 })
 export class VokabularMc implements OnInit{
 
-
-  options:  {de: string, en: string} [] [] = [];  // Array mit allen möglichen Antworten
   clicked: string [] [] = [];  // array das ausgewählte Antworten managt
   isCorrect :boolean [] = [];  //speichert an der Stelle im Laufe des Programms, ob es richtig ist an der Stelle Index
   isFalse: boolean [] = [];  //speichert an der Stelle im Laufe des Programms, ob es falsch ist an der Stelle Index
@@ -25,11 +22,15 @@ export class VokabularMc implements OnInit{
   answerChecked = false;  //Variabel die überprüft, ob Antwort geprüft worden ist
   quizFinished: boolean = false; //Boolean der anzeigt, ob das Quiz fertig ist oder nicht.
 
-  answers : VocabularyDTO [];
-  Vocabulary: VocabularyDTO;
+  answers : VocabularyDTO [] [] = [];
   questions: VocabularyDTO [] = new Array(10);
 
-
+  CheckDTO: CheckMultipleChoiceDTO = {
+    rightAnswer: this.questions[this.actualQuestionIndex].englishWord,
+    index: this.actualQuestionIndex,
+    clicked: this.clicked,
+    difficulty: 'easy'
+  };
 
   //Aufruf von der Service-Komponente
   constructor(private vokabService: VokabularService) {
@@ -37,13 +38,12 @@ export class VokabularMc implements OnInit{
 
   // Initialisierung der Multiple-Choice-Aufgabe bzw. der Fragen und Antwortmöglichkeiten
   ngOnInit() {
-    this.loadRandomVocabulary('easy');
+    this.loadRandomWord('easy');
+    this.loadVocabularies(this.questions[this.actualQuestionIndex].englishWord, 'easy');
   }
 
 
-  loadRandomVocabulary(difficulty: string) {
-    this.questions = [];
-
+  loadRandomWord(difficulty: string) {
     for (let i = 0; i < this.questions.length; i++) {
       this.vokabService.loadRandomVocabulary(difficulty)
         .subscribe(vocab => {
@@ -52,6 +52,16 @@ export class VokabularMc implements OnInit{
           console.error('Fehler beim Laden der Vokabel:', error);
         });
     }
+  }
+
+  loadVocabularies(correctAnswer: string, difficulty: string) {
+    this.vokabService.loadVocabularies(correctAnswer, difficulty)
+      .subscribe(vocabulary => { this.answers.push(vocabulary)},
+          error => console.error('Vokabeln konnten nicht geladen werden', error));
+  }
+
+  checkAnswer(input: CheckMultipleChoiceDTO) {
+    this.vokabService.checkAnswer(input);
   }
 
 
@@ -87,29 +97,7 @@ export class VokabularMc implements OnInit{
   /*
   * Diese Methode prüft die Eingabe, die sie als Parameter entgegennimmt, dabei ruft sie den Service auf, die
   * die eigentliche Logik implementiert.*/
-  checkAnswer(rightAnswer: string, index: number, theOptions: { de: string; en: string }[]) {
-    /*const request: CheckMultipleChoiceDTO = {
-      question: rightAnswer,
-      selectedAnswers: this.clicked[index],
-      options: theOptions
-    };*/
 
-    const temp: CheckMultipleChoiceDTO;
-    this.vokabService.checkAnswer(temp).subscribe(result => {
-
-      if (result.correct) {
-        this.isCorrect[index] = true;
-        this.isFalse[index] = false;
-        this.result[index] = "Richtig!";
-      } else {
-        this.isCorrect[index] = false;
-        this.isFalse[index] = true;
-        this.result[index] = "Falsch!";
-      }
-
-      this.answerChecked = true;
-    });
-  }
 
   //Aktualisiert, ob eine Frage geprüft worden ist oder nicht.
   updateUIForQuestion() {

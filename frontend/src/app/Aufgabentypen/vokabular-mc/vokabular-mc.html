@@ -12,28 +12,28 @@
 
     <div class = "Frage">
       <h2> Welche Übersetzungen sind falsch?
-        "{{ questions[actualQuestionIndex].de }}" </h2> <!-- Hier wird das Wort aus dem Array aufgerufen. -->
+        "{{ questions[actualQuestionIndex].germanWord }}" </h2> <!-- Hier wird das Wort aus dem Array aufgerufen. -->
     </div>
 
     <div class="optionen-container">   <!-- Hier werden die Optionen aufgerufen für jede Frage.bzw Wort. -->
-        @for (option of options[actualQuestionIndex]; track option.en) {
+        @for (option of answers[actualQuestionIndex]; track option.englishWord) {
           <label class="checkbox-label">
            <input
             class="checkbox"
             type = "checkbox"
-            [value] = "option.en"
-            (change)="toggleClick(option.en, actualQuestionIndex, $event)"
-            [checked]="clicked[actualQuestionIndex]?.includes(option.en)">
+            [value] = "option.englishWord"
+            (change)="toggleClick(option.englishWord, actualQuestionIndex, $event)"
+            [checked]="clicked[actualQuestionIndex]?.includes(option.englishWord)">
             <!-- Eine Methode die das anklicken von Antwort
             Möglichkeiten ermöglicht!-->
-          {{option.en}}
+          {{option.englishWord}}
           </label>
           }
       <!-- Button um die Eingabe zu prüfen.-->
       <button
         type="button"
         class="pruef-button"
-        (click)="checkAnswer(questions[actualQuestionIndex].en, actualQuestionIndex, options[actualQuestionIndex])">
+        (click)="checkAnswer(CheckDTO)">
         Antwort prüfen
       </button>
 
