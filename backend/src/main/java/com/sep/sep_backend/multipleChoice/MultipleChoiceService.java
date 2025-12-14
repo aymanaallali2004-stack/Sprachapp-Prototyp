@@ -40,7 +40,7 @@ public class MultipleChoiceService {
             }
         }
 
-        List<Vocabulary> answerPool = new ArrayList<>(falseVocs.subList(0, size));
+        List<Vocabulary> answerPool = new ArrayList<>();
         answerPool.add(rightVoc);
         answerPool.add(falseVocs.get(1));
         answerPool.add(falseVocs.get(2));

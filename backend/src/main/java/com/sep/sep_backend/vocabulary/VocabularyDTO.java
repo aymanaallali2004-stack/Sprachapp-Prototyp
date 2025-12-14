@@ -1,5 +1,9 @@
 package com.sep.sep_backend.vocabulary;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@Getter
 public class VocabularyDTO {
     private long vocabularyId;
     private String germanWord;

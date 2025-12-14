@@ -1,5 +1,6 @@
 package com.sep.sep_backend.userVocabulary;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.sep.sep_backend.user.User;
 import com.sep.sep_backend.vocabulary.Vocabulary;
 import jakarta.persistence.*;
@@ -11,10 +12,12 @@ import jakarta.persistence.*;
     private long UserVocabularyId;
 
     @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnore
     @JoinColumn(name = "vocabularyID", nullable = false)
     private Vocabulary vocabulary;
 
     @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnore
     @JoinColumn(name = "userID", nullable = false)
     private User user;
 
