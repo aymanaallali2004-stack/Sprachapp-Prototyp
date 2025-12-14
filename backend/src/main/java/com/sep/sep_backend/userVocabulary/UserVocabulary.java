@@ -10,11 +10,11 @@ import jakarta.persistence.*;
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long UserVocabularyId;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "vocabularyID", nullable = false)
     private Vocabulary vocabulary;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "userID", nullable = false)
     private User user;
 

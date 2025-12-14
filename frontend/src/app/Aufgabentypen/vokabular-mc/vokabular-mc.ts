@@ -24,13 +24,7 @@ export class VokabularMc implements OnInit{
 
   answers : VocabularyDTO [] [] = [];
   questions: VocabularyDTO [] = new Array(10);
-
-  CheckDTO: CheckMultipleChoiceDTO = {
-    rightAnswer: this.questions[this.actualQuestionIndex].englishWord,
-    index: this.actualQuestionIndex,
-    clicked: this.clicked,
-    difficulty: 'easy'
-  };
+  CheckDTO!: CheckMultipleChoiceDTO;
 
   //Aufruf von der Service-Komponente
   constructor(private vokabService: VokabularService) {
@@ -44,10 +38,16 @@ export class VokabularMc implements OnInit{
 
 
   loadRandomWord(difficulty: string) {
-    for (let i = 0; i < this.questions.length; i++) {
+    for (let i = 0; i < 10; i++) {
       this.vokabService.loadRandomVocabulary(difficulty)
         .subscribe(vocab => {
-          this.questions.push(vocab);
+          this.questions[this.actualQuestionIndex] = vocab;
+          this.CheckDTO = {
+            rightAnswer: vocab.englishWord,
+            index: this.actualQuestionIndex,
+            clicked: this.clicked,
+            difficulty: 'easy'
+          };
         }, error => {
           console.error('Fehler beim Laden der Vokabel:', error);
         });
@@ -60,8 +60,10 @@ export class VokabularMc implements OnInit{
           error => console.error('Vokabeln konnten nicht geladen werden', error));
   }
 
-  checkAnswer(input: CheckMultipleChoiceDTO) {
-    this.vokabService.checkAnswer(input);
+  checkAnswer() {
+    this.vokabService.checkAnswer(this.CheckDTO).subscribe(result => {
+      console.log('Antwort geprüft:', result);
+    }, error => console.error(error));
   }
 
 

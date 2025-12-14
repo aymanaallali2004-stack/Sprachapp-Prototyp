@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:4200")
+@CrossOrigin(origins = "http://localhost:8080")
 @RequestMapping("/api/multiple-choice/exercises")
 
 public class MultipleChoiceController {
@@ -37,8 +37,12 @@ public class MultipleChoiceController {
     }
 
     @GetMapping("/randomVocabulary")
-    public Vocabulary getRandomVocabulary(String difficulty) {
-        return multipleChoiceService.loadRandomVocabulary(difficulty);
+    public Vocabulary getRandomVocabulary(@RequestParam String difficulty) {
+        Vocabulary voc = multipleChoiceService.loadRandomVocabulary(difficulty);
+        if(voc==null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+        return voc;
     }
 
 }

@@ -32,9 +32,9 @@ public class Vocabulary {
     public Vocabulary(Vocabulary vocabulary){
     }
 
-    @OneToMany(mappedBy = "vocabulary")
+    @OneToMany(mappedBy = "vocabulary", fetch = FetchType.LAZY)
     private List<UserVocabulary> userVocabularies;
 
-    @OneToMany(mappedBy = "vocabulary")
+    @OneToMany(mappedBy = "vocabulary", fetch = FetchType.LAZY)
     private List<CourseVocabulary> courseVocabularies;
 }

@@ -25,9 +25,9 @@ public class Course {
     }
 
 
-    @OneToMany(mappedBy = "course")
+    @OneToMany(mappedBy = "course", fetch = FetchType.LAZY)
     private List<CourseVocabulary> courseVocabularies;
 
-    @OneToMany(mappedBy = "course")
+    @OneToMany(mappedBy = "course", fetch = FetchType.LAZY)
     private List<VisitedCourse> visitedCourseList;
 }

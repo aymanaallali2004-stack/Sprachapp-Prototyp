@@ -10,11 +10,11 @@ public class CourseVocabulary {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long courseVocabularyId;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "course_id", nullable = false)
     private Course course;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "vocabulary_id", nullable = false)
     private Vocabulary vocabulary;
 

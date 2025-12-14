@@ -14,11 +14,11 @@ public class VisitedCourse {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long visitedCourseId;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "userID", nullable = false)
     private User user;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "courseID", nullable = false)
     private Course course;
 
