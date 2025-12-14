@@ -1,10 +1,10 @@
 package com.sep.sep_backend.multipleChoice;
 
 import com.sep.sep_backend.vocabulary.Vocabulary;
+import com.sep.sep_backend.vocabulary.VocabularyDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -32,17 +32,22 @@ public class MultipleChoiceController {
     }
 
     @GetMapping("/vocabularies")
-    public List<Vocabulary> loadVocabularies(String correctAnswer, String difficulty) {
-        return multipleChoiceService.loadVocabularies(correctAnswer, difficulty);
+    public List<VocabularyDTO> loadVocabularies(String correctAnswer, String difficulty) {
+        List<Vocabulary> vocs = multipleChoiceService.loadVocabularies(correctAnswer, difficulty);
+        List<VocabularyDTO> dtoList = vocs.stream()
+                .map(VocabularyDTO::new)
+                .toList();
+        return dtoList;
     }
 
     @GetMapping("/randomVocabulary")
-    public Vocabulary getRandomVocabulary(@RequestParam String difficulty) {
+    public VocabularyDTO getRandomVocabulary(@RequestParam String difficulty) {
         Vocabulary voc = multipleChoiceService.loadRandomVocabulary(difficulty);
         if(voc==null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
-        return voc;
+        VocabularyDTO vocDTO = new VocabularyDTO(voc);
+        return vocDTO;
     }
 
 }
