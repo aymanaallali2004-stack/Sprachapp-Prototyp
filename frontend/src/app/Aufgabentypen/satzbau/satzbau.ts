@@ -12,12 +12,34 @@ import { CommonModule } from '@angular/common';
 export class Satzbau {
 
   // TODO: Mit Backend ersetzen
-  zuUbersetzen = "I like to learn SEP as a Test but we'll have to try and see how it reacts when I have such a long sentence that it has to flex"
-  auswahl = ['Ich', 'lerne', 'gerne', 'SEP', 'als', 'Test', 'Icash', 'lerwdne', 'gerneawddawd', 'SEawdP', 'aawdls', 'Teawdawdfst', 'Icawfh', 'lerawfne', 'gerawfawfne', 'SawfEP', 'aawfls', 'Teawfawfst'];
+  zuUbersetzen = "I like to learn SEP as a Test"
+  auswahl = ['Ich', 'lerne', 'gerne', 'SEP', 'als', 'Test', 'Heute', 'dabei','Zuhause'];
   gegebeneLoesung: string[] = [];
   loesungsWort = "Ich lerne gerne SEP als Test";
 
   private ausgewaehltesWort: string | null = null;
+
+  snackbarVisible = false;
+  snackbarMessage = '';
+
+
+
+  backToBottom(){
+    if (this.gegebeneLoesung.length === 0) return;
+
+    this.auswahl.push(...this.gegebeneLoesung);
+    this.gegebeneLoesung = [];
+  }
+
+  checkLoesung() {
+    const gebauterSatz = this.gegebeneLoesung.join(' ').trim();
+    if (gebauterSatz == this.loesungsWort) { this.snackbarMessage = "Richtig!"}
+    else{ this.snackbarMessage = "Falsch!"}
+    this.snackbarVisible = true;
+    setTimeout(() => {
+      this.snackbarVisible = false;
+    }, 2000); // disappear after 2 sec
+  }
 
   onDragStart(event: DragEvent, wort: string) {
     this.ausgewaehltesWort = wort;
@@ -42,8 +64,6 @@ export class Satzbau {
     } else {
       this.gegebeneLoesung.push(this.ausgewaehltesWort);
     }
-
-    // Reset
     this.ausgewaehltesWort = null;
   }
 }
