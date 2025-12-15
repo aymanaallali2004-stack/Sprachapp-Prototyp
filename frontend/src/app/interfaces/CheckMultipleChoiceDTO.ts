@@ -4,5 +4,4 @@ export interface CheckMultipleChoiceDTO{
   clicked: string[][];
   result: string [];
   options: string [];
-  difficulty: string;
 }
