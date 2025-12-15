@@ -193,8 +193,15 @@
         </div>
       </form>
 
-
-
+      <div
+        *ngIf="snackbarVisible"
+        class="fixed bottom-4 left-1/2 -translate-x-1/2
+         bg-secondary text-white px-4 py-2 rounded-lg shadow-lg
+         animate-fade-in transition-opacity duration-300
+         hover:scale-[1.09] transition duration-600 z-[9999]"
+      >
+        {{ snackbarMessage }}
+      </div>
 
       <!-- Footer -->
       <div class="text-center">
