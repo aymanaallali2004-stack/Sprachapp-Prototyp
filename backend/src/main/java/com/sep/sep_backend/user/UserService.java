@@ -1,13 +1,28 @@
 package com.sep.sep_backend.user;
 
+import com.sep.sep_backend.userVocabulary.UserVocabulary;
+import com.sep.sep_backend.vocabulary.Vocabulary;
 import org.springframework.stereotype.Service;
+import com.sep.sep_backend.userVocabulary.UserVocabularyRepository;
+import com.sep.sep_backend.vocabulary.VocabularyRepository;
+
+import java.util.List;
 
 @Service
 public class UserService {
     private final UserRepository userRepository;
+    private final VocabularyRepository vocabularyRepository;
+    private final UserVocabularyRepository userVocabularyRepository;
 
-    public UserService(UserRepository userRepository) {
+
+    public UserService(UserRepository userRepository,
+                       VocabularyRepository vocabularyRepository,
+                       UserVocabularyRepository userVocabularyRepository) {
+
         this.userRepository = userRepository;
+        this.vocabularyRepository=vocabularyRepository;
+        this.userVocabularyRepository=userVocabularyRepository;
+
     }
 
     public User register(RegisterRequest request) {
@@ -30,8 +45,22 @@ public class UserService {
         // später Passwort nicht im Klartext speichern → BCrypt verwenden
         user.setPasswordHash(request.getPassword());
 
+        User savedUser = userRepository.save(user);
+
+        //Für jeden User/Nutzer bei der Registrierung wird er automatisch mit der UserVocabularyEntity verbunden
+        // und erhält Zugriff auf seine eigenen Vokabeln.
+        List<Vocabulary> Vocabularies = vocabularyRepository.findVocabularyByDifficulty("easy");
+
+        for (Vocabulary vocs : Vocabularies) {
+            UserVocabulary userVocabulary = new UserVocabulary();
+            userVocabulary.setUser(savedUser);
+            userVocabulary.setVocabulary(vocs);
+            userVocabulary.setLearned(false);
+            userVocabularyRepository.save(userVocabulary);
+        }
+
         // 4. Speichern
-        return userRepository.save(user);
+        return savedUser;
     }
 
     // für Login
