@@ -13,9 +13,14 @@ export class Satzbau {
 
   // TODO: Mit Backend ersetzen
   zuUbersetzen = "I like to learn SEP as a Test"
-  auswahl = ['Ich', 'lerne', 'gerne', 'SEP', 'als', 'Test', 'Heute', 'dabei','Zuhause'];
+  auswahlSorted = ['Ich', 'lerne', 'gerne', 'SEP', 'als', 'Test', 'Heute', 'dabei', 'Zuhause'];
   gegebeneLoesung: string[] = [];
   loesungsWort = "Ich lerne gerne SEP als Test";
+  auswahl = this.shuffle(this.auswahlSorted);
+
+  shuffle(arr: string[]) {
+    return [...arr].sort(() => Math.random() - 0.5);
+  }
 
   private ausgewaehltesWort: string | null = null;
 
@@ -23,8 +28,7 @@ export class Satzbau {
   snackbarMessage = '';
 
 
-
-  backToBottom(){
+  backToBottom() {
     if (this.gegebeneLoesung.length === 0) return;
 
     this.auswahl.push(...this.gegebeneLoesung);
@@ -33,8 +37,11 @@ export class Satzbau {
 
   checkLoesung() {
     const gebauterSatz = this.gegebeneLoesung.join(' ').trim();
-    if (gebauterSatz == this.loesungsWort) { this.snackbarMessage = "Richtig!"}
-    else{ this.snackbarMessage = "Falsch!"}
+    if (gebauterSatz == this.loesungsWort) {
+      this.snackbarMessage = "Richtig!"
+    } else {
+      this.snackbarMessage = "Falsch!"
+    }
     this.snackbarVisible = true;
     setTimeout(() => {
       this.snackbarVisible = false;
@@ -66,4 +73,11 @@ export class Satzbau {
     }
     this.ausgewaehltesWort = null;
   }
+
+  shuffleAuswahl() {
+    this.auswahl = [...this.auswahl].sort(() => Math.random() - 0.5);
+  }
 }
+
+
+
