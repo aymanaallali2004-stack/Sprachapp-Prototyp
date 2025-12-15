@@ -23,20 +23,20 @@ public class MultipleChoiceService {
         List<Vocabulary> theVocs = vocabularyRepository.findVocabularyByDifficulty(difficulty);
         List<Vocabulary> falseVocs = new ArrayList<>();
 
-        for(int i = 0; i<theVocs.size(); i++) {
-            if(!Objects.equals(theVocs.get(i).getEnglishWord(), correctAnswer)) {
-                falseVocs.add(theVocs.get(i));
+        for (Vocabulary voc : theVocs) {
+            if (!Objects.equals(voc.getEnglishWord(), correctAnswer)) {
+                falseVocs.add(voc);
             }
         }
 
         Collections.shuffle(falseVocs);
 
-        int size = Math.min(3, falseVocs.size());
+
         Vocabulary rightVoc = new Vocabulary();
 
-        for(int j=0; j<theVocs.size(); j++) {
-            if(Objects.equals(theVocs.get(j).getEnglishWord(), correctAnswer)){
-                 rightVoc = new Vocabulary(theVocs.get(j));
+        for (Vocabulary theVoc : theVocs) {
+            if (Objects.equals(theVoc.getEnglishWord(), correctAnswer)) {
+                rightVoc = new Vocabulary(theVoc);
             }
         }
 
@@ -60,7 +60,7 @@ public class MultipleChoiceService {
                                int index,
                                List<List<String>> clicked,
                                List<String> result,
-                               String difficulty) {
+                               List<String> options) {
 
         if (clicked.size() <= index || clicked.get(index).isEmpty()) {
             ensureResultSize(result, index);
@@ -68,22 +68,18 @@ public class MultipleChoiceService {
             return false;
         }
 
-        List<String> falseAnswers = new ArrayList<>();
-        List<Vocabulary> vocs = new ArrayList<>(vocabularyRepository.findVocabularyByDifficulty(difficulty));
+        List<String> selected = clicked.get(index);
 
-        for (int i = 0; i < vocabularyRepository.countByDifficulty(difficulty); i++) {
-            if (!vocs.get(i).getEnglishWord().equals(rightAnswer)) {
-                falseAnswers.add(vocs.get(i).getEnglishWord());
-            }
-        }
+        List<String> falseOptions = options.stream()
+                .filter(opt -> !opt.equals(rightAnswer))
+                .toList();
 
-        boolean allFalseTickedAnswers = falseAnswers.stream()
-                .allMatch(opt -> clicked.get(index).contains(opt));
-
-        boolean rightAnswerNotMissing = !clicked.get(index).contains(rightAnswer);
+        boolean correct =
+                selected.containsAll(falseOptions)
+                        && !selected.contains(rightAnswer);
 
         ensureResultSize(result, index);
-        if (allFalseTickedAnswers && rightAnswerNotMissing) {
+        if (correct) {
             result.set(index, "Super");
             return true;
         } else {

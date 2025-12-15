@@ -27,7 +27,7 @@ public class MultipleChoiceController {
                 request.getIndex(),
                 request.getClicked(),
                 result,
-                request.getDifficulty());
+                request.getOptions());
         return new MultipleChoiceResultDTO(correct, result.get(request.getIndex()));
     }
 

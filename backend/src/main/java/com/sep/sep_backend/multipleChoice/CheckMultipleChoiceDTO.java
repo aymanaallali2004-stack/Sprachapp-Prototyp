@@ -12,5 +12,7 @@ public class CheckMultipleChoiceDTO {
 
     private List<List<String>> clicked;
 
-    public String difficulty;
+    private List<String> result;
+
+    private List<String> options;
 }
