@@ -13,7 +13,7 @@
      {{ zuUbersetzen }}
      <span class="inline-block align-baseline">
     <svg
-      class="w-6 h-6 ml-1 inline-block align-baseline text-gray-800 relative top-[4px]"
+      class="w-6 h-6 ml-1 inline-block align-baseline text-gray-800 relative top-[px]"
       xmlns="http://www.w3.org/2000/svg"
       fill="currentColor"
       viewBox="0 0 24 24">
@@ -31,7 +31,7 @@
   <!-- Dropzone oben -->
     <div class="text-xs font-bold text-left mb-2 border-slate-500 text-slate-600 max-w-[7rem]"> Deutsch </div>
 
-    <div class="min-h-[20px] bg-white flex items-center border-slate-500"
+    <div class="min-h-[20px] bg-white flex flex-wrap items-center gap-2 border-slate-500"
          (dragover)="allowDrop($event)"
          (drop)="onDrop($event, 'gegebeneLoesung')">
 
@@ -41,7 +41,7 @@
       </span>
 
       <div *ngFor="let wort of gegebeneLoesung"
-           class="px-4 py-2 rounded-md shadow-sm border bg-slate-50 cursor-move"
+           class="px-4 py-2 rounded-md shadow-sm border bg-slate-50 cursor-move transition-transform duration-150 hover:scale-110"
            draggable="true"
            (dragstart)="onDragStart($event, wort)">
         {{ wort }}
@@ -61,7 +61,7 @@
          (drop)="onDrop($event, 'auswahl')">
 
       <div *ngFor="let wort of auswahl"
-           class="px-4 py-2 rounded-md shadow-sm border bg-slate-50 cursor-move"
+           class="px-4 py-2 rounded-md shadow-sm border bg-slate-50 cursor-move transition-transform duration-150 hover:scale-110"
            draggable="true"
            (dragstart)="onDragStart($event, wort)">
         {{ wort }}
