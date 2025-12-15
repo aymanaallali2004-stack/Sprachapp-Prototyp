@@ -43,10 +43,10 @@ export class VokabularMc implements OnInit{
         .subscribe(vocab => {
           this.questions[this.actualQuestionIndex] = vocab;
           this.CheckDTO = {
-            rightAnswer: vocab.englishWord,
+            correctAnswer: vocab.englishWord,
             index: this.actualQuestionIndex,
             clicked: this.clicked,
-            difficulty: 'easy'
+            options: this.result
           };
         }, error => {
           console.error('Fehler beim Laden der Vokabel:', error);

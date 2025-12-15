@@ -1,7 +1,6 @@
 export interface CheckMultipleChoiceDTO{
-  rightAnswer: string;
+  correctAnswer: string;
   index: number;
   clicked: string[][];
-  result: string [];
   options: string [];
 }

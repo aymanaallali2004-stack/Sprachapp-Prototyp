@@ -22,13 +22,7 @@ public class MultipleChoiceController {
 
     @PostMapping("/check")
     public MultipleChoiceResultDTO checkAnswer(@RequestBody CheckMultipleChoiceDTO request) {
-        List<String> result = new ArrayList<>();
-        boolean correct = multipleChoiceService.checkAnswer(request.getCorrectAnswer(),
-                request.getIndex(),
-                request.getClicked(),
-                result,
-                request.getOptions());
-        return new MultipleChoiceResultDTO(correct, result.get(request.getIndex()));
+        return multipleChoiceService.checkAnswer(request.getCorrectAnswer(), request.getIndex(), request.getClicked(), request.getOptions());
     }
 
     @GetMapping("/vocabularies")

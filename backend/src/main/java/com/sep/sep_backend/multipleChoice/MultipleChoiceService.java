@@ -50,22 +50,25 @@ public class MultipleChoiceService {
         return answerPool;
     }
 
-    private void ensureResultSize(List<String> result, int index) {
-        while (result.size() <= index) {
-            result.add("");
-        }
-    }
-
-    public boolean checkAnswer(String rightAnswer,
+    public MultipleChoiceResultDTO checkAnswer(String rightAnswer,
                                int index,
                                List<List<String>> clicked,
-                               List<String> result,
                                List<String> options) {
+        /*
+        System.out.println("=== DEBUG START ===");
+        System.out.println("rightAnswer = [" + rightAnswer + "]");
+        System.out.println("index = " + index);
+        System.out.println("options = " + options);
+        System.out.println("clicked.size = " + (clicked == null ? "null" : clicked.size()));
+        System.out.println("clicked = " + clicked);
+        */
+        if (clicked != null && clicked.size() > index) {
+            System.out.println("clicked[index] = " + clicked.get(index));
+        }
+        System.out.println("=== DEBUG END ===");
 
         if (clicked.size() <= index || clicked.get(index).isEmpty()) {
-            ensureResultSize(result, index);
-            result.set(index, "Wähle eine antwort aus!");
-            return false;
+            return new MultipleChoiceResultDTO(false, "Wähle eine Antwort aus!");
         }
 
         List<String> selected = clicked.get(index);
@@ -78,13 +81,6 @@ public class MultipleChoiceService {
                 selected.containsAll(falseOptions)
                         && !selected.contains(rightAnswer);
 
-        ensureResultSize(result, index);
-        if (correct) {
-            result.set(index, "Super");
-            return true;
-        } else {
-            result.set(index, "Versuche es nochmal!");
-            return false;
-        }
+        return new MultipleChoiceResultDTO(correct, correct ? "Super" : "Versuche es nochmal!");
     }
 }

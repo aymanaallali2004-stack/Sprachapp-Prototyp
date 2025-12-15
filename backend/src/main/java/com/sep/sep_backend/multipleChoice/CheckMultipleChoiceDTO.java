@@ -12,7 +12,5 @@ public class CheckMultipleChoiceDTO {
 
     private List<List<String>> clicked;
 
-    private List<String> result;
-
     private List<String> options;
 }
