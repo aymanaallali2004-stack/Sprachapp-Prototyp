@@ -3,8 +3,8 @@ package com.sep.sep_backend.progress;
 import org.springframework.web.bind.annotation.*;
 
 /**
- * REST controller for exposure of progress-related endpoints.
- * Provides API access to fetch user progress data.
+ * REST-Controller für die Bereitstellung von fortschrittsbezogenen Endpunkten.
+ * Bietet API-Zugriff zum Abrufen von Benutzerfortschrittsdaten.
  */
 @RestController
 @RequestMapping("/api/progress")

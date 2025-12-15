@@ -5,7 +5,7 @@ import { StreakService } from './streak.service';
 import { StreakModel } from './streak.model';
 
 /**
- * Component to display user streak and handle daily check-ins.
+ * Komponente zur Anzeige des Benutzer-Streaks und zur Handhabung täglicher Check-ins.
  */
 @Component({
   selector: 'app-streak',
@@ -56,7 +56,7 @@ export class StreakComponent implements OnInit {
         this.streak = s;
         this.loading = false;
         this.showSuccess = true;
-        setTimeout(() => this.showSuccess = false, 3000); // Hide after 3s
+        setTimeout(() => this.showSuccess = false, 3000); // Verstecken nach 3s
       },
       error: (err) => {
         console.error(err);

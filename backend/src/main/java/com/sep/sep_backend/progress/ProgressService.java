@@ -9,8 +9,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 /**
- * Service class for managing user progress.
- * Handles the retrieval and calculation of progress statistics.
+ * Service-Klasse zur Verwaltung des Benutzerfortschritts.
+ * Behandelt das Abrufen und Berechnen von Fortschrittsstatistiken.
  */
 @Service
 public class ProgressService {
@@ -35,7 +35,7 @@ public class ProgressService {
                                 .orElse(null);
 
                 Progress progress = progressRepository.findByUserId(userId)
-                                .orElse(new Progress()); // Default empty progress if not found
+                                .orElse(new Progress()); // Standardmäßig leerer Fortschritt, falls nicht gefunden
 
                 int currentStreak = streak != null ? streak.getCurrentStreak() : 0;
                 int longestStreak = streak != null ? streak.getLongestStreak() : 0;

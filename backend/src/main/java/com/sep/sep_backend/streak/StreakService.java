@@ -7,8 +7,9 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 
 /**
- * Service class for managing user streaks.
- * Handles registering daily activity, calculating streaks, and awarding XP.
+ * Service-Klasse zur Verwaltung von Benutzer-Streaks.
+ * Behandelt das Registrieren täglicher Aktivitäten, die Berechnung von Streaks
+ * und die Vergabe von XP.
  */
 @Service
 public class StreakService {

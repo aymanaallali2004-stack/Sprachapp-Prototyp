@@ -5,7 +5,7 @@ import { Observable } from 'rxjs';
 import { StreakModel } from './streak.model';
 
 /**
- * Service to handle streak operations, including fetching status and registering daily activity.
+ * Service zur Handhabung von Streak-Operationen, einschließlich Statusabruf und Registrierung täglicher Aktivitäten.
  */
 @Injectable({
   providedIn: 'root'

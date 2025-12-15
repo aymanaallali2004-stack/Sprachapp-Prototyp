@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { ProgressDto } from './progress.dto';
 
 /**
- * Service for managing user progress data.
+ * Service zur Verwaltung von Benutzerfortschrittsdaten.
  */
 @Injectable({ providedIn: 'root' })
 export class ProgressService {
