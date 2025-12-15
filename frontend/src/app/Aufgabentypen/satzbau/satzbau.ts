@@ -12,8 +12,8 @@ import { CommonModule } from '@angular/common';
 export class Satzbau {
 
   // TODO: Mit Backend ersetzen
-  zuUbersetzen = "I like to learn SEP as a Test"
-  auswahl = ['Ich', 'lerne', 'gerne', 'SEP', 'als', 'Test'];
+  zuUbersetzen = "I like to learn SEP as a Test but we'll have to try and see how it reacts when I have such a long sentence that it has to flex"
+  auswahl = ['Ich', 'lerne', 'gerne', 'SEP', 'als', 'Test', 'Icash', 'lerwdne', 'gerneawddawd', 'SEawdP', 'aawdls', 'Teawdawdfst', 'Icawfh', 'lerawfne', 'gerawfawfne', 'SawfEP', 'aawfls', 'Teawfawfst'];
   gegebeneLoesung: string[] = [];
   loesungsWort = "Ich lerne gerne SEP als Test";
 
