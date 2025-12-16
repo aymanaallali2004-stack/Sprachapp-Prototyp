@@ -53,8 +53,8 @@ public class ProfileController {
                 user.getLastName(),        // lastName
                 user.getUsername(),        // username
                 "Noch keine Bio hinterlegt.", // bio text
-                level,                         // level
-                currentXp,                         // current xp
+                user.getLevel(),                         // level
+                user.getCurrentXp(),                         // current xp
                 xpToNextLevel,                      // level xp
                 totalXp,
                 learnedWords                          // lerned words

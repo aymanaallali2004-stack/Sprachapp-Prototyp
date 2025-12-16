@@ -22,16 +22,16 @@ public class User {
     private String passwordHash;
 
     // level system
-    @Column(nullable = false)
+    @Column
     private int level = 1;
 
-    @Column(nullable = false)
+    @Column
     private int currentXp = 0;
 
-    @Column(nullable = false)
+    @Column
     private int totalXp = 0;
 
-    @Column(nullable = false)
+    @Column
     private int learnedWords = 0;
 
 
