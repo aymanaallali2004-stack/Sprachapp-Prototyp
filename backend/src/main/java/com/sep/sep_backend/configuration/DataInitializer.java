@@ -84,6 +84,30 @@ public class DataInitializer {
         if(!vocabularyRepository.existsByEnglishWord("Chair")) {
             vocabularyRepository.save(new Vocabulary("Stuhl", "Chair", "easy"));
         }
+        if (!vocabularyRepository.existsByEnglishWord("I am learning Java")) {
+            vocabularyRepository.save(new Vocabulary("Ich lerne Java", "I am learning Java", "easy"));
+        }
+
+        if (!vocabularyRepository.existsByEnglishWord("She drinks coffee every morning")) {
+            vocabularyRepository.save(new Vocabulary("Sie trinkt jeden Morgen Kaffee", "She drinks coffee every morning", "easy"));
+        }
+
+        if (!vocabularyRepository.existsByEnglishWord("We are developing a web application")) {
+            vocabularyRepository.save(new Vocabulary("Wir entwickeln eine Webanwendung", "We are developing a web application", "medium"));
+        }
+
+        if (!vocabularyRepository.existsByEnglishWord("The application failed to start")) {
+            vocabularyRepository.save(new Vocabulary("Die Anwendung konnte nicht gestartet werden", "The application failed to start", "medium"));
+        }
+
+        if (!vocabularyRepository.existsByEnglishWord("He forgot to save the file")) {
+            vocabularyRepository.save(new Vocabulary("Er hat vergessen, die Datei zu speichern", "He forgot to save the file", "easy"));
+        }
+
+        if (!vocabularyRepository.existsByEnglishWord("Spring Boot simplifies backend development")) {
+            vocabularyRepository.save(new Vocabulary("Spring Boot vereinfacht die Backend-Entwicklung", "Spring Boot simplifies backend development", "medium"));
+        }
+
 
         //Kurse
         if(!courseRepository.existsByCourseName("Anfängerkurs")) {
