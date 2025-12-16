@@ -1,0 +1,27 @@
+package com.sep.sep_backend.visitedCourse;
+
+import com.sep.sep_backend.course.Course;
+import com.sep.sep_backend.user.User;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
+@Entity
+@Getter
+@Setter
+public class VisitedCourse {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long visitedCourseId;
+
+    @ManyToOne
+    @JoinColumn(name = "userID", nullable = false)
+    private User user;
+
+    @ManyToOne
+    @JoinColumn(name = "courseID", nullable = false)
+    private Course course;
+
+
+    public VisitedCourse() {}
+}

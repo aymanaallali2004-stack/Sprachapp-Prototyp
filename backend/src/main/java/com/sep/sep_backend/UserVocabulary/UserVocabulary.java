@@ -1,0 +1,54 @@
+package com.sep.sep_backend.userVocabulary;
+
+import com.sep.sep_backend.user.User;
+import com.sep.sep_backend.vocabulary.Vocabulary;
+import jakarta.persistence.*;
+
+@Entity
+ public class UserVocabulary {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private long UserVocabularyId;
+
+    @ManyToOne
+    @JoinColumn(name = "vocabularyID", nullable = false)
+    private Vocabulary vocabulary;
+
+    @ManyToOne
+    @JoinColumn(name = "userID", nullable = false)
+    private User user;
+
+    private boolean learned;
+    public long getUserVocabularyId() {
+        return UserVocabularyId;
+    }
+
+    public void setUserVocabularyId(long userVocabularyId) {
+        UserVocabularyId = userVocabularyId;
+    }
+
+    public Vocabulary getVocabulary() {
+        return this.vocabulary;
+    }
+
+    public void setVocabulary(Vocabulary vocabulary) {
+        this.vocabulary = vocabulary;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public boolean isLearned() {
+        return this.learned;
+    }
+
+    public void setLearned(boolean learned) {
+        this.learned = learned;
+    }
+
+}
