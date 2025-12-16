@@ -60,8 +60,19 @@ export class Profile implements OnInit {
   }
   // save changes button methoden
   // TODO: PUT der POST Anfrage an Backend spaeter
+  snackbarVisible = false;
+  snackbarMessage = '';
+
+  showSnackbar(message: string) {
+    this.snackbarMessage = message;
+    this.snackbarVisible = true;
+
+    setTimeout(() => {
+      this.snackbarVisible = false;
+    }, 2000); // disappear after 3 sec
+  }
+
   onSaveChanges() {
-    console.log('Save profile');
-    alert('Changes saved');
+    this.showSnackbar("Benutzerdaten gespeichert!");
   }
 }

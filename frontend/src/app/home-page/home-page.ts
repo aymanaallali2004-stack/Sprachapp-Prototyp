@@ -6,6 +6,7 @@ import { ProgressDto } from '../progress/progress.dto';
 import { ProfileDto } from '../profil/profile.dto';
 import {StreakComponent} from '../streak/streak';
 import { StreakService } from '../streak/streak.service';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-home-page',
@@ -27,16 +28,34 @@ export class HomePage implements OnInit {
     private profileService: ProfileService,
     private streakService: StreakService // Injected
   ) {}
+  styleUrl: './home-page.css',
+  imports: [CommonModule, RouterModule]
+ })
+export class HomePage {
 
   ngOnInit(): void {
     console.log('Homepage checking userId from localStorage:', localStorage.getItem('userId'));
     console.log('Homepage parsed userId:', this.userId);
     this.loadData();
+  snackbarVisible = false;
+  snackbarMessage = '';
+
+  showSnackbar(message: string) {
+    this.snackbarMessage = message;
+    this.snackbarVisible = true;
+
+    setTimeout(() => {
+      this.snackbarVisible = false;
+    }, 5000); // disappear after 3 sec
+  }
+
+  continueLearning() {
+    this.showSnackbar("Es geht später weiter, diese Implementierung fehlt noch :)");
   }
 
   loadData(): void {
     this.errorMsg = '';
-    
+
     // Check Streak for Warning
     this.streakService.getStreak(this.userId).subscribe({
       next: (s) => {
