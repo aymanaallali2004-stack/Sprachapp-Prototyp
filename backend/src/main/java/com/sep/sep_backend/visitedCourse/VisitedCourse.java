@@ -22,6 +22,8 @@ public class VisitedCourse {
     @JoinColumn(name = "courseID", nullable = false)
     private Course course;
 
+    private boolean completed;
 
-    public VisitedCourse() {}
+    public VisitedCourse() {
+    }
 }

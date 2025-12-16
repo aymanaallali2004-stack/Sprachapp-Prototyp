@@ -36,6 +36,10 @@ public class AchievementService {
         }
     }
 
+    public void checkCourseCompletion(Long userId) {
+        unlock(userId, AchievementType.COURSE_COMPLETED);
+    }
+
     private void unlock(Long userId, AchievementType type) {
         if (achievementRepository.findByUserIdAndAchievementType(userId, type).isPresent()) {
             return; // Bereits freigeschaltet
