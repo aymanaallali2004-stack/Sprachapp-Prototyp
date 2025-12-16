@@ -2,13 +2,24 @@
 <div class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark min-h-screen">
   <!-- Main -->
   <main class="px-4 md:px-10 lg:px-20 py-8">
+    
+    <!-- Error Message -->
+    <div *ngIf="errorMsg" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
+      <strong class="font-bold">Error: </strong>
+      <span class="block sm:inline">{{ errorMsg }}</span>
+    </div>
+
     <div class="mx-auto max-w-7xl">
 
       <!-- Welcome + CTA -->
       <div class="flex flex-wrap justify-between gap-3 p-4 items-center">
-        <h1 class="text-slate-900 dark:text-white text-4xl font-black tracking-tight min-w-72">Welcome back, Kia!</h1>
-        <button class="bg-secondary text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-opacity-90 transition flex items-center gap-2 hover:scale-[1.09] transition-duration-200"
-                (click)="continueLearning()">
+        <h1 class="text-slate-900 dark:text-white text-4xl font-black tracking-tight min-w-72">
+          Welcome back, {{ progress?.firstName || 'Learner' }}!
+        </h1>
+        <button
+          class="bg-secondary text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-opacity-90 transition flex items-center gap-2"
+          (click)="continueLearning()"
+        >
           Continue Learning
           <span class="material-symbols-outlined">arrow_forward</span>
         </button>
@@ -22,15 +33,6 @@
         >
           {{ snackbarMessage }}
         </div>
-
-<!--        <div class="mt-4">-->
-<!--          <a-->
-<!--            routerLink="/auth/register"-->
-<!--            class="text-primary hover:underline"-->
-<!--          >-->
-<!--            ➜ Zur Registrierung-->
-<!--          </a>-->
-<!--        </div>-->
       </div>
 
       <!-- Progress + Achievements -->
@@ -39,26 +41,23 @@
           <h2 class="text-[22px] font-bold pb-3 pt-2">Overall Progress</h2>
           <div class="flex flex-col gap-3">
             <div class="flex gap-6 justify-between items-center">
-              <p class="text-base font-medium">You've completed 60% of your goals. Keep it up!</p>
-              <p class="text-lg font-bold">60%</p>
+              <p class="text-base font-medium">You've completed {{ progress?.overallPercentage ?? 0 }}% of your goals. Keep it up!</p>
+              <p class="text-lg font-bold">{{ progress?.overallPercentage ?? 0 }}%</p>
             </div>
             <div class="rounded-full bg-slate-200 dark:bg-slate-700">
-              <div class="h-3 rounded-full bg-primary" style="width: 60%"></div>
+              <div class="h-3 rounded-full bg-primary" [style.width.%]="progress?.overallPercentage ?? 0"></div>
             </div>
           </div>
           <div class="mt-6 grid grid-cols-2 md:grid-cols-3 gap-4 text-center">
             <div class="bg-primary/10 dark:bg-primary/20 p-4 rounded-lg">
-              <p class="text-primary text-3xl font-bold">12</p>
+              <p class="text-primary text-3xl font-bold">{{ progress?.lessonsCompleted ?? 0 }}</p>
               <p class="text-sm mt-1">Lessons Completed</p>
             </div>
             <div class="bg-primary/10 dark:bg-primary/20 p-4 rounded-lg">
-              <p class="text-primary text-3xl font-bold">150</p>
+              <p class="text-primary text-3xl font-bold">{{ progress?.wordsLearned ?? 0 }}</p>
               <p class="text-sm mt-1">Words Learned</p>
             </div>
-            <div class="bg-primary/10 dark:bg-primary/20 p-4 rounded-lg">
-              <p class="text-primary text-3xl font-bold">21</p>
-              <p class="text-sm mt-1">Day Streak</p>
-            </div>
+            <app-streak [userId]="userId"></app-streak>
           </div>
         </div>
 
@@ -101,39 +100,60 @@
         <h2 class="text-[22px] font-bold pb-3 pt-5">My Courses</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           <!-- Karte 1 -->
-          <div class="flex flex-col gap-3 pb-3 bg-white dark:bg-slate-800 rounded-xl shadow-sm overflow-hidden transition-transform hover:scale-[1.02]">
-            <div class="w-full bg-center bg-cover aspect-video" style='background-image:url("https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?q=80&w=1200&auto=format&fit=crop")'></div>
+          <div
+            class="flex flex-col gap-3 pb-3 bg-white dark:bg-slate-800 rounded-xl shadow-sm overflow-hidden transition-transform hover:scale-[1.02]"
+          >
+            <div
+              class="w-full bg-center bg-cover aspect-video"
+              style="
+                background-image: url('https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?q=80&w=1200&auto=format&fit=crop');
+              "
+            ></div>
             <div class="p-4">
               <p class="text-lg font-bold">Spanish for Beginners</p>
               <div class="flex flex-col gap-2 mt-2">
                 <div class="rounded-full bg-slate-200 dark:bg-slate-700">
-                  <div class="h-2 rounded-full bg-secondary" style="width:25%"></div>
+                  <div class="h-2 rounded-full bg-secondary" style="width: 25%"></div>
                 </div>
                 <p class="text-sm opacity-80">25% complete</p>
               </div>
             </div>
           </div>
           <!-- Karte 2 -->
-          <div class="flex flex-col gap-3 pb-3 bg-white dark:bg-slate-800 rounded-xl shadow-sm overflow-hidden transition-transform hover:scale-[1.02]">
-            <div class="w-full bg-center bg-cover aspect-video" style='background-image:url("https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=1200&auto=format&fit=crop")'></div>
+          <div
+            class="flex flex-col gap-3 pb-3 bg-white dark:bg-slate-800 rounded-xl shadow-sm overflow-hidden transition-transform hover:scale-[1.02]"
+          >
+            <div
+              class="w-full bg-center bg-cover aspect-video"
+              style="
+                background-image: url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=1200&auto=format&fit=crop');
+              "
+            ></div>
             <div class="p-4">
               <p class="text-lg font-bold">Advanced French</p>
               <div class="flex flex-col gap-2 mt-2">
                 <div class="rounded-full bg-slate-200 dark:bg-slate-700">
-                  <div class="h-2 rounded-full bg-secondary" style="width:75%"></div>
+                  <div class="h-2 rounded-full bg-secondary" style="width: 75%"></div>
                 </div>
                 <p class="text-sm opacity-80">75% complete</p>
               </div>
             </div>
           </div>
           <!-- Karte 3 -->
-          <div class="flex flex-col gap-3 pb-3 bg-white dark:bg-slate-800 rounded-xl shadow-sm overflow-hidden transition-transform hover:scale-[1.02]">
-            <div class="w-full bg-center bg-cover aspect-video" style='background-image:url("https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&auto=format&fit=crop")'></div>
+          <div
+            class="flex flex-col gap-3 pb-3 bg-white dark:bg-slate-800 rounded-xl shadow-sm overflow-hidden transition-transform hover:scale-[1.02]"
+          >
+            <div
+              class="w-full bg-center bg-cover aspect-video"
+              style="
+                background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&auto=format&fit=crop');
+              "
+            ></div>
             <div class="p-4">
               <p class="text-lg font-bold">Conversational German</p>
               <div class="flex flex-col gap-2 mt-2">
                 <div class="rounded-full bg-slate-200 dark:bg-slate-700">
-                  <div class="h-2 rounded-full bg-secondary" style="width:50%"></div>
+                  <div class="h-2 rounded-full bg-secondary" style="width: 50%"></div>
                 </div>
                 <p class="text-sm opacity-80">50% complete</p>
               </div>
@@ -147,13 +167,29 @@
         <h2 class="text-[22px] font-bold pb-3 pt-2">Review Time</h2>
         <p class="mb-4 opacity-80">Let's practice some words you've learned.</p>
         <div class="flex flex-wrap gap-3">
-          <span class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full">Bonjour</span>
-          <span class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full">Gracias</span>
-          <span class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full">Auf Wiedersehen</span>
-          <span class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full">Merci</span>
-          <span class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full">Por favor</span>
+          <span
+            class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full"
+            >Bonjour</span
+          >
+          <span
+            class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full"
+            >Gracias</span
+          >
+          <span
+            class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full"
+            >Auf Wiedersehen</span
+          >
+          <span
+            class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full"
+            >Merci</span
+          >
+          <span
+            class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full"
+            >Por favor</span
+          >
         </div>
       </div>
+
     </div>
   </main>
 </div>
