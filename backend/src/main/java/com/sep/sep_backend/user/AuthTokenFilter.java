@@ -31,15 +31,19 @@ public class AuthTokenFilter extends OncePerRequestFilter {
         }
 
         // alles außerhalb von /api/** ist ebenfalls öffentlich
-        return !path.startsWith("/api/");
+        if (!path.startsWith("/api/")) {
+            return true;
+        }
+
+        // OPTIONS-Requests (Preflight) immer durchlassen
+        return "OPTIONS".equalsIgnoreCase(request.getMethod());
     }
 
     @Override
     protected void doFilterInternal(
             HttpServletRequest request,
             HttpServletResponse response,
-            FilterChain filterChain
-    ) throws ServletException, IOException {
+            FilterChain filterChain) throws ServletException, IOException {
 
         // Token kommt vom Frontend als Header
         String tokenValue = request.getHeader("X-Auth-Token");
@@ -51,8 +55,7 @@ public class AuthTokenFilter extends OncePerRequestFilter {
             response.setCharacterEncoding(StandardCharsets.UTF_8.name());
             response.setContentType("application/json");
             response.getWriter().write(
-                    "{\"message\":\"Ungültige oder abgelaufene Sitzung. Bitte erneut anmelden.\"}"
-            );
+                    "{\"message\":\"Ungültige oder abgelaufene Sitzung. Bitte erneut anmelden.\"}");
             return;
         }
 

@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
-import { HttpClientModule } from '@angular/common/http';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
-import { AuthService } from '../../auth/auth.service';
+import { AuthService } from '../auth/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -16,8 +16,10 @@ export class Login {
   // Loading-State für Button/Spinner
   loading = false;
 
-  // HttpClient ist jetzt in AuthService gekapselt
   constructor(private authService: AuthService, private router: Router) {}
+
+  snackbarVisible = false;
+  snackbarMessage = '';
 
   // wird beim Absenden des Login-Formulars aufgerufen
   onSubmit(form: NgForm) {
@@ -36,19 +38,24 @@ export class Login {
     const { username, password } = form.value;
 
     this.loading = true;
-
-    // 3) Login-Request an Backend schicken (über AuthService)
+    
+    // 3) Login über AuthService
     this.authService.login(username, password).subscribe({
-      next: () => {
+      next: (res) => {
         this.loading = false;
         // 4) Erfolgreicher Login -> Meldung & Weiterleitung zur Homepage
-        alert('Login successful!');
-        // nach erfolgreichem Login z.B. auf die Startseite
-        this.router.navigate(['/homepage']);
+        this.snackbarMessage = "Login erfolgreich!";
+        this.snackbarVisible = true;
+
+        setTimeout(() => {
+          this.snackbarVisible = false;
+          form.resetForm();
+          this.router.navigate(['/homepage']);
+        }, 1000);
       },
       error: (err) => {
         this.loading = false;
-        // 5) Fehlerfall -> Fehlermeldung (vom Backend oder Fallback) anzeigen
+        // 5) Fehlerfall -> Fehlermeldung anzeigen
         const msg =
           typeof err.error === 'string'
             ? err.error
