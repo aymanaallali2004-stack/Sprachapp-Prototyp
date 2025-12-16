@@ -16,11 +16,10 @@ export class Login {
   // Loading-State für Button/Spinner
   loading = false;
 
-  // HttpClient für Backend-Request, Router für Weiterleitung nach Login
-  constructor(private http: HttpClient, private router: Router) {}
+  constructor(private authService: AuthService, private router: Router) {}
 
-    snackbarVisible = false;
-    snackbarMessage = '';
+  snackbarVisible = false;
+  snackbarMessage = '';
 
   // wird beim Absenden des Login-Formulars aufgerufen
   onSubmit(form: NgForm) {
@@ -39,36 +38,30 @@ export class Login {
     const { username, password } = form.value;
 
     this.loading = true;
-    this.http
-      .post(
-        'http://localhost:8080/api/auth/login',
-        { username, password },
-        { observe: 'response', responseType: 'text' as 'json' }
-      )
-      .subscribe({
-        next: (res) => {
-          this.loading = false;
-          // 4) Erfolgreicher Login -> Meldung & Weiterleitung zur Homepage
-          if (res.status === 200) {
-            this.snackbarMessage = "Login erfolgreich!";
-            this.snackbarVisible = true;
+    
+    // 3) Login über AuthService
+    this.authService.login(username, password).subscribe({
+      next: (res) => {
+        this.loading = false;
+        // 4) Erfolgreicher Login -> Meldung & Weiterleitung zur Homepage
+        this.snackbarMessage = "Login erfolgreich!";
+        this.snackbarVisible = true;
 
-            setTimeout(() => {
-              this.snackbarVisible = false;
-                 form.resetForm();
-                 this.router.navigate(['/homepage']);
-                }, 2000);
-              }
-            },
-        error: (err) => {
-          this.loading = false;
-          // 5) Fehlerfall -> Fehlermeldung (vom Backend oder Fallback) anzeigen
-          const msg =
-            typeof err.error === 'string'
-              ? err.error
-              : err.error?.message || 'Login failed';
-          alert(msg);
-        },
-      });
+        setTimeout(() => {
+          this.snackbarVisible = false;
+          form.resetForm();
+          this.router.navigate(['/homepage']);
+        }, 1000);
+      },
+      error: (err) => {
+        this.loading = false;
+        // 5) Fehlerfall -> Fehlermeldung anzeigen
+        const msg =
+          typeof err.error === 'string'
+            ? err.error
+            : err.error?.message || 'Login failed';
+        alert(msg);
+      },
+    });
   }
 }

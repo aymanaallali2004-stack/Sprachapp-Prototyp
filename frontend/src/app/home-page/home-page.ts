@@ -1,44 +1,49 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common'; // Import CommonModule
-import { ProgressService } from '../progress/progress.service'
+import { CommonModule } from '@angular/common';
+import { RouterModule, Router } from '@angular/router';
+import { ProgressService } from '../progress/progress.service';
 import { ProfileService } from '../profil/profile.service';
 import { ProgressDto } from '../progress/progress.dto';
 import { ProfileDto } from '../profil/profile.dto';
-import {StreakComponent} from '../streak/streak';
+import { StreakComponent } from '../streak/streak';
 import { StreakService } from '../streak/streak.service';
-import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-home-page',
   standalone: true,
   templateUrl: './home-page.html',
-  imports: [CommonModule, StreakComponent] // Add CommonModule here
+  styleUrl: './home-page.css',
+  imports: [CommonModule, RouterModule, StreakComponent]
 })
 export class HomePage implements OnInit {
 
-  userId: number = Number(localStorage.getItem('userId'));                     // später aus Token / Login holen
+  userId: number = Number(localStorage.getItem('userId')); // später aus Token / Login holen
   progress?: ProgressDto;
   profile?: ProfileDto;
   errorMsg: string = '';
 
   showStreakWarning = false;
+  snackbarVisible = false;
+  snackbarMessage = '';
 
   constructor(
     private progressService: ProgressService,
     private profileService: ProfileService,
-    private streakService: StreakService // Injected
+    private streakService: StreakService,
+    private router: Router
   ) {}
-  styleUrl: './home-page.css',
-  imports: [CommonModule, RouterModule]
- })
-export class HomePage {
 
   ngOnInit(): void {
+    if (!this.userId || isNaN(this.userId)) {
+      console.warn('No userId found in localStorage, redirecting to login');
+      this.router.navigate(['/auth/login']);
+      return;
+    }
+    
     console.log('Homepage checking userId from localStorage:', localStorage.getItem('userId'));
     console.log('Homepage parsed userId:', this.userId);
     this.loadData();
-  snackbarVisible = false;
-  snackbarMessage = '';
+  }
 
   showSnackbar(message: string) {
     this.snackbarMessage = message;
@@ -85,11 +90,5 @@ export class HomePage {
       next: (pr) => this.profile = pr,
       error: (err) => console.error('Error loading profile', err)
     });
-  }
-
-  continueLearning(): void {
-    // z.B. Router-Navigation
-    // this.router.navigate(['/lessons', 'next']);
-    console.log('continue learning clicked');
   }
 }
