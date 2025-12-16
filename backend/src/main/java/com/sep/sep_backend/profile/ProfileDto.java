@@ -1,20 +1,24 @@
 package com.sep.sep_backend.profile;
 
-//data container, definiert welche Felder das Profil hat, Spring convertiert zu JSON und shhickt zu frontend
+
 public class ProfileDto {
 
     private String firstName;
     private String lastName;
     private String username;
     private String bio;
+
     private int level;
     private int currentXp;
+
+    // XP fuer  next level (0 wenn MAX_LEVEL)
     private int levelXp;
+
     private int totalXp;
     private int learnedWords;
 
-    public ProfileDto() {
-    }
+    //leer konstruktor
+    public ProfileDto() {}
 
     public ProfileDto(
             String firstName,
@@ -38,70 +42,30 @@ public class ProfileDto {
         this.learnedWords = learnedWords;
     }
 
-    public String getFirstName() {
-        return firstName;
-    }
+    public String getFirstName() { return firstName; }
+    public void setFirstName(String firstName) { this.firstName = firstName; }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
+    public String getLastName() { return lastName; }
+    public void setLastName(String lastName) { this.lastName = lastName; }
 
-    public String getLastName() {
-        return lastName;
-    }
+    public String getUsername() { return username; }
+    public void setUsername(String username) { this.username = username; }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
+    public String getBio() { return bio; }
+    public void setBio(String bio) { this.bio = bio; }
 
-    public String getUsername() {
-        return username;
-    }
+    public int getLevel() { return level; }
+    public void setLevel(int level) { this.level = level; }
 
-    public void setUsername(String username) {
-        this.username = username;
-    }
+    public int getCurrentXp() { return currentXp; }
+    public void setCurrentXp(int currentXp) { this.currentXp = currentXp; }
 
-    public String getBio() {
-        return bio;
-    }
-
-    public void setBio(String bio) {
-        this.bio = bio;
-    }
-
-    public int getLevel() {
-        return level;
-    }
-
-    public void setLevel(int level) {
-        this.level = level;
-    }
-
-    public int getCurrentXp() {
-        return currentXp;
-    }
-
-    public void setCurrentXp(int currentXp) {
-        this.currentXp = currentXp;
-    }
-
-    public int getLevelXp() {
-        return levelXp;
-    }
+    public int getLevelXp() { return levelXp; }
+    public void setLevelXp(int levelXp) { this.levelXp = levelXp; }
 
     public int getTotalXp() { return totalXp; }
-    public void setTotalXp(int totalXp) {this.totalXp = totalXp;   }
+    public void setTotalXp(int totalXp) { this.totalXp = totalXp; }
 
-    public void setLevelXp(int levelXp) {
-        this.levelXp = levelXp;
-    }
-
-    public int getLearnedWords() {
-        return learnedWords;
-    }
-
-    public void setLearnedWords(int learnedWords) {
-        this.learnedWords = learnedWords;
-    }
+    public int getLearnedWords() { return learnedWords; }
+    public void setLearnedWords(int learnedWords) { this.learnedWords = learnedWords; }
 }
