@@ -2,6 +2,7 @@ package com.sep.sep_backend.achievements;
 
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -23,7 +24,7 @@ public class AchievementController {
 
         return List.of(AchievementType.values()).stream().map(type -> {
             boolean isUnlocked = unlocked.contains(type);
-            java.util.Map<String, Object> map = new java.util.HashMap<>();
+            Map<String, Object> map = new HashMap<>();
             map.put("id", type.name());
             map.put("name", type.getName());
             map.put("description", type.getDescription());

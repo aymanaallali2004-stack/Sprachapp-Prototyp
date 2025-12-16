@@ -5,11 +5,11 @@ import { ProfileDto } from './profile.dto';
 
 @Injectable({ providedIn: 'root' })
 export class ProfileService {
-  private baseUrl = 'http://localhost:8080/api/profil';
+  private baseUrl = 'http://localhost:8080/api/profile';
 
   constructor(private http: HttpClient) {}
 
-  getProfile(userId: number): Observable<ProfileDto> {
-    return this.http.get<ProfileDto>(`${this.baseUrl}/${userId}`);
+  getProfile(): Observable<ProfileDto> {
+    return this.http.get<ProfileDto>(this.baseUrl);
   }
 }

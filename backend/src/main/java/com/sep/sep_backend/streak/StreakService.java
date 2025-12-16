@@ -3,6 +3,8 @@ package com.sep.sep_backend.streak;
 import com.sep.sep_backend.achievements.AchievementService;
 import com.sep.sep_backend.progress.Progress;
 import com.sep.sep_backend.progress.ProgressRepository;
+import com.sep.sep_backend.user.User;
+import com.sep.sep_backend.user.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -18,12 +20,14 @@ public class StreakService {
     private final StreakRepository streakRepository;
     private final ProgressRepository progressRepository;
     private final AchievementService achievementService;
+    private final UserRepository userRepository;
 
     public StreakService(StreakRepository streakRepository, ProgressRepository progressRepository,
-            com.sep.sep_backend.achievements.AchievementService achievementService) {
+            AchievementService achievementService, UserRepository userRepository) {
         this.streakRepository = streakRepository;
         this.progressRepository = progressRepository;
         this.achievementService = achievementService;
+        this.userRepository = userRepository;
     }
 
     /**
@@ -72,7 +76,10 @@ public class StreakService {
         if (streakIncreased) {
             Progress progress = progressRepository.findByUserId(userId)
                     .orElseGet(() -> {
+                        User user = userRepository.findById(userId)
+                                .orElseThrow(() -> new RuntimeException("User not found with ID: " + userId));
                         Progress p = new Progress();
+                        p.setUser(user);
                         p.setXp(0);
                         return p;
                     });
@@ -86,10 +93,7 @@ public class StreakService {
             }
 
             progress.setXp(progress.getXp() + xpToAdd);
-            // Nur speichern, wenn ein valides Progress-Objekt aus der DB geladen wurde
-            if (progress.getId() != null) {
-                progressRepository.save(progress);
-            }
+            progressRepository.save(progress);
         }
 
         // Achievements prüfen

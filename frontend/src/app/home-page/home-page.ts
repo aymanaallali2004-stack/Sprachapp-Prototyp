@@ -87,7 +87,7 @@ export class HomePage implements OnInit {
       }
     });
 
-    this.profileService.getProfile(this.userId).subscribe({
+    this.profileService.getProfile().subscribe({
       next: (pr) => this.profile = pr,
       error: (err) => console.error('Error loading profile', err)
     });
