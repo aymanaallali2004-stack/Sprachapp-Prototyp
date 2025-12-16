@@ -9,18 +9,26 @@ public class UserService {
     public UserService(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
+
     public User register(RegisterRequest request) {
         // 1. Username prüfen
         if (userRepository.existsByUsername(request.getUsername())) {
             throw new IllegalArgumentException("Der Benutzername ist bereits vergeben.");
         }
-        // 3. User Objekt erstellen
-        User user = new User(
-                request.getFirstName(),
-                request.getLastName(),
-                request.getPassword(),
-                request.getUsername()
-        );
+
+        // 2. Passwort prüfen (Länge etc.)
+        if (request.getPassword() == null || request.getPassword().length() < 8) {
+            throw new IllegalArgumentException("Das Passwort muss mindestens 8 Zeichen lang sein.");
+        }
+
+        // 3. User-Objekt bauen
+        User user = new User();
+        user.setFirstName(request.getFirstName());
+        user.setLastName(request.getLastName());
+        user.setUsername(request.getUsername());
+
+        // später Passwort nicht im Klartext speichern → BCrypt verwenden
+        user.setPasswordHash(request.getPassword());
 
         // 4. Speichern
         return userRepository.save(user);
@@ -38,4 +46,13 @@ public class UserService {
         return userRepository.existsByUsername(username);
     }
 
+    public User getById(Long id) {
+        return userRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("User nicht gefunden"));
+    }
+
+    public User save(User user) {
+        return userRepository.save(user);
+    }
 }
+

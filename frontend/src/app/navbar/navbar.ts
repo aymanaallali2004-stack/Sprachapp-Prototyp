@@ -4,26 +4,30 @@ import { Component, HostListener } from '@angular/core';
 import {RouterModule} from '@angular/router';
 // CommonModule enthält Direktiven wie *ngIf, *ngFor usw.
 import {CommonModule} from '@angular/common';
+import { AuthService } from '../auth/auth.service';
 
 @Component({
-    selector: 'app-navbar',
-    imports: [CommonModule, RouterModule],
-    templateUrl: './navbar.html',
-    standalone: true,
-    styleUrl: './navbar.css'
+  selector: 'app-navbar',
+  imports: [CommonModule, RouterModule],
+  templateUrl: './navbar.html',
+  standalone: true,
+  styleUrl: './navbar.css'
 })
 export class Navbar {
 
   // Boolean, der steuert, ob das Menü angezeigt wird
   isMenuOpen = false;
 
-  // Wird aufgerufen, wenn auf den Avatar geklickt wird
+  constructor(public auth: AuthService) {}
+
+  // Wird aufgerufen, wenn auf den Avatar / Button geklickt wird
   toggleMenu() {
     this.isMenuOpen = !this.isMenuOpen;
   }
 
-  // Wird durch einen AuthService ersetzt
+  // Logout ruft jetzt den AuthService auf
   logout() {
+    this.auth.logout();
     console.log('logout clicked');
   }
 

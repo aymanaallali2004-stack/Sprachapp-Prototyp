@@ -3,7 +3,6 @@ package com.sep.sep_backend.user;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
-
 @Entity
 @Table(name = "users") // weil "user" in paar DB schon reserviertes Wort ist
 public class User {
@@ -15,53 +14,59 @@ public class User {
 
     private String lastName;
 
-    @JsonIgnore // damit der Hash nicht im Json file vorkommt
-    @Column(nullable = false)
-    private String passwordHash;
-
-    // damit username unique ist!
     @Column(unique = true, nullable = false)
     private String username;
 
-    public User() {}
+    // Passwort-Hash (später mit BCrypt), aktuell noch Klartext
+    @JsonIgnore
+    private String passwordHash;
 
-    public User(String firstName, String lastName, String passwordHash, String username) {
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.passwordHash = passwordHash;
-        this.username = username;
+    // level system
+    @Column(nullable = false)
+    private int level = 1;
 
+    @Column(nullable = false)
+    private int currentXp = 0;
+
+    @Column(nullable = false)
+    private int totalXp = 0;
+
+    @Column(nullable = false)
+    private int learnedWords = 0;
+
+
+
+    public User() {
     }
-     // ---------- Getter und Setter ------------------
 
-    // kein setter für Id
     public Long getId() {
         return id;
     }
 
-    // getter & setter für firstName
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     public String getFirstName() {
         return firstName;
     }
+
     public void setFirstName(String firstName) {
         this.firstName = firstName;
     }
 
-    // getter & setter für lastName
-
     public String getLastName() {
         return lastName;
     }
+
     public void setLastName(String lastName) {
         this.lastName = lastName;
     }
 
-    // getter & setter für passwordHash
-
     public String getPasswordHash() {
         return passwordHash;
     }
+
     public void setPasswordHash(String passwordHash) {
         this.passwordHash = passwordHash;
     }
@@ -71,8 +76,21 @@ public class User {
     public String getUsername() {
         return username;
     }
+
     public void setUsername(String username) {
         this.username = username;
     }
 
+    //  getters und setters for level system
+    public int getLevel() { return level; }
+    public void setLevel(int level) { this.level = level; }
+
+    public int getCurrentXp() { return currentXp; }
+    public void setCurrentXp(int currentXp) { this.currentXp = currentXp; }
+
+    public int getTotalXp() { return totalXp; }
+    public void setTotalXp(int totalXp) { this.totalXp = totalXp; }
+
+    public int getLearnedWords() { return learnedWords; }
+    public void setLearnedWords(int learnedWords) { this.learnedWords = learnedWords; }
 }

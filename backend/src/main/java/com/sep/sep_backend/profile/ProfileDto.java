@@ -10,30 +10,33 @@ public class ProfileDto {
     private int level;
     private int currentXp;
     private int levelXp;
+    private int totalXp;
     private int learnedWords;
 
-    public ProfileDto() {    }
-
-    public ProfileDto(String firstName,
-                      String lastName,
-                      String username,
-                      String bio,
-                      int level,
-                      int currentXp,
-                      int levelXp,
-                      int learnedWords) {
-
-                                        this.firstName = firstName;
-                                        this.lastName = lastName;
-                                        this.username = username;
-                                        this.bio = bio;
-                                        this.level = level;
-                                        this.currentXp = currentXp;
-                                        this.levelXp = levelXp;
-                                        this.learnedWords = learnedWords;
+    public ProfileDto() {
     }
 
-    // getter und setter
+    public ProfileDto(
+            String firstName,
+            String lastName,
+            String username,
+            String bio,
+            int level,
+            int currentXp,
+            int levelXp,
+            int totalXp,
+            int learnedWords
+    ) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.username = username;
+        this.bio = bio;
+        this.level = level;
+        this.currentXp = currentXp;
+        this.levelXp = levelXp;
+        this.totalXp = totalXp;
+        this.learnedWords = learnedWords;
+    }
 
     public String getFirstName() {
         return firstName;
@@ -87,9 +90,18 @@ public class ProfileDto {
         return levelXp;
     }
 
-    public void setLevelXp(int levelXp) {this.levelXp = levelXp; }
+    public int getTotalXp() { return totalXp; }
+    public void setTotalXp(int totalXp) {this.totalXp = totalXp;   }
 
-    public int getLearnedWords() {return learnedWords;  }
+    public void setLevelXp(int levelXp) {
+        this.levelXp = levelXp;
+    }
 
-    public void setLearnedWords(int learnedWords) {this.learnedWords = learnedWords; }
+    public int getLearnedWords() {
+        return learnedWords;
+    }
+
+    public void setLearnedWords(int learnedWords) {
+        this.learnedWords = learnedWords;
+    }
 }
