@@ -13,9 +13,9 @@ export class Satzbau {
 
   // TODO: Mit Backend ersetzen
   zuUbersetzen = "I like to learn SEP as a Test"
-  auswahlSorted = ['Ich', 'lerne', 'gerne', 'SEP', 'als', 'Test', 'Heute', 'dabei', 'Zuhause'];
   gegebeneLoesung: string[] = [];
   loesungsWort = "Ich lerne gerne SEP als Test";
+  auswahlSorted = this.loesungsWort.split(" ");
   auswahl = this.shuffle(this.auswahlSorted);
 
   shuffle(arr: string[]) {
