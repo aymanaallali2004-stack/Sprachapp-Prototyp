@@ -1,5 +1,6 @@
 package com.sep.sep_backend.streak;
 
+import com.sep.sep_backend.achievements.AchievementService;
 import com.sep.sep_backend.progress.Progress;
 import com.sep.sep_backend.progress.ProgressRepository;
 import org.springframework.stereotype.Service;
@@ -16,10 +17,13 @@ public class StreakService {
 
     private final StreakRepository streakRepository;
     private final ProgressRepository progressRepository;
+    private final AchievementService achievementService;
 
-    public StreakService(StreakRepository streakRepository, ProgressRepository progressRepository) {
+    public StreakService(StreakRepository streakRepository, ProgressRepository progressRepository,
+            com.sep.sep_backend.achievements.AchievementService achievementService) {
         this.streakRepository = streakRepository;
         this.progressRepository = progressRepository;
+        this.achievementService = achievementService;
     }
 
     /**
@@ -87,6 +91,9 @@ public class StreakService {
                 progressRepository.save(progress);
             }
         }
+
+        // Achievements prüfen
+        achievementService.checkStreak(userId, streak.getCurrentStreak());
 
         // Speichern der aktualisierten Streak
         return streakRepository.save(streak);

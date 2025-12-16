@@ -3,8 +3,11 @@ import { CommonModule } from '@angular/common';
 // backend mit HttpClient aufrufen, HTTP requests (GET, POST)
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 
+import { AchievementsComponent } from '../achievements/achievements';
+
 // interface erkaert wie JSON von backend aussieht, gleiche Felder wie ProfileDto
 export interface Profile {
+  id: number; // Add ID field
   firstName: string;
   lastName: string;
   username: string;
@@ -19,7 +22,7 @@ export interface Profile {
   // component name
   selector: 'app-profile',
   standalone: true,
-  imports: [CommonModule, HttpClientModule],
+  imports: [CommonModule, HttpClientModule, AchievementsComponent],
   templateUrl: './profile.html',
   styleUrl: './profile.css'
 })
