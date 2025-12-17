@@ -4,6 +4,8 @@ import {VokabularService} from '../vok-service/vokabular';
 import {RouterLink} from '@angular/router';
 import {CheckMultipleChoiceDTO} from '../../interfaces/CheckMultipleChoiceDTO';
 import {VocabularyDTO} from '../../interfaces/VocabularyDTO';
+import {forkJoin} from 'rxjs';
+import {switchMap,map} from 'rxjs';
 
 @Component({
   selector: 'app-vokabular-mc',
@@ -23,7 +25,7 @@ export class VokabularMc implements OnInit{
   quizFinished: boolean = false; //Boolean der anzeigt, ob das Quiz fertig ist oder nicht.
 
   answers : VocabularyDTO [] [] = [];
-  questions: VocabularyDTO [] = new Array(10);
+  questions: VocabularyDTO [] = [];
   CheckDTO!: CheckMultipleChoiceDTO;
 
   //Aufruf von der Service-Komponente
@@ -40,37 +42,38 @@ export class VokabularMc implements OnInit{
     for (let i = 0; i < 10; i++) {
       this.vokabService.loadRandomVocabulary(difficulty)
         .subscribe(vocab => {
-          this.questions[i] = vocab;
+            this.questions[i] = vocab;
 
-          this.CheckDTO = {
-            correctAnswer: vocab.englishWord,
-            index: i,
-            clicked: this.clicked,
-            options: this.answers[i]?.map(v => v.englishWord) ?? []
-          };
-          this.loadVocabularies(vocab.englishWord, difficulty);
-        }, error => {
-          console.error('Fehler beim Laden der Vokabel:', error);
-        });
+            // Antworten laden
+            this.vokabService.loadVocabularies(vocab.englishWord, difficulty)
+              .subscribe(vocabulary => {
+                  // Antworten an der gleichen Stelle speichern
+                  this.answers[i] = vocabulary;
+
+                  // CheckDTO erstellen, nachdem die Antworten geladen sind
+                  this.CheckDTO = {
+                    correctAnswer: vocab.englishWord,
+                    index: this.actualQuestionIndex,
+                    clicked: this.clicked,
+                    options: this.answers[i].map(v => v.englishWord)
+                  };
+                },
+                error => console.error('Vokabeln konnten nicht geladen werden', error));
+          },
+          error => console.error('Zufällige Vokabel konnte nicht geladen werden', error));
     }
   }
 
-  loadVocabularies(correctAnswer: string, difficulty: string) {
-    const index = this.answers.length;
-
-    this.vokabService.loadVocabularies(correctAnswer, difficulty)
-      .subscribe(vocabulary => {
-        this.answers[index] = vocabulary},
-          error => console.error('Vokabeln konnten nicht geladen werden', error));
-  }
-
   checkAnswer() {
-    if(!this.CheckDTO) return;
-
     this.vokabService.checkAnswer(this.CheckDTO).subscribe(result => {
       console.log('Antwort geprüft:', result);
+      this.result[this.actualQuestionIndex] = result.result;
+      this.isCorrect[this.actualQuestionIndex] = result.correct;
+      this.isFalse[this.actualQuestionIndex] = !result.correct;
+      this.answerChecked = true;
     }, error => console.error(error));
   }
+
 
 
 // Diese Methode berechnet den Fortschritt, aber anhand der Aufgaben nicht, ob sie richtig sind.

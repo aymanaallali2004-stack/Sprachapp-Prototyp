@@ -36,7 +36,7 @@ public class MultipleChoiceService {
 
         for (Vocabulary theVoc : theVocs) {
             if (Objects.equals(theVoc.getEnglishWord(), correctAnswer)) {
-                rightVoc = new Vocabulary(theVoc);
+                rightVoc = theVoc;
             }
         }
 
@@ -61,11 +61,12 @@ public class MultipleChoiceService {
         System.out.println("options = " + options);
         System.out.println("clicked.size = " + (clicked == null ? "null" : clicked.size()));
         System.out.println("clicked = " + clicked);
-        */
+
         if (clicked != null && clicked.size() > index) {
             System.out.println("clicked[index] = " + clicked.get(index));
         }
         System.out.println("=== DEBUG END ===");
+        */
 
         if (clicked.size() <= index || clicked.get(index).isEmpty()) {
             return new MultipleChoiceResultDTO(false, "Wähle eine Antwort aus!");
