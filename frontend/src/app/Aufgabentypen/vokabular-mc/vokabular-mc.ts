@@ -37,46 +37,68 @@ export class VokabularMc implements OnInit{
     this.loadRandomWord('easy');
   }
 
-
   loadRandomWord(difficulty: string) {
+    const requests = [];
+
+    // Wir erstellen 10 "Aufträge"
     for (let i = 0; i < 10; i++) {
-      this.vokabService.loadRandomVocabulary(difficulty)
-        .subscribe(vocab => {
-            this.questions[i] = vocab;
+      const request = this.vokabService.loadRandomVocabulary(difficulty).pipe(
+        switchMap(vocab =>
+          this.vokabService.loadVocabularies(vocab.englishWord, difficulty).pipe(
+            map(answerOptions => ({ vocab, answerOptions }))
+          )
+        )
+      );
+      requests.push(request);
+    }
 
-            // Antworten laden
-            this.vokabService.loadVocabularies(vocab.englishWord, difficulty)
-              .subscribe(vocabulary => {
-                  // Antworten an der gleichen Stelle speichern
-                  this.answers[i] = vocabulary;
+    // forkJoin führt alle 10 Aufträge aus und wartet, bis ALLE fertig sind
+    forkJoin(requests).subscribe({
+      next: (results: any[]) => {
+        results.forEach((res, index) => {
+          this.questions[index] = res.vocab;
+          this.answers[index] = res.answerOptions;
+          this.clicked[index] = []; // Initialisiere das Klick-Array für jede Frage
+        });
 
-                  // CheckDTO erstellen, nachdem die Antworten geladen sind
-                  this.CheckDTO = {
-                    correctAnswer: vocab.englishWord,
-                    index: this.actualQuestionIndex,
-                    clicked: this.clicked,
-                    options: this.answers[i].map(v => v.englishWord)
-                  };
-                },
-                error => console.error('Vokabeln konnten nicht geladen werden', error));
-          },
-          error => console.error('Zufällige Vokabel konnte nicht geladen werden', error));
+        // Wenn alles bereit ist, bereite die erste Frage für das UI vor
+        this.updateCheckDTO();
+      },
+      error: (err) => console.error('Fehler beim Laden der Daten', err)
+    });
+  }
+
+  // Diese Methode baut das CheckDTO immer passend zur aktuellen Frage zusammen
+  updateCheckDTO() {
+    const vocab = this.questions[this.actualQuestionIndex];
+    const options = this.answers[this.actualQuestionIndex];
+
+    if (vocab && options) {
+      this.CheckDTO = {
+        correctAnswer: vocab.englishWord,
+        index: this.actualQuestionIndex,
+        clicked: this.clicked, // Übergibt das gesamte Array-System
+        options: options.map(v => v.englishWord)
+      };
+      this.answerChecked = false; // Reset für neue Frage
     }
   }
 
   checkAnswer() {
-    this.vokabService.checkAnswer(this.CheckDTO).subscribe(result => {
-      console.log('Antwort geprüft:', result);
-      this.result[this.actualQuestionIndex] = result.result;
-      this.isCorrect[this.actualQuestionIndex] = result.correct;
-      this.isFalse[this.actualQuestionIndex] = !result.correct;
-      this.answerChecked = true;
-    }, error => console.error(error));
+    this.vokabService.checkAnswer(this.CheckDTO).subscribe({
+      next: (result) => {
+        console.log('Antwort geprüft:', result);
+        this.result[this.actualQuestionIndex] = result.message;
+        console.log('Anzeige:'+ result.message);
+        this.isCorrect[this.actualQuestionIndex] = result.correct;
+        this.isFalse[this.actualQuestionIndex] = !result.correct;
+        this.answerChecked = true;
+      },
+      error: (error) => console.error(error)
+    });
   }
 
-
-
-// Diese Methode berechnet den Fortschritt, aber anhand der Aufgaben nicht, ob sie richtig sind.
+  // Diese Methode berechnet den Fortschritt, aber anhand der Aufgaben nicht, ob sie richtig sind.
   calculateProgress(): number {
     if(!this.questions || this.questions.length === 0)
       return 0;
@@ -105,51 +127,24 @@ export class VokabularMc implements OnInit{
     }
   }
 
-  /*
-  * Diese Methode prüft die Eingabe, die sie als Parameter entgegennimmt, dabei ruft sie den Service auf, die
-  * die eigentliche Logik implementiert.*/
-
-
-  //Aktualisiert, ob eine Frage geprüft worden ist oder nicht.
-  updateUIForQuestion() {
-    !this.answerChecked;
-  }
-
   // Iteriert durch unsere Fragen nach hinten und schaut,
   // ob eine Frage nicht beantwortet worden ist und stoppt dann erstmal an der Stelle.
   questionBefore() {
-    let indexBefore = this.actualQuestionIndex-1;
-
-    while(indexBefore>= 0 && !this.answerChecked) {
-      indexBefore--;
-    }
-    if(indexBefore >= 0) {
-      this.actualQuestionIndex = indexBefore;
-      this.updateUIForQuestion()
+    if(this.actualQuestionIndex >= 0) {
+      this.actualQuestionIndex--;
+      this.updateCheckDTO();
     }
   }
 
   // Iteriert durch unsere Fragen mach vorne und schaut,
   // ob eine Frage nicht beantwortet worden ist und stoppt dann erstmal an der Stelle.
   nextQuestion() {
-    if (!this.isFalse[this.actualQuestionIndex]) {
-
-    let nextIndex = this.actualQuestionIndex + 1;
-
-    if(nextIndex >= this.questions.length) {
+    if (this.actualQuestionIndex < this.questions.length - 1) {
+      this.actualQuestionIndex++;
+      this.updateCheckDTO(); // WICHTIG:DTO für die neue Frage aktualisieren
+    } else {
       this.quizFinished = true;
-      return;
-    }
-      while (nextIndex < this.questions.length && !this.answerChecked) {
-        nextIndex++;
-      }
-      if (nextIndex < this.questions.length) {
-        this.actualQuestionIndex = nextIndex;
-        this.updateUIForQuestion();
-      }
-      else{
-        this.quizFinished = true;
-      }
     }
   }
 }
+
