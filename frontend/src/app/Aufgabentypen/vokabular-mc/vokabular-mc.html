@@ -9,13 +9,14 @@
 
   <div class = "quiz-box"> @if(questions.length > 0) {
   <div class = "quiz-container">
-
+    @if(questions[actualQuestionIndex]) {
     <div class = "Frage">
       <h2> Welche Übersetzungen sind falsch?
         "{{ questions[actualQuestionIndex].germanWord }}" </h2> <!-- Hier wird das Wort aus dem Array aufgerufen. -->
     </div>
 
     <div class="optionen-container">   <!-- Hier werden die Optionen aufgerufen für jede Frage.bzw Wort. -->
+      @if(answers[actualQuestionIndex]) {
         @for (option of answers[actualQuestionIndex]; track option.englishWord) {
           <label class="checkbox-label">
            <input
@@ -41,7 +42,7 @@
       <p class="ergebnis" [ngClass] =  "{'korrekt': isCorrect[actualQuestionIndex],
                                         'falsch': isFalse[actualQuestionIndex]
                                         }"> {{result[actualQuestionIndex]}} </p>
-
+        }
     </div>
 
     <!--Button-Container, um die Buttons auf selber Höhe zu managen.-->
@@ -55,6 +56,7 @@
       </button>
       }
     </div>
+    }
   </div>
 }
 </div>

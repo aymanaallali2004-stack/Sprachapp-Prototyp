@@ -15,14 +15,14 @@ export class VokabularService {
   }
   checkAnswer(request: CheckMultipleChoiceDTO): Observable<MultipleChoiceResultDTO> {
     return this.http.post<MultipleChoiceResultDTO>(
-      '/api/multiple-choice/check',
+      'http://localhost:8080/api/multiple-choice/exercises/check',
       request
     );
   }
 
   loadVocabularies(correctAnswer: string, difficulty: string): Observable<VocabularyDTO[]> {
     return this.http.get<VocabularyDTO[]>(
-      'api/multiple-choice/exercises/vocabularies',
+      'http://localhost:8080/api/multiple-choice/exercises/vocabularies',
       {
         params: {
           correctAnswer: correctAnswer,
@@ -33,7 +33,7 @@ export class VokabularService {
   }
 
   loadRandomVocabulary(difficulty: string): Observable<VocabularyDTO> {
-    return this.http.get<VocabularyDTO>('api/multiple-choice/exercises/randomVocabulary',
+    return this.http.get<VocabularyDTO>('http://localhost:8080/api/multiple-choice/exercises/randomVocabulary',
       {
         params: {
           difficulty: difficulty

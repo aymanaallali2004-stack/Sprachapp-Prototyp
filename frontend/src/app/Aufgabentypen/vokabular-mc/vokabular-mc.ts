@@ -33,7 +33,6 @@ export class VokabularMc implements OnInit{
   // Initialisierung der Multiple-Choice-Aufgabe bzw. der Fragen und Antwortmöglichkeiten
   ngOnInit() {
     this.loadRandomWord('easy');
-    this.loadVocabularies(this.questions[this.actualQuestionIndex].englishWord, 'easy');
   }
 
 
@@ -41,13 +40,15 @@ export class VokabularMc implements OnInit{
     for (let i = 0; i < 10; i++) {
       this.vokabService.loadRandomVocabulary(difficulty)
         .subscribe(vocab => {
-          this.questions[this.actualQuestionIndex] = vocab;
+          this.questions[i] = vocab;
+
           this.CheckDTO = {
             correctAnswer: vocab.englishWord,
-            index: this.actualQuestionIndex,
+            index: i,
             clicked: this.clicked,
-            options: this.result
+            options: this.answers[i]?.map(v => v.englishWord) ?? []
           };
+          this.loadVocabularies(vocab.englishWord, difficulty);
         }, error => {
           console.error('Fehler beim Laden der Vokabel:', error);
         });
@@ -55,12 +56,17 @@ export class VokabularMc implements OnInit{
   }
 
   loadVocabularies(correctAnswer: string, difficulty: string) {
+    const index = this.answers.length;
+
     this.vokabService.loadVocabularies(correctAnswer, difficulty)
-      .subscribe(vocabulary => { this.answers.push(vocabulary)},
+      .subscribe(vocabulary => {
+        this.answers[index] = vocabulary},
           error => console.error('Vokabeln konnten nicht geladen werden', error));
   }
 
   checkAnswer() {
+    if(!this.CheckDTO) return;
+
     this.vokabService.checkAnswer(this.CheckDTO).subscribe(result => {
       console.log('Antwort geprüft:', result);
     }, error => console.error(error));
