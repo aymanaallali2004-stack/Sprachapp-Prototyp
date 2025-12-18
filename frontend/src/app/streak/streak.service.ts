@@ -14,7 +14,7 @@ export class StreakService {
 
   private baseUrl = 'http://localhost:8080/api/streaks';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   getStreak(userId: number): Observable<StreakModel> {
     return this.http.get<StreakModel>(`${this.baseUrl}/${userId}`);

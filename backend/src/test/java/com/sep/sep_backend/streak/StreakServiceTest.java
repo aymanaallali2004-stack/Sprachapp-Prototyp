@@ -1,6 +1,9 @@
 package com.sep.sep_backend.streak;
 
+import com.sep.sep_backend.achievements.AchievementService;
 import com.sep.sep_backend.progress.ProgressRepository;
+import com.sep.sep_backend.user.User;
+import com.sep.sep_backend.user.UserRepository;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -23,12 +26,19 @@ class StreakServiceTest {
     @Mock
     private ProgressRepository progressRepository;
 
+    @Mock
+    private AchievementService achievementService;
+
+    @Mock
+    private UserRepository userRepository;
+
     @InjectMocks
     private StreakService streakService;
 
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
+        when(userRepository.findById(anyLong())).thenReturn(Optional.of(new User()));
     }
 
     @Test
@@ -43,6 +53,7 @@ class StreakServiceTest {
         assertEquals(1, result.getCurrentStreak());
         assertEquals(1, result.getLongestStreak());
         assertEquals(LocalDate.now(), result.getLastActiveDate());
+        verify(achievementService).checkStreak(userId, 1);
     }
 
     @Test
@@ -60,6 +71,7 @@ class StreakServiceTest {
         assertEquals(6, result.getCurrentStreak());
         assertEquals(10, result.getLongestStreak()); // Not beat high score yet
         assertEquals(LocalDate.now(), result.getLastActiveDate());
+        verify(achievementService).checkStreak(userId, 6);
     }
 
     @Test
@@ -76,6 +88,7 @@ class StreakServiceTest {
         assertEquals(5, result.getCurrentStreak()); // Should NOT increase
         assertEquals(10, result.getLongestStreak());
         assertEquals(LocalDate.now(), result.getLastActiveDate());
+        verify(achievementService).checkStreak(userId, 5);
     }
 
     @Test
@@ -92,6 +105,7 @@ class StreakServiceTest {
         assertEquals(1, result.getCurrentStreak()); // Reset to 1
         assertEquals(10, result.getLongestStreak());
         assertEquals(LocalDate.now(), result.getLastActiveDate());
+        verify(achievementService).checkStreak(userId, 1);
     }
 
     @Test
@@ -109,5 +123,6 @@ class StreakServiceTest {
         assertEquals(11, result.getCurrentStreak());
         assertEquals(11, result.getLongestStreak()); // New record
         assertEquals(LocalDate.now(), result.getLastActiveDate());
+        verify(achievementService).checkStreak(userId, 11);
     }
 }

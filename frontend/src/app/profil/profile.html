@@ -12,8 +12,7 @@
           <div class="flex w-full flex-col gap-4 @[520px]:flex-row @[520px]:justify-between @[520px]:items-center">
             <div class="flex items-center gap-6">
               <div class="relative">
-                <div
-                  class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-24"
+                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-24"
                   style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBQtLcMPNtvmCcoMKgKhOBUqpC8wpHaoDJafk8eW50QfY7ygAS-3I35IzV_c8opvecYzQqihgdm8q8E6_3aF4JkGMtxyQShF3hXJ2iHoqjeqk78F-U0JB_MxAUkNweAmAYp20n_YuGjQQvKN0p-YqhEQvQV0wBFIkaa3t_WEcFTy6Vf9jnlYbPT4m6q27Ib82HcMeOQyfq7Lr1e-4tiZ4Sih-6GOjC78n3lcSJlv98-D4_3bU3FhuaWN4dupCf66uoCQVugKh_VswI");'>
                 </div>
               </div>
@@ -38,10 +37,7 @@
               <div class="flex items-center rounded-lg bg-gray-100 dark:bg-gray-700">
                 <input
                   class="form-input w-full bg-transparent border-none text-gray-800 dark:text-white h-12 p-3 focus:ring-0"
-
-                  [value]="profile?.firstName ?? '' "
-
-                />
+                  [value]="profile?.firstName ?? '' " />
                 <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3">edit</span>
               </div>
             </div>
@@ -50,10 +46,7 @@
               <div class="flex items-center rounded-lg bg-gray-100 dark:bg-gray-700">
                 <input
                   class="form-input w-full bg-transparent border-none text-gray-800 dark:text-white h-12 p-3 focus:ring-0"
-
-                  [value]="profile?.username ?? '' "
-
-                />
+                  [value]="profile?.username ?? '' " />
                 <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3">edit</span>
               </div>
             </div>
@@ -63,10 +56,7 @@
               <div class="flex items-center rounded-lg bg-gray-100 dark:bg-gray-700">
                 <input
                   class="form-input w-full bg-transparent border-none text-gray-800 dark:text-white h-12 p-3 focus:ring-0"
-
-                  [value]="profile?.lastName ?? '' "
-
-                />
+                  [value]="profile?.lastName ?? '' " />
                 <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3">edit</span>
               </div>
             </div>
@@ -76,9 +66,7 @@
               <div class="flex items-start rounded-lg bg-gray-100 dark:bg-gray-700">
                 <textarea
                   class="form-textarea w-full bg-transparent border-none text-gray-800 dark:text-white p-3 focus:ring-0 resize-none"
-                  rows="3"
-
-                >{{ profile?.bio }}</textarea>
+                  rows="3">{{ profile?.bio }}</textarea>
 
                 <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3">edit</span>
               </div>
@@ -88,21 +76,16 @@
           <!-- save change button mit Methode -->
 
           <div class="flex justify-end gap-4 mt-6">
-            <button
-              type="button"
-              (click)="onSaveChanges()"
+            <button type="button" (click)="onSaveChanges()"
               class="flex min-w-[84px] items-center justify-center rounded-lg h-10 px-4 bg-blue-500 text-white text-sm font-bold">
               <span class="truncate">Save Changes</span>
             </button>
           </div>
 
-          <div
-            *ngIf="snackbarVisible"
-            class="fixed bottom-4 left-1/2 -translate-x-1/2
+          <div *ngIf="snackbarVisible" class="fixed bottom-4 left-1/2 -translate-x-1/2
          bg-blue-500 text-white px-4 py-2 rounded-lg shadow-lg
          animate-fade-in transition-opacity duration-300
-         hover:scale-[1.09] transition duration-600 z-[9999]"
-          >
+         hover:scale-[1.09] transition duration-600 z-[9999]">
             {{ snackbarMessage }}
           </div>
         </div>
@@ -110,13 +93,9 @@
         <!-- Vokabel einsehen button ohne Fkt -->
         <div class="flex justify-center mt-6">
           <div class="w-full max-w-4xl px-6">
-            <button
-              type="button"
-              class="w-full flex min-w-[84px] items-center justify-center rounded-lg h-10 px-4
+            <button type="button" class="w-full flex min-w-[84px] items-center justify-center rounded-lg h-10 px-4
               bg-blue-500 text-white text-sm font-bold
-              dark:bg-blue-500"
-              aria-label="Vokabeln einsehen"
-            >
+              dark:bg-blue-500" aria-label="Vokabeln einsehen">
               <span class="truncate">Vokabeln einsehen</span>
             </button>
           </div>
@@ -130,10 +109,7 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="md:col-span-2">
               <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-4">
-                <div
-                  class="bg-green-500 h-4 rounded-full"
-                  [style.width.%]="xpPercent"
-                ></div>
+                <div class="bg-green-500 h-4 rounded-full" [style.width.%]="xpPercent"></div>
               </div>
               <p class="text-right text-sm text-gray-500 dark:text-gray-400 mt-1">
                 {{ profile?.currentXp }} / {{ profile?.levelXp }} XP
@@ -145,7 +121,7 @@
         <!-- achievements dynamic veraendern zuerst locked, bekommt daten von profile.ts -->
 
         <!-- achievements component -->
-        <app-achievements *ngIf="profile?.id" [userId]="profile?.id"></app-achievements>
+        <app-achievements *ngIf="userId" [userId]="userId"></app-achievements>
 
       </div>
 

@@ -5,6 +5,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { AchievementsComponent } from '../achievements/achievements';
 import { ProfileService } from './profile.service';
 import { ProfileDto } from './profile.dto';
+import { AuthService } from '../auth/auth.service';
 
 // interface erkaert wie JSON von backend aussieht, gleiche Felder wie ProfileDto
 export interface Profile {
@@ -32,9 +33,18 @@ export class Profile implements OnInit {
   learnedWords: number = 0;                  // default: 0 → locked
   wordLevels: number[] = [50, 100, 150, 200, 300];  //achievements array mit Schwellenwerte
   private profileService = inject(ProfileService);
+  private authService = inject(AuthService);
+
+  // userId from local storage/auth service
+  userId?: number;
+
 
   // wenn seite geladen wird, dann wird Data damit von backend geholt
   ngOnInit(): void {
+    const idStr = localStorage.getItem('userId');
+    if (idStr) {
+      this.userId = parseInt(idStr, 10);
+    }
     this.loadProfile();
   }
 
