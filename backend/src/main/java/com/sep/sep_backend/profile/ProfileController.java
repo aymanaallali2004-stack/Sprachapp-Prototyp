@@ -47,16 +47,22 @@ public class ProfileController {
         int totalXp = Math.max(0, user.getTotalXp());
         int learnedWords = Math.max(0, user.getLearnedWords());
 
+        System.out.println("Serving Profile for User: " + user.getUsername());
+        System.out.println("  Bio: " + user.getBio());
+        System.out.println("  Level: " + user.getLevel());
+        System.out.println("  CurrentXP (raw): " + user.getCurrentXp());
+        System.out.println("  CurrentXP (clamped): " + currentXp);
+
         return new ProfileDto(
                 user.getFirstName(), // firstName
                 user.getLastName(), // lastName
                 user.getUsername(), // username
                 user.getBio() != null ? user.getBio() : "Noch keine Bio hinterlegt.", // bio text
                 user.getLevel(), // level
-                user.getCurrentXp(), // current xp
+                currentXp, // current xp (clamped)
                 xpToNextLevel, // level xp
-                user.getTotalXp(),
-                user.getLearnedWords() // lerned words
+                totalXp, // total xp (clamped)
+                learnedWords // learned words (clamped)
         );
 
     }
