@@ -13,6 +13,10 @@ export class VokabularService {
 
   constructor(private http: HttpClient) {
   }
+
+  //Nimmt eine CheckMultipleChoiceDTO entgegen, um den User-Input zu überprüfen. Sie gibt am Ende eine MultipleChoiceResultDTO zurück,
+  // in der drin steht,
+  // ob es richtig ist und was der User für ein String angezeigt bekommen werden soll.
   checkAnswer(request: CheckMultipleChoiceDTO): Observable<MultipleChoiceResultDTO> {
     return this.http.post<MultipleChoiceResultDTO>(
       'http://localhost:8080/api/multiple-choice/exercises/check',
@@ -20,6 +24,8 @@ export class VokabularService {
     );
   }
 
+  //Nimmt ein String entgegen der eine richtige Antwort sein soll und den Schwierigkeitsgrad,
+  // um in der Datenbank dann Antwortmöglichkeiten mit der richtigen Antwort zu laden.
   loadVocabularies(correctAnswer: string, difficulty: string): Observable<VocabularyDTO[]> {
     return this.http.get<VocabularyDTO[]>(
       'http://localhost:8080/api/multiple-choice/exercises/vocabularies',
@@ -32,6 +38,8 @@ export class VokabularService {
     );
   }
 
+  //Nimmt ein String entgegen, um eine Vokabel mit einem bestimmtem Schwierigkeitsgrad zu laden und gibt ein Observable
+  //von VocabularyDTO zurück.
   loadRandomVocabulary(difficulty: string): Observable<VocabularyDTO> {
     return this.http.get<VocabularyDTO>('http://localhost:8080/api/multiple-choice/exercises/randomVocabulary',
       {

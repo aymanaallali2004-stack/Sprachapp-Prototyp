@@ -32,16 +32,18 @@ export class VokabularMc implements OnInit{
   constructor(private vokabService: VokabularService) {
   }
 
-  // Initialisierung der Multiple-Choice-Aufgabe bzw. der Fragen und Antwortmöglichkeiten
+  //Hier werden die Fragen und Antwortoptionen initialisiert. Außerdem wird hier geprüft, ob es ein aktuellen gespeicherten Zustand vom Nutzer existiert.
   ngOnInit() {
-    const savedState = localStorage.getItem('quiz_state');
+    const savedState = localStorage.getItem('quiz_state')
     if(savedState) {
       const data = JSON.parse(savedState);
+
       if(data.quizFinished) {
         localStorage.removeItem('quiz_state');
         this.loadRandomWord('easy');
         return;
       }
+      // Fortschritt wiederherstellen
       this.questions = data.questions;
       this.answers = data.answers;
       this.actualQuestionIndex = data.actualQuestionIndex;
@@ -49,15 +51,14 @@ export class VokabularMc implements OnInit{
       this.isFalse = data.isFalse;
       this.clicked = data.clicked;
       this.result = data.result;
-
       this.updateCheckDTO();
-      console.log("Fortschritt wiederhergestellt bei Index:", this.actualQuestionIndex);
     }
     else {
       this.loadRandomWord('easy');
     }
   }
 
+  //Methode speichert den Fortschritt des Nutzers zum aktuellen Stand, wichtig damit der Nutzer auch die Seite zwischenzeitig verlassen kann.
   saveProgress() {
     console.log("Speichere");
     const gameState = {
@@ -74,21 +75,26 @@ export class VokabularMc implements OnInit{
     console.warn("DATEN GESPEICHERT:", localStorage.getItem('quiz_state'));
   }
 
+  /**
+   * @param difficulty Anhand des Schwierigkeitsgrades wird ein Wort aus der Datenbank geladen zudem die Antwortmöglichkeiten geladen werden.
+   * Das wird mithilfe eines ForkJoins realisiert, weil es sonst zu asynchronen Datenzuständen kommt. Anschließend werden die Daten auf den Arrays kopiert.
+   * Anmerkung: Um Duplikate zu vermeiden, lade ich extra mehr Vokabeln aus der Datenbank und filtere sie dann anschließend auf Unikate,
+   * damit Vokabeln nicht doppelt abgefragt werden.
+   */
   loadRandomWord(difficulty: string) {
     const requests = [];
 
-    // Wir erstellen 10 "Aufträge"
-    for (let i = 0; i < 10; i++) {
+    // Wir erstellen 15 "Aufträge"
+    for (let i = 0; i < 15; i++) {
       const request = this.vokabService.loadRandomVocabulary(difficulty).pipe(
         switchMap(vocab =>
           this.vokabService.loadVocabularies(vocab.englishWord, difficulty).pipe(
-            map(answerOptions => ({ vocab, answerOptions }))
+            map(answers => ({ vocab, answers }))
           )
         )
       );
       requests.push(request);
     }
-
     forkJoin(requests).subscribe({
       next: (results: any[]) => {
         // Duplikate filtern basierend auf dem Wort oder einer ID
@@ -104,7 +110,7 @@ export class VokabularMc implements OnInit{
         this.questions = [];
         this.answers = [];
         this.clicked = [];
-        // Jetzt befüllen wir die Arrays nur mit den Unikaten
+        // Array mit Unikaten befüllen.
         uniqueResults.forEach((res, index) => {
           if (index < 10) { // Nur die ersten 10 nehmen
             this.questions[index] = res.vocab;
@@ -112,14 +118,14 @@ export class VokabularMc implements OnInit{
             this.clicked[index] = [];
           }
         });
-
         this.updateCheckDTO();
         this.saveProgress();
+        console.log("test")
       }
     });
   }
 
-  // Diese Methode baut das CheckDTO immer passend zur aktuellen Frage zusammen
+  // Diese Methode baut das CheckDTO immer passend zur aktuellen Frage zusammen.
   updateCheckDTO() {
     const vocab = this.questions[this.actualQuestionIndex];
     const options = this.answers[this.actualQuestionIndex];
@@ -135,6 +141,7 @@ export class VokabularMc implements OnInit{
     }
   }
 
+  //Methode die den Service ruft, um Nutzereingaben zu überprüfen.
   checkAnswer() {
     this.vokabService.checkAnswer(this.CheckDTO).subscribe({
       next: (result) => {
@@ -193,19 +200,21 @@ export class VokabularMc implements OnInit{
   nextQuestion() {
     if (this.actualQuestionIndex < this.questions.length - 1) {
       this.actualQuestionIndex++;
-      this.saveProgress()
       this.updateCheckDTO();
+      this.saveProgress();
     } else {
       this.finishQuiz();
+      this.saveProgress();
     }
   }
 
-  finishQuiz(): boolean{
+  //Beendet das Quiz, indem es den State einer Session löscht und die Variabel @quizFinished auf true setzt.
+  finishQuiz() {
     this.quizFinished=true;
     localStorage.removeItem('quiz_state')
-    return true;
   }
 
+  //Startet das Quiz neu, indem es die ganzen Werte zurücksetzt, anschließend wird this.loadRandomWord aufgerufen.
   restartQuiz() {
     localStorage.removeItem('quiz_state');
 
