@@ -25,6 +25,15 @@ public class User {
     @JsonIgnore
     private String passwordHash;
 
+    // level system
+    private int level = 1;
+
+    private int currentXp = 0;
+
+    private int totalXp = 0;
+
+    private int learnedWords = 0;
+
     public User() {
     }
 }
