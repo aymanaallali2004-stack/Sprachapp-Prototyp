@@ -34,7 +34,44 @@ export class VokabularMc implements OnInit{
 
   // Initialisierung der Multiple-Choice-Aufgabe bzw. der Fragen und Antwortmöglichkeiten
   ngOnInit() {
-    this.loadRandomWord('easy');
+    const savedState = localStorage.getItem('quiz_state');
+    if(savedState) {
+      const data = JSON.parse(savedState);
+      if(data.quizFinished) {
+        localStorage.removeItem('quiz_state');
+        this.loadRandomWord('easy');
+        return;
+      }
+      this.questions = data.questions;
+      this.answers = data.answers;
+      this.actualQuestionIndex = data.actualQuestionIndex;
+      this.isCorrect = data.isCorrect;
+      this.isFalse = data.isFalse;
+      this.clicked = data.clicked;
+      this.result = data.result;
+
+      this.updateCheckDTO();
+      console.log("Fortschritt wiederhergestellt bei Index:", this.actualQuestionIndex);
+    }
+    else {
+      this.loadRandomWord('easy');
+    }
+  }
+
+  saveProgress() {
+    console.log("Speichere");
+    const gameState = {
+      questions: this.questions,
+      answers: this.answers,
+      actualQuestionIndex: this.actualQuestionIndex,
+      isCorrect: this.isCorrect,
+      isFalse: this.isFalse,
+      clicked: this.clicked,
+      result: this.result,
+      quizFinished: this.quizFinished
+    }
+    localStorage.setItem('quiz_state', JSON.stringify(gameState));
+    console.warn("DATEN GESPEICHERT:", localStorage.getItem('quiz_state'));
   }
 
   loadRandomWord(difficulty: string) {
@@ -52,19 +89,33 @@ export class VokabularMc implements OnInit{
       requests.push(request);
     }
 
-    // forkJoin führt alle 10 Aufträge aus und wartet, bis ALLE fertig sind
     forkJoin(requests).subscribe({
       next: (results: any[]) => {
-        results.forEach((res, index) => {
-          this.questions[index] = res.vocab;
-          this.answers[index] = res.answerOptions;
-          this.clicked[index] = []; // Initialisiere das Klick-Array für jede Frage
+        // Duplikate filtern basierend auf dem Wort oder einer ID
+        const uniqueResults: {vocab: any, answers: any} [] = [];
+        const usedWords = new Set<string>();
+
+        results.forEach(res => {
+          if (!usedWords.has(res.vocab.englishWord)) {
+            usedWords.add(res.vocab.englishWord);
+            uniqueResults.push(res);
+          }
+        });
+        this.questions = [];
+        this.answers = [];
+        this.clicked = [];
+        // Jetzt befüllen wir die Arrays nur mit den Unikaten
+        uniqueResults.forEach((res, index) => {
+          if (index < 10) { // Nur die ersten 10 nehmen
+            this.questions[index] = res.vocab;
+            this.answers[index] = res.answers;
+            this.clicked[index] = [];
+          }
         });
 
-        // Wenn alles bereit ist, bereite die erste Frage für das UI vor
         this.updateCheckDTO();
-      },
-      error: (err) => console.error('Fehler beim Laden der Daten', err)
+        this.saveProgress();
+      }
     });
   }
 
@@ -93,6 +144,7 @@ export class VokabularMc implements OnInit{
         this.isCorrect[this.actualQuestionIndex] = result.correct;
         this.isFalse[this.actualQuestionIndex] = !result.correct;
         this.answerChecked = true;
+        this.saveProgress();
       },
       error: (error) => console.error(error)
     });
@@ -141,10 +193,36 @@ export class VokabularMc implements OnInit{
   nextQuestion() {
     if (this.actualQuestionIndex < this.questions.length - 1) {
       this.actualQuestionIndex++;
-      this.updateCheckDTO(); // WICHTIG:DTO für die neue Frage aktualisieren
+      this.saveProgress()
+      this.updateCheckDTO();
     } else {
-      this.quizFinished = true;
+      this.finishQuiz();
     }
+  }
+
+  finishQuiz(): boolean{
+    this.quizFinished=true;
+    localStorage.removeItem('quiz_state')
+    return true;
+  }
+
+  restartQuiz() {
+    localStorage.removeItem('quiz_state');
+
+    this.actualQuestionIndex = 0;
+    this.answerChecked = false;
+    this.quizFinished = false;
+
+    this.questions = [];
+    this.answers = [];
+    this.isCorrect = [];
+    this.isFalse = [];
+    this.clicked = [];
+    this.result = [];
+
+    console.log("Das Quiz wurde neu gestartet.");
+
+    this.loadRandomWord("easy");
   }
 }
 
