@@ -32,6 +32,11 @@ export class Profile implements OnInit, OnDestroy {
   // URL von Spring-Boot-Backend um backend aufzurufen
   private apiUrl = 'http://localhost:8080/api/profile';
 
+  // Snackbar (Template erwartet diese Felder)
+  snackbarVisible = false;
+  snackbarMessage = '';
+  private snackbarTimer?: number;
+
   // Profilbild: Standardbild (Fallback, falls User keins hat)
   private readonly defaultProfileImageUrl =
     'https://lh3.googleusercontent.com/aida-public/AB6AXuBQtLcMPNtvmCcoMKgKhOBUqpC8wpHaoDJafk8eW50QfY7ygAS-3I35IzV_c8opvecYzQqihgdm8q8E6_3aF4JkGMtxyQShF3hXJ2iHoqjeqk78F-U0JB_MxAUkNweAmAYp20n_YuGjQQvKN0p-YqhEQvQV0wBFIkaa3t_WEcFTy6Vf9jnlYbPT4m6q27Ib82HcMeOQyfq7Lr1e-4tiZ4Sih-6GOjC78n3lcSJlv98-D4_3bU3FhuaWN4dupCf66uoCQVugKh_VswI';
@@ -51,28 +56,29 @@ export class Profile implements OnInit, OnDestroy {
   @ViewChild('profileImageFileInput')
   profileImageFileInput?: ElementRef<HTMLInputElement>;
 
-  // wenn seite geladen wird, dann wird Data damit von backend geholt
   ngOnInit(): void {
     this.loadProfile();
     this.loadProfileImage();
   }
 
   ngOnDestroy(): void {
-    // Cleanup damit wir keine Memory-Leaks durch Object-URLs haben
     this.revokeObjectUrl(this.profileImageUrl);
     this.revokeObjectUrl(this.profileImagePreviewUrl);
+
+    if (this.snackbarTimer) {
+      window.clearTimeout(this.snackbarTimer);
+    }
   }
 
   loadProfile(): void {
-    // HTTP GET Anfrage  zu http://localhost:8080/api/profile, <Profile> sagt, dass antwort JSON muss wie interface aussehen
     this.http.get<Profile>(this.apiUrl).subscribe({
       next: (data) => {
         this.profile = data;
         this.learnedWords = data.learnedWords ?? 0;
-        console.log('Profile loaded:', data);
       },
       error: (err) => {
         console.error('Error loading profile:', err);
+        this.showSnackbar('Profil konnte nicht geladen werden.');
       }
     });
   }
@@ -92,10 +98,7 @@ export class Profile implements OnInit, OnDestroy {
     const cb = Date.now();
 
     this.http
-      .get(`${this.apiUrl}/image?cb=${cb}`, {
-        responseType: 'blob',
-        observe: 'response',
-      })
+      .get(`${this.apiUrl}/image?cb=${cb}`, { responseType: 'blob', observe: 'response' })
       .subscribe({
         next: (res) => {
           if (!res.body) {
@@ -106,7 +109,6 @@ export class Profile implements OnInit, OnDestroy {
           this.setProfileImageUrl(objectUrl);
         },
         error: (err) => {
-          // 404 = User hat noch kein Profilbild → wir zeigen das Standardbild
           if (err?.status === 404) {
             this.setProfileImageUrl(undefined);
             return;
@@ -117,14 +119,12 @@ export class Profile implements OnInit, OnDestroy {
       });
   }
 
-  // Button klickt das versteckte Input Feld
   onChooseProfileImage(): void {
     this.profileImageError = undefined;
     this.profileImageSuccess = undefined;
     this.profileImageFileInput?.nativeElement?.click();
   }
 
-  // wenn Datei ausgewählt wurde → validieren + Vorschau anzeigen
   onProfileImageSelected(event: Event): void {
     this.profileImageError = undefined;
     this.profileImageSuccess = undefined;
@@ -143,19 +143,21 @@ export class Profile implements OnInit, OnDestroy {
 
     if (!allowedExtensions.includes(ext)) {
       this.profileImageError = 'Nur .jpg, .jpeg, .png oder .gif sind erlaubt.';
+      this.showSnackbar(this.profileImageError);
       this.clearProfileImageSelection();
       return;
     }
 
     if (file.size > maxBytes) {
       this.profileImageError = 'Die Datei ist zu groß. Maximal 5 MB.';
+      this.showSnackbar(this.profileImageError);
       this.clearProfileImageSelection();
       return;
     }
 
-    // kleine Schutzprüfung: Content-Type muss ein Bild sein
     if (!file.type.startsWith('image/')) {
       this.profileImageError = 'Bitte eine echte Bilddatei auswählen.';
+      this.showSnackbar(this.profileImageError);
       this.clearProfileImageSelection();
       return;
     }
@@ -169,18 +171,17 @@ export class Profile implements OnInit, OnDestroy {
     this.setProfileImagePreviewUrl(previewUrl);
   }
 
-  // Upload bestätigen
   onUploadProfileImage(): void {
     this.profileImageError = undefined;
     this.profileImageSuccess = undefined;
 
     if (!this.selectedProfileImageFile) {
       this.profileImageError = 'Bitte erst eine Datei auswählen.';
+      this.showSnackbar(this.profileImageError);
       return;
     }
 
-    // Sofortiges UI-Update: wir zeigen das Bild direkt lokal (kein altes Bild mehr)
-    // (kleiner Trick: eigene ObjectURL, unabhängig von der Preview)
+    // sofortiges UI Update: lokal anzeigen, damit kein "altes Bild" kurz sichtbar bleibt
     const instantUrl = URL.createObjectURL(this.selectedProfileImageFile);
     this.setProfileImageUrl(instantUrl);
 
@@ -190,14 +191,14 @@ export class Profile implements OnInit, OnDestroy {
     this.http.post(`${this.apiUrl}/image`, formData).subscribe({
       next: () => {
         this.profileImageSuccess = 'Profilbild wurde gespeichert.';
+        this.showSnackbar('Profilbild gespeichert.');
 
-        // Auswahl/Preview zurücksetzen
         this.clearProfileImageSelection();
 
-        // Avatar in Navbar updaten lassen
+        // Navbar updaten lassen
         window.dispatchEvent(new Event('profile-image-updated'));
 
-        // im Hintergrund nochmal vom Backend holen (damit es 100% aus DB kommt)
+        // und nochmal vom Backend holen (damit es aus der DB kommt)
         this.loadProfileImage();
       },
       error: (err) => {
@@ -207,19 +208,18 @@ export class Profile implements OnInit, OnDestroy {
         const msg: string = backendMsg || 'Upload fehlgeschlagen.';
 
         this.profileImageError = msg;
+        this.showSnackbar(msg);
 
-        // wenn Upload fehlschlägt, besser wieder Server/Default zeigen
+        // bei Fehler wieder echten Stand holen
         this.loadProfileImage();
       },
     });
   }
 
-  // Vorschau abbrechen
   onCancelProfileImage(): void {
     this.clearProfileImageSelection();
   }
 
-  // Profilbild entfernen → Standardbild anzeigen
   onRemoveProfileImage(): void {
     this.profileImageError = undefined;
     this.profileImageSuccess = undefined;
@@ -227,6 +227,8 @@ export class Profile implements OnInit, OnDestroy {
     this.http.delete(`${this.apiUrl}/image`).subscribe({
       next: () => {
         this.profileImageSuccess = 'Profilbild wurde entfernt.';
+        this.showSnackbar('Profilbild entfernt.');
+
         this.setProfileImageUrl(undefined);
 
         // Navbar updaten lassen
@@ -235,15 +237,32 @@ export class Profile implements OnInit, OnDestroy {
       error: (err) => {
         console.error('Error deleting profile image:', err);
         this.profileImageError = 'Profilbild konnte nicht entfernt werden.';
+        this.showSnackbar(this.profileImageError);
       },
     });
+  }
+
+  closeSnackbar(): void {
+    this.snackbarVisible = false;
+  }
+
+  private showSnackbar(message: string): void {
+    this.snackbarMessage = message;
+    this.snackbarVisible = true;
+
+    if (this.snackbarTimer) {
+      window.clearTimeout(this.snackbarTimer);
+    }
+
+    this.snackbarTimer = window.setTimeout(() => {
+      this.snackbarVisible = false;
+    }, 3000);
   }
 
   private clearProfileImageSelection(): void {
     this.selectedProfileImageFile = undefined;
     this.setProfileImagePreviewUrl(undefined);
 
-    // Input zurücksetzen, damit man die gleiche Datei nochmal auswählen kann
     if (this.profileImageFileInput?.nativeElement) {
       this.profileImageFileInput.nativeElement.value = '';
     }
@@ -278,10 +297,8 @@ export class Profile implements OnInit, OnDestroy {
     return (this.profile.currentXp / this.profile.levelXp) * 100;
   }
 
-  // save changes button methoden
-  // TODO: PUT der POST Anfrage an Backend spaeter
   onSaveChanges() {
     console.log('Save profile');
-    alert('Changes saved');
+    this.showSnackbar('Änderungen gespeichert.');
   }
 }
