@@ -31,7 +31,6 @@ public class ProfileController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage());
         }
 
-
         int level = clamp(user.getLevel(), LevelConfig.START_LEVEL, LevelConfig.MAX_LEVEL);
         boolean maxLevel = LevelConfig.isMaxLevel(level);
 
@@ -49,15 +48,15 @@ public class ProfileController {
         int learnedWords = Math.max(0, user.getLearnedWords());
 
         return new ProfileDto(
-                user.getFirstName(),       // firstName
-                user.getLastName(),        // lastName
-                user.getUsername(),        // username
-                "Noch keine Bio hinterlegt.", // bio text
-                user.getLevel(),                         // level
-                user.getCurrentXp(),                         // current xp
-                xpToNextLevel,                      // level xp
-                totalXp,
-                learnedWords                          // lerned words
+                user.getFirstName(), // firstName
+                user.getLastName(), // lastName
+                user.getUsername(), // username
+                user.getBio() != null ? user.getBio() : "Noch keine Bio hinterlegt.", // bio text
+                user.getLevel(), // level
+                user.getCurrentXp(), // current xp
+                xpToNextLevel, // level xp
+                user.getTotalXp(),
+                user.getLearnedWords() // lerned words
         );
 
     }

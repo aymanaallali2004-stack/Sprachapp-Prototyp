@@ -31,7 +31,7 @@ export class HomePage implements OnInit {
     private profileService: ProfileService,
     private streakService: StreakService,
     private router: Router
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     if (!this.userId || isNaN(this.userId)) {
@@ -39,7 +39,7 @@ export class HomePage implements OnInit {
       this.router.navigate(['/auth/login']);
       return;
     }
-    
+
     console.log('Homepage checking userId from localStorage:', localStorage.getItem('userId'));
     console.log('Homepage parsed userId:', this.userId);
     this.loadData();
@@ -68,8 +68,8 @@ export class HomePage implements OnInit {
           const today = new Date().toISOString().split('T')[0];
           this.showStreakWarning = s.lastActiveDate !== today;
         } else {
-           // No activity yet, maybe show warning to start?
-           this.showStreakWarning = true;
+          // No activity yet, maybe show warning to start?
+          this.showStreakWarning = true;
         }
       },
       error: (err) => console.error('Error checking streak', err)
@@ -86,7 +86,7 @@ export class HomePage implements OnInit {
       }
     });
 
-    this.profileService.getProfile(this.userId).subscribe({
+    this.profileService.getProfile().subscribe({
       next: (pr) => this.profile = pr,
       error: (err) => console.error('Error loading profile', err)
     });
