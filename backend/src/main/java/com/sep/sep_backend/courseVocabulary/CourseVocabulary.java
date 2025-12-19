@@ -1,5 +1,6 @@
 package com.sep.sep_backend.courseVocabulary;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.sep.sep_backend.course.Course;
 import com.sep.sep_backend.vocabulary.Vocabulary;
 import jakarta.persistence.*;
@@ -10,11 +11,13 @@ public class CourseVocabulary {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long courseVocabularyId;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnore
     @JoinColumn(name = "course_id", nullable = false)
     private Course course;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnore
     @JoinColumn(name = "vocabulary_id", nullable = false)
     private Vocabulary vocabulary;
 
