@@ -3,7 +3,12 @@ package com.sep.sep_backend.user;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
-
+/**
+ * Entity für einen Benutzer.
+ *
+ * <p>Hier liegen die Basisdaten vom Benutzer. Das Profilbild speichern wir als Byte-Array in der DB,
+ * damit wir keine extra Storage-Abhängigkeit brauchen.</p>
+ */
 @Entity
 @Table(name = "users") // weil "user" in paar DB schon reserviertes Wort ist
 public class User {
@@ -15,53 +20,52 @@ public class User {
 
     private String lastName;
 
-    @JsonIgnore // damit der Hash nicht im Json file vorkommt
-    @Column(nullable = false)
-    private String passwordHash;
-
-    // damit username unique ist!
     @Column(unique = true, nullable = false)
     private String username;
 
-    public User() {}
+    // Passwort-Hash (später mit BCrypt), aktuell noch Klartext
+    @JsonIgnore
+    private String passwordHash;
 
-    public User(String firstName, String lastName, String passwordHash, String username) {
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.passwordHash = passwordHash;
-        this.username = username;
+    // Profilbild als Bytes (wird nur geladen, wenn wir es wirklich brauchen)
+    @Lob
+    @Basic(fetch = FetchType.LAZY)
+    private byte[] profileImage;
 
+    // Content-Type vom Bild (z.B. image/png)
+    private String profileImageContentType;
+
+    public User() {
     }
-     // ---------- Getter und Setter ------------------
 
-    // kein setter für Id
     public Long getId() {
         return id;
     }
 
-    // getter & setter für firstName
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     public String getFirstName() {
         return firstName;
     }
+
     public void setFirstName(String firstName) {
         this.firstName = firstName;
     }
 
-    // getter & setter für lastName
-
     public String getLastName() {
         return lastName;
     }
+
     public void setLastName(String lastName) {
         this.lastName = lastName;
     }
 
-    // getter & setter für passwordHash
-
     public String getPasswordHash() {
         return passwordHash;
     }
+
     public void setPasswordHash(String passwordHash) {
         this.passwordHash = passwordHash;
     }
@@ -71,8 +75,24 @@ public class User {
     public String getUsername() {
         return username;
     }
+
     public void setUsername(String username) {
         this.username = username;
     }
 
+    public byte[] getProfileImage() {
+        return profileImage;
+    }
+
+    public void setProfileImage(byte[] profileImage) {
+        this.profileImage = profileImage;
+    }
+
+    public String getProfileImageContentType() {
+        return profileImageContentType;
+    }
+
+    public void setProfileImageContentType(String profileImageContentType) {
+        this.profileImageContentType = profileImageContentType;
+    }
 }

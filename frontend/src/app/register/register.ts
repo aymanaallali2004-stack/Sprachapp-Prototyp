@@ -1,39 +1,46 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
-import {Router, RouterLink} from '@angular/router'; // ⬅️ NEU
-
+import { HttpClient } from '@angular/common/http';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [CommonModule, FormsModule, HttpClientModule, RouterLink],
+  // Wichtig: KEIN HttpClientModule hier, HttpClient kommt global (damit Interceptors sauber greifen)
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './register.html',
   styleUrl: './register.css',
 })
-export class Register {
+export class Register implements OnDestroy {
   loading = false;
+
+  // Snackbar (wird im Template benutzt)
+  snackbarVisible = false;
+  snackbarMessage = '';
+
+  private snackbarTimer?: number;
 
   // State für Username-Check
   usernameAvailable: boolean | null = null; // null = noch nicht geprüft
   private usernameTimer: any;
 
-  // simple derived flag für password mismatch
-  get passwordMismatch(): boolean {
-    const p = (this as any)._lastForm?.value?.password;
-    const c = (this as any)._lastForm?.value?.confirmPassword;
-    return !!p && !!c && p !== c;
-  }
-
   constructor(private http: HttpClient, private router: Router) {}
+
+  ngOnDestroy(): void {
+    if (this.snackbarTimer) {
+      window.clearTimeout(this.snackbarTimer);
+    }
+    if (this.usernameTimer) {
+      clearTimeout(this.usernameTimer);
+    }
+  }
 
   // wird bei Eingabe & Blur getriggert (siehe HTML)
   onUsernameInput(value: string) {
     this.usernameAvailable = null; // Reset während geprüft wird
     if (this.usernameTimer) clearTimeout(this.usernameTimer);
 
-    // Leere Eingabe: nichts prüfen
     const v = (value || '').trim();
     if (v.length < 3) return;
 
@@ -55,7 +62,6 @@ export class Register {
             if (err.status === 409) {
               this.usernameAvailable = false;
             } else {
-              // andere Fehler: nicht blockieren, optional könntest du eine Meldung zeigen
               this.usernameAvailable = null;
             }
           },
@@ -64,27 +70,21 @@ export class Register {
   }
 
   onSubmit(form: NgForm) {
-    // merken, damit das Template passwordMismatch berechnen kann
-    (this as any)._lastForm = form;
-
-    // 1) Ungültig? -> alles als "touched" markieren und abbrechen
     if (form.invalid) {
       form.control.markAllAsTouched();
-      alert('Please fill out all required fields correctly.');
+      this.showSnackbar('Bitte alle Felder korrekt ausfüllen.');
       return;
     }
 
-    // 2) Password-Mismatch? -> abbrechen
     const { firstName, lastName, username, password, confirmPassword } = form.value;
+
     if (password !== confirmPassword) {
-      alert('Passwords do not match.');
+      this.showSnackbar('Passwörter stimmen nicht überein.');
       return;
     }
 
-    // 3) Benutzername bereits vergeben? -> abbrechen
-    //    (usernameAvailable === false bedeutet, der Live-Check hat "vergeben" gemeldet)
     if (this.usernameAvailable === false) {
-      alert('Der Benutzername ist bereits vergeben.');
+      this.showSnackbar('Der Benutzername ist bereits vergeben.');
       return;
     }
 
@@ -100,25 +100,37 @@ export class Register {
         next: (res) => {
           this.loading = false;
           if (res.status === 201 || res.status === 200) {
-            alert('Registration successful!');
+            this.showSnackbar('Registrierung erfolgreich!');
             form.resetForm();
-            // nach erfolgreicher Registrierung den Status zurücksetzen
             this.usernameAvailable = null;
-
-            // Weiterleitung zur Home-Page
             this.router.navigate(['/homepage']);
           }
         },
         error: (err) => {
           this.loading = false;
           const msg =
-            typeof err.error === 'string'
+            typeof err?.error === 'string'
               ? err.error
-              : err.error?.message || 'Unknown error';
-          alert('Error: ' + msg);
+              : err?.error?.message || err?.error?.detail || 'Registrierung fehlgeschlagen.';
+          this.showSnackbar(msg);
         },
       });
+  }
 
+  closeSnackbar(): void {
+    this.snackbarVisible = false;
+  }
 
+  private showSnackbar(message: string): void {
+    this.snackbarMessage = message;
+    this.snackbarVisible = true;
+
+    if (this.snackbarTimer) {
+      window.clearTimeout(this.snackbarTimer);
+    }
+
+    this.snackbarTimer = window.setTimeout(() => {
+      this.snackbarVisible = false;
+    }, 3000);
   }
 }
