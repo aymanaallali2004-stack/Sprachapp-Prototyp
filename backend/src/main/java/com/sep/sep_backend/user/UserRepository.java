@@ -11,4 +11,5 @@ public interface UserRepository extends JpaRepository<User, Long> {
     // für das Login neu
     Optional<User> findByUsername(String username); // <--- neu
 
+
 }

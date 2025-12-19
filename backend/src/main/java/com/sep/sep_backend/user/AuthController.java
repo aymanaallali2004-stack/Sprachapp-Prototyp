@@ -16,25 +16,28 @@ import org.springframework.web.bind.annotation.*;
 // basis-URL für diese Klasse --> /api/auth
 @RequestMapping("/api/auth")
 public class AuthController {
-    private final UserService userService;
 
-    public AuthController(UserService userService) {
+    private final UserService userService;
+    private final TokenService tokenService;
+
+    public AuthController(UserService userService, TokenService tokenService) {
         this.userService = userService;
+        this.tokenService = tokenService;
     }
 
+    // Registrierung
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody RegisterRequest request) {
         try {
-            userService.register(request);
-            // 201 = Created
-            return ResponseEntity.status(HttpStatus.CREATED).build();
+            User user = userService.register(request);
+            return ResponseEntity.status(HttpStatus.CREATED).body(user);
         } catch (IllegalArgumentException e) {
-            // z.B. Username schon vergeben
+            // einfache Fehlermeldung zurückgeben (z.B. Benutzername schon vergeben)
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
 
-    // um Username sofort zu prüfen
+    // Username-Verfügbarkeit (für dein Live-Check im Frontend)
     @GetMapping("/check-username")
     public ResponseEntity<String> checkUsername(@RequestParam String username) {
         if (username == null || username.isBlank()) {
@@ -50,12 +53,31 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest request) {
         try {
+            // 1. Benutzername + Passwort prüfen
             User user = userService.authenticate(request);
-            // Minimal-Response ohne Token (später JWT nachrüsten)
-            return ResponseEntity.ok().body("OK");
+
+            // 2. Token erzeugen und in der Datenbank speichern
+            AuthToken token = tokenService.createTokenForUser(user);
+
+            // 3. Antwort-Objekt bauen (Token + User-Infos)
+            AuthResponse response = new AuthResponse(token);
+
+            return ResponseEntity.ok(response);
         } catch (IllegalArgumentException e) {
+            // bei falschen Logindaten → 401 (Unauthorized)
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(e.getMessage());
         }
     }
 
+    // Logout: Token invalidieren (optional, aber schön für "Abmelden"-Button)
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout(
+            @RequestHeader(name = "X-Auth-Token", required = false) String token
+    ) {
+        if (token != null && !token.isBlank()) {
+            tokenService.invalidate(token);
+        }
+        // im Frontend wird das Token zusätzlich aus dem Storage gelöscht
+        return ResponseEntity.noContent().build();
+    }
 }
