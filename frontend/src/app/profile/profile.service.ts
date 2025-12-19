@@ -25,4 +25,8 @@ export class ProfileService {
   deleteProfileImage(): Observable<any> {
     return this.http.delete(`${this.baseUrl}/image`);
   }
+
+  addTestXp(): Observable<any> {
+    return this.http.post(`${this.baseUrl}/test-xp`, {});
+  }
 }

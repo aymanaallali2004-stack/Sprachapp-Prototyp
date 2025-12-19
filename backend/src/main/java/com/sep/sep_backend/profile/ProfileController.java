@@ -14,8 +14,12 @@ import org.springframework.web.multipart.MultipartFile;
 /**
  * REST-Controller für das Benutzerprofil.
  *
- * <p>Hier kommt das Profil (Basisdaten) und optional das Profilbild. Das Profilbild liegt unter
- * <code>/api/profile/image</code> und ist nur für den eingeloggten User verfügbar.</p>
+ * <p>
+ * Hier kommt das Profil (Basisdaten) und optional das Profilbild. Das
+ * Profilbild liegt unter
+ * <code>/api/profile/image</code> und ist nur für den eingeloggten User
+ * verfügbar.
+ * </p>
  */
 @RestController
 @RequestMapping("/api/profile")
@@ -94,8 +98,7 @@ public class ProfileController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void uploadProfileImage(
             HttpServletRequest request,
-            @RequestParam("file") MultipartFile file
-    ) {
+            @RequestParam("file") MultipartFile file) {
 
         Long userId = (Long) request.getAttribute("authUserId");
         if (userId == null) {
@@ -139,5 +142,38 @@ public class ProfileController {
         }
 
         profileImageService.deleteProfileImage(userId);
+    }
+
+    // Test 5 XP hinzufügen
+    @PostMapping(path = "/test-xp")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void addTestXp(HttpServletRequest request) {
+
+        Long userId = (Long) request.getAttribute("authUserId");
+        if (userId == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Nicht eingeloggt");
+        }
+
+        User user;
+        try {
+            user = userService.getById(userId);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage());
+        }
+
+        // 5 XP hinzufügen
+        user.setTotalXp(user.getTotalXp() + 5);
+        user.setCurrentXp(user.getCurrentXp() + 5);
+
+        // Level-Up Logik
+        int xpNeeded = LevelConfig.xpNeededForNextLevel(user.getLevel());
+        while (user.getCurrentXp() >= xpNeeded && !LevelConfig.isMaxLevel(user.getLevel())) {
+            user.setCurrentXp(user.getCurrentXp() - xpNeeded);
+            user.setLevel(user.getLevel() + 1);
+            xpNeeded = LevelConfig.xpNeededForNextLevel(user.getLevel());
+        }
+
+        // Speichern
+        userService.save(user);
     }
 }

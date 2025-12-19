@@ -292,4 +292,17 @@ export class Profile implements OnInit, OnDestroy {
     console.log('Save profile');
     this.showSnackbar('Änderungen gespeichert.');
   }
+
+  onTestXp() {
+    this.profileService.addTestXp().subscribe({
+      next: () => {
+        this.showSnackbar('5 XP hinzugefügt!');
+        this.loadProfile();
+      },
+      error: (err: any) => {
+        console.error('Error adding XP:', err);
+        this.showSnackbar('Fehler beim Hinzufügen von XP.');
+      }
+    });
+  }
 }
