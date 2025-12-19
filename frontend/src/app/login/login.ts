@@ -1,32 +1,42 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../auth/auth.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, FormsModule, HttpClientModule, RouterLink],
+  // Wichtig: KEIN HttpClientModule hier importieren, sonst kann der Auth-Interceptor umgangen werden
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
-export class Login {
+export class Login implements OnDestroy {
   // Loading-State für Button/Spinner
   loading = false;
 
-  constructor(private authService: AuthService, private router: Router) {}
-
+  // Snackbar (wird im Template benutzt)
   snackbarVisible = false;
   snackbarMessage = '';
 
+  // kleine interne Hilfe, um Timer aufzuräumen
+  private snackbarTimer?: number;
+
+  constructor(private authService: AuthService, private router: Router) {}
+
+  ngOnDestroy(): void {
+    if (this.snackbarTimer) {
+      window.clearTimeout(this.snackbarTimer);
+    }
+  }
+
   // wird beim Absenden des Login-Formulars aufgerufen
   onSubmit(form: NgForm) {
-    // 1) Formular ungültig? -> Felder markieren & abbrechen
+    // Formular ungültig? -> Felder markieren & abbrechen
     if (form.invalid) {
       form.control.markAllAsTouched();
-      alert('Please enter username and password.');
+      this.showSnackbar('Bitte Benutzername und Passwort eingeben.');
       return;
     }
 
@@ -34,34 +44,43 @@ export class Login {
       return;
     }
 
-    // 2) Login-Daten aus dem Formular auslesen
     const { username, password } = form.value;
 
     this.loading = true;
-    
-    // 3) Login über AuthService
-    this.authService.login(username, password).subscribe({
-      next: (res) => {
-        this.loading = false;
-        // 4) Erfolgreicher Login -> Meldung & Weiterleitung zur Homepage
-        this.snackbarMessage = "Login erfolgreich!";
-        this.snackbarVisible = true;
 
-        setTimeout(() => {
-          this.snackbarVisible = false;
-          form.resetForm();
-          this.router.navigate(['/homepage']);
-        }, 1000);
+    this.authService.login(username, password).subscribe({
+      next: () => {
+        this.loading = false;
+        this.showSnackbar('Login erfolgreich!');
+        this.router.navigate(['/homepage']);
       },
       error: (err) => {
         this.loading = false;
-        // 5) Fehlerfall -> Fehlermeldung anzeigen
         const msg =
-          typeof err.error === 'string'
+          typeof err?.error === 'string'
             ? err.error
-            : err.error?.message || 'Login failed';
-        alert(msg);
+            : err?.error?.message || err?.error?.detail || 'Login fehlgeschlagen.';
+        this.showSnackbar(msg);
       },
     });
+  }
+
+  // wird ggf. im Template benutzt (z.B. X Button)
+  closeSnackbar(): void {
+    this.snackbarVisible = false;
+  }
+
+  private showSnackbar(message: string): void {
+    this.snackbarMessage = message;
+    this.snackbarVisible = true;
+
+    if (this.snackbarTimer) {
+      window.clearTimeout(this.snackbarTimer);
+    }
+
+    // nach 3 Sekunden ausblenden
+    this.snackbarTimer = window.setTimeout(() => {
+      this.snackbarVisible = false;
+    }, 3000);
   }
 }
