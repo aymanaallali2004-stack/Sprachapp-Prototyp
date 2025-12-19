@@ -1,7 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild, ElementRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-// backend mit HttpClient aufrufen, HTTP requests (GET, POST)
-import { HttpClient } from '@angular/common/http';
+
 
 // interface erkaert wie JSON von backend aussieht, gleiche Felder wie ProfileDto
 import { ProfileDto } from './profile.dto';
@@ -69,7 +68,7 @@ export class Profile implements OnInit, OnDestroy {
         this.learnedWords = data.learnedWords ?? 0;
         console.log('Profile loaded:', data);
       },
-      error: (err) => {
+      error: (err: any) => {
         console.error('Error loading profile:', err);
         this.showSnackbar('Profil konnte nicht geladen werden.');
       }
@@ -90,10 +89,9 @@ export class Profile implements OnInit, OnDestroy {
     // Cache-Bust, damit nach Refresh nicht kurz ein altes Bild aus Cache kommt
     const cb = Date.now();
 
-    this.http
-      .get(`${this.apiUrl}/image?cb=${cb}`, { responseType: 'blob', observe: 'response' })
+    this.profileService.getProfileImage(cb)
       .subscribe({
-        next: (res) => {
+        next: (res: any) => {
           if (!res.body) {
             this.setProfileImageUrl(undefined);
             return;
@@ -101,7 +99,7 @@ export class Profile implements OnInit, OnDestroy {
           const objectUrl = URL.createObjectURL(res.body);
           this.setProfileImageUrl(objectUrl);
         },
-        error: (err) => {
+        error: (err: any) => {
           if (err?.status === 404) {
             this.setProfileImageUrl(undefined);
             return;
@@ -181,7 +179,7 @@ export class Profile implements OnInit, OnDestroy {
     const formData = new FormData();
     formData.append('file', this.selectedProfileImageFile);
 
-    this.http.post(`${this.apiUrl}/image`, formData).subscribe({
+    this.profileService.uploadProfileImage(formData).subscribe({
       next: () => {
         this.profileImageSuccess = 'Profilbild wurde gespeichert.';
         this.showSnackbar('Profilbild gespeichert.');
@@ -194,7 +192,7 @@ export class Profile implements OnInit, OnDestroy {
         // und nochmal vom Backend holen (damit es aus der DB kommt)
         this.loadProfileImage();
       },
-      error: (err) => {
+      error: (err: any) => {
         console.error('Error uploading profile image:', err);
 
         const backendMsg = err?.error?.message || err?.error?.detail;
@@ -217,7 +215,7 @@ export class Profile implements OnInit, OnDestroy {
     this.profileImageError = undefined;
     this.profileImageSuccess = undefined;
 
-    this.http.delete(`${this.apiUrl}/image`).subscribe({
+    this.profileService.deleteProfileImage().subscribe({
       next: () => {
         this.profileImageSuccess = 'Profilbild wurde entfernt.';
         this.showSnackbar('Profilbild entfernt.');
@@ -227,7 +225,7 @@ export class Profile implements OnInit, OnDestroy {
         // Navbar updaten lassen
         window.dispatchEvent(new Event('profile-image-updated'));
       },
-      error: (err) => {
+      error: (err: any) => {
         console.error('Error deleting profile image:', err);
         this.profileImageError = 'Profilbild konnte nicht entfernt werden.';
         this.showSnackbar(this.profileImageError);
