@@ -34,14 +34,4 @@ services:
     depends_on:
       - backend
 
-  print-urls:
-    image: alpine
-    depends_on:
-      - frontend
-      - backend
-    command: >
-      sh -c "echo '';
-             echo ' Frontend: http://localhost:4200';
-             echo ' Backend:  http://localhost:8080';
-             echo '';"
 
