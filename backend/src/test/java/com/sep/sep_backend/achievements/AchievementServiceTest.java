@@ -13,6 +13,10 @@ import java.util.Optional;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
+/**
+ * Unit-Tests für den {@link AchievementService}.
+ * Überprüft die Logik zum Freischalten von Achievements und zur Vergabe von XP.
+ */
 class AchievementServiceTest {
 
     @Mock
@@ -29,6 +33,11 @@ class AchievementServiceTest {
         MockitoAnnotations.openMocks(this);
     }
 
+    /**
+     * Testet, dass ein Streak von 7 Tagen das STREAK_7 Achievement korrekt
+     * freischaltet
+     * und die entsprechenden XP vergibt.
+     */
     @Test
     void testCheckStreak_Unlock() {
         Long userId = 1L;
@@ -52,6 +61,10 @@ class AchievementServiceTest {
         assert (progress.getXp() == 100);
     }
 
+    /**
+     * Testet, dass ein Streak unterhalb des Schwellenwerts (z.B. 5 Tage)
+     * das Achievement NICHT freischaltet und keine XP vergibt.
+     */
     @Test
     void testCheckStreak_NoUnlock() {
         Long userId = 1L;
@@ -63,6 +76,10 @@ class AchievementServiceTest {
         verify(progressRepository, never()).save(any());
     }
 
+    /**
+     * Testet, dass keine zusätzlichen XP vergeben werden, wenn ein Achievement
+     * bereits freigeschaltet wurde.
+     */
     @Test
     void testCheckStreak_AlreadyUnlocked() {
         Long userId = 1L;
@@ -77,6 +94,11 @@ class AchievementServiceTest {
         verify(progressRepository, never()).save(any());
     }
 
+    /**
+     * Tests that learning 10 vocabularies correctly unlocks the VOCAB_10
+     * achievement
+     * and awards the corresponding XP.
+     */
     @Test
     void testCheckVocab_Unlock() {
         Long userId = 1L;
