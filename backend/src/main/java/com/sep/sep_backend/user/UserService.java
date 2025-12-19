@@ -14,14 +14,13 @@ public class UserService {
     private final VocabularyRepository vocabularyRepository;
     private final UserVocabularyRepository userVocabularyRepository;
 
-
     public UserService(UserRepository userRepository,
-                       VocabularyRepository vocabularyRepository,
-                       UserVocabularyRepository userVocabularyRepository) {
+            VocabularyRepository vocabularyRepository,
+            UserVocabularyRepository userVocabularyRepository) {
 
         this.userRepository = userRepository;
-        this.vocabularyRepository=vocabularyRepository;
-        this.userVocabularyRepository=userVocabularyRepository;
+        this.vocabularyRepository = vocabularyRepository;
+        this.userVocabularyRepository = userVocabularyRepository;
 
     }
 
@@ -47,7 +46,8 @@ public class UserService {
 
         User savedUser = userRepository.save(user);
 
-        //Für jeden User/Nutzer bei der Registrierung wird er automatisch mit der UserVocabularyEntity verbunden
+        // Für jeden User/Nutzer bei der Registrierung wird er automatisch mit der
+        // UserVocabularyEntity verbunden
         // und erhält Zugriff auf seine eigenen Vokabeln.
         List<Vocabulary> Vocabularies = vocabularyRepository.findVocabularyByDifficulty("easy");
 
@@ -84,4 +84,3 @@ public class UserService {
         return userRepository.save(user);
     }
 }
-

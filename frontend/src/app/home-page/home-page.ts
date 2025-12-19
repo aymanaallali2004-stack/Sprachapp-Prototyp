@@ -2,9 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { ProgressService } from '../progress/progress.service';
-import { ProfileService } from '../profil/profile.service';
+import { ProfileService } from '../profile/profile.service';
 import { ProgressDto } from '../progress/progress.dto';
-import { ProfileDto } from '../profil/profile.dto';
+import { ProfileDto } from '../profile/profile.dto';
 import { StreakComponent } from '../streak/streak';
 import { StreakService } from '../streak/streak.service';
 
@@ -86,7 +86,7 @@ export class HomePage implements OnInit {
       }
     });
 
-    this.profileService.getProfile().subscribe({
+    this.profileService.getProfile(this.userId).subscribe({
       next: (pr) => this.profile = pr,
       error: (err) => console.error('Error loading profile', err)
     });

@@ -9,7 +9,8 @@ export class ProfileService {
 
   constructor(private http: HttpClient) { }
 
-  getProfile(): Observable<ProfileDto> {
+  getProfile(userId?: number): Observable<ProfileDto> {
+    // Backend ignoriert die ID aktuell und nimmt den Token-User, aber wir lassen den Parameter zu.
     return this.http.get<ProfileDto>(this.baseUrl);
   }
 

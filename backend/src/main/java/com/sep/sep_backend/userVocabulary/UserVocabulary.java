@@ -5,10 +5,10 @@ import com.sep.sep_backend.vocabulary.Vocabulary;
 import jakarta.persistence.*;
 
 @Entity
- public class UserVocabulary {
+public class UserVocabulary {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long UserVocabularyId;
+    private long userVocabularyId;
 
     @ManyToOne
     @JoinColumn(name = "vocabularyID", nullable = false)
@@ -19,12 +19,13 @@ import jakarta.persistence.*;
     private User user;
 
     private boolean learned;
+
     public long getUserVocabularyId() {
-        return UserVocabularyId;
+        return userVocabularyId;
     }
 
     public void setUserVocabularyId(long userVocabularyId) {
-        UserVocabularyId = userVocabularyId;
+        this.userVocabularyId = userVocabularyId;
     }
 
     public Vocabulary getVocabulary() {

@@ -31,7 +31,9 @@ public class ProfileController {
     }
 
     @GetMapping
-    public ProfileDto getProfile(@RequestAttribute(value = "authUserId", required = false) Long userId) {
+    public ProfileDto getProfile(HttpServletRequest request) {
+
+        Long userId = (Long) request.getAttribute("authUserId");
         if (userId == null) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Nicht eingeloggt");
         }
