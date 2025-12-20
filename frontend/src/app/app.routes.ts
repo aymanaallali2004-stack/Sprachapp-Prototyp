@@ -4,6 +4,7 @@ import { HomePage } from './home-page/home-page';
 import { VokabularMc} from './Aufgabentypen/vokabular-mc/vokabular-mc';
 import { Profile } from './profil/profile';
 import { authGuard } from './auth/auth.guard';
+import { Satzbau } from './Aufgabentypen/satzbau/satzbau';
 import {Login} from './login/login';
 
 export const routes: Routes = [
@@ -19,7 +20,8 @@ export const routes: Routes = [
   { path: 'multipleChoice' , component: VokabularMc, canActivate: [authGuard]},
   // Profil (geschützt)
   { path: 'profile', component: Profile, canActivate: [authGuard] },  // /profile zeigt Profilseite
-
+  //Satzbau (geschützt)
+    { path: 'satzbau' , component: Satzbau, canActivate: [authGuard]},
   // Fallback
   { path: '**', redirectTo: '' },
 ];
