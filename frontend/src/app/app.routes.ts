@@ -6,6 +6,7 @@ import { Profile } from './profil/profile';
 import { authGuard } from './auth/auth.guard';
 import { Satzbau } from './Aufgabentypen/satzbau/satzbau';
 import {Login} from './login/login';
+import { Lektionsauswahl } from './lektionsauswahl/lektionsauswahl';
 
 export const routes: Routes = [
   // Startseite → Redirect zu /auth/register
@@ -22,6 +23,8 @@ export const routes: Routes = [
   { path: 'profile', component: Profile, canActivate: [authGuard] },  // /profile zeigt Profilseite
   //Satzbau (geschützt)
     { path: 'satzbau' , component: Satzbau, canActivate: [authGuard]},
+  // Lektionsauswahl
+  { path: 'lektionsauswahl', component: Lektionsauswahl},
   // Fallback
   { path: '**', redirectTo: '' },
 ];
