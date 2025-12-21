@@ -186,21 +186,27 @@
           </div>
         </div>
 
-        <!-- Vokabel einsehen button ohne Fkt -->
-        <div class="flex justify-center mt-6">
-          <div class="w-full max-w-4xl px-6">
-            <button
-              type="button"
-              class="w-full flex min-w-[84px] items-center justify-center rounded-lg h-10 px-4
-              bg-blue-500 text-white text-sm font-bold
-              dark:bg-blue-500"
-              aria-label="Vokabeln einsehen"
-            >
-              <span class="truncate">Vokabeln einsehen</span>
-            </button>
-          </div>
-        </div>
 
+        <!-- Vokabel einsehen Karte -->
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 mt-6">
+          <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-6">
+             Vocabulary count: {{ profile?.learnedWords || 0 }}
+          </h2>
+          <!-- Vokabel einsehen button ohne Fkt -->
+              <div class="flex justify-center mt-6">
+              <div class="w-full max-w-4xl px-6">
+                <button
+                  type="button"
+                  class="w-full flex min-w-[84px] items-center justify-center rounded-lg h-10 px-4
+                bg-blue-500 text-white text-sm font-bold
+                dark:bg-blue-500"
+                  aria-label="View vocabulary<"
+                >
+                  <span class="truncate">View vocabulary</span>
+                </button>
+              </div>
+            </div>
+        </div>
         <!-- xp level -->
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 mt-6">
           <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-6">
