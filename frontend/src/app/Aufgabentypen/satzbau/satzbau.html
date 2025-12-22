@@ -1,0 +1,94 @@
+<div class="w-full max-w-3xl mx-auto p-6">
+
+  <div class ="mb-20"> </div>
+
+  <div class="px-2 py-1 rounded-t-xl text-white border bg-primary max-w-xs">
+    <div class="text-2xl font-bold text-left"> Übersetzer </div>
+  </div>
+
+ <div class="px-2 py-3 rounded-tr-xl shadow-m border bg-grey 900">
+    <div class="text-xs font-bold text-left mb-2 border-b-2 border-slate-500 text-slate-600 max-w-[7rem]"> Englisch - erkannt </div>
+
+   <h1 class="text-3xl font-bold break-words">
+     {{ zuUbersetzen }}
+     <span class="inline-block align-baseline">
+    <svg
+      class="w-6 h-6 ml-1 inline-block align-baseline text-gray-800 relative top-[px]"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="currentColor"
+      viewBox="0 0 24 24">
+      <path d="M13 6.037c0-1.724-1.978-2.665-3.28-1.562L5.638 7.933H4c-1.105 0-2 .91-2 2.034v4.066c0 1.123.895 2.034 2 2.034h1.638l4.082 3.458c1.302 1.104 3.28.162 3.28-1.562V6.037Z"/>
+     <path fill-rule="evenodd" d="M14.786 7.658a.988.988 0 0 1 1.414-.014A6.135 6.135 0 0 1 18 12c0 1.662-.655 3.17-1.715 4.27a.989.989 0 0 1-1.414.014 1.029 1.029 0 0 1-.014-1.437A4.085 4.085 0 0 0 16 12a4.085 4.085 0 0 0-1.2-2.904 1.029 1.029 0 0 1-.014-1.438Z" clip-rule="evenodd"/>
+     <path fill-rule="evenodd" d="M17.657 4.811a.988.988 0 0 1 1.414 0A10.224 10.224 0 0 1 22 12c0 2.807-1.12 5.35-2.929 7.189a.988.988 0 0 1-1.414 0 1.029 1.029 0 0 1 0-1.438A8.173 8.173 0 0 0 20 12a8.173 8.173 0 0 0-2.343-5.751 1.029 1.029 0 0 1 0-1.438Z" clip-rule="evenodd"/>
+     </svg>
+     </span>
+   </h1>
+
+ </div>
+
+  <div class="px-2 py-3 rounded-br-xl shadow-sm border bg-grey 800">
+
+  <!-- Dropzone oben -->
+    <div class="text-xs font-bold text-left mb-2 border-slate-500 text-slate-600 max-w-[7rem]"> Deutsch </div>
+
+    <div class="min-h-[20px] bg-white flex flex-wrap items-center gap-2 border-slate-500"
+         (dragover)="allowDrop($event)"
+         (drop)="onDrop($event, 'gegebeneLoesung')"
+         (click)="backToBottom()">
+
+      <span *ngIf="gegebeneLoesung.length === 0"
+            class="text-slate-400 select-none">
+        Ziehe die Wörter hierher...
+      </span>
+
+      <div *ngFor="let wort of gegebeneLoesung"
+           class="px-4 py-2 rounded-md shadow-sm border bg-slate-50 cursor-move transition-transform duration-150 hover:scale-110"
+           draggable="true"
+           (dragstart)="onDragStart($event, wort)">
+        {{ wort }}
+      </div>
+    </div>
+  </div>
+
+  <div class ="mb-5"></div>
+  <!-- Wort-Auswahl unten -->
+  <section>
+    <label class="block text-sm font-medium text-slate-700 mb-2">
+      Wort Auswahl:
+    </label>
+
+    <div class="bg-white border border-slate-200 rounded-lg p-4 flex flex-wrap gap-3"
+         (dragover)="allowDrop($event)"
+         (drop)="onDrop($event, 'auswahl')">
+
+      <div *ngFor="let wort of auswahl"
+           class="px-4 py-2 rounded-md shadow-sm border bg-slate-50 cursor-move transition-transform duration-150 hover:scale-110"
+           draggable="true"
+           (dragstart)="onDragStart($event, wort)">
+        {{ wort }}
+      </div>
+      <span *ngIf="auswahl.length === 0"
+            class="text-slate-400 select-none">
+            Alle Wörter verwendet
+      </span>
+    </div>
+  </section>
+
+  <div class = "mb-2"> </div>
+
+  <button
+    class="w-full bg-primary text-white text-3xl font-bold py-3 rounded-lg shadow-md
+         hover:bg-opacity-90 flex items-center justify-center gap-2
+         hover:scale-[1.09] transition duration-200"
+    (click)="checkLoesung()"> > </button>
+</div>
+
+<div
+  *ngIf="snackbarVisible"
+  class="fixed bottom-4 left-1/2 -translate-x-1/2
+         bg-blue-500 text-white px-4 py-2 rounded-lg shadow-lg
+         animate-fade-in transition-opacity duration-300
+         hover:scale-[1.09] transition duration-600 z-[9999]">
+  {{ snackbarMessage }}
+</div>
+
