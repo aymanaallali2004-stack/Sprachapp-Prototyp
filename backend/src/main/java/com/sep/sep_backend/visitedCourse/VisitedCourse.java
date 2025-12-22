@@ -1,5 +1,6 @@
 package com.sep.sep_backend.visitedCourse;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.sep.sep_backend.course.Course;
 import com.sep.sep_backend.user.User;
 import jakarta.persistence.*;
@@ -14,11 +15,13 @@ public class VisitedCourse {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long visitedCourseId;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnore
     @JoinColumn(name = "userID", nullable = false)
     private User user;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnore
     @JoinColumn(name = "courseID", nullable = false)
     private Course course;
 

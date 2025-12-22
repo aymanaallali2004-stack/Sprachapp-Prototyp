@@ -1,5 +1,6 @@
 package com.sep.sep_backend.course;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.sep.sep_backend.courseVocabulary.CourseVocabulary;
 import com.sep.sep_backend.visitedCourse.VisitedCourse;
 import jakarta.persistence.*;
@@ -25,9 +26,11 @@ public class Course {
     }
 
 
-    @OneToMany(mappedBy = "course")
+    @OneToMany(mappedBy = "course", fetch = FetchType.LAZY)
+    @JsonIgnore
     private List<CourseVocabulary> courseVocabularies;
 
-    @OneToMany(mappedBy = "course")
+    @OneToMany(mappedBy = "course", fetch = FetchType.LAZY)
+    @JsonIgnore
     private List<VisitedCourse> visitedCourseList;
 }
