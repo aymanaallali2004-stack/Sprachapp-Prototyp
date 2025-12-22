@@ -1,11 +1,18 @@
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-single-choice',
-  imports: [],
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './single-choice.html',
   styleUrl: './single-choice.css'
 })
 export class SingleChoice {
+  // TODO: Mit Backend ersetzen
+  zuUbersetzen = "Blue"
+  loesungsWort = "Blau";
+  falscheAntworten = ["Grün", "Geld", "Haare"]
 
 }

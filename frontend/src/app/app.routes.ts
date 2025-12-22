@@ -7,6 +7,7 @@ import { authGuard } from './auth/auth.guard';
 import { Satzbau } from './Aufgabentypen/satzbau/satzbau';
 import {Login} from './login/login';
 import { Lektionsauswahl } from './lektionsauswahl/lektionsauswahl';
+import {SingleChoice} from './Aufgabentypen/single-choice/single-choice';
 
 export const routes: Routes = [
   // Startseite → Redirect zu /auth/register
@@ -22,9 +23,11 @@ export const routes: Routes = [
   // Profil (geschützt)
   { path: 'profile', component: Profile, canActivate: [authGuard] },  // /profile zeigt Profilseite
   // Lektionsauswahl
-  { path: 'lektionsauswahl', component: Lektionsauswahl},
+  { path: 'lektionsauswahl', component: Lektionsauswahl, canActivate: [authGuard]},
   //Satzbau (geschützt)
-    { path: 'satzbau' , component: Satzbau, canActivate: [authGuard]},
+  { path: 'satzbau' , component: Satzbau, canActivate: [authGuard]},
+  //Single Choice
+  { path: 'single-choice', component: SingleChoice, canActivate: [authGuard]},
   // Fallback
   { path: '**', redirectTo: '' },
 ];
