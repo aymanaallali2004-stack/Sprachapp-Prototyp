@@ -4,7 +4,7 @@
   <div class="mb-20"></div>
 
   <!-- Grauer Kasten indem alle Objekte drin sind -->
-  <div class=" rounded-xl text-black border bg-grey-100 max-w-full">
+  <div class="rounded-t-xl text-black border bg-grey-100 max-w-full">
 
     <div class="px-2 rounded-br-xl text-black border bg-secondary max-w-xs">
       <div class="text-m font-slim text-left"> Startseite > Wörterbuch > Übersetzer</div>
@@ -42,33 +42,25 @@
       </span>
     </div>
 
+
     <!-- Antwortmöglichkeiten als Checkbox (modifiziert von flowbite.com/docs/forms/checkbox/) -->
-    <div class="px-2 text-m font-slim text-left"> Antwortmöglichkeiten </div>
-    <ul class="items-center select-none w-full text-sm font-medium text-heading bg-neutral-primary-soft border border-default rounded-base sm:flex">
-      <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
-        <div class="flex items-center ps-3">
-          <input id="vue-checkbox-list" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-full bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft cursor-pointer">
-          <label for="vue-checkbox-list" class="w-full py-3 ms-2 text-sm font-medium text-heading">Vue JS</label>
+
+    <!-- TODO: border-b-2 border-slate-500 text-slate-600 max-w-[15rem] über Antwortmöglichkeiten einfügen -->
+
+    <div class="px-2 text-xl font-slim text-left mb-2 "> Antwortmöglichkeiten </div>
+    <ul class="items-center select-none w-full text-sm font-medium text-heading bg-neutral-primary-soft border border-default rounded-bottom sm:flex">
+      <li *ngFor="let wort of alleAntworten"
+          class="w-full border-b border-default sm:border-b-0 sm:border-r flex-1">
+          <div class="flex items-center ps-3">
+            <input type="radio" name="antwort" class="w-4 h-4 border border-default-medium rounded-full bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft cursor-pointer">
+            <label class="w-full py-3 ms-2 text-sm font-medium text-heading"> {{ wort }} </label>
         </div>
       </li>
-      <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
-        <div class="flex items-center ps-3">
-          <input id="react-checkbox-list" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
-          <label for="react-checkbox-list" class="w-full py-3 ms-2 text-sm font-medium text-heading">React</label>
-        </div>
-      </li>
-      <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
-        <div class="flex items-center ps-3">
-          <input id="angular-checkbox-list" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
-          <label for="angular-checkbox-list" class="w-full py-3 ms-2 text-sm font-medium text-heading">Angular</label>
-        </div>
-      </li>
-      <li class="w-full">
-        <div class="flex items-center ps-3">
-          <input id="laravel-checkbox-list" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
-          <label for="laravel-checkbox-list" class="w-full py-3 ms-2 text-sm font-medium text-heading">Laravel</label>
-        </div>
-      </li>
-    </ul>
+  </ul>
   </div>
+  <div class = "mb-3"> </div>
+    <button class=" w-full bg-secondary text-white text-3xl font-bold py-3 rounded-lg shadow-md
+         hover:bg-opacity-90 flex items-center justify-center gap-2
+         hover:scale-[1.09] transition duration-200"
+      (click)="checkLoesung()"> > </button>
 </div>

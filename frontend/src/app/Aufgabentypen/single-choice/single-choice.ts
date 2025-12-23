@@ -17,5 +17,7 @@ export class SingleChoice {
   falscheAntworten = ["Grün", "Geld", "Haare"];
   alleAntworten: string[] = [this.loesungsWort, ...this.falscheAntworten].sort(() => Math.random() - 0.5);
 
+  checkLoesung(){
 
+}
 }
