@@ -1,1 +1,74 @@
-<p>single-choice works!</p>
+<!-- Legt maximale & minimale Breite der Elemente fest -->
+<div class="max-w-4xl mx-auto bg-white-200 dark:bg-gray-600 font-display min-h-screen p-6 pt-6">
+
+  <div class="mb-20"></div>
+
+  <!-- Grauer Kasten indem alle Objekte drin sind -->
+  <div class=" rounded-xl text-black border bg-grey-100 max-w-full">
+
+    <div class="px-2 rounded-br-xl text-black border bg-secondary max-w-xs">
+      <div class="text-m font-slim text-left"> Startseite > Wörterbuch > Übersetzer</div>
+    </div>
+    <div class="px-2 py-2 text-5xl font-bold text-left text-black"> {{ zuUbersetzen }}</div>
+
+    <div class="px-2 py-1 flex gap-3">
+      <span class="flex items-center justify-center w-8 h-8 rounded-full border border-gray-400">
+        <svg class="w-[20px] h-[20px] text-gray-800" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path
+          d="M5 19V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v13H7a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h12M9 3v14m7 0v4"
+          stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+          stroke-width="2"/>
+        </svg>
+      </span>
+      <span class="flex items-center justify-center w-8 h-8 rounded-full border border-gray-400">
+        <svg class="w-[20px] h-[20px] text-gray-800" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 4.5V19a1 1 0 0 0 1 1h15M7 14l4-4 4 4 5-5m0 0h-3.207M20 9v3.207" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </svg>
+      </span>
+      <span class="flex items-center justify-center w-8 h-8 rounded-full border border-gray-400">
+      <svg aria-hidden="true" class="w-[28px] h-[28px] text-gray-800 dark:text-white" fill="none" height="24"
+           viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M13.213 9.787a3.391 3.391 0 0 0-4.795 0l-3.425 3.426a3.39 3.39 0 0 0 4.795 4.794l.321-.304m-.321-4.49a3.39 3.39 0 0 0 4.795 0l3.424-3.426a3.39 3.39 0 0 0-4.794-4.795l-1.028.961"
+          stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      </svg>
+      </span>
+      <span class="flex items-center justify-center w-8 h-8 rounded-full border border-secondary">
+     <svg aria-hidden="true" class="w-[28px] h-[28px] text-gray-800 dark:text-white" fill="currentColor" height="24"
+          viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+  <path clip-rule="evenodd"
+        d="M6 6a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3a3 3 0 0 1-3 3H5a1 1 0 1 0 0 2h1a5 5 0 0 0 5-5V8a2 2 0 0 0-2-2H6Zm9 0a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3a3 3 0 0 1-3 3h-1a1 1 0 1 0 0 2h1a5 5 0 0 0 5-5V8a2 2 0 0 0-2-2h-3Z"
+        fill-rule="evenodd"/>
+</svg>
+      </span>
+    </div>
+
+    <!-- Antwortmöglichkeiten als Checkbox (modifiziert von flowbite.com/docs/forms/checkbox/) -->
+    <div class="px-2 text-m font-slim text-left"> Antwortmöglichkeiten </div>
+    <ul class="items-center select-none w-full text-sm font-medium text-heading bg-neutral-primary-soft border border-default rounded-base sm:flex">
+      <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
+        <div class="flex items-center ps-3">
+          <input id="vue-checkbox-list" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-full bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft cursor-pointer">
+          <label for="vue-checkbox-list" class="w-full py-3 ms-2 text-sm font-medium text-heading">Vue JS</label>
+        </div>
+      </li>
+      <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
+        <div class="flex items-center ps-3">
+          <input id="react-checkbox-list" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+          <label for="react-checkbox-list" class="w-full py-3 ms-2 text-sm font-medium text-heading">React</label>
+        </div>
+      </li>
+      <li class="w-full border-b border-default sm:border-b-0 sm:border-r">
+        <div class="flex items-center ps-3">
+          <input id="angular-checkbox-list" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+          <label for="angular-checkbox-list" class="w-full py-3 ms-2 text-sm font-medium text-heading">Angular</label>
+        </div>
+      </li>
+      <li class="w-full">
+        <div class="flex items-center ps-3">
+          <input id="laravel-checkbox-list" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft">
+          <label for="laravel-checkbox-list" class="w-full py-3 ms-2 text-sm font-medium text-heading">Laravel</label>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
