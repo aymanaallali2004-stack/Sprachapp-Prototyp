@@ -1,10 +1,10 @@
 import { Routes } from '@angular/router';
-import { Register } from './components/register/register';
+import { Register } from './register/register';
 import { HomePage } from './home-page/home-page';
-import { VokabularMc} from './Aufgabentypen/vokabular-mc/vokabular-mc';
-import { Profile } from './profil/profile';
-import {Login} from './components/login/login';
+import { VokabularMc } from './Aufgabentypen/vokabular-mc/vokabular-mc';
+import { Profile } from './profile/profile';
 import { authGuard } from './auth/auth.guard';
+import { Login } from './login/login';
 
 export const routes: Routes = [
   // Startseite → Redirect zu /auth/register
@@ -16,7 +16,7 @@ export const routes: Routes = [
   // Startseite (geschützt)
   { path: 'homepage', component: HomePage, canActivate: [authGuard] },
   // Multiple-Choice-Link (geschützt)
-  { path: 'multipleChoice' , component: VokabularMc, canActivate: [authGuard]},
+  { path: 'multipleChoice', component: VokabularMc, canActivate: [authGuard] },
   // Profil (geschützt)
   { path: 'profile', component: Profile, canActivate: [authGuard] },  // /profile zeigt Profilseite
 

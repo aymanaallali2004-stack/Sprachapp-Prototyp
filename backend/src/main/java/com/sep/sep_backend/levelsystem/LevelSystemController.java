@@ -2,11 +2,11 @@ package com.sep.sep_backend.levelsystem;
 
 import com.sep.sep_backend.user.User;
 import com.sep.sep_backend.user.UserService;
-import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
-
 
 @RestController
 @RequestMapping("/api/level")
@@ -21,30 +21,49 @@ public class LevelSystemController {
         this.levelSystemService = levelSystemService;
     }
 
+
     @PostMapping("/xp")
-    public LevelProgress addXp(@RequestParam int amount, HttpServletRequest request) {
-        Long userId = (Long) request.getAttribute("authUserId");
+    @Transactional
+    public ResponseEntity<LevelProgress> addXp(
+            @RequestParam(name = "amount") Integer amount,
+            @RequestAttribute(value = "authUserId", required = false) Long userId
+    ) {
         if (userId == null) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Nicht eingeloggt");
         }
-        if (amount <= 0) {
+        if (amount == null || amount <= 0) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "amount must be > 0");
         }
 
-        User user = userService.getById(userId);
+        final User user;
+        try {
+            user = userService.getById(userId);
+        } catch (IllegalArgumentException e) {
 
-        LevelProgress result = levelSystemService.addXp(
-                user.getLevel(),
-                user.getCurrentXp(),
-                amount
-        );
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage());
+        }
+
+        final LevelProgress result;
+        try {
+            result = levelSystemService.addXp(user.getLevel(), user.getCurrentXp(), amount);
+        } catch (IllegalArgumentException e) {
+            // wenn negative xp/level
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
+        }
 
         user.setLevel(result.newLevel());
         user.setCurrentXp(result.newCurrentXp());
-        user.setTotalXp(user.getTotalXp() + amount);
+        user.setTotalXp(safeAddInt(user.getTotalXp(), amount));
 
-        userService.save(user); // you add this method (next step)
+        userService.save(user);
 
-        return result;
+        return ResponseEntity.ok(result);
+    }
+
+    private static int safeAddInt(int a, int b) {
+        long sum = (long) a + (long) b;
+        if (sum > Integer.MAX_VALUE) return Integer.MAX_VALUE;
+        if (sum < Integer.MIN_VALUE) return Integer.MIN_VALUE;
+        return (int) sum;
     }
 }
