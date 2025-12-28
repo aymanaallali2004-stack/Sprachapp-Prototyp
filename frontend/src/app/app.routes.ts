@@ -8,6 +8,7 @@ import { Satzbau } from './Aufgabentypen/satzbau/satzbau';
 import {Login} from './login/login';
 import { Lektionsauswahl } from './lektionsauswahl/lektionsauswahl';
 import {SingleChoice} from './Aufgabentypen/single-choice/single-choice';
+import {AufgabenHostComponent} from './aufgabenservice/aufgabenhost';
 
 export const routes: Routes = [
   // Startseite → Redirect zu /auth/register
@@ -24,6 +25,11 @@ export const routes: Routes = [
   { path: 'profile', component: Profile, canActivate: [authGuard] },  // /profile zeigt Profilseite
   // Lektionsauswahl
   { path: 'lektionsauswahl', component: Lektionsauswahl},
+  { path: 'aufgaben',
+    loadComponent: () =>
+      import('./aufgabenservice/aufgabenhost')
+        .then(m => m.AufgabenHostComponent)
+  },
 
   // Fallback
   { path: '**', redirectTo: '' },

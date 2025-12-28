@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+
 
 @Component({
   selector: 'app-single-choice',
@@ -9,6 +10,7 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './single-choice.html',
   styleUrl: './single-choice.css'
 })
+
 /*
   Eine Komponente bei denen User:innen zwischen verschiedenen Auswahlmöglichkeiten eine korrekte Übersetzung auswählen müssen.
   Diese nimmt einen String zuUbersetzen, einen String loesungsWort und ein String Array falscheAntworten entgegen, lässt den User in einem
@@ -16,24 +18,39 @@ import { FormsModule } from '@angular/forms';
 
   Imports: String zuUbersetzen, String loesungsWort, String[] falscheAntworten
 */
-export class SingleChoice {
-  // TODO: Mit Backend ersetzen
-  zuUbersetzen = "Money, The";
-  loesungsWort = "Geld";
-  falscheAntworten = ["Grün", "Blau", "Haare", "Vielleicht"];
 
-  alleAntworten: string[] = [this.loesungsWort, ...this.falscheAntworten].sort(() => Math.random() - 0.5);
+export class SingleChoice{
+
+  @Output() correct = new EventEmitter<void>(); // Emitted Signal wenn Antwort richtig sein sollte
+
+  zuUbersetzen!: string;
+  loesungsWort!: string;
+  falscheAntworten: string[] = [];
+
+  alleAntworten: string[] = [];
   selectedAntwort: string | null = null;
   filledbars: number = Math.floor(Math.random() * 5) + 1; // developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Math/random
-
 
   snackbarVisible = false;
   snackbarMessage = '';
 
+  @Input()
+  set data(d: any) { // Alle Daten werden vom Backend/Aufgabenservice in die Daten die die Single Choice Komponente benutzen kann umgewandelt
+    this.zuUbersetzen = d.frage;
+    this.loesungsWort = d.antwort;
+    this.falscheAntworten = d.falscheantworten;
+
+    this.selectedAntwort = null;
+    this.alleAntworten = [
+      this.loesungsWort,
+      ...this.falscheAntworten
+    ].sort(() => Math.random() - 0.5);
+  }
 
   checkLoesung() {
     if (this.selectedAntwort === this.loesungsWort) {
       this.snackbarMessage = 'Richtig!';
+      this.correct.emit();
     } else {
       this.snackbarMessage = 'Falsch!';
     }

@@ -1,0 +1,22 @@
+<div class="min-h-screen bg-gray-100">
+
+  <!-- TODO: Progress bar -->
+
+  <!-- Switch Methode die je nach Aufgabentyp die verschiedenen Komponenten anspricht -->
+  <ng-container [ngSwitch]="service.aktuelleAufgabe()?.aufgabentyp"> Switch Methode die je nach Aufgabentyp die verschiedenen Komponenten anspricht
+
+    <!-- Signal kommt vom Komponente, wird an Aufgabeservice weitergleitet -->
+    <app-single-choice
+      *ngSwitchCase="'SC'"
+      [data]="service.aktuelleAufgabe()"
+      (correct)="onCorrect()">
+    </app-single-choice>
+
+    <!-- TODO: Satzbau einfügen -->
+
+    <!-- TODO: Multiple Choice einfügen -->
+
+    <!-- TODO: Dialog einfügen einfügen -->
+
+  </ng-container>
+</div>
