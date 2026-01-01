@@ -10,7 +10,7 @@
     <div class="text-xs font-bold text-left mb-2 border-b-2 border-slate-500 text-slate-600 max-w-[7rem]"> Englisch - erkannt </div>
 
    <h1 class="text-3xl font-bold break-words">
-     {{ zuUbersetzen }}
+     {{ toTranslate }}
      <span class="inline-block align-baseline">
     <svg
       class="w-6 h-6 ml-1 inline-block align-baseline text-gray-800 relative top-[px]"
@@ -33,15 +33,15 @@
 
     <div class="min-h-[20px] bg-white flex flex-wrap items-center gap-2 border-slate-500"
          (dragover)="allowDrop($event)"
-         (drop)="onDrop($event, 'gegebeneLoesung')"
+         (drop)="onDrop($event, 'givenSolution')"
          (click)="backToBottom()">
 
-      <span *ngIf="gegebeneLoesung.length === 0"
+      <span *ngIf="givenSolution.length === 0"
             class="text-slate-400 select-none">
         Ziehe die Wörter hierher...
       </span>
 
-      <div *ngFor="let wort of gegebeneLoesung"
+      <div *ngFor="let wort of givenSolution"
            class="px-4 py-2 rounded-md shadow-sm border bg-slate-50 cursor-move transition-transform duration-150 hover:scale-110"
            draggable="true"
            (dragstart)="onDragStart($event, wort)">
@@ -59,15 +59,15 @@
 
     <div class="bg-white border border-slate-200 rounded-lg p-4 flex flex-wrap gap-3"
          (dragover)="allowDrop($event)"
-         (drop)="onDrop($event, 'auswahl')">
+         (drop)="onDrop($event, 'selection')">
 
-      <div *ngFor="let wort of auswahl"
+      <div *ngFor="let wort of selection"
            class="px-4 py-2 rounded-md shadow-sm border bg-slate-50 cursor-move transition-transform duration-150 hover:scale-110"
            draggable="true"
            (dragstart)="onDragStart($event, wort)">
         {{ wort }}
       </div>
-      <span *ngIf="auswahl.length === 0"
+      <span *ngIf="selection.length === 0"
             class="text-slate-400 select-none">
             Alle Wörter verwendet
       </span>
@@ -80,7 +80,7 @@
     class="w-full bg-primary text-white text-3xl font-bold py-3 rounded-lg shadow-md
          hover:bg-opacity-90 flex items-center justify-center gap-2
          hover:scale-[1.09] transition duration-200"
-    (click)="checkLoesung()"> > </button>
+    (click)="checkSolution()"> > </button>
 </div>
 
 <div

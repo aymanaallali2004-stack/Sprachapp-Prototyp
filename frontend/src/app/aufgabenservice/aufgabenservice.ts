@@ -18,6 +18,18 @@ export class AufgabenService {
         frage: 'Money',
         antwort: 'Geld',
         falscheantworten: ['Haben', 'Blau Machen', 'Sein']
+      },
+      {
+        aufgabentyp: 'SC',
+        frage: 'Hallo',
+        antwort: 'Hello',
+        falscheantworten: ['Haben', 'Blau Machen', 'Sein']
+      },
+      {
+        aufgabentyp: 'SC',
+        frage: 'Yes',
+        antwort: 'Ja',
+        falscheantworten: ['Haben', 'Blau Machen', 'Sein']
       }
     ]
   };
@@ -29,12 +41,13 @@ export class AufgabenService {
 
   next() {
     // TODO: Vokabel in gelernte Vokabeln Liste einfügen
-    const nextIndex = this.index() + 1;
+    const nextIndex = this.index();
     if (nextIndex < this.daten.aufgaben.length) { // Solange Übungen noch vorhanden werden die einzelnen Übungen abgerufen
       this.index.set(nextIndex);
       this.aktuelleAufgabe.set(this.daten.aufgaben[nextIndex]);
     } else {
       this.router.navigate(['/lektionsauswahl']); // Wenn fertig zurück zur Lektionswahl
+      this.index.set(0);
     }
   }
 }

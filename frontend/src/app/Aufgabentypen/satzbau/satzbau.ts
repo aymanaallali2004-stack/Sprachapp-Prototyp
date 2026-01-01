@@ -12,32 +12,32 @@ import { RouterLink } from '@angular/router';
 export class Satzbau {
 
   // TODO: Mit Backend ersetzen
-  zuUbersetzen = "I like to learn SEP as a Test"
-  gegebeneLoesung: string[] = [];
-  loesungsWort = "Ich lerne gerne SEP als Test";
-  auswahlSorted = this.loesungsWort.split(" ");
-  auswahl = this.shuffle(this.auswahlSorted);
+  toTranslate = "I like to learn SEP as a Test"
+  givenSolution: string[] = [];
+  solution = "Ich lerne gerne SEP als Test";
+  selectionSorted = this.solution.split(" ");
+  selection = this.shuffle(this.selectionSorted);
 
   shuffle(arr: string[]) {
     return [...arr].sort(() => Math.random() - 0.5);
   }
 
-  private ausgewaehltesWort: string | null = null;
+  private selectedWord: string | null = null;
 
   snackbarVisible = false;
   snackbarMessage = '';
 
 
   backToBottom() {
-    if (this.gegebeneLoesung.length === 0) return;
+    if (this.givenSolution.length === 0) return;
 
-    this.auswahl.push(...this.gegebeneLoesung);
-    this.gegebeneLoesung = [];
+    this.selection.push(...this.givenSolution);
+    this.givenSolution = [];
   }
 
-  checkLoesung() {
-    const gebauterSatz = this.gegebeneLoesung.join(' ').trim();
-    if (gebauterSatz == this.loesungsWort) {
+  checkSolution() {
+    const builtSentence = this.givenSolution.join(' ').trim();
+    if (builtSentence == this.solution) {
       this.snackbarMessage = "Richtig!"
     } else {
       this.snackbarMessage = "Falsch!"
@@ -49,33 +49,33 @@ export class Satzbau {
   }
 
   onDragStart(event: DragEvent, wort: string) {
-    this.ausgewaehltesWort = wort;
+    this.selectedWord = wort;
   }
 
   allowDrop(event: DragEvent) {
     event.preventDefault(); // nötig für Drop
   }
 
-  onDrop(event: DragEvent, ziel: 'auswahl' | 'gegebeneLoesung') {
+  onDrop(event: DragEvent, ziel: 'selection' | 'givenSolution') {
     event.preventDefault();
 
-    if (!this.ausgewaehltesWort) return;
+    if (!this.selectedWord) return;
 
     // Wort aus beiden Listen entfernen (damit du es verschieben kannst)
-    this.auswahl = this.auswahl.filter(w => w !== this.ausgewaehltesWort);
-    this.gegebeneLoesung = this.gegebeneLoesung.filter(w => w !== this.ausgewaehltesWort);
+    this.selection = this.selection.filter(w => w !== this.selectedWord);
+    this.givenSolution = this.givenSolution.filter(w => w !== this.selectedWord);
 
     // Wort der richtigen Liste hinzufügen
-    if (ziel === 'auswahl') {
-      this.auswahl.push(this.ausgewaehltesWort);
+    if (ziel === 'selection') {
+      this.selection.push(this.selectedWord);
     } else {
-      this.gegebeneLoesung.push(this.ausgewaehltesWort);
+      this.givenSolution.push(this.selectedWord);
     }
-    this.ausgewaehltesWort = null;
+    this.selectedWord = null;
   }
 
   shuffleAuswahl() {
-    this.auswahl = [...this.auswahl].sort(() => Math.random() - 0.5);
+    this.selection = [...this.selection].sort(() => Math.random() - 0.5);
   }
 }
 

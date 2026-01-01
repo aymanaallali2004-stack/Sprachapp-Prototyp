@@ -3,7 +3,7 @@
   <!-- TODO: Progress bar -->
 
   <!-- Switch Methode die je nach Aufgabentyp die verschiedenen Komponenten anspricht -->
-  <ng-container [ngSwitch]="service.aktuelleAufgabe()?.aufgabentyp"> Switch Methode die je nach Aufgabentyp die verschiedenen Komponenten anspricht
+  <ng-container [ngSwitch]="service.aktuelleAufgabe().aufgabentyp">
 
     <!-- Signal kommt vom Komponente, wird an Aufgabeservice weitergleitet -->
     <app-single-choice
