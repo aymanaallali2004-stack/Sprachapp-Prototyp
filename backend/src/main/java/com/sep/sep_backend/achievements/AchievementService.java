@@ -86,7 +86,7 @@ public class AchievementService {
      * @param type   Der {@link AchievementType}, der freigeschaltet werden soll.
      */
     private void unlock(Long userId, AchievementType type) {
-        if (achievementRepository.findByUserIdAndAchievementType(userId, type).isPresent()) {
+        if (achievementRepository.findFirstByUserIdAndAchievementType(userId, type).isPresent()) {
             return; // Bereits freigeschaltet
         }
 

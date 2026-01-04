@@ -10,5 +10,5 @@ import java.util.Optional;
 public interface AchievementRepository extends JpaRepository<Achievement, Long> {
     List<Achievement> findByUserId(Long userId);
 
-    Optional<Achievement> findByUserIdAndAchievementType(Long userId, AchievementType achievementType);
+    Optional<Achievement> findFirstByUserIdAndAchievementType(Long userId, AchievementType achievementType);
 }

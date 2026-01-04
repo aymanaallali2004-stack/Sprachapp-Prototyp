@@ -35,7 +35,7 @@ public class ProgressService {
                 User user = userRepository.findById(userId)
                                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
 
-                Streak streak = streakRepository.findByUserId(userId)
+                Streak streak = streakRepository.findFirstByUserId(userId)
                                 .orElse(null);
 
                 Progress progress = progressRepository.findByUserId(userId)

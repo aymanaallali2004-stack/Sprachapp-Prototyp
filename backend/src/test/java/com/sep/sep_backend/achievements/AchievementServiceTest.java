@@ -42,7 +42,7 @@ class AchievementServiceTest {
     void testCheckStreak_Unlock() {
         Long userId = 1L;
         // Mock: Achievement noch nicht vorhanden
-        when(achievementRepository.findByUserIdAndAchievementType(userId, AchievementType.STREAK_7))
+        when(achievementRepository.findFirstByUserIdAndAchievementType(userId, AchievementType.STREAK_7))
                 .thenReturn(Optional.empty());
 
         // Mock: User hat Progress (für XP)
@@ -84,7 +84,7 @@ class AchievementServiceTest {
     void testCheckStreak_AlreadyUnlocked() {
         Long userId = 1L;
         // Mock: Bereits vorhanden
-        when(achievementRepository.findByUserIdAndAchievementType(userId, AchievementType.STREAK_7))
+        when(achievementRepository.findFirstByUserIdAndAchievementType(userId, AchievementType.STREAK_7))
                 .thenReturn(Optional.of(new Achievement()));
 
         achievementService.checkStreak(userId, 10); // Länger als 7, sollte egal sein
@@ -102,7 +102,7 @@ class AchievementServiceTest {
     @Test
     void testCheckVocab_Unlock() {
         Long userId = 1L;
-        when(achievementRepository.findByUserIdAndAchievementType(userId, AchievementType.VOCAB_10))
+        when(achievementRepository.findFirstByUserIdAndAchievementType(userId, AchievementType.VOCAB_10))
                 .thenReturn(Optional.empty());
 
         Progress progress = new Progress();

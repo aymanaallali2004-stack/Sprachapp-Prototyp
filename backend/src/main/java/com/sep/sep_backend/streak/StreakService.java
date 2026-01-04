@@ -6,6 +6,7 @@ import com.sep.sep_backend.progress.ProgressRepository;
 import com.sep.sep_backend.user.User;
 import com.sep.sep_backend.user.UserRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 
@@ -38,10 +39,11 @@ public class StreakService {
      * @param userId
      * @return
      */
+    @Transactional
     public Streak registerDailyActivity(Long userId) {
         LocalDate today = LocalDate.now();
 
-        Streak streak = streakRepository.findByUserId(userId)
+        Streak streak = streakRepository.findFirstByUserId(userId)
                 .orElseGet(() -> new Streak(userId, 0, 0, null));
 
         // Logik zum Aktualisieren der Streak basierend auf dem letzten Aktivitätsdatum
@@ -109,7 +111,7 @@ public class StreakService {
      */
 
     public Streak getStreakForUser(Long userId) {
-        return streakRepository.findByUserId(userId)
+        return streakRepository.findFirstByUserId(userId)
                 .orElseGet(() -> streakRepository.save(new Streak(userId, 0, 0, null)));
     }
 }

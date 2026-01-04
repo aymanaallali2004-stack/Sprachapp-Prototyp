@@ -44,7 +44,7 @@ class StreakServiceTest {
     @Test
     void testRegisterDailyActivity_NewUser() {
         Long userId = 1L;
-        when(streakRepository.findByUserId(userId)).thenReturn(Optional.empty());
+        when(streakRepository.findFirstByUserId(userId)).thenReturn(Optional.empty());
         when(progressRepository.findByUserId(userId)).thenReturn(Optional.empty());
         when(streakRepository.save(any(Streak.class))).thenAnswer(i -> (Streak) i.getArguments()[0]);
 
@@ -62,7 +62,7 @@ class StreakServiceTest {
         LocalDate yesterday = LocalDate.now().minusDays(1);
         Streak existing = new Streak(userId, 5, 10, yesterday);
 
-        when(streakRepository.findByUserId(userId)).thenReturn(Optional.of(existing));
+        when(streakRepository.findFirstByUserId(userId)).thenReturn(Optional.of(existing));
         when(progressRepository.findByUserId(userId)).thenReturn(Optional.empty());
         when(streakRepository.save(any(Streak.class))).thenAnswer(i -> (Streak) i.getArguments()[0]);
 
@@ -80,7 +80,7 @@ class StreakServiceTest {
         LocalDate today = LocalDate.now();
         Streak existing = new Streak(userId, 5, 10, today);
 
-        when(streakRepository.findByUserId(userId)).thenReturn(Optional.of(existing));
+        when(streakRepository.findFirstByUserId(userId)).thenReturn(Optional.of(existing));
         when(streakRepository.save(any(Streak.class))).thenAnswer(i -> (Streak) i.getArguments()[0]);
 
         Streak result = streakService.registerDailyActivity(userId);
@@ -97,7 +97,7 @@ class StreakServiceTest {
         LocalDate twoDaysAgo = LocalDate.now().minusDays(2);
         Streak existing = new Streak(userId, 5, 10, twoDaysAgo);
 
-        when(streakRepository.findByUserId(userId)).thenReturn(Optional.of(existing));
+        when(streakRepository.findFirstByUserId(userId)).thenReturn(Optional.of(existing));
         when(streakRepository.save(any(Streak.class))).thenAnswer(i -> (Streak) i.getArguments()[0]);
 
         Streak result = streakService.registerDailyActivity(userId);
@@ -114,7 +114,7 @@ class StreakServiceTest {
         LocalDate yesterday = LocalDate.now().minusDays(1);
         Streak existing = new Streak(userId, 10, 10, yesterday);
 
-        when(streakRepository.findByUserId(userId)).thenReturn(Optional.of(existing));
+        when(streakRepository.findFirstByUserId(userId)).thenReturn(Optional.of(existing));
         when(progressRepository.findByUserId(userId)).thenReturn(Optional.empty());
         when(streakRepository.save(any(Streak.class))).thenAnswer(i -> i.getArguments()[0]);
 
