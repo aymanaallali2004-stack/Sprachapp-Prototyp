@@ -17,7 +17,14 @@ export class VokabularService {
   //Nimmt eine CheckMultipleChoiceDTO entgegen, um den User-Input zu überprüfen. Sie gibt am Ende eine MultipleChoiceResultDTO zurück,
   // in der drin steht,
   // ob es richtig ist und was der User für ein String angezeigt bekommen werden soll.
-  checkAnswer(request: CheckMultipleChoiceDTO): Observable<MultipleChoiceResultDTO> {
+  checkAnswer(request: {
+    vocabularyId: number;
+    options: string[];
+    index: number;
+    correctAnswer: string;
+    userId: number | null;
+    clicked: string[][]
+  }): Observable<MultipleChoiceResultDTO> {
     return this.http.post<MultipleChoiceResultDTO>(
       'http://localhost:8080/api/multiple-choice/exercises/check',
       request

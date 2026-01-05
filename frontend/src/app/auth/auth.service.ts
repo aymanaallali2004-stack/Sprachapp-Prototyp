@@ -78,6 +78,11 @@ export class AuthService {
     return localStorage.getItem(this.USERNAME_KEY);
   }
 
+  getUserId(): number | null {
+    const id = localStorage.getItem('userId');
+    return id ? parseInt(id, 10) : null;
+  }
+
   // Wird vom Interceptor benutzt, wenn 401/403 kommt
   handleAuthError(): void {
     this.clearAuth();

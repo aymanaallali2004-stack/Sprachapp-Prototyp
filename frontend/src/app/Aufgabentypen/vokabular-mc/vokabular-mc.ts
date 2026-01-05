@@ -6,6 +6,7 @@ import {CheckMultipleChoiceDTO} from '../../interfaces/CheckMultipleChoiceDTO';
 import {VocabularyDTO} from '../../interfaces/VocabularyDTO';
 import {forkJoin} from 'rxjs';
 import {switchMap,map} from 'rxjs';
+import {AuthService} from '../../auth/auth.service';
 
 @Component({
   selector: 'app-vokabular-mc',
@@ -26,10 +27,18 @@ export class VokabularMc implements OnInit{
 
   answers : VocabularyDTO [] [] = [];
   questions: VocabularyDTO [] = [];
-  CheckDTO!: CheckMultipleChoiceDTO;
+  CheckDTO!: {
+    vocabularyId: number;
+    options: string[];
+    index: number;
+    correctAnswer: string;
+    userId: number | null;
+    clicked: string[][]
+  };
 
   //Aufruf von der Service-Komponente
-  constructor(private vokabService: VokabularService) {
+  constructor(private vokabService: VokabularService,
+              private authService: AuthService) {
   }
 
   //Hier werden die Fragen und Antwortoptionen initialisiert. Außerdem wird hier geprüft, ob es ein aktuellen gespeicherten Zustand vom Nutzer existiert.
@@ -132,6 +141,10 @@ export class VokabularMc implements OnInit{
 
     if (vocab && options) {
       this.CheckDTO = {
+
+        userId: this.authService.getUserId(),
+        vocabularyId: vocab.vocabularyId,
+
         correctAnswer: vocab.englishWord,
         index: this.actualQuestionIndex,
         clicked: this.clicked, // Übergibt das gesamte Array-System
@@ -139,10 +152,12 @@ export class VokabularMc implements OnInit{
       };
       this.answerChecked = false; // Reset für neue Frage
     }
+    console.log("Hier gucken:" + JSON.stringify(this.CheckDTO))
   }
 
   //Methode die den Service ruft, um Nutzereingaben zu überprüfen.
   checkAnswer() {
+    console.log("DEBUG SEND:", JSON.stringify(this.CheckDTO));
     this.vokabService.checkAnswer(this.CheckDTO).subscribe({
       next: (result) => {
         console.log('Antwort geprüft:', result);
