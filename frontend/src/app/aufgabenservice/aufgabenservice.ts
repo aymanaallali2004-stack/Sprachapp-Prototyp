@@ -41,13 +41,18 @@ export class AufgabenService {
 
   next() {
     // TODO: Vokabel in gelernte Vokabeln Liste einfügen
-    const nextIndex = this.index();
+    const nextIndex = this.index()+1;
     if (nextIndex < this.daten.aufgaben.length) { // Solange Übungen noch vorhanden werden die einzelnen Übungen abgerufen
       this.index.set(nextIndex);
       this.aktuelleAufgabe.set(this.daten.aufgaben[nextIndex]);
     } else {
       this.router.navigate(['/lektionsauswahl']); // Wenn fertig zurück zur Lektionswahl
-      this.index.set(0);
+      this.reset()
     }
+  }
+
+  reset(){
+    this.index.set(0);
+    this.aktuelleAufgabe.set(this.daten.aufgaben[0]);
   }
 }
