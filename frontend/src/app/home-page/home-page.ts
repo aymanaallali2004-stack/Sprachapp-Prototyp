@@ -90,6 +90,7 @@ export class HomePage implements OnInit {
       next: (p) => {
         console.log('Progress data received:', p);
         this.progress = p;
+        this.loadLearnedWords();
       },
       error: (err) => {
         console.error('Error loading progress', err);
