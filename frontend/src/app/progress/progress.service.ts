@@ -15,4 +15,10 @@ export class ProgressService {
   getProgress(userId: number): Observable<ProgressDto> {
     return this.http.get<ProgressDto>(`${this.baseUrl}/${userId}`);
   }
+
+  getWordsLearned(userId: number): Observable<number> {
+    return this.http.get<number>(this.baseUrl + "/wordsLearned", {
+      params: { userId: userId.toString() }
+    });
+  }
 }

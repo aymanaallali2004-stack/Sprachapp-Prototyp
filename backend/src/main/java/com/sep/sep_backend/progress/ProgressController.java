@@ -21,4 +21,9 @@ public class ProgressController {
     public ProgressDto getProgress(@PathVariable Long userId) {
         return progressService.getProgressForUser(userId);
     }
+
+    @GetMapping("/wordsLearned")
+    public long getWordsLearned(@RequestParam Long userId) {
+        return progressService.learnedWordsDisplay(userId);
+    }
 }

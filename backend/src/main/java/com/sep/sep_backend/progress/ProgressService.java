@@ -4,6 +4,8 @@ import com.sep.sep_backend.streak.Streak;
 import com.sep.sep_backend.streak.StreakRepository;
 import com.sep.sep_backend.user.User;
 import com.sep.sep_backend.user.UserRepository;
+import com.sep.sep_backend.userVocabulary.UserVocabularyRepository;
+import com.sep.sep_backend.progress.Progress;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -19,12 +21,15 @@ public class ProgressService {
         private final StreakRepository streakRepository;
         private final ProgressRepository progressRepository;
 
+        private final UserVocabularyRepository userVocabularyRepository;
+
         public ProgressService(UserRepository userRepository,
-                        StreakRepository streakRepository,
-                        ProgressRepository progressRepository) {
+                               StreakRepository streakRepository,
+                               ProgressRepository progressRepository, UserVocabularyRepository userVocabularyRepository) {
                 this.userRepository = userRepository;
                 this.streakRepository = streakRepository;
                 this.progressRepository = progressRepository;
+            this.userVocabularyRepository = userVocabularyRepository;
         }
 
         public ProgressDto getProgressForUser(Long userId) {
@@ -49,5 +54,20 @@ public class ProgressService {
                                 progress.getXp(),
                                 user.getFirstName(),
                                 user.getLastName());
+        }
+
+        public void updateLearnedWords(Long userId) {
+                Progress progress = progressRepository.findByUserId(userId)
+                        .orElseThrow(() -> new RuntimeException("Progress nicht gefunden"));
+
+                long actualLearnedWords =
+                        userVocabularyRepository.countByUserIdAndLearned(userId, true);
+
+                progress.setWordsLearned((int) actualLearnedWords);
+                progressRepository.save(progress);
+        }
+
+        public long learnedWordsDisplay(Long userId) {
+                return userVocabularyRepository.countByUserIdAndLearned(userId, true);
         }
 }

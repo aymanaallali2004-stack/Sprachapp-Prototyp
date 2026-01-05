@@ -39,7 +39,7 @@ export class HomePage implements OnInit {
       this.router.navigate(['/auth/login']);
       return;
     }
-    
+
     console.log('Homepage checking userId from localStorage:', localStorage.getItem('userId'));
     console.log('Homepage parsed userId:', this.userId);
     this.loadData();
@@ -58,6 +58,17 @@ export class HomePage implements OnInit {
     this.showSnackbar("Es geht später weiter, diese Implementierung fehlt noch :)");
   }
 
+  loadLearnedWords() {
+    this.progressService.getWordsLearned(this.userId).subscribe({
+      next: (wordsLearned) => {
+        console.log('Wird geladen!', wordsLearned);
+        if (this.progress) {
+          this.progress.wordsLearned = wordsLearned;
+        }
+      },
+      error: (err) => console.error('Fehler beim Laden', err)
+    });
+  }
   loadData(): void {
     this.errorMsg = '';
 
