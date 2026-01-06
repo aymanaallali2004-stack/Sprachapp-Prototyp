@@ -56,7 +56,12 @@
             <div class="bg-primary/10 dark:bg-primary/20 p-4 rounded-lg">
               <p class="text-primary text-3xl font-bold">{{ progress?.wordsLearned ?? 0 }}</p>
               <p class="text-sm mt-1">Words Learned</p>
+
+              <button class="mt-3 text-xs bg-secondary text-white py-1 px-3 rounded-full"
+                      routerLink="/learnedWords">Vokabeln Einsehen!</button>
+
             </div>
+
             <app-streak [userId]="userId"></app-streak>
           </div>
         </div>
