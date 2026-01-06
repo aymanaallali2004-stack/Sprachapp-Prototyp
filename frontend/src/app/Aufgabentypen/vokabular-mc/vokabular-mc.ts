@@ -67,8 +67,19 @@ export class VokabularMc implements OnInit{
     }
   }
 
+  //Erstellt für jeden User einen Key für die derzeitige Session.
+  private getStorageKey(): string {
+    const userId = this.authService.getUserId();
+    // Falls keine ID da ist (nicht eingeloggt), nutzen wir einen Gast-Key
+    return userId ? `quiz_state_user_${userId}` : 'quiz_state_guest';
+  }
+
   //Methode speichert den Fortschritt des Nutzers zum aktuellen Stand, wichtig damit der Nutzer auch die Seite zwischenzeitig verlassen kann.
   saveProgress() {
+    //Gäste werden nicht gespeichert.
+    const key = this.getStorageKey();
+    if (key === 'quiz_state_guest') return;
+
     console.log("Speichere");
     const gameState = {
       questions: this.questions,
@@ -80,8 +91,8 @@ export class VokabularMc implements OnInit{
       result: this.result,
       quizFinished: this.quizFinished
     }
-    localStorage.setItem('quiz_state', JSON.stringify(gameState));
-    console.warn("DATEN GESPEICHERT:", localStorage.getItem('quiz_state'));
+    localStorage.setItem(this.getStorageKey(), JSON.stringify(gameState));
+    console.warn("DATEN GESPEICHERT:", localStorage.getItem(this.getStorageKey()));
   }
 
   /**
@@ -226,12 +237,12 @@ export class VokabularMc implements OnInit{
   //Beendet das Quiz, indem es den State einer Session löscht und die Variabel @quizFinished auf true setzt.
   finishQuiz() {
     this.quizFinished=true;
-    localStorage.removeItem('quiz_state')
+    localStorage.removeItem(this.getStorageKey())
   }
 
   //Startet das Quiz neu, indem es die ganzen Werte zurücksetzt, anschließend wird this.loadRandomWord aufgerufen.
   restartQuiz() {
-    localStorage.removeItem('quiz_state');
+    localStorage.removeItem(this.getStorageKey());
 
     this.actualQuestionIndex = 0;
     this.answerChecked = false;

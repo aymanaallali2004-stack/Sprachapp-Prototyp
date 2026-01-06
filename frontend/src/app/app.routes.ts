@@ -6,6 +6,7 @@ import { Profile } from './profil/profile';
 import { authGuard } from './auth/auth.guard';
 import {Login} from './login/login';
 import { Lektionsauswahl } from './lektionsauswahl/lektionsauswahl';
+import {LearnedWords} from './home-page/learnedWords/learnedWords';
 
 export const routes: Routes = [
   // Startseite → Redirect zu /auth/register
@@ -22,7 +23,8 @@ export const routes: Routes = [
   { path: 'profile', component: Profile, canActivate: [authGuard] },  // /profile zeigt Profilseite
   // Lektionsauswahl
   { path: 'lektionsauswahl', component: Lektionsauswahl},
-
+  //Für das Einsehen von Vokabeln
+  {path: 'learnedWords', component: LearnedWords},
   // Fallback
   { path: '**', redirectTo: '' },
 ];
