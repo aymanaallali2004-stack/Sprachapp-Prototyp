@@ -13,8 +13,12 @@ import org.springframework.web.multipart.MultipartFile;
 /**
  * REST-Controller für das Benutzerprofil.
  *
- * <p>Hier kommt das Profil (Basisdaten) und optional das Profilbild. Das Profilbild liegt unter
- * <code>/api/profile/image</code> und ist nur für den eingeloggten User verfügbar.</p>
+ * <p>
+ * Hier kommt das Profil (Basisdaten) und optional das Profilbild. Das
+ * Profilbild liegt unter
+ * <code>/api/profile/image</code> und ist nur für den eingeloggten User
+ * verfügbar.
+ * </p>
  */
 @RestController
 @RequestMapping("/api/profile")
@@ -41,14 +45,15 @@ public class ProfileController {
         User user = userService.getById(userId);
 
         return new ProfileDto(
-                user.getFirstName(),       // firstName
-                user.getLastName(),        // lastName
-                user.getUsername(),        // username
+                user.getId(), // id
+                user.getFirstName(), // firstName
+                user.getLastName(), // lastName
+                user.getUsername(), // username
                 "Noch keine Bio hinterlegt.", // bio text
-                1,                         // level (Dummy)
-                0,                         // current xp
-                100,                       // level xp
-                0                          // lerned words
+                1, // level (Dummy)
+                0, // current xp
+                100, // level xp
+                0 // lerned words
         );
     }
 
@@ -57,8 +62,7 @@ public class ProfileController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void uploadProfileImage(
             HttpServletRequest request,
-            @RequestParam("file") MultipartFile file
-    ) {
+            @RequestParam("file") MultipartFile file) {
 
         Long userId = (Long) request.getAttribute("authUserId");
         if (userId == null) {

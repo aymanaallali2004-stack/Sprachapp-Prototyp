@@ -1,0 +1,96 @@
+.achievements-container {
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.achievement-card {
+  display: flex;
+  align-items: center;
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 2px solid transparent;
+  opacity: 1;
+}
+
+.achievement-card.locked {
+  opacity: 0.6;
+  background: #f0f0f0;
+  filter: grayscale(100%);
+}
+
+.achievement-card:not(.locked):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  border-color: #ffd700; /* Goldish border for interaction */
+}
+
+.icon-container {
+  background: #e0e7ff;
+  color: #4f46e5;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16px;
+}
+
+.icon-container .material-icons {
+  font-size: 24px;
+}
+
+.achievement-card.locked .icon-container {
+  background: #ddd;
+  color: #888;
+}
+
+.info {
+  flex: 1;
+}
+
+.info h3 {
+  margin: 0 0 4px 0;
+  font-size: 1.1rem;
+  color: #1f2937;
+}
+
+.info p {
+  margin: 0 0 8px 0;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.reward {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #ca8a04; /* Gold/Bronze color */
+  background: #fef9c3;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.status-badge {
+  margin-left: 12px;
+  color: #10b981; /* Green check */
+}
+
+.achievement-card.locked .status-badge {
+    color: #9ca3af;
+}

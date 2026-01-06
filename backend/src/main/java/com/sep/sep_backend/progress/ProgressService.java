@@ -1,5 +1,6 @@
 package com.sep.sep_backend.progress;
 
+import com.sep.sep_backend.achievements.AchievementService;
 import com.sep.sep_backend.streak.Streak;
 import com.sep.sep_backend.streak.StreakRepository;
 import com.sep.sep_backend.user.User;
@@ -18,20 +19,23 @@ public class ProgressService {
         private final UserRepository userRepository;
         private final StreakRepository streakRepository;
         private final ProgressRepository progressRepository;
+        private final AchievementService achievementService;
 
         public ProgressService(UserRepository userRepository,
                         StreakRepository streakRepository,
-                        ProgressRepository progressRepository) {
+                        ProgressRepository progressRepository,
+                        AchievementService achievementService) {
                 this.userRepository = userRepository;
                 this.streakRepository = streakRepository;
                 this.progressRepository = progressRepository;
+                this.achievementService = achievementService;
         }
 
         public ProgressDto getProgressForUser(Long userId) {
                 User user = userRepository.findById(userId)
                                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
 
-                Streak streak = streakRepository.findByUserId(userId)
+                Streak streak = streakRepository.findFirstByUserId(userId)
                                 .orElse(null);
 
                 Progress progress = progressRepository.findByUserId(userId)
@@ -49,5 +53,22 @@ public class ProgressService {
                                 progress.getXp(),
                                 user.getFirstName(),
                                 user.getLastName());
+        }
+
+        public void incrementWordsLearned(Long userId) {
+                Progress progress = progressRepository.findByUserId(userId)
+                                .orElseGet(() -> {
+                                        Progress p = new Progress();
+                                        User user = userRepository.findById(userId).orElseThrow();
+                                        p.setUser(user);
+                                        p.setXp(0);
+                                        p.setWordsLearned(0);
+                                        return p;
+                                });
+
+                progress.setWordsLearned(progress.getWordsLearned() + 1);
+                progressRepository.save(progress);
+
+                achievementService.checkVocab(userId, progress.getWordsLearned());
         }
 }
