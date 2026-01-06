@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { VokabularService } from './vokabular';
+import {VokabularService} from './vokabular';
 
-describe('VokabularService', () => {
+describe('Vokabular', () => {
   let service: VokabularService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(VokabularService);
+   service = TestBed.inject(VokabularService);
   });
 
   it('should be created', () => {
