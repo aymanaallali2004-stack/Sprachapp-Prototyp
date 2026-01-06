@@ -8,20 +8,22 @@ import com.sep.sep_backend.vocabulary.VocabularyRepository;
 
 import java.util.List;
 
+import org.springframework.transaction.annotation.Transactional;
+
 @Service
+@Transactional
 public class UserService {
     private final UserRepository userRepository;
     private final VocabularyRepository vocabularyRepository;
     private final UserVocabularyRepository userVocabularyRepository;
 
-
     public UserService(UserRepository userRepository,
-                       VocabularyRepository vocabularyRepository,
-                       UserVocabularyRepository userVocabularyRepository) {
+            VocabularyRepository vocabularyRepository,
+            UserVocabularyRepository userVocabularyRepository) {
 
         this.userRepository = userRepository;
-        this.vocabularyRepository=vocabularyRepository;
-        this.userVocabularyRepository=userVocabularyRepository;
+        this.vocabularyRepository = vocabularyRepository;
+        this.userVocabularyRepository = userVocabularyRepository;
 
     }
 
@@ -47,7 +49,8 @@ public class UserService {
 
         User savedUser = userRepository.save(user);
 
-        //Für jeden User/Nutzer bei der Registrierung wird er automatisch mit der UserVocabularyEntity verbunden
+        // Für jeden User/Nutzer bei der Registrierung wird er automatisch mit der
+        // UserVocabularyEntity verbunden
         // und erhält Zugriff auf seine eigenen Vokabeln.
         List<Vocabulary> Vocabularies = vocabularyRepository.findVocabularyByDifficulty("easy");
 
@@ -66,7 +69,10 @@ public class UserService {
     // für Login
     public User authenticate(LoginRequest request) {
         return userRepository.findByUsername(request.getUsername())
-                .filter(u -> u.getPasswordHash().equals(request.getPassword())) // später ersetzen durch BCrypt
+                .filter(u -> u.getPasswordHash() != null && u.getPasswordHash().equals(request.getPassword())) // später
+                                                                                                               // ersetzen
+                                                                                                               // durch
+                                                                                                               // BCrypt
                 .orElseThrow(() -> new IllegalArgumentException("Ungültiger Benutzername oder Passwort."));
     }
 

@@ -96,3 +96,6 @@
 /.idea/modules/sep-backend.test.iml
 /.idea/vcs.xml
 /.idea/gradle.xml
+.idea/
+*.iml
+*.xml
