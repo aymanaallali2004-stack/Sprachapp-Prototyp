@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import {ProgressService} from '../progress/progress.service';
 import { ProgressDto } from '../progress/progress.dto';
+import {RouterLink} from '@angular/router';
 
 
 // interface erkaert wie JSON von backend aussieht, gleiche Felder wie ProfileDto
@@ -22,7 +23,7 @@ export interface Profile {
   // component name
   selector: 'app-profile',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './profile.html',
   styleUrl: './profile.css'
 })

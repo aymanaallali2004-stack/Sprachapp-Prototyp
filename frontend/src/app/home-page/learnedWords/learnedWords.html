@@ -1,1 +1,21 @@
-<p>Hier werden die Vokabeln zur Schau gestellt!</p>
+<div class="container">
+  <div class="vocabulary-container">
+    <div class="title">
+      <h2>Here are some Words that you already learned!</h2>
+    </div>
+    <div class="vocab-list">
+      @for (word of learnedVocabulary; track word.englishWord) {
+        <div class="vocab-card">
+
+          <span class="term">{{ word.englishWord }}</span>
+          <span class="divider">  </span>
+          <span class="translation">{{ word.germanWord }}</span>
+
+        </div>
+      } @empty {
+        <p class="info-text">You did not learn any new Words!</p>
+      }
+    </div>
+  </div>
+</div>
+

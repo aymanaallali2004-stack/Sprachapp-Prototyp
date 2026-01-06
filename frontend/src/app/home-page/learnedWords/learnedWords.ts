@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {RouterModule} from '@angular/router';
 import {ProgressService} from '../../progress/progress.service';
 import {VocabularyDTO} from '../../interfaces/VocabularyDTO';
@@ -10,19 +10,22 @@ import {VocabularyDTO} from '../../interfaces/VocabularyDTO';
   styleUrl: './learnedWords.css',
   imports: [RouterModule]
 })
-export class LearnedWords {
+export class LearnedWords implements OnInit{
 
   userId: number = Number(localStorage.getItem('userId'));
   learnedVocabulary: VocabularyDTO [] | null = null;
+  word: VocabularyDTO | null = null;
   constructor(private progressService: ProgressService) {
   }
 
-  ngOnInit(){
+  ngOnInit(): void {
     this.getLearnedWords();
   }
 
   getLearnedWords() {
-    this.progressService.getLearnedWords(this.userId);
+
+     this.progressService.getLearnedWords(this.userId).subscribe(data => {
+      this.learnedVocabulary = data.slice(0, 10)})
   }
 
 }

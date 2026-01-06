@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ProgressDto } from './progress.dto';
 import {VocabularyDTO} from '../interfaces/VocabularyDTO';
+import {HttpHeaders} from '@angular/common/http';
 
 
 /**
@@ -25,6 +26,10 @@ export class ProgressService {
   }
 
   getLearnedWords(userId: number): Observable<VocabularyDTO []> {
-    return this.http.get<VocabularyDTO []>(this.baseUrl + "/learnedVocabularies")
+    const token = localStorage.getItem('token');
+    const headers = new HttpHeaders({'X-Auth-Token': token || ''});
+
+    return this.http.get<VocabularyDTO []>(`${this.baseUrl}/learnedVocabularies?userId=${userId}`,
+      {headers});
   }
 }
