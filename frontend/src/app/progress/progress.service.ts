@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ProgressDto } from './progress.dto';
+import {VocabularyDTO} from '../interfaces/VocabularyDTO';
+
 
 /**
  * Service zur Verwaltung von Benutzerfortschrittsdaten.
@@ -16,9 +18,13 @@ export class ProgressService {
     return this.http.get<ProgressDto>(`${this.baseUrl}/${userId}`);
   }
 
-  getWordsLearned(userId: number): Observable<number> {
+  numberOfWordsLearned(userId: number): Observable<number> {
     return this.http.get<number>(this.baseUrl + "/wordsLearned", {
       params: { userId: userId.toString() }
     });
+  }
+
+  getLearnedWords(userId: number): Observable<VocabularyDTO []> {
+    return this.http.get<VocabularyDTO []>(this.baseUrl + "/learnedVocabularies")
   }
 }

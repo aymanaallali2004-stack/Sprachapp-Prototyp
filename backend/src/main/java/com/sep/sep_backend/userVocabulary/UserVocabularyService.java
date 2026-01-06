@@ -6,12 +6,14 @@ import com.sep.sep_backend.vocabulary.VocabularyRepository;
 import org.springframework.stereotype.Service;
 import com.sep.sep_backend.user.UserRepository;
 
+import java.util.List;
+
 @Service
 public class UserVocabularyService {
     private final UserVocabularyRepository userVocabularyRepository;
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
 
-    private VocabularyRepository vocabularyRepository;
+    private final VocabularyRepository vocabularyRepository;
 
     public UserVocabularyService(UserVocabularyRepository userVocabularyRepository, UserRepository userRepository, VocabularyRepository vocabularyRepository) {
         this.userVocabularyRepository = userVocabularyRepository;
@@ -38,5 +40,9 @@ public class UserVocabularyService {
 
         userVocab.setLearned(true);
         userVocabularyRepository.save(userVocab);
+    }
+
+    public List<Vocabulary> getLearnedVocabularies(Long userId) {
+        return userVocabularyRepository.findLearnedVocabulariesByUserId(userId);
     }
 }

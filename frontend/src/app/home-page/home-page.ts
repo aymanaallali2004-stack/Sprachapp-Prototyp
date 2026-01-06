@@ -59,7 +59,7 @@ export class HomePage implements OnInit {
   }
 
   loadLearnedWords() {
-    this.progressService.getWordsLearned(this.userId).subscribe({
+    this.progressService.numberOfWordsLearned(this.userId).subscribe({
       next: (wordsLearned) => {
         console.log('Wird geladen!', wordsLearned);
         if (this.progress) {

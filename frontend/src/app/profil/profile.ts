@@ -2,6 +2,9 @@ import { Component, OnDestroy, OnInit, ViewChild, ElementRef, inject } from '@an
 import { CommonModule } from '@angular/common';
 // backend mit HttpClient aufrufen, HTTP requests (GET, POST)
 import { HttpClient } from '@angular/common/http';
+import {ProgressService} from '../progress/progress.service';
+import { ProgressDto } from '../progress/progress.dto';
+
 
 // interface erkaert wie JSON von backend aussieht, gleiche Felder wie ProfileDto
 export interface Profile {
@@ -25,12 +28,18 @@ export interface Profile {
 })
 export class Profile implements OnInit, OnDestroy {
   // hier kommen Daten von Backend
+
+  userId: number = Number(localStorage.getItem('userId')); // später aus Token / Login holen
   profile?: Profile;
+  progress?: ProgressDto;
   learnedWords: number = 0;                  // default: 0 → locked
   wordLevels: number[] = [50, 100, 150, 200, 300];  //achievements array mit Schwellenwerte
   private http = inject(HttpClient);
   // URL von Spring-Boot-Backend um backend aufzurufen
   private apiUrl = 'http://localhost:8080/api/profile';
+
+  constructor(private progressService: ProgressService) {
+  }
 
   // Snackbar (Template erwartet diese Felder)
   snackbarVisible = false;
@@ -70,11 +79,25 @@ export class Profile implements OnInit, OnDestroy {
     }
   }
 
+  loadLearnedWords() {
+    this.progressService.numberOfWordsLearned(this.userId).subscribe({
+      next: (wordsLearned) => {
+        console.log('Wird geladen!', wordsLearned);
+
+        this.learnedWords = wordsLearned;
+
+        if (this.profile) {
+          this.profile.learnedWords = wordsLearned;
+        }
+      },
+      error: (err) => console.error('Fehler beim Laden', err)
+    });
+  }
   loadProfile(): void {
     this.http.get<Profile>(this.apiUrl).subscribe({
       next: (data) => {
         this.profile = data;
-        this.learnedWords = data.learnedWords ?? 0;
+        this.loadLearnedWords();
       },
       error: (err) => {
         console.error('Error loading profile:', err);

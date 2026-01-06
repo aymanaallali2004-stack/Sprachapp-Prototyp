@@ -1,6 +1,6 @@
  package com.sep.sep_backend.userVocabulary;
 
-import com.sep.sep_backend.user.User;
+import com.sep.sep_backend.vocabulary.Vocabulary;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
@@ -13,4 +13,6 @@ import java.util.Optional;
 
 
      long countByUserIdAndLearned(Long userId, boolean learned);
+
+     List<Vocabulary> findLearnedVocabulariesByUserId(Long userId);
  }
