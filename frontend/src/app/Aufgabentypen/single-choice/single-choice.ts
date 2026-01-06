@@ -39,6 +39,8 @@ export class SingleChoice{
     this.correctAnswer = d.antwort;
     this.falseAnswer = d.falscheantworten;
 
+    this.filledbars = Math.floor(Math.random() * 5) + 1; // developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Math/random
+
     this.selectedAnswer = null;
     this.allSolutions = [
       this.correctAnswer,
