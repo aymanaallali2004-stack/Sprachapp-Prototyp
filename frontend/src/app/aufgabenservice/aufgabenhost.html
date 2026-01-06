@@ -3,16 +3,22 @@
   <!-- TODO: Progress bar -->
 
   <!-- Switch Methode die je nach Aufgabentyp die verschiedenen Komponenten anspricht -->
-  <ng-container [ngSwitch]="service.aktuelleAufgabe().aufgabentyp">
+  <ng-container [ngSwitch]="service.currentTask().eType">
 
     <!-- Signal kommt vom Komponente, wird an Aufgabeservice weitergleitet -->
     <app-single-choice
       *ngSwitchCase="'SC'"
-      [data]="service.aktuelleAufgabe()"
+      [data]="service.currentTask()"
       (correct)="onCorrect()">
     </app-single-choice>
 
     <!-- TODO: Satzbau einfügen -->
+    <app-satzbau
+      *ngSwitchCase="'Satzbau'"
+      [data]="service.currentTask()"
+      (correct)="onCorrect()">
+    </app-satzbau>
+
 
     <!-- TODO: Multiple Choice einfügen -->
 

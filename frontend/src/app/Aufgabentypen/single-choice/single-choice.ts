@@ -35,9 +35,9 @@ export class SingleChoice{
 
   @Input()
   set data(d: any) { // Alle Daten werden vom Backend/Aufgabenservice in die Daten die die Single Choice Komponente benutzen kann umgewandelt
-    this.task = d.frage;
-    this.correctAnswer = d.antwort;
-    this.falseAnswer = d.falscheantworten;
+    this.task = d.question;
+    this.correctAnswer = d.answer;
+    this.falseAnswer = d.falseAnswers;
 
     this.filledbars = Math.floor(Math.random() * 5) + 1; // developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Math/random
 

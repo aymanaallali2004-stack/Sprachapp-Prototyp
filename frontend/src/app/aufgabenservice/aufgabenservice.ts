@@ -3,33 +3,40 @@ import { Router } from '@angular/router';
 
 @Injectable({ providedIn: 'root' })
 export class AufgabenService {
+  
   // TODO: Später mit Backend Daten ersetzen
   private daten = {
     kursId: 'EN_anfaenger',
-    aufgaben: [
+    tasks: [
       {
-        aufgabentyp: 'SC',
-        frage: 'Good morning',
-        antwort: 'Guten Morgen',
-        falscheantworten: ['Gute Nacht', 'Guten Abend']
+        eType: 'SC',
+        question: 'Good morning',
+        answer: 'Guten Morgen',
+        falseAnswers: ['Gute Nacht', 'Guten Abend']
       },
       {
-        aufgabentyp: 'SC',
-        frage: 'Money',
-        antwort: 'Geld',
-        falscheantworten: ['Haben', 'Blau Machen', 'Sein']
+        eType: 'SC',
+        question: 'Money',
+        answer: 'Geld',
+        falseAnswers: ['Haben', 'Blau Machen', 'Sein']
       },
       {
-        aufgabentyp: 'SC',
-        frage: 'Hallo',
-        antwort: 'Hello',
-        falscheantworten: ['Haben', 'Blau Machen', 'Sein']
+        eType: 'SC',
+        question: 'Hallo',
+        answer: 'Hello',
+        falseAnswers: ['Haben', 'Blau Machen', 'Sein']
       },
       {
-        aufgabentyp: 'SC',
-        frage: 'Yes',
-        antwort: 'Ja',
-        falscheantworten: ['Haben', 'Blau Machen', 'Sein']
+        eType: 'SC',
+        question: 'Yes',
+        answer: 'Ja',
+        falseAnswers: ['Haben', 'Blau Machen', 'Sein']
+      },
+      {
+        eType: 'Satzbau',
+        question: 'Magst du auch Programmieren?',
+        answer: 'Do you like Coding too?',
+        falseAnswers: 'Yes Dislike Actually True'
       }
     ]
   };
@@ -37,14 +44,14 @@ export class AufgabenService {
   constructor(private router: Router) {}
 
   index = signal(0);
-  aktuelleAufgabe = signal(this.daten.aufgaben[0]);
+  currentTask = signal(this.daten.tasks[0]);
 
   next() {
     // TODO: Vokabel in gelernte Vokabeln Liste einfügen
     const nextIndex = this.index()+1;
-    if (nextIndex < this.daten.aufgaben.length) { // Solange Übungen noch vorhanden werden die einzelnen Übungen abgerufen
+    if (nextIndex < this.daten.tasks.length) { // Solange Übungen noch vorhanden werden die einzelnen Übungen abgerufen
       this.index.set(nextIndex);
-      this.aktuelleAufgabe.set(this.daten.aufgaben[nextIndex]);
+      this.currentTask.set(this.daten.tasks[nextIndex]);
     } else {
       this.router.navigate(['/lektionsauswahl']); // Wenn fertig zurück zur Lektionswahl
       this.reset()
@@ -53,6 +60,6 @@ export class AufgabenService {
 
   reset(){
     this.index.set(0);
-    this.aktuelleAufgabe.set(this.daten.aufgaben[0]);
+    this.currentTask.set(this.daten.tasks[0]);
   }
 }
