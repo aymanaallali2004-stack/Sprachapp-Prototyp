@@ -9,31 +9,32 @@
 
   <div class = "quiz-box"> @if(questions.length > 0) {
   <div class = "quiz-container">
-
+    @if(questions[actualQuestionIndex]) {
     <div class = "Frage">
       <h2> Welche Übersetzungen sind falsch?
-        "{{ questions[actualQuestionIndex].de }}" </h2> <!-- Hier wird das Wort aus dem Array aufgerufen. -->
+        "{{ questions[actualQuestionIndex].germanWord }}" </h2> <!-- Hier wird das Wort aus dem Array aufgerufen. -->
     </div>
 
     <div class="optionen-container">   <!-- Hier werden die Optionen aufgerufen für jede Frage.bzw Wort. -->
-        @for (option of options[actualQuestionIndex]; track option.en) {
+      @if(answers[actualQuestionIndex]) {
+        @for (option of answers[actualQuestionIndex]; track option.englishWord) {
           <label class="checkbox-label">
            <input
             class="checkbox"
             type = "checkbox"
-            [value] = "option.en"
-            (change)="toggleClick(option.en, actualQuestionIndex, $event)"
-            [checked]="clicked[actualQuestionIndex]?.includes(option.en)">
+            [value] = "option.englishWord"
+            (change)="toggleClick(option.englishWord, actualQuestionIndex, $event)"
+            [checked]="clicked[actualQuestionIndex]?.includes(option.englishWord)">
             <!-- Eine Methode die das anklicken von Antwort
             Möglichkeiten ermöglicht!-->
-          {{option.en}}
+          {{option.englishWord}}
           </label>
           }
       <!-- Button um die Eingabe zu prüfen.-->
       <button
         type="button"
         class="pruef-button"
-        (click)="checkAnswer(questions[actualQuestionIndex].en, actualQuestionIndex, options[actualQuestionIndex])">
+        (click)="checkAnswer()">
         Antwort prüfen
       </button>
 
@@ -41,7 +42,7 @@
       <p class="ergebnis" [ngClass] =  "{'korrekt': isCorrect[actualQuestionIndex],
                                         'falsch': isFalse[actualQuestionIndex]
                                         }"> {{result[actualQuestionIndex]}} </p>
-
+        }
     </div>
 
     <!--Button-Container, um die Buttons auf selber Höhe zu managen.-->
@@ -55,6 +56,7 @@
       </button>
       }
     </div>
+    }
   </div>
 }
 </div>
@@ -67,10 +69,12 @@
       <h2>Glückwunsch</h2>
       <p>Du hast das gesamte Quiz erfolgreich abgeschlossen.</p>
 
-      <a [routerLink] ="['/homepage']" class="Pop-UP-Button">
-        Zur Startseite
-      </a>
+      <div class = "button-reihe">
+      <button class="Pop-UP-Button" (click)="restartQuiz()"> Nochmal spielen? </button>
+
+      <button class="Pop-UP-Button" routerLink="/homepage"> Zur Startseite!</button>
+      </div>
+
     </div>
 </div>
 }
-

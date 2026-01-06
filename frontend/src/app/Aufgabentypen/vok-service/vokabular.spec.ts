@@ -7,7 +7,7 @@ describe('Vokabular', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(Vokabular);
+   service = TestBed.inject(Vokabular);
   });
 
   it('should be created', () => {
