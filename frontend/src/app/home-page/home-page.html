@@ -169,6 +169,7 @@
 
       <!-- Review Time -->
       <div class="p-4 mt-6 bg-white dark:bg-slate-800 rounded-xl shadow-sm">
+        @if(learnedVocabulary?.length!==0) {
         <h2 class="text-[22px] font-bold pb-3 pt-2">Review Time</h2>
         <p class="mb-4 opacity-80">These are some words you already have learned!</p>
         <div class="flex flex-wrap gap-3">
@@ -179,6 +180,10 @@
           >
           }
         </div>
+          } @else {
+          <h2 class="text-[22px] font-bold pb-3 pt-2">Review Time</h2>
+          <p class="mb-4 opacity-80">Maybe try one of our exercises to fill your Vocabulary!</p>
+        }
       </div>
 
     </div>
