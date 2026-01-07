@@ -19,6 +19,12 @@
       (correct)="onCorrect()">
     </app-satzbau>
 
+    <app-freitext
+      *ngSwitchCase="'Freitext'"
+      [data]="service.currentTask()"
+      (correct)="onCorrect()">
+    </app-freitext>
+
 
     <!-- TODO: Multiple Choice einfügen -->
 

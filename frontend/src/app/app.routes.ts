@@ -25,11 +25,7 @@ export const routes: Routes = [
   { path: 'profile', component: Profile, canActivate: [authGuard] },  // /profile zeigt Profilseite
   // Lektionsauswahl
   { path: 'lektionsauswahl', component: Lektionsauswahl},
-  { path: 'aufgaben',
-    loadComponent: () =>
-      import('./aufgabenservice/aufgabenhost')
-        .then(m => m.AufgabenHostComponent)
-  },
+  { path: 'aufgaben', loadComponent: () => import('./aufgabenservice/aufgabenhost').then(m => m.AufgabenHostComponent)},
 
   // Fallback
   { path: '**', redirectTo: '' },

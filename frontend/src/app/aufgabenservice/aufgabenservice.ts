@@ -3,16 +3,16 @@ import { Router } from '@angular/router';
 
 @Injectable({ providedIn: 'root' })
 export class AufgabenService {
-  
+
   // TODO: Später mit Backend Daten ersetzen
   private daten = {
     kursId: 'EN_anfaenger',
     tasks: [
       {
-        eType: 'SC',
-        question: 'Good morning',
-        answer: 'Guten Morgen',
-        falseAnswers: ['Gute Nacht', 'Guten Abend']
+        eType: 'Freitext',
+        question: 'Money',
+        answer: 'Geld',
+        hint: 'G-l-'
       },
       {
         eType: 'SC',
