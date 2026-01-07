@@ -17,5 +17,9 @@ export class AufgabenHostComponent {
   onCorrect() {
     this.service.next();
   }
+
+  calculateProgress(): number {
+    return ((this.service.index()) / this.service['daten'].tasks.length * 100);
+  }
 }
 

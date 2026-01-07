@@ -1,6 +1,11 @@
-<div class="min-h-screen bg-gray-100">
+<div class="w-full mx-auto">
 
-  <!-- TODO: Progress bar -->
+
+  <!-- Progress Bar -->
+  <div class="w-full bg-gray-300 rounded-none h-4">
+    <div class="transition-[width] duration-1000 rounded-r-full bg-primary font-medium text-white text-center text-sm p-0.5 leading-none h-4 flex items-center justify-center" [style.width.%]="calculateProgress()"> {{calculateProgress()}} % </div>
+  </div>
+
 
   <!-- Switch Methode die je nach Aufgabentyp die verschiedenen Komponenten anspricht -->
   <ng-container [ngSwitch]="service.currentTask().eType">
@@ -31,4 +36,14 @@
     <!-- TODO: Dialog einfügen einfügen -->
 
   </ng-container>
+
+  <!-- TODO: Vorwärts Backwards Buttons einfügen -->
+  <div class ="items-flex-center">
+    <button
+      type="button" class="absolute bottom-8 left-20 flex items-center gap-2 bg-primary font-slim px-20 py-3 rounded-lg text-gray-800 shadow-md hover:scale-[1.09] transition duration-200"> Zurück
+    </button>
+    <button
+      type="button" class="absolute bottom-8 right-20 flex items-center gap-2 bg-primary font-slim px-20 py-3 text-gray-800 rounded-lg shadow-md hover:scale-[1.09] transition duration-200"> Weiter
+    </button>
+  </div>
 </div>

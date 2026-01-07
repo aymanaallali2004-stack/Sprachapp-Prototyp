@@ -45,11 +45,12 @@ export class AufgabenService {
 
   index = signal(0);
   currentTask = signal(this.daten.tasks[0]);
+  taskCount = this.daten.tasks.length
 
   next() {
     // TODO: Vokabel in gelernte Vokabeln Liste einfügen
     const nextIndex = this.index()+1;
-    if (nextIndex < this.daten.tasks.length) { // Solange Übungen noch vorhanden werden die einzelnen Übungen abgerufen
+    if (nextIndex < this.taskCount) { // Solange Übungen noch vorhanden werden die einzelnen Übungen abgerufen
       this.index.set(nextIndex);
       this.currentTask.set(this.daten.tasks[nextIndex]);
     } else {
