@@ -4,9 +4,11 @@ import { HomePage } from './home-page/home-page';
 import { VokabularMc} from './Aufgabentypen/vokabular-mc/vokabular-mc';
 import { Profile } from './profil/profile';
 import { authGuard } from './auth/auth.guard';
+import { Satzbau } from './Aufgabentypen/satzbau/satzbau';
 import {Login} from './login/login';
 import { Lektionsauswahl } from './lektionsauswahl/lektionsauswahl';
 import {LearnedWords} from './home-page/learnedWords/learnedWords';
+import {SingleChoice} from './Aufgabentypen/single-choice/single-choice';
 
 export const routes: Routes = [
   // Startseite → Redirect zu /auth/register
@@ -25,6 +27,12 @@ export const routes: Routes = [
   { path: 'lektionsauswahl', component: Lektionsauswahl},
   //Für das Einsehen von Vokabeln
   {path: 'learnedWords', component: LearnedWords},
+  //Für die Lektionsauswahl
+  { path: 'lektionsauswahl', component: Lektionsauswahl, canActivate: [authGuard]},
+  //Satzbau (geschützt)
+  { path: 'satzbau' , component: Satzbau, canActivate: [authGuard]},
+  //Single Choice
+  { path: 'single-choice', component: SingleChoice, canActivate: [authGuard]},
   // Fallback
   { path: '**', redirectTo: '' },
 ];

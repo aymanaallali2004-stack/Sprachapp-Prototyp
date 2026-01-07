@@ -3,6 +3,7 @@ package com.sep.sep_backend.profile;
 //data container, definiert welche Felder das Profil hat, Spring convertiert zu JSON und shhickt zu frontend
 public class ProfileDto {
 
+    private Long id;
     private String firstName;
     private String lastName;
     private String username;
@@ -16,6 +17,7 @@ public class ProfileDto {
     }
 
     public ProfileDto(
+            Long id,
             String firstName,
             String lastName,
             String username,
@@ -23,8 +25,8 @@ public class ProfileDto {
             int level,
             int currentXp,
             int levelXp,
-            int learnedWords
-    ) {
+            int learnedWords) {
+        this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
         this.username = username;
@@ -33,6 +35,14 @@ public class ProfileDto {
         this.currentXp = currentXp;
         this.levelXp = levelXp;
         this.learnedWords = learnedWords;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getFirstName() {

@@ -1,4 +1,4 @@
- package com.sep.sep_backend.userVocabulary;
+package com.sep.sep_backend.userVocabulary;
 
 import com.sep.sep_backend.vocabulary.Vocabulary;
 import org.springframework.data.jpa.repository.JpaRepository;

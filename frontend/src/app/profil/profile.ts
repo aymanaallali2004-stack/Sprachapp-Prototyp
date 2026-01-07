@@ -5,10 +5,15 @@ import { HttpClient } from '@angular/common/http';
 import {ProgressService} from '../progress/progress.service';
 import { ProgressDto } from '../progress/progress.dto';
 import {RouterLink} from '@angular/router';
+import { HttpResponse } from '@angular/common/http';
+import { AchievementsComponent } from '../achievements/achievements';
+
+import { ProfileDto } from './profile.dto';
 
 
 // interface erkaert wie JSON von backend aussieht, gleiche Felder wie ProfileDto
 export interface Profile {
+  id: number; // Add ID field
   firstName: string;
   lastName: string;
   username: string;
@@ -23,7 +28,7 @@ export interface Profile {
   // component name
   selector: 'app-profile',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, AchievementsComponent, RouterLink],
   templateUrl: './profile.html',
   styleUrl: './profile.css'
 })
@@ -33,6 +38,7 @@ export class Profile implements OnInit, OnDestroy {
   userId: number = Number(localStorage.getItem('userId')); // später aus Token / Login holen
   profile?: Profile;
   progress?: ProgressDto;
+  profile?: ProfileDto;
   learnedWords: number = 0;                  // default: 0 → locked
   wordLevels: number[] = [50, 100, 150, 200, 300];  //achievements array mit Schwellenwerte
   private http = inject(HttpClient);
@@ -67,6 +73,10 @@ export class Profile implements OnInit, OnDestroy {
   profileImageFileInput?: ElementRef<HTMLInputElement>;
 
   ngOnInit(): void {
+    const idStr = localStorage.getItem('userId');
+    if (idStr) {
+      this.userId = parseInt(idStr, 10);
+    }
     this.loadProfile();
     this.loadProfileImage();
   }
@@ -96,11 +106,11 @@ export class Profile implements OnInit, OnDestroy {
   }
   loadProfile(): void {
     this.http.get<Profile>(this.apiUrl).subscribe({
-      next: (data) => {
+      next: (data: Profile) => {
         this.profile = data;
         this.loadLearnedWords();
       },
-      error: (err) => {
+      error: (err: any) => {
         console.error('Error loading profile:', err);
         this.showSnackbar('Profil konnte nicht geladen werden.');
       }
@@ -124,7 +134,7 @@ export class Profile implements OnInit, OnDestroy {
     this.http
       .get(`${this.apiUrl}/image?cb=${cb}`, { responseType: 'blob', observe: 'response' })
       .subscribe({
-        next: (res) => {
+        next: (res: HttpResponse<Blob>) => {
           if (!res.body) {
             this.setProfileImageUrl(undefined);
             return;
@@ -132,7 +142,7 @@ export class Profile implements OnInit, OnDestroy {
           const objectUrl = URL.createObjectURL(res.body);
           this.setProfileImageUrl(objectUrl);
         },
-        error: (err) => {
+        error: (err: any) => {
           if (err?.status === 404) {
             this.setProfileImageUrl(undefined);
             return;
@@ -225,7 +235,7 @@ export class Profile implements OnInit, OnDestroy {
         // und nochmal vom Backend holen (damit es aus der DB kommt)
         this.loadProfileImage();
       },
-      error: (err) => {
+      error: (err: any) => {
         console.error('Error uploading profile image:', err);
 
         const backendMsg = err?.error?.message || err?.error?.detail;
@@ -258,7 +268,7 @@ export class Profile implements OnInit, OnDestroy {
         // Navbar updaten lassen
         window.dispatchEvent(new Event('profile-image-updated'));
       },
-      error: (err) => {
+      error: (err: any) => {
         console.error('Error deleting profile image:', err);
         this.profileImageError = 'Profilbild konnte nicht entfernt werden.';
         this.showSnackbar(this.profileImageError);

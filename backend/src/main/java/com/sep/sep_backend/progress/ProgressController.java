@@ -29,6 +29,11 @@ public class ProgressController {
         return progressService.getProgressForUser(userId);
     }
 
+    @PostMapping("/{userId}/word-learned")
+    public void wordLearned(@PathVariable Long userId) {
+        progressService.incrementWordsLearned(userId);
+    }
+
     @GetMapping("/wordsLearned")
     public long numberOfLearnedWords(@RequestParam Long userId) {
         return progressService.learnedWordsDisplay(userId);
