@@ -21,13 +21,16 @@ public class LevelSystemController {
         this.levelSystemService = levelSystemService;
     }
 
-
+    /**
+     * Gibt einem User XP.
+     * Prüft erst, ob er eingeloggt ist und die Menge <0 passt.
+     * Dann wird das neue Level berechnet und gespeichert.
+     */
     @PostMapping("/xp")
     @Transactional
     public ResponseEntity<LevelProgress> addXp(
             @RequestParam(name = "amount") Integer amount,
-            @RequestAttribute(value = "authUserId", required = false) Long userId
-    ) {
+            @RequestAttribute(value = "authUserId", required = false) Long userId) {
         if (userId == null) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Nicht eingeloggt");
         }
@@ -60,10 +63,16 @@ public class LevelSystemController {
         return ResponseEntity.ok(result);
     }
 
+    /**
+     * Addiert zwei Zahlen sicher zusammen, damit es keinen Fehler bei zu großen
+     * Werten gibt
+     */
     private static int safeAddInt(int a, int b) {
         long sum = (long) a + (long) b;
-        if (sum > Integer.MAX_VALUE) return Integer.MAX_VALUE;
-        if (sum < Integer.MIN_VALUE) return Integer.MIN_VALUE;
+        if (sum > Integer.MAX_VALUE)
+            return Integer.MAX_VALUE;
+        if (sum < Integer.MIN_VALUE)
+            return Integer.MIN_VALUE;
         return (int) sum;
     }
 }
