@@ -8,3 +8,30 @@ services:
       POSTGRES_USER: sep
       POSTGRES_PASSWORD: sep
       POSTGRES_DB: sep
+
+  backend:
+    build: ./backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/sep
+      SPRING_DATASOURCE_USERNAME: sep
+      SPRING_DATASOURCE_PASSWORD: sep
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    ports:
+      - "4200:4200"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+    depends_on:
+      - backend
+
+

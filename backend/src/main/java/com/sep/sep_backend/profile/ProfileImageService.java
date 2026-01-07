@@ -10,13 +10,20 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
 
+import org.springframework.transaction.annotation.Transactional;
+
 /**
  * Service für Profilbild-Operationen (Upload, Laden, Löschen).
  *
- * <p>Wichtig: wir validieren Dateityp und Größe, damit das Backend immer sauber bleibt.
- * Das Frontend macht zusätzlich eine UI-Validierung, aber darauf verlassen wir uns nicht.</p>
+ * <p>
+ * Wichtig: wir validieren Dateityp und Größe, damit das Backend immer sauber
+ * bleibt.
+ * Das Frontend macht zusätzlich eine UI-Validierung, aber darauf verlassen wir
+ * uns nicht.
+ * </p>
  */
 @Service
+@Transactional
 public class ProfileImageService {
 
     // 5 MB Limit (Akzeptanzkriterium)
@@ -26,8 +33,7 @@ public class ProfileImageService {
             "image/jpeg",
             "image/jpg",
             "image/png",
-            "image/gif"
-    );
+            "image/gif");
 
     private static final Set<String> ALLOWED_EXTENSIONS = Set.of("jpg", "jpeg", "png", "gif");
 

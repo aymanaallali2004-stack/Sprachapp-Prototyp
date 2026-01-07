@@ -11,5 +11,5 @@ import java.util.Optional;
 @Repository
 public interface StreakRepository extends JpaRepository<Streak, Long> {
 
-    Optional<Streak> findByUserId(Long userId);
+    Optional<Streak> findFirstByUserId(Long userId);
 }

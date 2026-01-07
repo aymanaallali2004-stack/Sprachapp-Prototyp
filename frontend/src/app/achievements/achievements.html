@@ -1,0 +1,28 @@
+<div class="achievements-container">
+  <h2>Achievements</h2>
+  <div *ngIf="loading" class="loading">Lade Erfolge...</div>
+  
+  <div *ngIf="!loading" class="achievements-grid">
+    <div *ngFor="let achievement of achievements" 
+         class="achievement-card" 
+         [class.locked]="!achievement.unlocked">
+      
+      <div class="icon-container">
+        <span class="material-icons">{{ achievement.icon }}</span>
+      </div>
+      
+      <div class="info">
+        <h3>{{ achievement.name }}</h3>
+        <p>{{ achievement.description }}</p>
+        <span class="reward">+{{ achievement.xpReward }} XP</span>
+      </div>
+
+      <div class="status-badge" *ngIf="achievement.unlocked">
+        <span class="material-icons">check_circle</span>
+      </div>
+       <div class="status-badge" *ngIf="!achievement.unlocked">
+        <span class="material-icons">lock</span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,26 +1,42 @@
 import { Component, OnDestroy, OnInit, ViewChild, ElementRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HttpClient, HttpErrorResponse, HttpResponse } from '@angular/common/http';
 
+import { AchievementsComponent } from '../achievements/achievements';
+import { ProfileService } from './profile.service';
+import { ProfileDto } from './profile.dto';
+import { AuthService } from '../auth/auth.service';
 
 // interface erkaert wie JSON von backend aussieht, gleiche Felder wie ProfileDto
-import { ProfileDto } from './profile.dto';
-import { ProfileService } from './profile.service';
+export interface Profile {
+  id: number; // Add ID field
+  firstName: string;
+  lastName: string;
+  username: string;
+  bio: string;
+  level: number;
+  currentXp: number;
+  levelXp: number;
+  totalXp: number;
+  learnedWords: number;
+}
 
 @Component({
   // component name
   selector: 'app-profile',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, AchievementsComponent],
   templateUrl: './profile.html',
   styleUrl: './profile.css'
 })
 export class Profile implements OnInit, OnDestroy {
-  // hier kommen Daten von Backend
   profile?: ProfileDto;
   learnedWords: number = 0;                  // default: 0 → locked
   wordLevels: number[] = [50, 100, 150, 200, 300];  //achievements array mit Schwellenwerte
-
+  private http = inject(HttpClient);
   private profileService = inject(ProfileService);
+  // URL von Spring-Boot-Backend um backend aufzurufen
+  private apiUrl = 'http://localhost:8080/api/profile';
 
   // Snackbar (Template erwartet diese Felder)
   snackbarVisible = false;
@@ -45,8 +61,13 @@ export class Profile implements OnInit, OnDestroy {
   // Input wird "unsichtbar" bleiben, wir klicken ihn per Button
   @ViewChild('profileImageFileInput')
   profileImageFileInput?: ElementRef<HTMLInputElement>;
+  userId: number | undefined;
 
   ngOnInit(): void {
+    const idStr = localStorage.getItem('userId');
+    if (idStr) {
+      this.userId = parseInt(idStr, 10);
+    }
     this.loadProfile();
     this.loadProfileImage();
   }
@@ -61,12 +82,10 @@ export class Profile implements OnInit, OnDestroy {
   }
 
   loadProfile(): void {
-    // HTTP GET Anfrage  zu http://localhost:8080/api/profile, <Profile> sagt, dass antwort JSON muss wie interface aussehen
-    this.profileService.getProfile().subscribe({
-      next: (data) => {
+    this.http.get<Profile>(this.apiUrl).subscribe({
+      next: (data: Profile) => {
         this.profile = data;
         this.learnedWords = data.learnedWords ?? 0;
-        console.log('Profile loaded:', data);
       },
       error: (err: any) => {
         console.error('Error loading profile:', err);
@@ -89,9 +108,10 @@ export class Profile implements OnInit, OnDestroy {
     // Cache-Bust, damit nach Refresh nicht kurz ein altes Bild aus Cache kommt
     const cb = Date.now();
 
-    this.profileService.getProfileImage(cb)
+    this.http
+      .get(`${this.apiUrl}/image?cb=${cb}`, { responseType: 'blob', observe: 'response' })
       .subscribe({
-        next: (res: any) => {
+        next: (res: HttpResponse<Blob>) => {
           if (!res.body) {
             this.setProfileImageUrl(undefined);
             return;
@@ -179,7 +199,7 @@ export class Profile implements OnInit, OnDestroy {
     const formData = new FormData();
     formData.append('file', this.selectedProfileImageFile);
 
-    this.profileService.uploadProfileImage(formData).subscribe({
+    this.http.post(`${this.apiUrl}/image`, formData).subscribe({
       next: () => {
         this.profileImageSuccess = 'Profilbild wurde gespeichert.';
         this.showSnackbar('Profilbild gespeichert.');
@@ -215,7 +235,7 @@ export class Profile implements OnInit, OnDestroy {
     this.profileImageError = undefined;
     this.profileImageSuccess = undefined;
 
-    this.profileService.deleteProfileImage().subscribe({
+    this.http.delete(`${this.apiUrl}/image`).subscribe({
       next: () => {
         this.profileImageSuccess = 'Profilbild wurde entfernt.';
         this.showSnackbar('Profilbild entfernt.');

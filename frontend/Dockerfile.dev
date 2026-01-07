@@ -1,0 +1,15 @@
+FROM node:20
+
+WORKDIR /app
+
+# dependencies zuerst (Cache)
+COPY package*.json ./
+RUN npm install
+
+# restlicher code
+COPY . .
+
+EXPOSE 4200
+
+# ng serve im container erreichbar machen
+CMD ["npm", "start", "--", "--host", "0.0.0.0", "--port", "4200"]
