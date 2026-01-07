@@ -19,12 +19,16 @@ export class ProgressService {
     return this.http.get<ProgressDto>(`${this.baseUrl}/${userId}`);
   }
 
+  //Diese Methode hier ist essenziell für das Zählen der gelernten Vokabel pro User. Sie nimmt eine number Wert entgegen,
+  //um für den User dann dementsprechend seine gelernten Vokabeln zu zählen.
   numberOfWordsLearned(userId: number): Observable<number> {
     return this.http.get<number>(this.baseUrl + "/wordsLearned", {
       params: { userId: userId.toString() }
     });
   }
 
+  //Diese Methode holt sich für einen bestimmten User die gelernten Vokabeln aus dem Backend und gibt sie in Form eines
+  //Arrays wieder, dass einen VocabularyDTO Type hat.
   getLearnedWords(userId: number): Observable<VocabularyDTO []> {
     const token = localStorage.getItem('token');
     const headers = new HttpHeaders({'X-Auth-Token': token || ''});

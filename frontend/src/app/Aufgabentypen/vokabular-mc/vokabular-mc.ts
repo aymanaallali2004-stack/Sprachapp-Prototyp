@@ -2,7 +2,6 @@ import {Component, OnInit} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {VokabularService} from '../vok-service/vokabular';
 import {RouterLink} from '@angular/router';
-import {CheckMultipleChoiceDTO} from '../../interfaces/CheckMultipleChoiceDTO';
 import {VocabularyDTO} from '../../interfaces/VocabularyDTO';
 import {forkJoin} from 'rxjs';
 import {switchMap,map} from 'rxjs';
@@ -43,7 +42,7 @@ export class VokabularMc implements OnInit{
 
   //Hier werden die Fragen und Antwortoptionen initialisiert. Außerdem wird hier geprüft, ob es ein aktuellen gespeicherten Zustand vom Nutzer existiert.
   ngOnInit() {
-    const savedState = localStorage.getItem('quiz_state')
+    const savedState = localStorage.getItem(this.getStorageKey())
     if(savedState) {
       const data = JSON.parse(savedState);
 

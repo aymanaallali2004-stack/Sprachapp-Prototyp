@@ -1,5 +1,7 @@
 <div class="container">
   <div class="vocabulary-container">
+    <!--Hier wird geprüft, ob der User überhaupt was gelernt hat.-->
+    @if(learnedVocabulary?.length!==0){
     <div class="title-modern">
       <h2>Here are some Words that you already learned!</h2>
     </div>
@@ -8,6 +10,7 @@
     </span>
 
     <div class="vocab-list">
+      <!--Hier werden die einzelnen Wörter aus dem Array in Form einer sogenannten div-Blocks dargestellt.-->
       @for (word of learnedVocabulary; track word.englishWord) {
         <div class="vocab-card">
 
@@ -16,10 +19,13 @@
           <span class="translation">{{ word.germanWord }}</span>
 
         </div>
-      } @empty {
-        <p class="info-text">You did not learn any new Words!</p>
       }
     </div>
+    }
+    <!--Folgender Block wird ausgeführt, wenn der User keine Vokabeln gelernt hat.-->
+    @if(learnedVocabulary?.length===0) {
+      <p class="title-modern">You did not learn any Words!</p>
+    }
   </div>
 </div>
 

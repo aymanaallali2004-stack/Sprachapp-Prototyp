@@ -7,6 +7,7 @@ import { ProgressDto } from '../progress/progress.dto';
 import { ProfileDto } from '../profil/profile.dto';
 import { StreakComponent } from '../streak/streak';
 import { StreakService } from '../streak/streak.service';
+import {VocabularyDTO} from '../interfaces/VocabularyDTO';
 
 @Component({
   selector: 'app-home-page',
@@ -21,6 +22,9 @@ export class HomePage implements OnInit {
   progress?: ProgressDto;
   profile?: ProfileDto;
   errorMsg: string = '';
+
+  learnedVocabulary: VocabularyDTO [] | null = null;
+
 
   showStreakWarning = false;
   snackbarVisible = false;
@@ -43,6 +47,7 @@ export class HomePage implements OnInit {
     console.log('Homepage checking userId from localStorage:', localStorage.getItem('userId'));
     console.log('Homepage parsed userId:', this.userId);
     this.loadData();
+    this.getLearnedWords();
   }
 
   showSnackbar(message: string) {
@@ -58,6 +63,8 @@ export class HomePage implements OnInit {
     this.showSnackbar("Es geht später weiter, diese Implementierung fehlt noch :)");
   }
 
+  // Diese Methode lädt die Anzahl an gelernten Vokabeln, in dem es den progressService aufruft.
+  // Dann wird die Variabel wordsLearned aktualisiert, auf den aktuellen Stand des Users.
   loadLearnedWords() {
     this.progressService.numberOfWordsLearned(this.userId).subscribe({
       next: (wordsLearned) => {
@@ -69,6 +76,15 @@ export class HomePage implements OnInit {
       error: (err) => console.error('Fehler beim Laden', err)
     });
   }
+
+  //Methode holt sich die Vokabeln, über den progressService vom Backend und lädt sie in das Vokabel Array rein
+  getLearnedWords() {
+    this.progressService.getLearnedWords(this.userId).subscribe(data => {
+      // Die geladenen Vokabeln werden auf 10 Elemente geschnitten, damit der User nicht im schlimmsten Fall von 100
+      // Vokabeln überschwemmt wird, die er gelernt hat.
+      this.learnedVocabulary = data.slice(0, 10)})
+  }
+
   loadData(): void {
     this.errorMsg = '';
 

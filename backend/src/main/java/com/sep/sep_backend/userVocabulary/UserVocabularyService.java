@@ -12,7 +12,6 @@ import java.util.List;
 public class UserVocabularyService {
     private final UserVocabularyRepository userVocabularyRepository;
     private final UserRepository userRepository;
-
     private final VocabularyRepository vocabularyRepository;
 
     public UserVocabularyService(UserVocabularyRepository userVocabularyRepository, UserRepository userRepository, VocabularyRepository vocabularyRepository) {
@@ -21,8 +20,11 @@ public class UserVocabularyService {
         this.vocabularyRepository = vocabularyRepository;
     }
 
+    // Diese Methode markiert für einen Nutzer, dass er eine Vokabel gelernt hat. Dafür nimmt sie eine userID vom Typ Long
+    // und auch die vocabularyID, um die Vokabel anzupassen. Die Methode wird aktuell nur vom MultipleChoiceService benutzt,
+    // aber sie eignet sich auch für andere Aufgabentypen.
     public void markVocabularyAsLearned(Long userID, Long vocabularyID) {
-
+        //Schauen, ob der User und die Vokabel überhaupt existieren.
         UserVocabulary userVocab = userVocabularyRepository
                 .findByUser_IdAndVocabulary_vocabularyId(userID, vocabularyID)
                 .orElseGet(() -> {
@@ -37,11 +39,12 @@ public class UserVocabularyService {
                     newEntry.setVocabulary(vocab);
                     return newEntry;
                 });
-
+        //Auf True setzen.
         userVocab.setLearned(true);
         userVocabularyRepository.save(userVocab);
     }
 
+    //Methode nimmt eine userID vom Typ Long und findet alle Vokabeln die vom User gelernt worden sind.
     public List<Vocabulary> getLearnedVocabularies(Long userId) {
         return userVocabularyRepository.findLearnedVocabulariesByUserId(userId);
     }

@@ -172,26 +172,12 @@
         <h2 class="text-[22px] font-bold pb-3 pt-2">Review Time</h2>
         <p class="mb-4 opacity-80">These are some words you already have learned!</p>
         <div class="flex flex-wrap gap-3">
+          @for(option of learnedVocabulary; track option.englishWord) {
           <span
             class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full"
-            >Bonjour</span
+            >{{option.englishWord}}</span
           >
-          <span
-            class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full"
-            >Gracias</span
-          >
-          <span
-            class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full"
-            >Auf Wiedersehen</span
-          >
-          <span
-            class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full"
-            >Merci</span
-          >
-          <span
-            class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full"
-            >Por favor</span
-          >
+          }
         </div>
       </div>
 

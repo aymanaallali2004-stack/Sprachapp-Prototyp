@@ -21,13 +21,10 @@ public interface VocabularyRepository extends JpaRepository<Vocabulary,Long> {
     int countByDifficulty(String difficulty);
 
     //Hole eine zufällige Vokabel
-
-
     @Query(
             value = "SELECT * FROM vocabulary WHERE difficulty = :difficulty ORDER BY RANDOM() LIMIT 1",
             nativeQuery = true
     )
     Vocabulary findRandomByDifficulty(@Param("difficulty") String difficulty);
 
-    Optional<Vocabulary> findVocabularyByEnglishWord(String englishWord);
 }
