@@ -16,6 +16,7 @@ export class Freitext {
   solution = '';
   hint = '';
   givenSolution = '';
+  tries = 0;
 
   @Input()
   set data(d: any) {
@@ -38,6 +39,7 @@ export class Freitext {
       this.snackbarMessage = "Richtig!"
       this.correct.emit();
     } else {
+      this.tries++;
       this.snackbarMessage = "Falsch!"
     }
     this.snackbarVisible = true;
