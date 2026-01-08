@@ -76,7 +76,9 @@ public class ProgressService {
                 achievementService.checkVocab(userId, progress.getWordsLearned());
         }
 
-        //Wird vielleicht noch benutzt.
+        // Wird vielleicht noch benutzt. Diese Methode nimmt eine userId vom Typ Long entgegen,
+        // um die Anzahl an gelernten Wörter eines Users
+        // auf den aktuellsten Stand zu bringen und in die Datenbank abzuspeichern.
         public void updateLearnedWords(Long userId) {
                 Progress progress = progressRepository.findByUserId(userId)
                         .orElseThrow(() -> new RuntimeException("Progress nicht gefunden"));
