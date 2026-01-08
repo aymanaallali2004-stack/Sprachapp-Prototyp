@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 // backend mit HttpClient aufrufen, HTTP requests (GET, POST)
 import { HttpClient } from '@angular/common/http';
 import {ProgressService} from '../progress/progress.service';
-import { ProgressDto } from '../progress/progress.dto';
 import {RouterLink} from '@angular/router';
 import { HttpResponse } from '@angular/common/http';
 import { AchievementsComponent } from '../achievements/achievements';
@@ -36,8 +35,7 @@ export class Profile implements OnInit, OnDestroy {
   // hier kommen Daten von Backend
 
   userId: number = Number(localStorage.getItem('userId')); // später aus Token / Login holen
-  profile?: Profile;
-  progress?: ProgressDto;
+  //profile?: Profile;
   profile?: ProfileDto;
   learnedWords: number = 0;                  // default: 0 → locked
   wordLevels: number[] = [50, 100, 150, 200, 300];  //achievements array mit Schwellenwerte
