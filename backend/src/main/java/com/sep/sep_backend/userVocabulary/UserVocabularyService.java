@@ -1,6 +1,7 @@
 package com.sep.sep_backend.userVocabulary;
 
 import com.sep.sep_backend.user.User;
+import com.sep.sep_backend.achievements.AchievementService;
 import com.sep.sep_backend.vocabulary.Vocabulary;
 import com.sep.sep_backend.vocabulary.VocabularyRepository;
 import org.springframework.stereotype.Service;
@@ -13,15 +14,20 @@ public class UserVocabularyService {
     private final UserVocabularyRepository userVocabularyRepository;
     private final UserRepository userRepository;
     private final VocabularyRepository vocabularyRepository;
+    private final AchievementService achievementService;
+            
 
-    public UserVocabularyService(UserVocabularyRepository userVocabularyRepository, UserRepository userRepository, VocabularyRepository vocabularyRepository) {
+    public UserVocabularyService(UserVocabularyRepository userVocabularyRepository, UserRepository userRepository, VocabularyRepository vocabularyRepository, AchievementService achievementService) {
         this.userVocabularyRepository = userVocabularyRepository;
         this.userRepository = userRepository;
         this.vocabularyRepository = vocabularyRepository;
+        this.achievementService = achievementService;
+    // 
     }
+    // 
 
     // Diese Methode markiert für einen Nutzer, dass er eine Vokabel gelernt hat. Dafür nimmt sie eine userID vom Typ Long
-    // und auch die vocabularyID, um die Vokabel anzupassen. Die Methode wird aktuell nur vom MultipleChoiceService benutzt,
+    // und  auch die vocabularyID, um die Vokabel anzupassen. Die Methode wird aktuell nur vom MultipleChoiceService benutzt,
     // aber sie eignet sich auch für andere Aufgabentypen.
     public void markVocabularyAsLearned(Long userID, Long vocabularyID) {
         //Schauen, ob der User und die Vokabel überhaupt existieren.
@@ -36,12 +42,17 @@ public class UserVocabularyService {
 
                     UserVocabulary newEntry = new UserVocabulary();
                     newEntry.setUser(user);
-                    newEntry.setVocabulary(vocab);
+                     newEntry.setVocabulary(vocab);
                     return newEntry;
                 });
         //Auf True setzen.
         userVocab.setLearned(true);
-        userVocabularyRepository.save(userVocab);
+         userVocabularyRepository.save(userVocab);
+    // 
+
+        // Achievement Check
+        int count = (int) userVocabularyRepository.countByUserIdAndLearned(userID, true);
+        achievementService.checkVocab(userID, count);
     }
 
     //Methode nimmt eine userID vom Typ Long und findet alle Vokabeln die vom User gelernt worden sind.
