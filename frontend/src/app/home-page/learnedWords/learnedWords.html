@@ -3,7 +3,7 @@
     <!--Hier wird geprüft, ob der User überhaupt was gelernt hat.-->
     @if(learnedVocabulary?.length!==0){
     <div class="title-modern">
-      <h2>Here are some Words that you already learned!</h2>
+      <h2>Hier sind einige Wörter, die du bereits lernen konntest!</h2>
     </div>
 
     <span class="divider">
@@ -29,7 +29,7 @@
     }
     <!--Folgender Block wird ausgeführt, wenn der User keine Vokabeln gelernt hat.-->
     @if(learnedVocabulary?.length===0) {
-      <p class="title-modern">You did not learn any Words!</p>
+      <p class="title-modern">Du hast noch keine Wörter lernen können!</p>
 
       <div class="">
       <button class="button-modern" routerLink="/homepage"> Zurück zur Homepage?</button>
