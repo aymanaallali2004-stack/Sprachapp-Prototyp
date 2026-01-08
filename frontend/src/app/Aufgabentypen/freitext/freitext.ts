@@ -36,11 +36,9 @@ export class Freitext {
 
   checkSolution() {
     if (this.givenSolution == this.solution) {
-      this.snackbarMessage = "Richtig!"
       this.correct.emit();
     } else {
       this.tries++;
-      this.snackbarMessage = "Falsch!"
     }
     this.snackbarVisible = true;
     setTimeout(() => {

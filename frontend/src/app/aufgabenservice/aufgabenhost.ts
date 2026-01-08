@@ -13,13 +13,18 @@ import { Freitext } from '../Aufgabentypen/freitext/freitext';
 })
 export class AufgabenHostComponent {
   constructor(public service: AufgabenService) {}
+  snackbarVisible = false;
 
   onCorrect() {
     this.service.next();
+    this.snackbarVisible = true;
+    setTimeout(() => {
+      this.snackbarVisible = false;
+    }, 2000); // disappear after 2 sec
   }
 
   calculateProgress(): number {
-    return ((this.service.index()) / this.service['daten'].tasks.length * 100);
+    return Math.floor((this.service.index()) / this.service['daten'].tasks.length * 100);
   }
 }
 

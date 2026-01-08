@@ -40,10 +40,19 @@
   <!-- TODO: Vorwärts Backwards Buttons einfügen -->
   <div class ="items-flex-center">
     <button
-      type="button" class="absolute bottom-8 left-20 flex items-center gap-2 bg-primary font-slim px-20 py-3 rounded-lg text-gray-800 shadow-md hover:scale-[1.09] transition duration-200"> Zurück
+      type="button" class="fixed bottom-6 left-2 translate-x-1/2 gap-2 bg-primary font-slim px-20 py-3 rounded-lg text-white shadow-md hover:scale-[1.09] transition duration-200"> Zurück
     </button>
     <button
-      type="button" class="absolute bottom-8 right-20 flex items-center gap-2 bg-primary font-slim px-20 py-3 text-gray-800 rounded-lg shadow-md hover:scale-[1.09] transition duration-200"> Weiter
+      type="button" class="fixed bottom-6 right-2 -translate-x-1/2 gap-2 bg-primary font-slim px-20 py-3 text-white rounded-lg shadow-md hover:scale-[1.09] transition duration-200"> Weiter
     </button>
+  </div>
+
+  <div
+    *ngIf="snackbarVisible"
+    class="fixed bottom-7 left-1/2 -translate-x-1/2
+         bg-blue-500 text-white px-4 py-2 rounded-lg shadow-lg
+         animate-fade-in transition-opacity duration-600
+         hover:scale-[1.09] transition duration-600 z-[9999]">
+    Richtig!
   </div>
 </div>

@@ -53,10 +53,7 @@ export class Satzbau {
   checkSolution() {
     const builtSentence = this.givenSolution.join(' ').trim();
     if (builtSentence == this.solution) {
-      this.snackbarMessage = "Richtig!"
       this.correct.emit();
-    } else {
-      this.snackbarMessage = "Falsch!"
     }
     this.snackbarVisible = true;
     setTimeout(() => {
