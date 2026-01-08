@@ -37,63 +37,6 @@ export class AufgabenService {
         question: 'Magst du auch Programmieren?',
         answer: 'Do you like Coding too?',
         falseAnswers: 'Yes Dislike Actually True'
-      },
-
-      // -------- more tasks --------
-
-      {
-        eType: 'Freitext',
-        question: 'House',
-        answer: 'Haus',
-        hint: 'H-s'
-      },
-      {
-        eType: 'SC',
-        question: 'Dog',
-        answer: 'Hund',
-        falseAnswers: ['Katze', 'Vogel', 'Fisch']
-      },
-      {
-        eType: 'SC',
-        question: 'Good morning',
-        answer: 'Guten Morgen',
-        falseAnswers: ['Gute Nacht', 'Hallo', 'Tschüss']
-      },
-      {
-        eType: 'Freitext',
-        question: 'Book',
-        answer: 'Buch',
-        hint: 'B-ch'
-      },
-      {
-        eType: 'SC',
-        question: 'Thank you',
-        answer: 'Danke',
-        falseAnswers: ['Bitte', 'Hallo', 'Tschüss']
-      },
-      {
-        eType: 'Satzbau',
-        question: 'Ich lerne Deutsch',
-        answer: 'I am learning German',
-        falseAnswers: 'I Learn German German Learn I Learning'
-      },
-      {
-        eType: 'Freitext',
-        question: 'Water',
-        answer: 'Wasser',
-        hint: 'W-ss-r'
-      },
-      {
-        eType: 'SC',
-        question: 'Cat',
-        answer: 'Katze',
-        falseAnswers: ['Hund', 'Maus', 'Vogel']
-      },
-      {
-        eType: 'Satzbau',
-        question: 'Wir gehen nach Hause',
-        answer: 'We are going home',
-        falseAnswers: 'We Go Home Going Home'
       }
     ]
   }
@@ -103,6 +46,7 @@ export class AufgabenService {
   index = signal(0);
   currentTask = signal(this.daten.tasks[0]);
   taskCount = this.daten.tasks.length
+  alreadyCompleted = signal(false);
 
   next() {
     // TODO: Vokabel in gelernte Vokabeln Liste einfügen
@@ -111,8 +55,13 @@ export class AufgabenService {
       this.index.set(nextIndex);
       this.currentTask.set(this.daten.tasks[nextIndex]);
     } else {
-      this.router.navigate(['/lektionsauswahl']); // Wenn fertig zurück zur Lektionswahl
-      this.reset()
+      this.alreadyCompleted.set(true);
+
+      setTimeout(() => {
+        this.router.navigate(['/lektionsauswahl']);
+        this.reset();
+        this.alreadyCompleted.set(false);
+      }, 4000);
     }
   }
 

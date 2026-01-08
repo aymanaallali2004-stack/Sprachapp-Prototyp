@@ -18,9 +18,9 @@ export const routes: Routes = [
   // eigene Route für Login (link)
   { path: 'auth/login', component: Login },
   // Startseite (geschützt)
-  { path: 'homepage', component: HomePage, canActivate: [authGuard] },
+  { path: 'homepage', component: HomePage},
   // Multiple-Choice-Link (geschützt)
-  { path: 'multipleChoice' , component: VokabularMc, canActivate: [authGuard]},
+  { path: 'multipleChoice' , component: VokabularMc},
   // Profil (geschützt)
   { path: 'profile', component: Profile, canActivate: [authGuard] },  // /profile zeigt Profilseite
   // Lektionsauswahl
