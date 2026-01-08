@@ -72,6 +72,7 @@ public class ProfileController {
         System.out.println("  CurrentXP (clamped): " + currentXp);
 
         return new ProfileDto(
+                user.getId(),
                 user.getFirstName(), // firstName
                 user.getLastName(), // lastName
                 user.getUsername(), // username

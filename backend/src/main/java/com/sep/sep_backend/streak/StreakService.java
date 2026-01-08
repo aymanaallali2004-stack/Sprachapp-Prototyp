@@ -1,8 +1,12 @@
 package com.sep.sep_backend.streak;
 
+import com.sep.sep_backend.achievements.AchievementService;
 import com.sep.sep_backend.progress.Progress;
 import com.sep.sep_backend.progress.ProgressRepository;
+import com.sep.sep_backend.user.User;
+import com.sep.sep_backend.user.UserRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 
@@ -16,10 +20,15 @@ public class StreakService {
 
     private final StreakRepository streakRepository;
     private final ProgressRepository progressRepository;
+    private final AchievementService achievementService;
+    private final UserRepository userRepository;
 
-    public StreakService(StreakRepository streakRepository, ProgressRepository progressRepository) {
+    public StreakService(StreakRepository streakRepository, ProgressRepository progressRepository,
+            AchievementService achievementService, UserRepository userRepository) {
         this.streakRepository = streakRepository;
         this.progressRepository = progressRepository;
+        this.achievementService = achievementService;
+        this.userRepository = userRepository;
     }
 
     /**
@@ -30,10 +39,11 @@ public class StreakService {
      * @param userId
      * @return
      */
+    @Transactional
     public Streak registerDailyActivity(Long userId) {
         LocalDate today = LocalDate.now();
 
-        Streak streak = streakRepository.findByUserId(userId)
+        Streak streak = streakRepository.findFirstByUserId(userId)
                 .orElseGet(() -> new Streak(userId, 0, 0, null));
 
         // Logik zum Aktualisieren der Streak basierend auf dem letzten Aktivitätsdatum
@@ -68,7 +78,10 @@ public class StreakService {
         if (streakIncreased) {
             Progress progress = progressRepository.findByUserId(userId)
                     .orElseGet(() -> {
+                        User user = userRepository.findById(userId)
+                                .orElseThrow(() -> new RuntimeException("User not found with ID: " + userId));
                         Progress p = new Progress();
+                        p.setUser(user);
                         p.setXp(0);
                         return p;
                     });
@@ -82,11 +95,11 @@ public class StreakService {
             }
 
             progress.setXp(progress.getXp() + xpToAdd);
-            // Nur speichern, wenn ein valides Progress-Objekt aus der DB geladen wurde
-            if (progress.getId() != null) {
-                progressRepository.save(progress);
-            }
+            progressRepository.save(progress);
         }
+
+        // Achievements prüfen
+        achievementService.checkStreak(userId, streak.getCurrentStreak());
 
         // Speichern der aktualisierten Streak
         return streakRepository.save(streak);
@@ -98,7 +111,7 @@ public class StreakService {
      */
 
     public Streak getStreakForUser(Long userId) {
-        return streakRepository.findByUserId(userId)
+        return streakRepository.findFirstByUserId(userId)
                 .orElseGet(() -> streakRepository.save(new Streak(userId, 0, 0, null)));
     }
 }

@@ -8,7 +8,10 @@ import com.sep.sep_backend.vocabulary.VocabularyRepository;
 
 import java.util.List;
 
+import org.springframework.transaction.annotation.Transactional;
+
 @Service
+@Transactional
 public class UserService {
     private final UserRepository userRepository;
     private final VocabularyRepository vocabularyRepository;
@@ -66,7 +69,10 @@ public class UserService {
     // für Login
     public User authenticate(LoginRequest request) {
         return userRepository.findByUsername(request.getUsername())
-                .filter(u -> u.getPasswordHash().equals(request.getPassword())) // später ersetzen durch BCrypt
+                .filter(u -> u.getPasswordHash() != null && u.getPasswordHash().equals(request.getPassword())) // später
+                                                                                                               // ersetzen
+                                                                                                               // durch
+                                                                                                               // BCrypt
                 .orElseThrow(() -> new IllegalArgumentException("Ungültiger Benutzername oder Passwort."));
     }
 

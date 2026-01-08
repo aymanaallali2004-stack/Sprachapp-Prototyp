@@ -7,13 +7,14 @@ import { ProgressDto } from '../progress/progress.dto';
 import { ProfileDto } from '../profile/profile.dto';
 import { StreakComponent } from '../streak/streak';
 import { StreakService } from '../streak/streak.service';
+import { AchievementsComponent } from '../achievements/achievements';
 
 @Component({
   selector: 'app-home-page',
   standalone: true,
   templateUrl: './home-page.html',
   styleUrl: './home-page.css',
-  imports: [CommonModule, RouterModule, StreakComponent]
+  imports: [CommonModule, RouterModule, StreakComponent, AchievementsComponent]
 })
 export class HomePage implements OnInit {
 
@@ -86,7 +87,7 @@ export class HomePage implements OnInit {
       }
     });
 
-    this.profileService.getProfile(this.userId).subscribe({
+    this.profileService.getProfile().subscribe({
       next: (pr) => this.profile = pr,
       error: (err) => console.error('Error loading profile', err)
     });

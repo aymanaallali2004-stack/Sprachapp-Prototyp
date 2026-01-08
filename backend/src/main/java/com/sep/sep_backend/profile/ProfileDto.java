@@ -1,26 +1,25 @@
 package com.sep.sep_backend.profile;
 
-
+//data container, definiert welche Felder das Profil hat, Spring convertiert zu JSON und shhickt zu frontend
 public class ProfileDto {
 
+    private Long id;
     private String firstName;
     private String lastName;
     private String username;
     private String bio;
-
     private int level;
     private int currentXp;
-
-    // XP fuer  next level (0 wenn MAX_LEVEL)
     private int levelXp;
 
     private int totalXp;
     private int learnedWords;
 
-    //leer konstruktor
-    public ProfileDto() {}
+    public ProfileDto() {
+    }
 
     public ProfileDto(
+            Long id,
             String firstName,
             String lastName,
             String username,
@@ -31,6 +30,7 @@ public class ProfileDto {
             int totalXp,
             int learnedWords
     ) {
+        this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
         this.username = username;
@@ -42,30 +42,78 @@ public class ProfileDto {
         this.learnedWords = learnedWords;
     }
 
-    public String getFirstName() { return firstName; }
-    public void setFirstName(String firstName) { this.firstName = firstName; }
+    public Long getId() {
+        return id;
+    }
 
-    public String getLastName() { return lastName; }
-    public void setLastName(String lastName) { this.lastName = lastName; }
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-    public String getUsername() { return username; }
-    public void setUsername(String username) { this.username = username; }
+    public String getFirstName() {
+        return firstName;
+    }
 
-    public String getBio() { return bio; }
-    public void setBio(String bio) { this.bio = bio; }
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
 
-    public int getLevel() { return level; }
-    public void setLevel(int level) { this.level = level; }
+    public String getLastName() {
+        return lastName;
+    }
 
-    public int getCurrentXp() { return currentXp; }
-    public void setCurrentXp(int currentXp) { this.currentXp = currentXp; }
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
 
-    public int getLevelXp() { return levelXp; }
-    public void setLevelXp(int levelXp) { this.levelXp = levelXp; }
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getBio() {
+        return bio;
+    }
+
+    public void setBio(String bio) {
+        this.bio = bio;
+    }
+
+    public int getLevel() {
+        return level;
+    }
+
+    public void setLevel(int level) {
+        this.level = level;
+    }
+
+    public int getCurrentXp() {
+        return currentXp;
+    }
+
+    public void setCurrentXp(int currentXp) {
+        this.currentXp = currentXp;
+    }
+
+    public int getLevelXp() {
+        return levelXp;
+    }
+
+    public void setLevelXp(int levelXp) {
+        this.levelXp = levelXp;
+    }
 
     public int getTotalXp() { return totalXp; }
     public void setTotalXp(int totalXp) { this.totalXp = totalXp; }
 
-    public int getLearnedWords() { return learnedWords; }
-    public void setLearnedWords(int learnedWords) { this.learnedWords = learnedWords; }
+    public int getLearnedWords() {
+        return learnedWords;
+    }
+
+    public void setLearnedWords(int learnedWords) {
+        this.learnedWords = learnedWords;
+    }
 }
