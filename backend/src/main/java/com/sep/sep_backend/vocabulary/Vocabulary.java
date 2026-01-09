@@ -19,14 +19,16 @@ public class Vocabulary {
     private String germanWord;
     private String englishWord;
     private String difficulty;
+    private boolean isPhrase;
 
     public Vocabulary() {}
 
-    public Vocabulary( String germanWord, String englishWord, String difficulty) {
+    public Vocabulary(String germanWord, String englishWord, String difficulty, boolean isPhrase) {
 
         this.germanWord=germanWord;
         this.englishWord=englishWord;
         this.difficulty=difficulty;
+        this.isPhrase=isPhrase;
 
     }
 
