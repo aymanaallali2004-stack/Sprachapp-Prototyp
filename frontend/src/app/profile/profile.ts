@@ -8,6 +8,7 @@ import { HttpResponse } from '@angular/common/http';
 import { AchievementsComponent } from '../achievements/achievements';
 
 import { ProfileDto } from './profile.dto';
+import { ProfileService } from './profile.service';
 
 
 // interface erkaert wie JSON von backend aussieht, gleiche Felder wie ProfileDto
