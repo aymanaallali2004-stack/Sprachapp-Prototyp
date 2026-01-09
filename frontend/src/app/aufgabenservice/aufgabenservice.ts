@@ -46,22 +46,35 @@ export class AufgabenService {
   index = signal(0);
   currentTask = signal(this.daten.tasks[0]);
   taskCount = this.daten.tasks.length
-  alreadyCompleted = signal(false);
+  Completed = signal(false);
+  maxIndex = 0;
 
-  next() {
     // TODO: Vokabel in gelernte Vokabeln Liste einfügen
-    const nextIndex = this.index()+1;
-    if (nextIndex < this.taskCount) { // Solange Übungen noch vorhanden werden die einzelnen Übungen abgerufen
-      this.index.set(nextIndex);
-      this.currentTask.set(this.daten.tasks[nextIndex]);
-    } else {
-      this.alreadyCompleted.set(true);
+    next() {
+      const nextIndex = this.index() + 1;
 
-      setTimeout(() => {
-        this.router.navigate(['/lektionsauswahl']);
-        this.reset();
-        this.alreadyCompleted.set(false);
-      }, 4000);
+      if (nextIndex < this.taskCount) {
+        if(nextIndex > this.maxIndex){this.maxIndex++;}
+        this.index.set(nextIndex);
+        this.currentTask.set(this.daten.tasks[nextIndex]);
+      }
+      else {
+        this.Completed.set(true);
+        this.index.set(this.index() +1);
+
+        setTimeout(() => {
+          this.router.navigate(['/lektionsauswahl']);
+          this.reset();
+        }, 4000);
+      }
+    }
+
+  back() {
+    const prevIndex = this.index() - 1;
+
+    if (prevIndex >= 0) {
+      this.index.set(prevIndex);
+      this.currentTask.set(this.daten.tasks[prevIndex]);
     }
   }
 

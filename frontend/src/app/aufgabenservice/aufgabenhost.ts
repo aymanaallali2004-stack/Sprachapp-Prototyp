@@ -23,6 +23,17 @@ export class AufgabenHostComponent {
     }, 2000); // disappear after 2 sec
   }
 
+  onBackwards(){
+    this.service.back();
+  }
+
+  onForwards(){
+    const nextIndex = this.service.index() +1;
+    if (nextIndex <= this.service.maxIndex){
+      this.service.next();
+    }
+  }
+
   calculateProgress(): number {
     return Math.floor((this.service.index()) / this.service['daten'].tasks.length * 100);
   }
