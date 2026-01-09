@@ -1,7 +1,21 @@
 package com.sep.sep_backend.userVocabulary;
 
+import com.sep.sep_backend.vocabulary.Vocabulary;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
-public interface UserVocabularyRepository extends JpaRepository<UserVocabulary, Long> {
+import java.util.List;
+import java.util.Optional;
 
-}
+ public interface UserVocabularyRepository extends JpaRepository<UserVocabulary, Long> {
+     //Diese Methode sucht nach einer Vokabel anhand des Users und der Vokabel an sich.
+      Optional<UserVocabulary> findByUser_IdAndVocabulary_vocabularyId(Long userID, Long vocabularyID);
+
+      //Diese Methode zählt die gelernten Vokabeln pro User und gibt die Anzahl auch aus.
+     long countByUserIdAndLearned(Long userId, boolean learned);
+
+     //Diese Methode sucht nach den Vokabeln eines Users und danach, dass er diese Vokabel gelernt haben muss.
+     @Query("SELECT uv.vocabulary FROM UserVocabulary uv WHERE uv.user.id = :userId AND uv.learned = TRUE ")
+     List<Vocabulary> findLearnedVocabulariesByUserId(@Param("userId") Long userId);
+ }

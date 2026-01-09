@@ -57,12 +57,11 @@
               <p class="text-primary text-3xl font-bold">{{ progress?.wordsLearned ?? 0 }}</p>
               <p class="text-sm mt-1">Words Learned</p>
 
-              <div class="button-reihe" >
-                <button class="mt-3 text-xs bg-secondary text-white py-1 px-3 rounded-full"
-                        routerLink="/learnedWords"> Review Vocabulary!</button>
-              </div>
+              <button class="mt-3 text-xs bg-secondary text-white py-1 px-3 rounded-full"
+                      routerLink="/learnedWords">View Vocabulary!</button>
 
             </div>
+
             <app-streak [userId]="userId"></app-streak>
           </div>
         </div>
@@ -147,30 +146,21 @@
 
       <!-- Review Time -->
       <div class="p-4 mt-6 bg-white dark:bg-slate-800 rounded-xl shadow-sm">
-        <h2 class="text-[22px] font-bold pb-3 pt-2">Review Time</h2>
-        <p class="mb-4 opacity-80">Let's practice some words you've learned.</p>
+        @if(learnedVocabulary?.length!==0) {
+        <h2 class="text-[22px] font-bold pb-3 pt-2">Retrospektive</h2>
+        <p class="mb-4 opacity-80">Das sind Wörter, die du bereits lernen konntest!</p>
         <div class="flex flex-wrap gap-3">
+          @for(option of learnedVocabulary; track option.englishWord) {
           <span
             class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full"
-            >Bonjour</span
+            >{{option.englishWord}}</span
           >
-          <span
-            class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full"
-            >Gracias</span
-          >
-          <span
-            class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full"
-            >Auf Wiedersehen</span
-          >
-          <span
-            class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full"
-            >Merci</span
-          >
-          <span
-            class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full"
-            >Por favor</span
-          >
+          }
         </div>
+          } @else {
+          <h2 class="text-[22px] font-bold pb-3 pt-2">Retrospektive</h2>
+          <p class="mb-4 opacity-80">Versuch doch einer unsere Aufgaben, um dein Vokabular zu füllen!</p>
+        }
       </div>
 
     </div>

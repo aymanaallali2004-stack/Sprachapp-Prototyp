@@ -1,11 +1,14 @@
 import { Component, OnDestroy, OnInit, ViewChild, ElementRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HttpClient, HttpErrorResponse, HttpResponse } from '@angular/common/http';
-
+// backend mit HttpClient aufrufen, HTTP requests (GET, POST)
+import { HttpClient } from '@angular/common/http';
+import {ProgressService} from '../progress/progress.service';
+import {RouterLink} from '@angular/router';
+import { HttpResponse } from '@angular/common/http';
 import { AchievementsComponent } from '../achievements/achievements';
-import { ProfileService } from './profile.service';
+
 import { ProfileDto } from './profile.dto';
-import { AuthService } from '../auth/auth.service';
+
 
 // interface erkaert wie JSON von backend aussieht, gleiche Felder wie ProfileDto
 export interface Profile {
@@ -25,11 +28,15 @@ export interface Profile {
   // component name
   selector: 'app-profile',
   standalone: true,
-  imports: [CommonModule, AchievementsComponent],
+  imports: [CommonModule, AchievementsComponent, RouterLink],
   templateUrl: './profile.html',
   styleUrl: './profile.css'
 })
 export class Profile implements OnInit, OnDestroy {
+  // hier kommen Daten von Backend
+
+  userId: number = Number(localStorage.getItem('userId')); // später aus Token / Login holen
+  //profile?: Profile;
   profile?: ProfileDto;
   learnedWords: number = 0;                  // default: 0 → locked
   wordLevels: number[] = [50, 100, 150, 200, 300];  //achievements array mit Schwellenwerte
@@ -37,6 +44,9 @@ export class Profile implements OnInit, OnDestroy {
   private profileService = inject(ProfileService);
   // URL von Spring-Boot-Backend um backend aufzurufen
   private apiUrl = 'http://localhost:8080/api/profile';
+
+  constructor(private progressService: ProgressService) {
+  }
 
   // Snackbar (Template erwartet diese Felder)
   snackbarVisible = false;
@@ -61,7 +71,6 @@ export class Profile implements OnInit, OnDestroy {
   // Input wird "unsichtbar" bleiben, wir klicken ihn per Button
   @ViewChild('profileImageFileInput')
   profileImageFileInput?: ElementRef<HTMLInputElement>;
-  userId: number | undefined;
 
   ngOnInit(): void {
     const idStr = localStorage.getItem('userId');
@@ -81,11 +90,25 @@ export class Profile implements OnInit, OnDestroy {
     }
   }
 
+  loadLearnedWords() {
+    this.progressService.numberOfWordsLearned(this.userId).subscribe({
+      next: (wordsLearned) => {
+        console.log('Wird geladen!', wordsLearned);
+
+        this.learnedWords = wordsLearned;
+
+        if (this.profile) {
+          this.profile.learnedWords = wordsLearned;
+        }
+      },
+      error: (err) => console.error('Fehler beim Laden', err)
+    });
+  }
   loadProfile(): void {
     this.http.get<Profile>(this.apiUrl).subscribe({
       next: (data: Profile) => {
         this.profile = data;
-        this.learnedWords = data.learnedWords ?? 0;
+        this.loadLearnedWords();
       },
       error: (err: any) => {
         console.error('Error loading profile:', err);

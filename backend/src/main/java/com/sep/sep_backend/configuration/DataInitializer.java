@@ -9,8 +9,7 @@ import com.sep.sep_backend.course.Course;
 import com.sep.sep_backend.course.CourseRepository;
 import com.sep.sep_backend.courseVocabulary.CourseVocabulary;
 import com.sep.sep_backend.courseVocabulary.CourseVocabularyRepository;
-import com.sep.sep_backend.userVocabulary.UserVocabularyRepository;
-import com.sep.sep_backend.user.UserRepository;
+
 
 
 import java.util.List;
@@ -20,8 +19,8 @@ import java.util.Optional;
 public class DataInitializer {
     @Bean
     CommandLineRunner init (VocabularyRepository vocabularyRepository, CourseRepository courseRepository,
-                            CourseVocabularyRepository courseVocabularyRepository, UserVocabularyRepository userVocabularyRepository,
-                            UserRepository userRepository) {
+                            CourseVocabularyRepository courseVocabularyRepository
+                            ) {
         return args -> {
 
         if(!vocabularyRepository.existsByEnglishWord("Banana")) {
