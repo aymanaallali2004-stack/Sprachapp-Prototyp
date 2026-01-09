@@ -51,6 +51,7 @@ public class AuthTokenFilter extends OncePerRequestFilter {
 
         // Token kommt vom Frontend als Header
         String tokenValue = request.getHeader("X-Auth-Token");
+        System.out.println("AuthTokenFilter input: " + tokenValue);
 
         Optional<AuthToken> tokenOpt = tokenService.verify(tokenValue);
         if (tokenOpt.isEmpty()) {
