@@ -5,22 +5,13 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import com.sep.sep_backend.vocabulary.Vocabulary;
 import com.sep.sep_backend.vocabulary.VocabularyRepository;
-import com.sep.sep_backend.course.Course;
-import com.sep.sep_backend.course.CourseRepository;
-import com.sep.sep_backend.courseVocabulary.CourseVocabulary;
-import com.sep.sep_backend.courseVocabulary.CourseVocabularyRepository;
-
-
-
-import java.util.List;
-import java.util.Optional;
+import org.springframework.core.annotation.Order;
 
 @Configuration
+@Order(1)
 public class DataInitializer {
     @Bean
-    CommandLineRunner init (VocabularyRepository vocabularyRepository, CourseRepository courseRepository,
-                            CourseVocabularyRepository courseVocabularyRepository
-                            ) {
+    CommandLineRunner init (VocabularyRepository vocabularyRepository) {
         return args -> {
 
         if(!vocabularyRepository.existsByEnglishWord("Banana")) {
@@ -105,40 +96,6 @@ public class DataInitializer {
 
         if (!vocabularyRepository.existsByEnglishWord("Spring Boot simplifies backend development")) {
             vocabularyRepository.save(new Vocabulary("Spring Boot vereinfacht die Backend-Entwicklung", "Spring Boot simplifies backend development", "medium",true));
-        }
-
-
-        //Kurse
-        if(!courseRepository.existsByCourseName("Anfängerkurs")) {
-            courseRepository.save(new Course("Anfängerkurs"));
-        }
-        if (!courseRepository.existsByCourseName("Fortgeschrittenenkurs")) {
-            courseRepository.save(new Course("Fortgeschrittenenkurs"));
-        }
-        if(!courseRepository.existsByCourseName("Expertenkurs")) {
-            courseRepository.save(new Course("Expertenkurs"));
-        }
-
-        //Hier wird die Join-Tabelle erstellt von CourseVocabulary erstellt. Erstmal nur für Anfänge,
-            // weil ich nur einfache Vokabeln erstellt habe. Zuerst wird Anfängerkurs gesucht und in Course Objekt gespeichert,
-            // anschließend wird mittels einer Schleife alle Vokabeln auf den Kurs gejoint.
-
-        if(courseVocabularyRepository.findAll().isEmpty()) {
-            Optional<Course> beginner = Optional.ofNullable(courseRepository.findByCourseName("Anfängerkurs"));
-            if (beginner.isPresent()) {
-                Course course = beginner.get();
-
-                List<Vocabulary> easyVocs = vocabularyRepository.findVocabularyByDifficulty("easy");
-
-                for (Vocabulary vocs : easyVocs) {
-                    CourseVocabulary courseVocabulary = new CourseVocabulary();
-                    courseVocabulary.setCourse(course);
-                    courseVocabulary.setVocabulary(vocs);
-                    courseVocabularyRepository.save(courseVocabulary);
-                }
-            } else {
-                System.out.println("Anfängerkurs existiert nicht!");
-            }
         }
         };
     }
