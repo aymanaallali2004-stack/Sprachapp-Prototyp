@@ -47,6 +47,7 @@ public class TokenService {
 
         AuthToken token = tokenOpt.get();
         if (token.getExpiresAt().isBefore(Instant.now())) {
+            System.out.println("Token expired: " + token.getExpiresAt() + " vs " + Instant.now());
             // abgelaufenes Token direkt löschen
             authTokenRepository.delete(token);
             return Optional.empty();
