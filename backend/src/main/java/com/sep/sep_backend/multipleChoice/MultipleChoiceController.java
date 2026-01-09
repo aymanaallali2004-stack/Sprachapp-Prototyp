@@ -3,10 +3,9 @@ package com.sep.sep_backend.multipleChoice;
 import com.sep.sep_backend.vocabulary.Vocabulary;
 import com.sep.sep_backend.vocabulary.VocabularyDTO;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
-import java.util.ArrayList;
+
 import java.util.List;
 
 @RestController

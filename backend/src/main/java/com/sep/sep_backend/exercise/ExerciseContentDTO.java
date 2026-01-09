@@ -1,0 +1,26 @@
+package com.sep.sep_backend.exercise;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.sep.sep_backend.exercise.exerciseTypes.MultipleChoiceDTO;
+
+// Diese Annotation ist dafür da,
+// dass später im JSONB-Objekt in der Datenbank die Datenbank weiß,
+// um welche Klasse es sich handelt.
+@JsonTypeInfo(use= JsonTypeInfo.Id.NAME,
+              include = JsonTypeInfo.As.PROPERTY,
+              property = "type")
+@JsonSubTypes({
+        @JsonSubTypes.Type(value = MultipleChoiceDTO.class, name = "MultipleChoice")
+        // Hier werden weitere Aufgabentypen gemappt,
+        // also für die Zukunft kann man beliebige KlassenDTO's erstellen für Aufgabentypen.
+})
+public abstract class ExerciseContentDTO {
+
+    // Methode ist dafür da, um den Typen eines ExerciseContent Objektes zu identifizieren.
+    @JsonIgnore
+    public abstract String getType();
+
+
+}
