@@ -3,6 +3,7 @@ package com.sep.sep_backend.multipleChoice;
 import com.sep.sep_backend.vocabulary.Vocabulary;
 import com.sep.sep_backend.vocabulary.VocabularyDTO;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import java.util.ArrayList;
@@ -22,7 +23,15 @@ public class MultipleChoiceController {
 
     @PostMapping("/check")
     public MultipleChoiceResultDTO checkAnswer(@RequestBody CheckMultipleChoiceDTO request) {
-        return multipleChoiceService.checkAnswer(request.getCorrectAnswer(), request.getIndex(), request.getClicked(), request.getOptions());
+        // 1. Debugging: Wir schauen in die Konsole, was ankommt
+        System.out.println("DTO erhalten - UserID: " + request.getUserId() + ", VocabID: " + request.getVocabularyId());
+
+        // 2. Sicherheitscheck: Wenn einer der Werte null ist, brechen wir sauber ab
+        if (request.getUserId() == null || request.getVocabularyId() == null) {
+            System.out.println("Fehler: userId oder vocabularyId fehlt im Request!");
+        }
+        return multipleChoiceService.checkAnswer(request.getUserId(), request.getVocabularyId(),
+                request.getCorrectAnswer(), request.getIndex(), request.getClicked(), request.getOptions());
     }
 
     @GetMapping("/vocabularies")

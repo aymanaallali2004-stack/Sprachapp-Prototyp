@@ -2,16 +2,21 @@ package com.sep.sep_backend.multipleChoice;
 
 import com.sep.sep_backend.vocabulary.Vocabulary;
 import com.sep.sep_backend.vocabulary.VocabularyRepository;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import java.util.*;
+import com.sep.sep_backend.userVocabulary.UserVocabularyService;
 
 @Service
 public class MultipleChoiceService {
 
     private final VocabularyRepository vocabularyRepository;
 
-    public MultipleChoiceService(VocabularyRepository vocabularyRepository) {
+    private UserVocabularyService userVocabularyService;
+
+    public MultipleChoiceService(VocabularyRepository vocabularyRepository, @Lazy UserVocabularyService userVocabularyService) {
         this.vocabularyRepository = vocabularyRepository;
+        this.userVocabularyService = userVocabularyService;
     }
 
     public Vocabulary loadRandomVocabulary(String difficulty) {
@@ -50,23 +55,13 @@ public class MultipleChoiceService {
         return answerPool;
     }
 
-    public MultipleChoiceResultDTO checkAnswer(String rightAnswer,
+    public MultipleChoiceResultDTO checkAnswer(
+                               Long userID,
+                               Long vocabularyID,
+                               String rightAnswer,
                                int index,
                                List<List<String>> clicked,
                                List<String> options) {
-        /*
-        System.out.println("=== DEBUG START ===");
-        System.out.println("rightAnswer = [" + rightAnswer + "]");
-        System.out.println("index = " + index);
-        System.out.println("options = " + options);
-        System.out.println("clicked.size = " + (clicked == null ? "null" : clicked.size()));
-        System.out.println("clicked = " + clicked);
-
-        if (clicked != null && clicked.size() > index) {
-            System.out.println("clicked[index] = " + clicked.get(index));
-        }
-        System.out.println("=== DEBUG END ===");
-        */
 
         if (clicked.size() <= index || clicked.get(index).isEmpty()) {
             return new MultipleChoiceResultDTO(false, "Wähle eine Antwort aus!");
@@ -82,6 +77,10 @@ public class MultipleChoiceService {
                 selected.containsAll(falseOptions)
                         && !selected.contains(rightAnswer);
 
+        if(correct) {
+            userVocabularyService.markVocabularyAsLearned(userID, vocabularyID);
+        }
         return new MultipleChoiceResultDTO(correct, correct ? "Super" : "Versuche es nochmal!");
+
     }
 }

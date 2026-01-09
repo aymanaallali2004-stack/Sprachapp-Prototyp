@@ -1,6 +1,10 @@
 package com.sep.sep_backend.progress;
 
+import com.sep.sep_backend.userVocabulary.UserVocabularyService;
+import com.sep.sep_backend.vocabulary.Vocabulary;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 /**
  * REST-Controller für die Bereitstellung von fortschrittsbezogenen Endpunkten.
@@ -13,8 +17,11 @@ public class ProgressController {
 
     private final ProgressService progressService;
 
-    public ProgressController(ProgressService progressService) {
+    private final UserVocabularyService userVocabularyService;
+
+    public ProgressController(ProgressService progressService, UserVocabularyService userVocabularyService) {
         this.progressService = progressService;
+        this.userVocabularyService = userVocabularyService;
     }
 
     @GetMapping("/{userId}")
@@ -25,5 +32,15 @@ public class ProgressController {
     @PostMapping("/{userId}/word-learned")
     public void wordLearned(@PathVariable Long userId) {
         progressService.incrementWordsLearned(userId);
+    }
+
+    @GetMapping("/wordsLearned")
+    public long numberOfLearnedWords(@RequestParam Long userId) {
+        return progressService.learnedWordsDisplay(userId);
+    }
+
+    @GetMapping("/learnedVocabularies")
+    public List<Vocabulary> getLearnedWords(@RequestParam Long userId) {
+        return userVocabularyService.getLearnedVocabularies(userId);
     }
 }

@@ -1,0 +1,96 @@
+.container {
+  border: grey;
+  border-radius: 10px;
+  padding: 25px 30px;
+  background-color: aliceblue;
+  box-shadow: orange;
+  max-width: 75%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-height: 500px;
+  margin: 40px auto;
+  text-align: center;
+}
+
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  width: 25%;
+}
+.vocab-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid orange;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.vocab-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+}
+
+.term {
+  font-weight: 600;
+  color: #1e293b;
+  font-size: 1.1rem;
+}
+
+.divider {
+  height: 1px;
+  background-color: #f1f5f9;
+  margin: 0.5rem 0;
+}
+
+.translation {
+  color: #64748b;
+  font-style: italic;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem;
+  background-color: #f8fafc;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  color: #94a3b8;
+}
+
+.title-modern {color: orange;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  position: relative;
+  padding-bottom: 5px;
+  border-bottom: 3px solid orange;
+  display: inline-block;
+  border-bottom: 3px solid #ffa500; /* Deine gelbe/orange Farbe */
+  margin-bottom: 20px;
+}
+
+.button-modern{
+
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  background-color: orange;
+  color: white;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  border-radius: 9999px;
+  display: inline-block;
+}
+.button-modern:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+  background: darkorange;
+}

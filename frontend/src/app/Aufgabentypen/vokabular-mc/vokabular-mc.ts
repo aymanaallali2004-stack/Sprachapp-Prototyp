@@ -2,10 +2,10 @@ import {Component, OnInit} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {VokabularService} from '../vok-service/vokabular';
 import {RouterLink} from '@angular/router';
-import {CheckMultipleChoiceDTO} from '../../interfaces/CheckMultipleChoiceDTO';
 import {VocabularyDTO} from '../../interfaces/VocabularyDTO';
 import {forkJoin} from 'rxjs';
 import {switchMap,map} from 'rxjs';
+import {AuthService} from '../../auth/auth.service';
 
 @Component({
   selector: 'app-vokabular-mc',
@@ -26,15 +26,23 @@ export class VokabularMc implements OnInit{
 
   answers : VocabularyDTO [] [] = [];
   questions: VocabularyDTO [] = [];
-  CheckDTO!: CheckMultipleChoiceDTO;
+  CheckDTO!: {
+    vocabularyId: number;
+    options: string[];
+    index: number;
+    correctAnswer: string;
+    userId: number | null;
+    clicked: string[][]
+  };
 
   //Aufruf von der Service-Komponente
-  constructor(private vokabService: VokabularService) {
+  constructor(private vokabService: VokabularService,
+              private authService: AuthService) {
   }
 
   //Hier werden die Fragen und Antwortoptionen initialisiert. Außerdem wird hier geprüft, ob es ein aktuellen gespeicherten Zustand vom Nutzer existiert.
   ngOnInit() {
-    const savedState = localStorage.getItem('quiz_state')
+    const savedState = localStorage.getItem(this.getStorageKey())
     if(savedState) {
       const data = JSON.parse(savedState);
 
@@ -58,8 +66,19 @@ export class VokabularMc implements OnInit{
     }
   }
 
+  //Erstellt für jeden User einen Key für die derzeitige Session.
+  private getStorageKey(): string {
+    const userId = this.authService.getUserId();
+    // Falls keine ID da ist (nicht eingeloggt), nutzen wir einen Gast-Key
+    return userId ? `quiz_state_user_${userId}` : 'quiz_state_guest';
+  }
+
   //Methode speichert den Fortschritt des Nutzers zum aktuellen Stand, wichtig damit der Nutzer auch die Seite zwischenzeitig verlassen kann.
   saveProgress() {
+    //Gäste werden nicht gespeichert.
+    const key = this.getStorageKey();
+    if (key === 'quiz_state_guest') return;
+
     console.log("Speichere");
     const gameState = {
       questions: this.questions,
@@ -71,8 +90,8 @@ export class VokabularMc implements OnInit{
       result: this.result,
       quizFinished: this.quizFinished
     }
-    localStorage.setItem('quiz_state', JSON.stringify(gameState));
-    console.warn("DATEN GESPEICHERT:", localStorage.getItem('quiz_state'));
+    localStorage.setItem(this.getStorageKey(), JSON.stringify(gameState));
+    console.warn("DATEN GESPEICHERT:", localStorage.getItem(this.getStorageKey()));
   }
 
   /**
@@ -132,6 +151,10 @@ export class VokabularMc implements OnInit{
 
     if (vocab && options) {
       this.CheckDTO = {
+
+        userId: this.authService.getUserId(),
+        vocabularyId: vocab.vocabularyId,
+
         correctAnswer: vocab.englishWord,
         index: this.actualQuestionIndex,
         clicked: this.clicked, // Übergibt das gesamte Array-System
@@ -139,10 +162,12 @@ export class VokabularMc implements OnInit{
       };
       this.answerChecked = false; // Reset für neue Frage
     }
+    console.log("Hier gucken:" + JSON.stringify(this.CheckDTO))
   }
 
   //Methode die den Service ruft, um Nutzereingaben zu überprüfen.
   checkAnswer() {
+    console.log("DEBUG SEND:", JSON.stringify(this.CheckDTO));
     this.vokabService.checkAnswer(this.CheckDTO).subscribe({
       next: (result) => {
         console.log('Antwort geprüft:', result);
@@ -211,12 +236,12 @@ export class VokabularMc implements OnInit{
   //Beendet das Quiz, indem es den State einer Session löscht und die Variabel @quizFinished auf true setzt.
   finishQuiz() {
     this.quizFinished=true;
-    localStorage.removeItem('quiz_state')
+    localStorage.removeItem(this.getStorageKey())
   }
 
   //Startet das Quiz neu, indem es die ganzen Werte zurücksetzt, anschließend wird this.loadRandomWord aufgerufen.
   restartQuiz() {
-    localStorage.removeItem('quiz_state');
+    localStorage.removeItem(this.getStorageKey());
 
     this.actualQuestionIndex = 0;
     this.answerChecked = false;

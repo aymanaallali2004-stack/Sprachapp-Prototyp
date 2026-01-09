@@ -7,6 +7,7 @@ import { authGuard } from './auth/auth.guard';
 import { Satzbau } from './Aufgabentypen/satzbau/satzbau';
 import {Login} from './login/login';
 import { Lektionsauswahl } from './lektionsauswahl/lektionsauswahl';
+import {LearnedWords} from './home-page/learnedWords/learnedWords';
 import {SingleChoice} from './Aufgabentypen/single-choice/single-choice';
 import {AufgabenHostComponent} from './aufgabenservice/aufgabenhost';
 
@@ -25,6 +26,13 @@ export const routes: Routes = [
   { path: 'profile', component: Profile, canActivate: [authGuard] },  // /profile zeigt Profilseite
   // Lektionsauswahl
   { path: 'lektionsauswahl', component: Lektionsauswahl},
+  //Für das Einsehen von Vokabeln
+  {path: 'learnedWords', component: LearnedWords},
+  //Satzbau (geschützt)
+  { path: 'satzbau' , component: Satzbau, canActivate: [authGuard]},
+  //Single Choice
+  { path: 'single-choice', component: SingleChoice, canActivate: [authGuard]},
+  // Aufgaben werden gelade
   { path: 'aufgaben', loadComponent: () => import('./aufgabenservice/aufgabenhost').then(m => m.AufgabenHostComponent)},
 
   // Fallback
