@@ -1,13 +1,14 @@
 import { Component, OnDestroy, OnInit, ViewChild, ElementRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 // backend mit HttpClient aufrufen, HTTP requests (GET, POST)
-import { HttpClient } from '@angular/common/http';
-import {ProgressService} from '../progress/progress.service';
-import {RouterLink} from '@angular/router';
-import { HttpResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpResponse } from '@angular/common/http';
+import { FormsModule } from '@angular/forms';
+import { ProgressService } from '../progress/progress.service';
+import { RouterLink } from '@angular/router';
 import { AchievementsComponent } from '../achievements/achievements';
 
-import { ProfileDto } from './profile.dto';
+import { ProfileService } from './profile.service';
+import { ProfileDto, VisitedCourseDto, CourseDto, SwitchCourseRequest, AddCourseRequest } from './profile.dto';
 
 
 // interface erkaert wie JSON von backend aussieht, gleiche Felder wie ProfileDto
@@ -27,7 +28,7 @@ export interface Profile {
   // component name
   selector: 'app-profile',
   standalone: true,
-  imports: [CommonModule, AchievementsComponent, RouterLink],
+  imports: [CommonModule, AchievementsComponent, RouterLink, FormsModule],
   templateUrl: './profile.html',
   styleUrl: './profile.css'
 })
@@ -40,8 +41,23 @@ export class Profile implements OnInit, OnDestroy {
   learnedWords: number = 0;                  // default: 0 → locked
   wordLevels: number[] = [50, 100, 150, 200, 300];  //achievements array mit Schwellenwerte
   private http = inject(HttpClient);
+  private profileService = inject(ProfileService);
   // URL von Spring-Boot-Backend um backend aufzurufen
   private apiUrl = 'http://localhost:8080/api/profile';
+
+  // Language Management
+  userLanguages: VisitedCourseDto[] = [];
+  availableCourses: CourseDto[] = [];
+
+  // Modals state
+  showSwitchModal = false;
+  showConfirmModal = false;
+  modalMode: 'ADD' | 'SWITCH' = 'SWITCH';
+
+  selectedOldCourseId?: number;
+  selectedNewCourseId?: number;
+
+  switchError?: string;
 
   constructor(private progressService: ProgressService) {
   }
@@ -77,6 +93,8 @@ export class Profile implements OnInit, OnDestroy {
     }
     this.loadProfile();
     this.loadProfileImage();
+    this.loadUserLanguages();
+    this.loadAllCourses();
   }
 
   ngOnDestroy(): void {
@@ -321,6 +339,125 @@ export class Profile implements OnInit, OnDestroy {
     }
   }
 
+  // Language Logic
+  loadUserLanguages() {
+    this.profileService.getUserLanguages().subscribe({
+      next: (langs) => this.userLanguages = langs,
+      error: (err) => console.error('Failed to load user languages', err)
+    });
+  }
+
+  loadAllCourses() {
+    this.profileService.getAllCourses().subscribe({
+      next: (courses) => this.availableCourses = courses,
+      error: (err) => console.error('Failed to load all courses', err)
+    });
+  }
+
+  openSwitchModal(oldCourseId: number) {
+    this.modalMode = 'SWITCH';
+    this.selectedOldCourseId = oldCourseId;
+    this.selectedNewCourseId = undefined;
+    this.switchError = undefined;
+    this.showSwitchModal = true;
+  }
+
+  openAddModal() {
+    this.modalMode = 'ADD';
+    this.selectedNewCourseId = undefined;
+    this.switchError = undefined;
+    this.showSwitchModal = true;
+  }
+
+  initiateAction() {
+    if (this.modalMode === 'ADD') {
+      this.tryAddLanguage();
+    } else {
+      this.initiateSwitch();
+    }
+  }
+
+  closeSwitchModal() {
+    this.showSwitchModal = false;
+    this.selectedOldCourseId = undefined;
+    this.selectedNewCourseId = undefined;
+  }
+
+  closeConfirmModal() {
+    this.showConfirmModal = false;
+  }
+
+  initiateSwitch() {
+    if (!this.selectedNewCourseId || !this.selectedOldCourseId) return;
+    this.trySwitchLanguage(false);
+  }
+
+  confirmSwitch() {
+    this.trySwitchLanguage(true);
+  }
+
+  private tryAddLanguage() {
+    if (!this.selectedNewCourseId) return;
+    this.switchError = undefined;
+
+    const req: AddCourseRequest = {
+      courseId: this.selectedNewCourseId
+    };
+
+    this.profileService.addLanguage(req).subscribe({
+      next: (updatedLangs) => {
+        this.userLanguages = updatedLangs;
+        this.showSwitchModal = false;
+        this.showSnackbar('Sprache erfolgreich hinzugefügt!');
+        this.loadProfile();
+      },
+      error: (err) => {
+        console.error('Add failed', err);
+        if (err.status === 409) {
+          this.switchError = err.error?.message || 'Diese Sprache hast du bereits.';
+        } else {
+          this.switchError = 'Fehler beim Hinzufügen der Sprache.';
+        }
+      }
+    });
+  }
+
+  private trySwitchLanguage(confirmed: boolean) {
+    if (!this.selectedNewCourseId || !this.selectedOldCourseId) return;
+
+    this.switchError = undefined;
+
+    const req: SwitchCourseRequest = {
+      fromCourseId: this.selectedOldCourseId,
+      toCourseId: this.selectedNewCourseId,
+      confirmed: confirmed
+    };
+
+    this.profileService.switchLanguage(req).subscribe({
+      next: (updatedLangs) => {
+        this.userLanguages = updatedLangs;
+        this.showSwitchModal = false;
+        this.showConfirmModal = false;
+        this.showSnackbar('Sprache erfolgreich gewechselt!');
+
+        // Reload profile stats if needed (words learned might change)
+        this.loadProfile();
+      },
+      error: (err) => {
+        console.error('Switch failed', err);
+        // Check for 409 Conflict
+        if (err.status === 409 && err.error?.message === 'Confirmation required') {
+          this.showSwitchModal = false;
+          this.showConfirmModal = true;
+        } else if (err.status === 409) {
+          this.switchError = err.error?.message || 'Diese Sprache hast du bereits.';
+        } else {
+          this.switchError = 'Fehler beim Wechseln der Sprache.';
+        }
+      }
+    });
+  }
+
   //  für XP Balken
   get xpPercent(): number {
     if (!this.profile || this.profile.levelXp === 0) {
@@ -332,5 +469,9 @@ export class Profile implements OnInit, OnDestroy {
   onSaveChanges() {
     console.log('Save profile');
     this.showSnackbar('Änderungen gespeichert.');
+  }
+
+  isCourseActive(courseId: number): boolean {
+    return this.userLanguages.some(l => l.courseId === courseId);
   }
 }

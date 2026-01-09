@@ -148,6 +148,115 @@
           </div>
         </div>
 
+        <!-- Languages Section -->
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 mt-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <h2 class="text-xl font-bold text-gray-800 dark:text-white">Meine Sprachen</h2>
+            <button (click)="openAddModal()"
+              class="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition font-bold text-sm shadow-sm">
+              <span class="material-symbols-outlined text-lg">add</span>
+              Sprache hinzufügen
+            </button>
+          </div>
+
+          <div class="space-y-4">
+            @for (lang of userLanguages; track lang.courseId) {
+            <div class="flex items-center justify-between p-4 rounded-lg bg-gray-50 dark:bg-gray-700">
+              <div>
+                <h3 class="font-bold text-gray-800 dark:text-white">{{ lang.courseName }}</h3>
+                <span class="text-sm text-gray-500 dark:text-gray-400">{{ lang.completed ? 'Abgeschlossen' : 'Laufend'
+                  }}</span>
+              </div>
+              <button (click)="openSwitchModal(lang.courseId)"
+                class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition font-medium text-sm">
+                Wechseln
+              </button>
+            </div>
+            }
+            @if (userLanguages.length === 0) {
+            <div class="text-center py-8 bg-gray-50 dark:bg-gray-700 rounded-lg">
+              <p class="text-gray-500 dark:text-gray-400 mb-4">Du hast noch keine Sprache ausgewählt.</p>
+              <button (click)="openAddModal()"
+                class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 font-bold">
+                Jetzt erste Sprache starten
+              </button>
+            </div>
+            }
+          </div>
+        </div>
+
+        <!-- Switch/Add Modal -->
+        @if (showSwitchModal) {
+        <div
+          class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in">
+          <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-md overflow-hidden">
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-4 text-gray-800 dark:text-white">
+                {{ modalMode === 'ADD' ? 'Neue Sprache lernen' : 'Sprache wechseln' }}
+              </h3>
+              <p class="mb-4 text-gray-600 dark:text-gray-300">
+                {{ modalMode === 'ADD' ? 'Welche Sprache möchtest du hinzufügen?' : 'Zu welcher Sprache möchtest du
+                wechseln?' }}
+              </p>
+
+              <select [(ngModel)]="selectedNewCourseId"
+                class="w-full p-3 rounded-lg border border-gray-300 dark:bg-gray-700 dark:border-gray-600 dark:text-white mb-4 focus:ring-2 focus:ring-blue-500 outline-none">
+                <option [ngValue]="undefined" disabled selected>Wähle eine Sprache</option>
+                @for (course of availableCourses; track course.courseId) {
+                @if (!isCourseActive(course.courseId)) {
+                <option [ngValue]="course.courseId">{{ course.courseName }}</option>
+                }
+                }
+              </select>
+
+              @if (switchError) {
+              <div class="mb-4 p-3 bg-red-100 text-red-700 rounded-lg text-sm">
+                {{ switchError }}
+              </div>
+              }
+
+              <div class="flex justify-end gap-3 mt-6">
+                <button (click)="closeSwitchModal()"
+                  class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg dark:text-gray-300 dark:hover:bg-gray-700 font-medium text-sm">Abbrechen</button>
+
+                <button (click)="initiateAction()" [disabled]="!selectedNewCourseId"
+                  class="px-4 py-2 text-white rounded-lg hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed font-bold text-sm"
+                  [ngClass]="modalMode === 'ADD' ? 'bg-green-600' : 'bg-blue-500'">
+                  {{ modalMode === 'ADD' ? 'Hinzufügen' : 'Wechseln' }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        }
+
+        <!-- Confirm Modal -->
+        @if (showConfirmModal) {
+        <div
+          class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in">
+          <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-md p-6">
+            <h3 class="text-xl font-bold mb-4 text-gray-800 dark:text-white">Wirklich wechseln?</h3>
+            <div
+              class="p-4 bg-yellow-50 text-yellow-800 rounded-lg mb-6 border border-yellow-200 dark:bg-yellow-900/30 dark:text-yellow-200 dark:border-yellow-800">
+              <p class="font-bold flex items-center gap-2">
+                <span class="material-symbols-outlined">warning</span>
+                Fortschritt vorhanden
+              </p>
+              <p class="text-sm mt-2 leading-relaxed">Du hast in dieser Sprache bereits Fortschritte erzielt. Wenn du
+                wechselst, wird der aktuelle Kursstand entfernt.</p>
+            </div>
+
+            <div class="flex justify-end gap-3">
+              <button (click)="closeConfirmModal()"
+                class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg dark:text-gray-300 dark:hover:bg-gray-700 font-medium text-sm">Abbrechen</button>
+              <button (click)="confirmSwitch()"
+                class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 font-bold text-sm">Ja, trotzdem
+                wechseln</button>
+            </div>
+          </div>
+        </div>
+        }
+
 
         <!-- Vokabel einsehen Karte -->
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 mt-6">
@@ -159,14 +268,11 @@
             <div class="w-full max-w-4xl px-6">
               <button type="button" class="w-full flex min-w-[84px] items-center justify-center rounded-lg h-10 px-4
                 bg-blue-500 text-white text-sm font-bold
-                dark:bg-blue-500"
-                  aria-label="View vocabulary<"
-                  routerLink="/learnedWords"
-                >
-                  <span class="truncate">View vocabulary</span>
-                </button>
-              </div>
+                dark:bg-blue-500" aria-label="View vocabulary<" routerLink="/learnedWords">
+                <span class="truncate">View vocabulary</span>
+              </button>
             </div>
+          </div>
         </div>
         <!-- xp level -->
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 mt-6">
