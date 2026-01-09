@@ -6,7 +6,8 @@
     <div class="transition-[width] duration-1000 rounded-r-full bg-primary font-medium text-white text-center text-sm p-0.5 leading-none h-4 flex items-center justify-center" [style.width.%]="calculateProgress()"> {{calculateProgress()}} % </div>
   </div>
 
-  <div *ngIf="service.Completed()" class="absolute animate-fade-in animate-fade-out top-0 left-0 w-full h-full bg-primary/90 rounded-lg flex flex-col justify-center items-center text-white animate-pulse z-[10000]">
+  <!-- Lektion abgeschlossen Pulse -->
+  <div *ngIf="service.completed()" class="absolute animate-fade-in animate-fade-out top-0 left-0 w-full h-full bg-primary/90 rounded-none flex flex-col justify-center items-center text-white animate-pulse z-[10000]">
     <p class="text-2xl font-bold">Lektion abgeschlossen!</p>
 
     <!-- TODO: XP gutschreiben -->
@@ -43,7 +44,7 @@
 
   </ng-container>
 
-  <!-- TODO: Vorwärts Backwards Buttons einfügen -->
+  <!-- Vorwärts & Backwards Button die nur angezeigt werden wenn benutzt werden kann -->
   <div class ="items-flex-center">
     <button
       *ngIf="!(this.service.index() == 0)" type="button" class="fixed bottom-6 left-2 translate-x-1/2 gap-2 bg-primary font-slim px-20 py-3 rounded-lg text-white shadow-md hover:scale-[1.09] transition duration-200" (click)="onBackwards()"> Zurück
@@ -53,6 +54,7 @@
     </button>
   </div>
 
+  <!-- Snackbar damit "richtig" Komponentenübergreifend angezeigt wird -->
   <div
     *ngIf="snackbarVisible"
     class="fixed bottom-7 left-1/2 -translate-x-1/2

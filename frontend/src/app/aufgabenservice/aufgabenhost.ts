@@ -15,6 +15,7 @@ export class AufgabenHostComponent {
   constructor(public service: AufgabenService) {}
   snackbarVisible = false;
 
+  // Wenn korrekt, Service aufrufen
   onCorrect() {
     this.service.next();
     this.snackbarVisible = true;
@@ -34,6 +35,7 @@ export class AufgabenHostComponent {
     }
   }
 
+  // Progess für Progress Bar
   calculateProgress(): number {
     return Math.floor((this.service.index()) / this.service['daten'].tasks.length * 100);
   }

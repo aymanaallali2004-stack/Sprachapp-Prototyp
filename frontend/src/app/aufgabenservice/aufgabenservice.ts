@@ -46,10 +46,10 @@ export class AufgabenService {
   index = signal(0);
   currentTask = signal(this.daten.tasks[0]);
   taskCount = this.daten.tasks.length
-  Completed = signal(false);
+  completed = signal(false);
   maxIndex = 0;
 
-    // TODO: Vokabel in gelernte Vokabeln Liste einfügen
+    // Nächste Aufgabe an Host schicken, solange noch Daten vorhanden sind, sonst wird zurückgesetzt
     next() {
       const nextIndex = this.index() + 1;
 
@@ -59,16 +59,18 @@ export class AufgabenService {
         this.currentTask.set(this.daten.tasks[nextIndex]);
       }
       else {
-        this.Completed.set(true);
+        this.completed.set(true);
         this.index.set(this.index() +1);
 
         setTimeout(() => {
           this.router.navigate(['/lektionsauswahl']);
+          this.completed.set(false);
           this.reset();
         }, 4000);
       }
     }
 
+  // Für den "zurück" Button
   back() {
     const prevIndex = this.index() - 1;
 
@@ -78,6 +80,7 @@ export class AufgabenService {
     }
   }
 
+  // Resettet Aufgabentyp nach Abschluss
   reset(){
     this.index.set(0);
     this.currentTask.set(this.daten.tasks[0]);
