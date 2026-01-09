@@ -6,7 +6,6 @@ import {ProgressService} from '../progress/progress.service';
 import {RouterLink} from '@angular/router';
 import { HttpResponse } from '@angular/common/http';
 import { AchievementsComponent } from '../achievements/achievements';
-import {ProfileService} from './profile.service';
 
 import { ProfileDto } from './profile.dto';
 import { ProfileService } from './profile.service';
