@@ -7,8 +7,9 @@ import { authGuard } from './auth/auth.guard';
 import { Satzbau } from './Aufgabentypen/satzbau/satzbau';
 import {Login} from './login/login';
 import { Lektionsauswahl } from './lektionsauswahl/lektionsauswahl';
-import {LearnedWords} from './home-page/learnedWords/learnedWords';
-import {SingleChoice} from './Aufgabentypen/single-choice/single-choice';
+import { LearnedWords } from './home-page/learnedWords/learnedWords';
+import { SingleChoice } from './Aufgabentypen/single-choice/single-choice';
+import { Leaderboard } from './leaderboard/leaderboard';
 
 export const routes: Routes = [
   // Startseite → Redirect zu /auth/register
@@ -32,7 +33,9 @@ export const routes: Routes = [
   //Satzbau (geschützt)
   { path: 'satzbau' , component: Satzbau, canActivate: [authGuard]},
   //Single Choice
-  { path: 'single-choice', component: SingleChoice, canActivate: [authGuard]},
+  { path: 'single-choice', component: SingleChoice, canActivate: [authGuard] },
+  // Rangliste (geschützt)
+  { path: 'leaderboard', component: Leaderboard, canActivate: [authGuard] },
   // Fallback
   { path: '**', redirectTo: '' },
 ];

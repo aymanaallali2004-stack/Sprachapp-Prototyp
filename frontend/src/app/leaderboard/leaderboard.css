@@ -1,0 +1,27 @@
+/* Leaderboard-spezifische Styles */
+
+/* Gold, Silber, Bronze Hintergründe für Top 3 */
+.rank-gold {
+  background: linear-gradient(90deg, rgba(255, 215, 0, 0.1) 0%, transparent 100%);
+}
+
+.rank-silver {
+  background: linear-gradient(90deg, rgba(192, 192, 192, 0.15) 0%, transparent 100%);
+}
+
+.rank-bronze {
+  background: linear-gradient(90deg, rgba(205, 127, 50, 0.1) 0%, transparent 100%);
+}
+
+/* Dark mode Anpassungen */
+:host-context(.dark) .rank-gold {
+  background: linear-gradient(90deg, rgba(255, 215, 0, 0.15) 0%, transparent 100%);
+}
+
+:host-context(.dark) .rank-silver {
+  background: linear-gradient(90deg, rgba(192, 192, 192, 0.1) 0%, transparent 100%);
+}
+
+:host-context(.dark) .rank-bronze {
+  background: linear-gradient(90deg, rgba(205, 127, 50, 0.12) 0%, transparent 100%);
+}

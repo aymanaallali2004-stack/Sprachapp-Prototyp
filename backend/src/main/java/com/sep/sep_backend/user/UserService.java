@@ -7,6 +7,9 @@ import com.sep.sep_backend.userVocabulary.UserVocabularyRepository;
 import com.sep.sep_backend.vocabulary.VocabularyRepository;
 
 import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
+import com.sep.sep_backend.leaderboard.LeaderboardDTO;
 
 import org.springframework.transaction.annotation.Transactional;
 
@@ -88,5 +91,30 @@ public class UserService {
 
     public User save(User user) {
         return userRepository.save(user);
+    }
+
+    @Transactional(readOnly = true)
+    public List<LeaderboardDTO> getLeaderboard() {
+        return userRepository.findAllByOrderByLevelDescTotalXpDesc().stream()
+                .map(user -> new LeaderboardDTO(
+                        user.getId(),
+                        user.getUsername(),
+                        user.getLevel(),
+                        user.getCurrentXp(),
+                        user.getTotalXp(),
+                        user.getProfileImage() != null && user.getProfileImage().length > 0))
+                .collect(Collectors.toList());
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<User> getUserWithProfileImage(Long userId) {
+        return userRepository.findById(userId)
+                .map(user -> {
+                    // Initialize the LOB (force loading if lazy)
+                    if (user.getProfileImage() != null) {
+                        int len = user.getProfileImage().length;
+                    }
+                    return user;
+                });
     }
 }
