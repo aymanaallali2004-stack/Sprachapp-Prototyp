@@ -1,11 +1,11 @@
-import {Component, OnInit} from '@angular/core';
-import {CommonModule} from '@angular/common';
-import {VokabularService} from '../vok-service/vokabular';
-import {RouterLink} from '@angular/router';
-import {VocabularyDTO} from '../../interfaces/VocabularyDTO';
-import {forkJoin} from 'rxjs';
-import {switchMap,map} from 'rxjs';
-import {AuthService} from '../../auth/auth.service';
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { VokabularService } from '../vok-service/vokabular';
+import { RouterLink } from '@angular/router';
+import { VocabularyDTO } from '../../interfaces/VocabularyDTO';
+import { forkJoin } from 'rxjs';
+import { switchMap, map } from 'rxjs';
+import { AuthService } from '../../auth/auth.service';
 
 @Component({
   selector: 'app-vokabular-mc',
@@ -14,18 +14,18 @@ import {AuthService} from '../../auth/auth.service';
   imports: [CommonModule, RouterLink],
   styleUrl: './vokabular-mc.css'
 })
-export class VokabularMc implements OnInit{
+export class VokabularMc implements OnInit {
 
-  clicked: string [] [] = [];  // array das ausgewählte Antworten managt
-  isCorrect :boolean [] = [];  //speichert an der Stelle im Laufe des Programms, ob es richtig ist an der Stelle Index
-  isFalse: boolean [] = [];  //speichert an der Stelle im Laufe des Programms, ob es falsch ist an der Stelle Index
-  result: string [] = [];  //Für das Feedback
+  clicked: string[][] = [];  // array das ausgewählte Antworten managt
+  isCorrect: boolean[] = [];  //speichert an der Stelle im Laufe des Programms, ob es richtig ist an der Stelle Index
+  isFalse: boolean[] = [];  //speichert an der Stelle im Laufe des Programms, ob es falsch ist an der Stelle Index
+  result: string[] = [];  //Für das Feedback
   actualQuestionIndex: number = 0;  // Ein Index der das aktuelle Wort darstellt
   answerChecked = false;  //Variabel die überprüft, ob Antwort geprüft worden ist
   quizFinished: boolean = false; //Boolean der anzeigt, ob das Quiz fertig ist oder nicht.
 
-  answers : VocabularyDTO [] [] = [];
-  questions: VocabularyDTO [] = [];
+  answers: VocabularyDTO[][] = [];
+  questions: VocabularyDTO[] = [];
   CheckDTO!: {
     vocabularyId: number;
     options: string[];
@@ -35,18 +35,21 @@ export class VokabularMc implements OnInit{
     clicked: string[][]
   };
 
+  currentLanguage: string = 'English';
+
   //Aufruf von der Service-Komponente
   constructor(private vokabService: VokabularService,
-              private authService: AuthService) {
+    private authService: AuthService) {
   }
 
   //Hier werden die Fragen und Antwortoptionen initialisiert. Außerdem wird hier geprüft, ob es ein aktuellen gespeicherten Zustand vom Nutzer existiert.
   ngOnInit() {
+    this.currentLanguage = localStorage.getItem('selectedLanguage') || 'English';
     const savedState = localStorage.getItem(this.getStorageKey())
-    if(savedState) {
+    if (savedState) {
       const data = JSON.parse(savedState);
 
-      if(data.quizFinished) {
+      if (data.quizFinished) {
         localStorage.removeItem('quiz_state');
         this.loadRandomWord('easy');
         return;
@@ -103,26 +106,29 @@ export class VokabularMc implements OnInit{
   loadRandomWord(difficulty: string) {
     const requests = [];
 
+    const lang = this.currentLanguage;
+
     // Wir erstellen 15 "Aufträge"
     for (let i = 0; i < 15; i++) {
       const request = this.vokabService.loadRandomVocabulary(difficulty).pipe(
-        switchMap(vocab =>
-          this.vokabService.loadVocabularies(vocab.englishWord, difficulty).pipe(
+        switchMap(vocab => {
+          const word = lang === 'French' ? vocab.frenchWord : vocab.englishWord;
+          return this.vokabService.loadVocabularies(word, difficulty, lang).pipe(
             map(answers => ({ vocab, answers }))
-          )
-        )
+          );
+        })
       );
       requests.push(request);
     }
     forkJoin(requests).subscribe({
       next: (results: any[]) => {
         // Duplikate filtern basierend auf dem Wort oder einer ID
-        const uniqueResults: {vocab: any, answers: any} [] = [];
-        const usedWords = new Set<string>();
+        const uniqueResults: { vocab: any, answers: any }[] = [];
+        const usedIds = new Set<number>();
 
         results.forEach(res => {
-          if (!usedWords.has(res.vocab.englishWord)) {
-            usedWords.add(res.vocab.englishWord);
+          if (!usedIds.has(res.vocab.vocabularyId)) {
+            usedIds.add(res.vocab.vocabularyId);
             uniqueResults.push(res);
           }
         });
@@ -148,21 +154,29 @@ export class VokabularMc implements OnInit{
   updateCheckDTO() {
     const vocab = this.questions[this.actualQuestionIndex];
     const options = this.answers[this.actualQuestionIndex];
+    const lang = this.currentLanguage;
 
     if (vocab && options) {
+      const correctWord = lang === 'French' ? vocab.frenchWord : vocab.englishWord;
+      const optionsWords = options.map(v => lang === 'French' ? v.frenchWord : v.englishWord);
+
       this.CheckDTO = {
 
         userId: this.authService.getUserId(),
         vocabularyId: vocab.vocabularyId,
 
-        correctAnswer: vocab.englishWord,
+        correctAnswer: correctWord,
         index: this.actualQuestionIndex,
         clicked: this.clicked, // Übergibt das gesamte Array-System
-        options: options.map(v => v.englishWord)
+        options: optionsWords
       };
       this.answerChecked = false; // Reset für neue Frage
     }
     console.log("Hier gucken:" + JSON.stringify(this.CheckDTO))
+  }
+
+  getWord(vocabulary: VocabularyDTO): string {
+    return this.currentLanguage === 'French' ? vocabulary.frenchWord : vocabulary.englishWord;
   }
 
   //Methode die den Service ruft, um Nutzereingaben zu überprüfen.
@@ -172,7 +186,7 @@ export class VokabularMc implements OnInit{
       next: (result) => {
         console.log('Antwort geprüft:', result);
         this.result[this.actualQuestionIndex] = result.message;
-        console.log('Anzeige:'+ result.message);
+        console.log('Anzeige:' + result.message);
         this.isCorrect[this.actualQuestionIndex] = result.correct;
         this.isFalse[this.actualQuestionIndex] = !result.correct;
         this.answerChecked = true;
@@ -184,9 +198,9 @@ export class VokabularMc implements OnInit{
 
   // Diese Methode berechnet den Fortschritt, aber anhand der Aufgaben nicht, ob sie richtig sind.
   calculateProgress(): number {
-    if(!this.questions || this.questions.length === 0)
+    if (!this.questions || this.questions.length === 0)
       return 0;
-    return ((this.actualQuestionIndex + 1)/ this.questions.length) * 100;
+    return ((this.actualQuestionIndex + 1) / this.questions.length) * 100;
   }
 
   /**
@@ -201,7 +215,7 @@ export class VokabularMc implements OnInit{
    *   bevor Elemente hinzugefügt oder entfernt werden.
    */
   toggleClick(option: string, index: number, event: any) {
-    if(!this.clicked[index]) {
+    if (!this.clicked[index]) {
       this.clicked[index] = [];
     }
     if (event.target.checked) {
@@ -214,7 +228,7 @@ export class VokabularMc implements OnInit{
   // Iteriert durch unsere Fragen nach hinten und schaut,
   // ob eine Frage nicht beantwortet worden ist und stoppt dann erstmal an der Stelle.
   questionBefore() {
-    if(this.actualQuestionIndex >= 0) {
+    if (this.actualQuestionIndex >= 0) {
       this.actualQuestionIndex--;
       this.updateCheckDTO();
     }
@@ -235,7 +249,7 @@ export class VokabularMc implements OnInit{
 
   //Beendet das Quiz, indem es den State einer Session löscht und die Variabel @quizFinished auf true setzt.
   finishQuiz() {
-    this.quizFinished=true;
+    this.quizFinished = true;
     localStorage.removeItem(this.getStorageKey())
   }
 

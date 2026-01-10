@@ -15,9 +15,10 @@ import { CommonModule } from '@angular/common';
   imports: [CommonModule, RouterModule]
 })
 export class Lektionsauswahl {
-  constructor(private router: Router) {}
+  constructor(private router: Router) { }
   // Sobald das auf einen Button geklickt wird "navigateTo('/..')" aufgerufen, der die Route schon bereitstellt
-  navigateTo(route: string) {
+  navigateTo(route: string, language: string = 'English') {
+    localStorage.setItem('selectedLanguage', language);
     this.router.navigate([route]);
   }
 }

@@ -27,4 +27,5 @@ public interface VocabularyRepository extends JpaRepository<Vocabulary,Long> {
     )
     Vocabulary findRandomByDifficulty(@Param("difficulty") String difficulty);
 
+
 }

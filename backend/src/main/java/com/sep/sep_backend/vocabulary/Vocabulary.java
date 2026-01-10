@@ -18,19 +18,22 @@ public class Vocabulary {
     private long vocabularyId;
     private String germanWord;
     private String englishWord;
+    private String frenchWord;
     private String difficulty;
 
-    public Vocabulary() {}
+    public Vocabulary() {
+    }
 
-    public Vocabulary( String germanWord, String englishWord, String difficulty) {
+    public Vocabulary(String germanWord, String englishWord, String frenchWord, String difficulty) {
 
-        this.germanWord=germanWord;
-        this.englishWord=englishWord;
-        this.difficulty=difficulty;
+        this.germanWord = germanWord;
+        this.englishWord = englishWord;
+        this.frenchWord = frenchWord;
+        this.difficulty = difficulty;
 
     }
 
-    public Vocabulary(Vocabulary vocabulary){
+    public Vocabulary(Vocabulary vocabulary) {
     }
 
     @OneToMany(mappedBy = "vocabulary", fetch = FetchType.LAZY)

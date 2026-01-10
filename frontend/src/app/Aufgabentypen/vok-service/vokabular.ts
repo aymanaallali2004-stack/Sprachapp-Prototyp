@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
-import {CheckMultipleChoiceDTO} from '../../interfaces/CheckMultipleChoiceDTO';
-import {MultipleChoiceResultDTO} from '../../interfaces/MultipleChoiceResultDTO';
-import {HttpClient} from '@angular/common/http';
-import {Observable} from 'rxjs';
-import {VocabularyDTO} from '../../interfaces/VocabularyDTO';
+import { CheckMultipleChoiceDTO } from '../../interfaces/CheckMultipleChoiceDTO';
+import { MultipleChoiceResultDTO } from '../../interfaces/MultipleChoiceResultDTO';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { VocabularyDTO } from '../../interfaces/VocabularyDTO';
 
 @Injectable({
   providedIn: 'root'
@@ -33,13 +33,14 @@ export class VokabularService {
 
   //Nimmt ein String entgegen der eine richtige Antwort sein soll und den Schwierigkeitsgrad,
   // um in der Datenbank dann Antwortmöglichkeiten mit der richtigen Antwort zu laden.
-  loadVocabularies(correctAnswer: string, difficulty: string): Observable<VocabularyDTO[]> {
+  loadVocabularies(correctAnswer: string, difficulty: string, language: string = 'English'): Observable<VocabularyDTO[]> {
     return this.http.get<VocabularyDTO[]>(
       'http://localhost:8080/api/multiple-choice/exercises/vocabularies',
       {
         params: {
           correctAnswer: correctAnswer,
-          difficulty: difficulty
+          difficulty: difficulty,
+          language: language
         }
       }
     );

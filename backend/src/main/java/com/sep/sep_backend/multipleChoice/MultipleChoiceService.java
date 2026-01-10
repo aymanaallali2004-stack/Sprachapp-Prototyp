@@ -14,7 +14,8 @@ public class MultipleChoiceService {
 
     private UserVocabularyService userVocabularyService;
 
-    public MultipleChoiceService(VocabularyRepository vocabularyRepository, @Lazy UserVocabularyService userVocabularyService) {
+    public MultipleChoiceService(VocabularyRepository vocabularyRepository,
+            @Lazy UserVocabularyService userVocabularyService) {
         this.vocabularyRepository = vocabularyRepository;
         this.userVocabularyService = userVocabularyService;
     }
@@ -23,24 +24,25 @@ public class MultipleChoiceService {
         return vocabularyRepository.findRandomByDifficulty(difficulty);
     }
 
-    public List<Vocabulary> loadVocabularies(String correctAnswer, String difficulty) {
+    public List<Vocabulary> loadVocabularies(String correctAnswer, String difficulty, String language) {
 
         List<Vocabulary> theVocs = vocabularyRepository.findVocabularyByDifficulty(difficulty);
         List<Vocabulary> falseVocs = new ArrayList<>();
 
         for (Vocabulary voc : theVocs) {
-            if (!Objects.equals(voc.getEnglishWord(), correctAnswer)) {
+            String wordToCheck = "French".equals(language) ? voc.getFrenchWord() : voc.getEnglishWord();
+            if (!Objects.equals(wordToCheck, correctAnswer)) {
                 falseVocs.add(voc);
             }
         }
 
         Collections.shuffle(falseVocs);
 
-
         Vocabulary rightVoc = new Vocabulary();
 
         for (Vocabulary theVoc : theVocs) {
-            if (Objects.equals(theVoc.getEnglishWord(), correctAnswer)) {
+            String wordToCheck = "French".equals(language) ? theVoc.getFrenchWord() : theVoc.getEnglishWord();
+            if (Objects.equals(wordToCheck, correctAnswer)) {
                 rightVoc = theVoc;
             }
         }
@@ -56,12 +58,12 @@ public class MultipleChoiceService {
     }
 
     public MultipleChoiceResultDTO checkAnswer(
-                               Long userID,
-                               Long vocabularyID,
-                               String rightAnswer,
-                               int index,
-                               List<List<String>> clicked,
-                               List<String> options) {
+            Long userID,
+            Long vocabularyID,
+            String rightAnswer,
+            int index,
+            List<List<String>> clicked,
+            List<String> options) {
 
         if (clicked.size() <= index || clicked.get(index).isEmpty()) {
             return new MultipleChoiceResultDTO(false, "Wähle eine Antwort aus!");
@@ -73,11 +75,10 @@ public class MultipleChoiceService {
                 .filter(opt -> !opt.equals(rightAnswer))
                 .toList();
 
-        boolean correct =
-                selected.containsAll(falseOptions)
-                        && !selected.contains(rightAnswer);
+        boolean correct = selected.containsAll(falseOptions)
+                && !selected.contains(rightAnswer);
 
-        if(correct) {
+        if (correct) {
             userVocabularyService.markVocabularyAsLearned(userID, vocabularyID);
         }
         return new MultipleChoiceResultDTO(correct, correct ? "Super" : "Versuche es nochmal!");
