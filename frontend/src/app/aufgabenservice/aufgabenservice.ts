@@ -54,7 +54,7 @@ export class AufgabenService {
       const nextIndex = this.index() + 1;
 
       if (nextIndex < this.taskCount) {
-        if(nextIndex > this.maxIndex){this.maxIndex++;}
+        if(nextIndex > this.maxIndex){this.maxIndex = nextIndex}
         this.index.set(nextIndex);
         this.currentTask.set(this.daten.tasks[nextIndex]);
       }
