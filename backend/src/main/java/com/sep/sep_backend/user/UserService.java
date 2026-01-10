@@ -85,4 +85,8 @@ public class UserService {
         return userRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("User nicht gefunden"));
     }
+
+    public User save(User user) {
+        return userRepository.save(user);
+    }
 }

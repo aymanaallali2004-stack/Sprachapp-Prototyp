@@ -1,8 +1,8 @@
 import { Routes } from '@angular/router';
 import { Register } from './register/register';
 import { HomePage } from './home-page/home-page';
-import { VokabularMc} from './Aufgabentypen/vokabular-mc/vokabular-mc';
-import { Profile } from './profil/profile';
+import { VokabularMc } from './Aufgabentypen/vokabular-mc/vokabular-mc';
+import { Profile } from './profile/profile';
 import { authGuard } from './auth/auth.guard';
 import { Satzbau } from './Aufgabentypen/satzbau/satzbau';
 import {Login} from './login/login';
