@@ -8,19 +8,15 @@ public class LeaderboardDTO {
     private String username;
     private int level;
     private int currentXp;
-    private int totalXp;
-    private boolean hasProfileImage;
 
     public LeaderboardDTO() {
     }
 
-    public LeaderboardDTO(Long id, String username, int level, int currentXp, int totalXp, boolean hasProfileImage) {
+    public LeaderboardDTO(Long id, String username, int level, int currentXp) {
         this.id = id;
         this.username = username;
         this.level = level;
         this.currentXp = currentXp;
-        this.totalXp = totalXp;
-        this.hasProfileImage = hasProfileImage;
     }
 
     public Long getId() {
@@ -53,21 +49,5 @@ public class LeaderboardDTO {
 
     public void setCurrentXp(int currentXp) {
         this.currentXp = currentXp;
-    }
-
-    public int getTotalXp() {
-        return totalXp;
-    }
-
-    public void setTotalXp(int totalXp) {
-        this.totalXp = totalXp;
-    }
-
-    public boolean getHasProfileImage() {
-        return hasProfileImage;
-    }
-
-    public void setHasProfileImage(boolean hasProfileImage) {
-        this.hasProfileImage = hasProfileImage;
     }
 }

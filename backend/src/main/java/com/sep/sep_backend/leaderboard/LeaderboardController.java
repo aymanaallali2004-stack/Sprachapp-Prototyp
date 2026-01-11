@@ -31,20 +31,4 @@ public class LeaderboardController {
         public ResponseEntity<List<LeaderboardDTO>> getLeaderboard() {
                 return ResponseEntity.ok(userService.getLeaderboard());
         }
-
-        /**
-         * Gibt das Profilbild eines Nutzers zurück (für die Rangliste).
-         */
-        @GetMapping("/{userId}/image")
-        public ResponseEntity<byte[]> getUserProfileImage(@PathVariable Long userId) {
-                return userService.getUserWithProfileImage(userId)
-                                .filter(user -> user.getProfileImage() != null && user.getProfileImage().length > 0)
-                                .map(user -> ResponseEntity.ok()
-                                                .contentType(MediaType.parseMediaType(
-                                                                user.getProfileImageContentType() != null
-                                                                                ? user.getProfileImageContentType()
-                                                                                : "image/jpeg"))
-                                                .body(user.getProfileImage()))
-                                .orElse(ResponseEntity.notFound().build());
-        }
 }

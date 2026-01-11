@@ -17,11 +17,4 @@ export class LeaderboardService {
     getLeaderboard(): Observable<LeaderboardEntryDto[]> {
         return this.http.get<LeaderboardEntryDto[]>(this.apiUrl);
     }
-
-    /**
-     * Gibt die URL für das Profilbild eines Nutzers zurück.
-     */
-    getProfileImageUrl(userId: number): string {
-        return `${this.apiUrl}/${userId}/image`;
-    }
 }

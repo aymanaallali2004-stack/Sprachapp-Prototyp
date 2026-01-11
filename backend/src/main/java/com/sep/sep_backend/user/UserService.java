@@ -100,21 +100,7 @@ public class UserService {
                         user.getId(),
                         user.getUsername(),
                         user.getLevel(),
-                        user.getCurrentXp(),
-                        user.getTotalXp(),
-                        user.getProfileImage() != null && user.getProfileImage().length > 0))
+                        user.getCurrentXp()))
                 .collect(Collectors.toList());
-    }
-
-    @Transactional(readOnly = true)
-    public Optional<User> getUserWithProfileImage(Long userId) {
-        return userRepository.findById(userId)
-                .map(user -> {
-                    // Initialize the LOB (force loading if lazy)
-                    if (user.getProfileImage() != null) {
-                        int len = user.getProfileImage().length;
-                    }
-                    return user;
-                });
     }
 }

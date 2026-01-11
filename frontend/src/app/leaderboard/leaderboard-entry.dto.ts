@@ -3,6 +3,4 @@ export interface LeaderboardEntryDto {
     username: string;
     level: number;
     currentXp: number;
-    totalXp: number;
-    hasProfileImage: boolean;
 }
