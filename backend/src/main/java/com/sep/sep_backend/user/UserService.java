@@ -95,7 +95,7 @@ public class UserService {
 
     @Transactional(readOnly = true)
     public List<LeaderboardDTO> getLeaderboard() {
-        return userRepository.findAllByOrderByLevelDescTotalXpDesc().stream()
+        return userRepository.findAllByOrderByLevelDescCurrentXpDesc().stream()
                 .map(user -> new LeaderboardDTO(
                         user.getId(),
                         user.getUsername(),

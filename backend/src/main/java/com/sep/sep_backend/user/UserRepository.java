@@ -12,7 +12,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
     // für das Login neu
     Optional<User> findByUsername(String username); // <--- neu
 
-    // für die Rangliste: sortiert nach Level (absteigend), dann nach totalXp
-    // (absteigend)
+    // für die Rangliste: sortiert nach Level absteigend dann nach currentXp absteigend
+    List<User> findAllByOrderByLevelDescCurrentXpDesc();
     List<User> findAllByOrderByLevelDescTotalXpDesc();
 }
