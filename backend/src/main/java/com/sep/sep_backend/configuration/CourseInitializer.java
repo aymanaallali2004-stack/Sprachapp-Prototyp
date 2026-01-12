@@ -25,13 +25,13 @@ public class CourseInitializer {
 
             //Kurse
             if(!courseRepository.existsByCourseName("Anfängerkurs")) {
-                courseRepository.save(new Course("Anfängerkurs"));
+                courseRepository.saveAndFlush(new Course("Anfängerkurs"));
             }
             if (!courseRepository.existsByCourseName("Fortgeschrittenenkurs")) {
-                courseRepository.save(new Course("Fortgeschrittenenkurs"));
+                courseRepository.saveAndFlush(new Course("Fortgeschrittenenkurs"));
             }
             if(!courseRepository.existsByCourseName("Expertenkurs")) {
-                courseRepository.save(new Course("Expertenkurs"));
+                courseRepository.saveAndFlush(new Course("Expertenkurs"));
             }
 
 
@@ -50,7 +50,7 @@ public class CourseInitializer {
                         CourseVocabulary courseVocabulary = new CourseVocabulary();
                         courseVocabulary.setCourse(course);
                         courseVocabulary.setVocabulary(vocs);
-                        courseVocabularyRepository.save(courseVocabulary);
+                        courseVocabularyRepository.saveAndFlush(courseVocabulary);
                     }
                 } else {
                     System.out.println("Anfängerkurs existiert nicht!");

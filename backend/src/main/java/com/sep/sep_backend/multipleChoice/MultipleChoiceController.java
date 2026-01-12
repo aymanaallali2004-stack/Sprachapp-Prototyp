@@ -3,6 +3,7 @@ package com.sep.sep_backend.multipleChoice;
 import com.sep.sep_backend.vocabulary.Vocabulary;
 import com.sep.sep_backend.exercise.ExerciseService;
 import com.sep.sep_backend.vocabulary.VocabularyDTO;
+import com.sep.sep_backend.vocabulary.VocabularyService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
@@ -17,11 +18,11 @@ public class MultipleChoiceController {
 
     private final MultipleChoiceService multipleChoiceService;
 
-    private final ExerciseService exerciseService;
+    private final VocabularyService vocabularyService;
 
-    public MultipleChoiceController(MultipleChoiceService multipleChoiceService, ExerciseService exerciseService) {
+    public MultipleChoiceController(MultipleChoiceService multipleChoiceService, ExerciseService exerciseService, VocabularyService vocabularyService) {
         this.multipleChoiceService = multipleChoiceService;
-        this.exerciseService = exerciseService;
+        this.vocabularyService = vocabularyService;
     }
 
     @PostMapping("/check")
@@ -39,7 +40,7 @@ public class MultipleChoiceController {
 
     @GetMapping("/vocabularies")
     public List<VocabularyDTO> loadVocabularies(String correctAnswer, String difficulty, boolean isPhrase) {
-        List<Vocabulary> vocs = exerciseService.loadVocabularies(correctAnswer, difficulty, isPhrase);
+        List<Vocabulary> vocs = vocabularyService.loadVocabularies(correctAnswer, difficulty, isPhrase);
         List<VocabularyDTO> dtoList = vocs.stream()
                 .map(VocabularyDTO::new)
                 .toList();
@@ -48,7 +49,7 @@ public class MultipleChoiceController {
 
     @GetMapping("/randomVocabulary")
     public VocabularyDTO getRandomVocabulary(@RequestParam String difficulty,@RequestParam boolean isPhrase) {
-        Vocabulary voc = exerciseService.loadRandomVocabulary(difficulty, isPhrase);
+        Vocabulary voc = vocabularyService.loadRandomVocabulary(difficulty, isPhrase);
         if(voc==null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }

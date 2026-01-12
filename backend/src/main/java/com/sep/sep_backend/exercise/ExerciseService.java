@@ -1,6 +1,10 @@
 package com.sep.sep_backend.exercise;
 
+import com.sep.sep_backend.course.Course;
+import com.sep.sep_backend.exercise.exerciseTypes.SingleChoiceDTO;
 import com.sep.sep_backend.vocabulary.Vocabulary;
+import com.sep.sep_backend.vocabulary.VocabularyService;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import com.sep.sep_backend.vocabulary.VocabularyRepository;
 import java.util.ArrayList;
@@ -14,45 +18,41 @@ public class ExerciseService {
     private final ExerciseRepository exerciseRepository;
     private final VocabularyRepository vocabularyRepository;
 
+    private final VocabularyService vocabularyService;
+
     public ExerciseService(ExerciseRepository exerciseRepository,
-                           VocabularyRepository vocabularyRepository) {
+                           VocabularyRepository vocabularyRepository, VocabularyService vocabularyService) {
         this.exerciseRepository = exerciseRepository;
         this.vocabularyRepository = vocabularyRepository;
+        this.vocabularyService = vocabularyService;
     }
 
-    public Vocabulary loadRandomVocabulary(String difficulty, boolean isPhrase) {
-        return vocabularyRepository.findRandomByDifficultyAndIsPhrase(difficulty, isPhrase);
-    }
+    @Transactional
+    public void createSingleChoiceExercise(String englishWord, Course course){
+        if (vocabularyRepository.existsByEnglishWord(englishWord)) {
+            Vocabulary voc = vocabularyRepository.findByEnglishWord(englishWord);
+            List<Vocabulary> list = vocabularyService.loadVocabularies(voc.getEnglishWord(), voc.getDifficulty(), false);
 
-    public List<Vocabulary> loadVocabularies(String correctAnswer, String difficulty, boolean isPhrase) {
+            SingleChoiceDTO dto = new SingleChoiceDTO();
+            dto.setAnswer(voc.getEnglishWord());
+            dto.setQuestion(voc.getGermanWord());
 
-        List<Vocabulary> theVocs = vocabularyRepository.findAllVocabularyByDifficultyAndIsPhrase(difficulty, isPhrase);
-        List<Vocabulary> falseVocs = new ArrayList<>();
-
-        for (Vocabulary voc : theVocs) {
-            if (!Objects.equals(voc.getEnglishWord(), correctAnswer)) {
-                falseVocs.add(voc);
+            List<String> falseAnswers = new ArrayList<>();
+            for (Vocabulary v : list) {
+                falseAnswers.add(v.getEnglishWord());
             }
+            dto.setFalseAnswers(falseAnswers);
+
+            Exercise exercise = new Exercise();
+            exercise.setType("SingleChoice");
+            exercise.setExerciseContentDTO(dto);
+            exercise.setCourse(course);
+
+            // Speichern nur, wenn diese spezifische Übung noch nicht existiert
+            exerciseRepository.save(exercise);
+            System.out.println("Exercise für " + englishWord + " erstellt.");
+        } else {
+            System.out.println("WARNUNG: Vokabel " + englishWord + " fehlt in der DB!");
         }
-
-        Collections.shuffle(falseVocs);
-
-
-        Vocabulary rightVoc = new Vocabulary();
-
-        for (Vocabulary theVoc : theVocs) {
-            if (Objects.equals(theVoc.getEnglishWord(), correctAnswer)) {
-                rightVoc = theVoc;
-            }
-        }
-
-        List<Vocabulary> answerPool = new ArrayList<>();
-        answerPool.add(rightVoc);
-        answerPool.add(falseVocs.get(1));
-        answerPool.add(falseVocs.get(2));
-
-        Collections.shuffle(answerPool);
-
-        return answerPool;
     }
 }
