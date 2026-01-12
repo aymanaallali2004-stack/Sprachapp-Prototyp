@@ -18,7 +18,7 @@ import java.util.Optional;
 @Order(2)
 public class CourseInitializer {
     @Bean
-    CommandLineRunner init(CourseRepository courseRepository,
+    CommandLineRunner courseInit(CourseRepository courseRepository,
                            CourseVocabularyRepository courseVocabularyRepository,
                            VocabularyRepository vocabularyRepository) {
         return args -> {

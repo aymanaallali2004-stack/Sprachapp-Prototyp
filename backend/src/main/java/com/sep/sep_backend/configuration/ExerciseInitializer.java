@@ -9,7 +9,7 @@ import org.springframework.core.annotation.Order;
 @Order(3)
 public class ExerciseInitializer {
     @Bean
-    CommandLineRunner init() {
+    CommandLineRunner exerciseInit() {
 
         return args -> {
             // Hier kommen unter anderem die Aufgaben rein,

@@ -11,7 +11,7 @@ import org.springframework.core.annotation.Order;
 @Order(1)
 public class DataInitializer {
     @Bean
-    CommandLineRunner init (VocabularyRepository vocabularyRepository) {
+    CommandLineRunner dataInit (VocabularyRepository vocabularyRepository) {
         return args -> {
 
         if(!vocabularyRepository.existsByEnglishWord("Banana")) {
