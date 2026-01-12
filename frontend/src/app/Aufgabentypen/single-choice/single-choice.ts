@@ -31,7 +31,6 @@ export class SingleChoice{
 
 
   snackbarVisible = false;
-  snackbarMessage = '';
 
   @Input()
   set data(d: any) { // Alle Daten werden vom Backend/Aufgabenservice in die Daten die die Single Choice Komponente benutzen kann umgewandelt
@@ -50,13 +49,12 @@ export class SingleChoice{
 
   checkSolution() {
     if (this.selectedAnswer === this.correctAnswer) {
-      this.snackbarMessage = 'Richtig!';
       this.correct.emit();
     } else {
-      this.snackbarMessage = 'Falsch!';
+      this.snackbarVisible = true;
+      setTimeout(() => {
+        this.snackbarVisible = false;
+      }, 2000); // disappear after 2 sec
     }
-
-    this.snackbarVisible = true;
-    setTimeout(() => this.snackbarVisible = false, 2000);
   }
 }

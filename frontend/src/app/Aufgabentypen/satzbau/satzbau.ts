@@ -38,10 +38,7 @@ export class Satzbau {
 
 
   private selectedWord: string | null = null;
-
   snackbarVisible = false;
-  snackbarMessage = '';
-
 
   backToBottom() {
     if (this.givenSolution.length === 0) return;

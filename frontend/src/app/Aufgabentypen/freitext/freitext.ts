@@ -31,8 +31,6 @@ export class Freitext {
   private selectedWord: string | null = null;
 
   snackbarVisible = false;
-  snackbarMessage = '';
-
 
   checkSolution() {
     if (this.givenSolution == this.solution) {
