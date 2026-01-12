@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.sep.sep_backend.exercise.exerciseTypes.MultipleChoiceDTO;
+import com.sep.sep_backend.exercise.exerciseTypes.SingleChoiceDTO;
 
 // Diese Annotation ist dafür da,
 // dass später im JSONB-Objekt in der Datenbank die Datenbank weiß,
@@ -12,7 +13,8 @@ import com.sep.sep_backend.exercise.exerciseTypes.MultipleChoiceDTO;
               include = JsonTypeInfo.As.PROPERTY,
               property = "type")
 @JsonSubTypes({
-        @JsonSubTypes.Type(value = MultipleChoiceDTO.class, name = "MultipleChoice")
+        @JsonSubTypes.Type(value = MultipleChoiceDTO.class, name = "MultipleChoice"),
+        @JsonSubTypes.Type(value = SingleChoiceDTO.class, name = "SingleChoice")
         // Hier werden weitere Aufgabentypen gemappt,
         // also für die Zukunft kann man beliebige KlassenDTO's erstellen für Aufgabentypen.
 })

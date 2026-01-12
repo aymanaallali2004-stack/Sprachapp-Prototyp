@@ -48,7 +48,7 @@ export class VokabularMc implements OnInit{
 
       if(data.quizFinished) {
         localStorage.removeItem('quiz_state');
-        this.loadRandomWord('easy');
+        this.loadRandomWord('easy',false);
         return;
       }
       // Fortschritt wiederherstellen
@@ -62,7 +62,7 @@ export class VokabularMc implements OnInit{
       this.updateCheckDTO();
     }
     else {
-      this.loadRandomWord('easy');
+      this.loadRandomWord('easy',false);
     }
   }
 
@@ -99,15 +99,16 @@ export class VokabularMc implements OnInit{
    * Das wird mithilfe eines ForkJoins realisiert, weil es sonst zu asynchronen Datenzuständen kommt. Anschließend werden die Daten auf den Arrays kopiert.
    * Anmerkung: Um Duplikate zu vermeiden, lade ich extra mehr Vokabeln aus der Datenbank und filtere sie dann anschließend auf Unikate,
    * damit Vokabeln nicht doppelt abgefragt werden.
+   * @param isPhrase
    */
-  loadRandomWord(difficulty: string) {
+  loadRandomWord(difficulty: string, isPhrase: boolean) {
     const requests = [];
 
     // Wir erstellen 15 "Aufträge"
     for (let i = 0; i < 15; i++) {
-      const request = this.vokabService.loadRandomVocabulary(difficulty).pipe(
+      const request = this.vokabService.loadRandomVocabulary(difficulty, isPhrase).pipe(
         switchMap(vocab =>
-          this.vokabService.loadVocabularies(vocab.englishWord, difficulty).pipe(
+          this.vokabService.loadVocabularies(vocab.englishWord, difficulty, false).pipe(
             map(answers => ({ vocab, answers }))
           )
         )
@@ -256,7 +257,7 @@ export class VokabularMc implements OnInit{
 
     console.log("Das Quiz wurde neu gestartet.");
 
-    this.loadRandomWord("easy");
+    this.loadRandomWord("easy", false);
   }
 }
 

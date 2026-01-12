@@ -1,6 +1,7 @@
 package com.sep.sep_backend.multipleChoice;
 
 import com.sep.sep_backend.vocabulary.Vocabulary;
+import com.sep.sep_backend.exercise.ExerciseService;
 import com.sep.sep_backend.vocabulary.VocabularyDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -16,8 +17,11 @@ public class MultipleChoiceController {
 
     private final MultipleChoiceService multipleChoiceService;
 
-    public MultipleChoiceController(MultipleChoiceService multipleChoiceService) {
+    private final ExerciseService exerciseService;
+
+    public MultipleChoiceController(MultipleChoiceService multipleChoiceService, ExerciseService exerciseService) {
         this.multipleChoiceService = multipleChoiceService;
+        this.exerciseService = exerciseService;
     }
 
     @PostMapping("/check")
@@ -34,8 +38,8 @@ public class MultipleChoiceController {
     }
 
     @GetMapping("/vocabularies")
-    public List<VocabularyDTO> loadVocabularies(String correctAnswer, String difficulty) {
-        List<Vocabulary> vocs = multipleChoiceService.loadVocabularies(correctAnswer, difficulty);
+    public List<VocabularyDTO> loadVocabularies(String correctAnswer, String difficulty, boolean isPhrase) {
+        List<Vocabulary> vocs = exerciseService.loadVocabularies(correctAnswer, difficulty, isPhrase);
         List<VocabularyDTO> dtoList = vocs.stream()
                 .map(VocabularyDTO::new)
                 .toList();
@@ -43,8 +47,8 @@ public class MultipleChoiceController {
     }
 
     @GetMapping("/randomVocabulary")
-    public VocabularyDTO getRandomVocabulary(@RequestParam String difficulty) {
-        Vocabulary voc = multipleChoiceService.loadRandomVocabulary(difficulty);
+    public VocabularyDTO getRandomVocabulary(@RequestParam String difficulty,@RequestParam boolean isPhrase) {
+        Vocabulary voc = exerciseService.loadRandomVocabulary(difficulty, isPhrase);
         if(voc==null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
