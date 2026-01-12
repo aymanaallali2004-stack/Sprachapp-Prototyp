@@ -14,7 +14,6 @@ export class Satzbau {
 
   toTranslate = '';
   solution = '';
-  falseAnswers: string[] = [];
 
   givenSolution: string[] = [];
   selection: string[] = [];
@@ -25,7 +24,6 @@ export class Satzbau {
 
     this.toTranslate = d.question;
     this.solution = d.answer;
-    this.falseAnswers = d.falseAnswers ?? [];
 
     const words = this.solution.split(' ');
     this.selection = this.shuffle(words);

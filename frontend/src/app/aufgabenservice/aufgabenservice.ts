@@ -36,7 +36,6 @@ export class AufgabenService {
         eType: 'Satzbau',
         question: 'Magst du auch Programmieren?',
         answer: 'Do you like Coding too?',
-        falseAnswers: 'Yes Dislike Actually True'
       }
     ]
   }
