@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { Freitext } from './freitext';
 
-describe('Satzbau', () => {
+describe('Freitext', () => {
   let component: Freitext;
   let fixture: ComponentFixture<Freitext>;
 

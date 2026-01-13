@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -19,16 +19,13 @@ export class Freitext {
   tries = 0;
 
   @Input()
-  set data(d: any) {
+  set data(d: any ) {
     if (!d) return;
 
     this.toTranslate = d.question;
     this.solution = d.answer;
-    this.hint = d.hint ?? [];
+    this.hint = d.hint;
   }
-
-
-  private selectedWord: string | null = null;
 
   snackbarVisible = false;
 

@@ -9,7 +9,6 @@ import {Login} from './login/login';
 import { Lektionsauswahl } from './lektionsauswahl/lektionsauswahl';
 import {LearnedWords} from './home-page/learnedWords/learnedWords';
 import {SingleChoice} from './Aufgabentypen/single-choice/single-choice';
-import {AufgabenHostComponent} from './aufgabenservice/aufgabenhost';
 
 export const routes: Routes = [
   // Startseite → Redirect zu /auth/register
