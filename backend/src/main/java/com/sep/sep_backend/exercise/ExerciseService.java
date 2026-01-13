@@ -9,9 +9,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import com.sep.sep_backend.vocabulary.VocabularyRepository;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.Objects;
 
 @Service
 public class ExerciseService {
