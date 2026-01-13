@@ -95,6 +95,8 @@
 /.idea/modules/sep-backend.main.iml
 /.idea/modules/sep-backend.test.iml
 /.idea/vcs.xml
+!/.vscode/
+/.vscode/
 /.idea/gradle.xml
 .idea/
 *.iml

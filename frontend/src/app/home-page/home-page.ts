@@ -2,9 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { ProgressService } from '../progress/progress.service';
-import { ProfileService } from '../profil/profile.service';
+import { ProfileService } from '../profile/profile.service';
 import { ProgressDto } from '../progress/progress.dto';
-import { ProfileDto } from '../profil/profile.dto';
+import { ProfileDto } from '../profile/profile.dto';
 import { StreakComponent } from '../streak/streak';
 import { StreakService } from '../streak/streak.service';
 import {VocabularyDTO} from '../interfaces/VocabularyDTO';
@@ -36,7 +36,7 @@ export class HomePage implements OnInit {
     private profileService: ProfileService,
     private streakService: StreakService,
     private router: Router
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     if (!this.userId || isNaN(this.userId)) {
@@ -96,8 +96,8 @@ export class HomePage implements OnInit {
           const today = new Date().toISOString().split('T')[0];
           this.showStreakWarning = s.lastActiveDate !== today;
         } else {
-           // No activity yet, maybe show warning to start?
-           this.showStreakWarning = true;
+          // No activity yet, maybe show warning to start?
+          this.showStreakWarning = true;
         }
       },
       error: (err) => console.error('Error checking streak', err)

@@ -6,6 +6,7 @@ import {ProgressService} from '../progress/progress.service';
 import {RouterLink} from '@angular/router';
 import { HttpResponse } from '@angular/common/http';
 import { AchievementsComponent } from '../achievements/achievements';
+import {ProfileService} from './profile.service';
 
 import { ProfileDto } from './profile.dto';
 
@@ -20,6 +21,7 @@ export interface Profile {
   level: number;
   currentXp: number;
   levelXp: number;
+  totalXp: number;
   learnedWords: number;
 }
 
@@ -40,6 +42,7 @@ export class Profile implements OnInit, OnDestroy {
   learnedWords: number = 0;                  // default: 0 → locked
   wordLevels: number[] = [50, 100, 150, 200, 300];  //achievements array mit Schwellenwerte
   private http = inject(HttpClient);
+  private profileService = inject(ProfileService);
   // URL von Spring-Boot-Backend um backend aufzurufen
   private apiUrl = 'http://localhost:8080/api/profile';
 
@@ -332,5 +335,18 @@ export class Profile implements OnInit, OnDestroy {
   onSaveChanges() {
     console.log('Save profile');
     this.showSnackbar('Änderungen gespeichert.');
+  }
+
+  onTestXp() {
+    this.profileService.addTestXp().subscribe({
+      next: () => {
+        this.showSnackbar('5 XP hinzugefügt!');
+        this.loadProfile();
+      },
+      error: (err: any) => {
+        console.error('Error adding XP:', err);
+        this.showSnackbar('Fehler beim Hinzufügen von XP.');
+      }
+    });
   }
 }
