@@ -1,6 +1,7 @@
 package com.sep.sep_backend.exercise;
 
 import com.sep.sep_backend.course.Course;
+import com.sep.sep_backend.course.CourseRepository;
 import com.sep.sep_backend.exercise.exerciseTypes.SingleChoiceDTO;
 import com.sep.sep_backend.vocabulary.Vocabulary;
 import com.sep.sep_backend.vocabulary.VocabularyService;
@@ -18,12 +19,15 @@ public class ExerciseService {
     private final ExerciseRepository exerciseRepository;
     private final VocabularyRepository vocabularyRepository;
 
+    private final CourseRepository courseRepository;
+
     private final VocabularyService vocabularyService;
 
     public ExerciseService(ExerciseRepository exerciseRepository,
-                           VocabularyRepository vocabularyRepository, VocabularyService vocabularyService) {
+                           VocabularyRepository vocabularyRepository, CourseRepository courseRepository, VocabularyService vocabularyService) {
         this.exerciseRepository = exerciseRepository;
         this.vocabularyRepository = vocabularyRepository;
+        this.courseRepository = courseRepository;
         this.vocabularyService = vocabularyService;
     }
 
@@ -54,5 +58,11 @@ public class ExerciseService {
         } else {
             System.out.println("WARNUNG: Vokabel " + englishWord + " fehlt in der DB!");
         }
+    }
+
+    public List<SingleChoiceDTO> loadOnlySingleChoiceExercises() {
+        Course anfaenger = courseRepository.findByCourseName("Anfängerkurse");
+        List<SingleChoiceDTO> list = exerciseRepository.findByTypeAndCourse("SingleChoice", anfaenger);
+        return list;
     }
 }

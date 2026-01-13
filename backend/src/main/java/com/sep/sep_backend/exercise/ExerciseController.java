@@ -15,5 +15,4 @@ public class ExerciseController {
         this.exerciseService = exerciseService;
     }
 
-
 }
