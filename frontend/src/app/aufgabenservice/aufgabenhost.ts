@@ -30,18 +30,18 @@ export class AufgabenHostComponent {
 
   onForwards(){
     const nextIndex = this.service.index() +1;
-    if (nextIndex <= this.service.maxIndex){
+    if (nextIndex <= 10){
       this.service.next();
     }
   }
 
   // Progess für Progress Bar
   calculateProgress(): number {
-    return Math.floor((this.service.index()) / this.service['daten'].tasks.length * 100);
+    return Math.floor((this.service.index()) / this.service.tasks().length * 100);
   }
 
-  calculateMax(): number {
+  /*calculateMax(): number {
     return Math.floor((this.service.maxIndex) / this.service['daten'].tasks.length * 100);
-  }
+  }*/
 }
 

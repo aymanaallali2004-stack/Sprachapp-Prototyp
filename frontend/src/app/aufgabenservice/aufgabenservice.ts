@@ -1,87 +1,66 @@
 import { Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import {computed} from '@angular/core';
+import {HttpClient} from '@angular/common/http';
 
 @Injectable({ providedIn: 'root' })
 export class AufgabenService {
 
-  // TODO: Später mit Backend Daten ersetzen
-  private daten = {
-    kursId: 'EN_anfaenger',
-    tasks: [
-      {
-        eType: 'Freitext',
-        question: 'Money',
-        answer: 'Geld',
-        hint: 'G-l-'
-      },
-      {
-        eType: 'SC',
-        question: 'Money',
-        answer: 'Geld',
-        falseAnswers: ['Haben', 'Blau Machen', 'Sein']
-      },
-      {
-        eType: 'SC',
-        question: 'Hallo',
-        answer: 'Hello',
-        falseAnswers: ['Haben', 'Blau Machen', 'Sein']
-      },
-      {
-        eType: 'SC',
-        question: 'Yes',
-        answer: 'Ja',
-        falseAnswers: ['Haben', 'Blau Machen', 'Sein']
-      },
-      {
-        eType: 'Satzbau',
-        question: 'Magst du auch Programmieren?',
-        answer: 'Do you like Coding too?',
-      }
-    ]
-  }
+  private apiUrl = 'http://localhost:8080/api/exercises/beginnerCourse';
 
-  constructor(private router: Router) {}
-
+  // Signals für den State
+  tasks = signal<any[]>([]);
   index = signal(0);
-  currentTask = signal(this.daten.tasks[0]);
-  taskCount = this.daten.tasks.length
   completed = signal(false);
-  maxIndex = 0;
 
-    // Nächste Aufgabe an Host schicken, solange noch Daten vorhanden sind, sonst wird zurückgesetzt
-    next() {
-      const nextIndex = this.index() + 1;
+  // Computed Signal: Aktualisiert sich automatisch, wenn tasks oder index sich ändern
+  currentTask = computed(() => {
+    const currentTasks = this.tasks();
+    return currentTasks.length > 0 ? currentTasks[this.index()] : null;
+  });
 
-      if (nextIndex < this.taskCount) {
-        if(nextIndex > this.maxIndex){this.maxIndex = nextIndex}
-        this.index.set(nextIndex);
-        this.currentTask.set(this.daten.tasks[nextIndex]);
-      }
-      else {
-        this.completed.set(true);
-        this.index.set(this.index() +1);
+  constructor(private http: HttpClient, private router: Router) {
+    this.loadTasks();
+  }
 
-        setTimeout(() => {
-          this.router.navigate(['/lektionsauswahl']);
-          this.completed.set(false);
-          this.reset();
-        }, 4000);
-      }
-    }
+  loadTasks() {
+    this.http.get<any[]>(this.apiUrl).subscribe({
+      next: (data) => {
+        // Mapping: Wir wandeln das Backend-Format in dein gewünschtes Frontend-Format um
+        const mappedTasks = data.map(task => ({
+          eType: task.type === 'SingleChoice' ? 'SC' : task.type,
+          question: task.question,
+          answer: task.answer,
+          falseAnswers: task.falseAnswers
+        }));
 
-  // Für den "zurück" Button
-  back() {
-    const prevIndex = this.index() - 1;
+        this.tasks.set(mappedTasks);
+      },
+      error: (err) => console.error('Fehler beim Laden der Aufgaben', err)
+    });
+  }
 
-    if (prevIndex >= 0) {
-      this.index.set(prevIndex);
-      this.currentTask.set(this.daten.tasks[prevIndex]);
+  next() {
+    const nextIndex = this.index() + 1;
+    if (nextIndex < this.tasks().length) {
+      this.index.set(nextIndex);
+    } else {
+      this.completed.set(true);
+      setTimeout(() => {
+        this.router.navigate(['/lektionsauswahl']);
+        this.reset();
+      }, 4000);
     }
   }
 
-  // Resettet Aufgabentyp nach Abschluss
-  reset(){
+  back() {
+    if (this.index() > 0) {
+      this.index.set(this.index() - 1);
+    }
+  }
+
+  reset() {
     this.index.set(0);
-    this.currentTask.set(this.daten.tasks[0]);
+    this.completed.set(false);
   }
 }
