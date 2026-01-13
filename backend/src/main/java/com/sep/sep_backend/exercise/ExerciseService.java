@@ -49,7 +49,7 @@ public class ExerciseService {
             exercise.setCourse(course);
 
             // Speichern nur, wenn diese spezifische Übung noch nicht existiert
-            exerciseRepository.save(exercise);
+            exerciseRepository.saveAndFlush(exercise);
             System.out.println("Exercise für " + englishWord + " erstellt.");
         } else {
             System.out.println("WARNUNG: Vokabel " + englishWord + " fehlt in der DB!");
