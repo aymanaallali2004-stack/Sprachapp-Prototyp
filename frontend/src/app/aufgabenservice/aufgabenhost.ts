@@ -40,8 +40,8 @@ export class AufgabenHostComponent {
     return Math.floor((this.service.index()) / this.service.tasks().length * 100);
   }
 
-  /*calculateMax(): number {
-    return Math.floor((this.service.maxIndex) / this.service['daten'].tasks.length * 100);
-  }*/
+  calculateMax(): number {
+    return Math.floor((this.service.maxIndex) / this.service.tasks().length * 100);
+  }
 }
 

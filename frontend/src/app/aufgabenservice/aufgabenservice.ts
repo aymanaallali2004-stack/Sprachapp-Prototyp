@@ -13,6 +13,8 @@ export class AufgabenService {
   index = signal(0);
   completed = signal(false);
 
+  maxIndex = 0;
+
   // Computed Signal: Aktualisiert sich automatisch, wenn tasks oder index sich ändern
   currentTask = computed(() => {
     const currentTasks = this.tasks();
@@ -43,13 +45,14 @@ export class AufgabenService {
   next() {
     const nextIndex = this.index() + 1;
     if (nextIndex < this.tasks().length) {
+      if(nextIndex>this.maxIndex) {this.maxIndex=nextIndex}
       this.index.set(nextIndex);
     } else {
-      this.completed.set(true);
-      setTimeout(() => {
-        this.router.navigate(['/lektionsauswahl']);
-        this.reset();
-      }, 4000);
+        this.completed.set(true);
+        setTimeout(() => {
+          this.router.navigate(['/lektionsauswahl']);
+          this.reset();
+        }, 4000);
     }
   }
 
