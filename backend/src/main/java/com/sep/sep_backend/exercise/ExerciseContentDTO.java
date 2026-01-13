@@ -5,6 +5,8 @@ import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.sep.sep_backend.exercise.exerciseTypes.MultipleChoiceDTO;
 import com.sep.sep_backend.exercise.exerciseTypes.SingleChoiceDTO;
+import lombok.Getter;
+import lombok.Setter;
 
 // Diese Annotation ist dafür da,
 // dass später im JSONB-Objekt in der Datenbank die Datenbank weiß,
@@ -18,6 +20,8 @@ import com.sep.sep_backend.exercise.exerciseTypes.SingleChoiceDTO;
         // Hier werden weitere Aufgabentypen gemappt,
         // also für die Zukunft kann man beliebige KlassenDTO's erstellen für Aufgabentypen.
 })
+@Getter
+@Setter
 public abstract class ExerciseContentDTO {
 
     // Methode ist dafür da, um den Typen eines ExerciseContent Objektes zu identifizieren.

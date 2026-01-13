@@ -53,4 +53,23 @@ public class VocabularyService {
 
         return answerPool;
     }
+
+    public List<Vocabulary> loadVocabularyForSingleChoice(String correctAnswer,String difficulty, boolean isPhrase) {
+
+        List<Vocabulary> theVocs = repo.findAllVocabularyByDifficultyAndIsPhrase(difficulty, isPhrase);
+        List<Vocabulary> falseVocs = new ArrayList<>();
+        for (Vocabulary voc : theVocs) {
+            if (!Objects.equals(voc.getEnglishWord(), correctAnswer)) {
+                falseVocs.add(voc);
+            }
+        }
+        Collections.shuffle(falseVocs);
+        List<Vocabulary> answerPool = new ArrayList<>();
+        answerPool.add(falseVocs.get(0));
+        answerPool.add(falseVocs.get(1));
+        answerPool.add(falseVocs.get(2));
+        answerPool.add(falseVocs.get(3));
+
+        return answerPool;
+    }
 }

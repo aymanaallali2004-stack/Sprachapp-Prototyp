@@ -22,7 +22,7 @@ public class Exercise {
     @JdbcTypeCode(SqlTypes.JSON)
     private ExerciseContentDTO exerciseContentDTO;
 
-    @ManyToOne(fetch =FetchType.LAZY)
+    @ManyToOne(fetch =FetchType.LAZY, optional = false)
     @JsonIgnore
     @JoinColumn(name = "course_id", nullable = false)
     private Course course;

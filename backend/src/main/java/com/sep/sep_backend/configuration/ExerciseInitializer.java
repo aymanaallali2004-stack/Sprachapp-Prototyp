@@ -1,6 +1,7 @@
 package com.sep.sep_backend.configuration;
 
 import com.sep.sep_backend.exercise.ExerciseService;
+import jakarta.transaction.Transactional;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -19,6 +20,7 @@ public class ExerciseInitializer {
     }
 
     @Bean
+    @Transactional
     CommandLineRunner exerciseInit(CourseRepository courseRepository) {
 
         return args -> {
