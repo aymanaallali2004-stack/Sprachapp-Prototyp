@@ -1,0 +1,98 @@
+<div class="bg-gray-200 dark:bg-gray-600 font-display min-h-screen">
+    <div class="flex min-h-screen">
+
+        <main class="flex-1 p-4 sm:p-6 lg:p-8">
+            <div class="max-w-4xl mx-auto">
+
+                <!-- Header -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 mb-6">
+                    <h1 class="text-2xl font-bold text-gray-800 dark:text-white flex items-center gap-3">
+                        <span class="material-symbols-outlined text-3xl text-yellow-500">leaderboard</span>
+                        Leaderboard
+                    </h1>
+                    <p class="text-gray-600 dark:text-gray-400 mt-2">
+                        The best learners sorted by level and XP
+                    </p>
+                </div>
+
+                <!-- Loading State -->
+                <div *ngIf="isLoading" class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+                    <div class="flex items-center justify-center py-8">
+                        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
+                    </div>
+                </div>
+
+                <!-- Error State -->
+                <div *ngIf="errorMessage && !isLoading" class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+                    <div class="rounded-lg bg-red-100 text-red-700 p-4 dark:bg-red-900 dark:text-red-200">
+                        {{ errorMessage }}
+                    </div>
+                </div>
+
+                <!-- Leaderboard Table -->
+                <div *ngIf="!isLoading && !errorMessage"
+                    class="bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden">
+
+                    <!-- Table Header -->
+                    <div class="bg-gray-50 dark:bg-gray-700 px-6 py-4 border-b border-gray-200 dark:border-gray-600">
+                        <div class="grid grid-cols-12 gap-4 text-sm font-semibold text-gray-600 dark:text-gray-300">
+                            <div class="col-span-1 text-center">#</div>
+                            <div class="col-span-5">Username</div>
+                            <div class="col-span-2 text-center">Level</div>
+                            <div class="col-span-4 text-right">XP</div>
+                        </div>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div *ngIf="leaderboard.length === 0" class="px-6 py-12 text-center">
+                        <span
+                            class="material-symbols-outlined text-6xl text-gray-400 dark:text-gray-500">group_off</span>
+                        <p class="mt-4 text-gray-600 dark:text-gray-400">No users found.</p>
+                    </div>
+
+                    <!-- Leaderboard -->
+                    <div *ngFor="let entry of leaderboard; let i = index" class="px-6 py-4 border-b border-gray-100 dark:border-gray-700 last:border-b-0
+                   hover:bg-gray-50 dark:hover:bg-gray-750 transition-colors" [ngClass]="getRankClass(i)">
+
+                        <div class="grid grid-cols-12 gap-4 items-center">
+
+                            <!-- Rang -->
+                            <div class="col-span-1 text-center">
+                                <span *ngIf="i < 3" class="text-2xl">{{ getRankIcon(i) }}</span>
+                                <span *ngIf="i >= 3" class="text-lg font-bold text-gray-500 dark:text-gray-400">
+                                    {{ i + 1 }}
+                                </span>
+                            </div>
+
+                            <!-- Username -->
+                            <div class="col-span-5 flex items-center gap-4">
+                                <span class="font-semibold text-gray-800 dark:text-white truncate">
+                                    {{ entry.username }}
+                                </span>
+                            </div>
+
+                            <!-- Level -->
+                            <div class="col-span-2 text-center">
+                                <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-sm font-bold
+                             bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
+                                    {{ entry.level }}
+                                </span>
+                            </div>
+
+                            <!-- XP -->
+                            <div class="col-span-4 text-right">
+                                <span class="text-gray-700 dark:text-gray-300 font-medium">
+                                    {{ entry.currentXp }} / {{ entry.level*10}} XP
+                                </span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </main>
+
+    </div>
+</div>
