@@ -1,0 +1,46 @@
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-freitext',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './freitext.html',
+  styleUrl: './freitext.css'
+})
+export class Freitext {
+  @Output() correct = new EventEmitter<void>(); // Emitted Signal wenn Antwort richtig sein sollte
+
+  toTranslate = '';
+  solution = '';
+  hint = '';
+  givenSolution = '';
+  tries = 0;
+
+  @Input()
+  set data(d: any ) {
+    if (!d) return;
+
+    this.toTranslate = d.question;
+    this.solution = d.answer;
+    this.hint = d.hint;
+  }
+
+  snackbarVisible = false;
+
+  checkSolution() {
+    if (this.givenSolution == this.solution) {
+      this.correct.emit();
+    } else {
+      this.tries++;
+    }
+    this.snackbarVisible = true;
+    setTimeout(() => {
+      this.snackbarVisible = false;
+    }, 2000); // disappear after 2 sec
+  }
+}
+
+
+

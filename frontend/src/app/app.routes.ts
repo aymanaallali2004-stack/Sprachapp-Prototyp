@@ -16,16 +16,15 @@ export const routes: Routes = [
   { path: '', redirectTo: 'auth/register', pathMatch: 'full' },
   // eigene Route für Register (link)
   { path: 'auth/register', component: Register },
-  // eigene Route für Register (link)
+  // eigene Route für Login (link)
   { path: 'auth/login', component: Login },
   // Startseite (geschützt)
-  { path: 'homepage', component: HomePage, canActivate: [authGuard] },
+  { path: 'homepage', component: HomePage},
   // Multiple-Choice-Link (geschützt)
-  { path: 'multipleChoice' , component: VokabularMc, canActivate: [authGuard]},
+  { path: 'multipleChoice' , component: VokabularMc},
   // Profil (geschützt)
   { path: 'profile', component: Profile, canActivate: [authGuard] },  // /profile zeigt Profilseite
-  // Lektionsauswahl
-  { path: 'lektionsauswahl', component: Lektionsauswahl},
+
   //Für das Einsehen von Vokabeln
   {path: 'learnedWords', component: LearnedWords},
   //Für die Lektionsauswahl
@@ -33,6 +32,9 @@ export const routes: Routes = [
   //Satzbau (geschützt)
   { path: 'satzbau' , component: Satzbau, canActivate: [authGuard]},
   //Single Choice
+  { path: 'single-choice', component: SingleChoice, canActivate: [authGuard]},
+  // Aufgaben werden geladen
+  { path: 'aufgaben', loadComponent: () => import('./aufgabenservice/aufgabenhost').then(m => m.AufgabenHostComponent), canActivate: [authGuard]},
   { path: 'single-choice', component: SingleChoice, canActivate: [authGuard] },
   // Rangliste (geschützt)
   { path: 'leaderboard', component: Leaderboard, canActivate: [authGuard] },
