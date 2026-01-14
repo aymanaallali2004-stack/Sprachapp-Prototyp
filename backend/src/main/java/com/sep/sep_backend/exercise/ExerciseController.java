@@ -23,6 +23,7 @@ public class ExerciseController {
         return exerciseService.loadOnlySingleChoiceExercises();
     }
 
+    // Nimmt ein RequestBody entgegen, indem Daten enthalten sind für die Überprüfung einer Antwortmöglichkeit.
     @PostMapping("/singleChoice/check")
     public ResponseEntity<CheckAnswerResponseDTO> checkSingleChoice(@RequestBody SingleChoiceAnswerDTO singleChoiceAnswerDTO) {
         boolean check = this.exerciseService.checkSingleChoiceAnswer(singleChoiceAnswerDTO);

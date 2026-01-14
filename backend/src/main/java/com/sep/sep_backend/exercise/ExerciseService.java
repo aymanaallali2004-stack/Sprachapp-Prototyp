@@ -72,6 +72,9 @@ public class ExerciseService {
 
         Exercise exercise = new Exercise();
         exercise.setExerciseContentDTO(dto);
+        if (course == null) {
+            throw new IllegalArgumentException("Kurs darf nicht null sein!");
+        }
         exercise.setCourse(course);
 
         try {

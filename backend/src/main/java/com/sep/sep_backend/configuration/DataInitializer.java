@@ -8,9 +8,9 @@ import com.sep.sep_backend.vocabulary.VocabularyRepository;
 import org.springframework.core.annotation.Order;
 
 @Configuration
-@Order(1)
 public class DataInitializer {
     @Bean
+    @Order(1)
     CommandLineRunner dataInit (VocabularyRepository vocabularyRepository) {
         return args -> {
 
