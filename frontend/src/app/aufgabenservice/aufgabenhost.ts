@@ -4,11 +4,12 @@ import { AufgabenService } from './aufgabenservice';
 import { SingleChoice } from '../Aufgabentypen/single-choice/single-choice';
 import { Satzbau } from '../Aufgabentypen/satzbau/satzbau';
 import { Freitext } from '../Aufgabentypen/freitext/freitext';
+import {MultipleChoice} from '../Aufgabentypen/multiple-choice/multiple-choice';
 
 @Component({
   selector: 'app-aufgaben-host',
   standalone: true,
-  imports: [CommonModule, SingleChoice, Satzbau, Freitext],
+  imports: [CommonModule, SingleChoice, Satzbau, Freitext, MultipleChoice],
   templateUrl: './aufgabenhost.html'
 })
 export class AufgabenHostComponent {
