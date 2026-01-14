@@ -68,4 +68,12 @@ export class AufgabenService {
     this.index.set(0);
     this.completed.set(false);
   }
+
+  calculateProgress(): number{
+    return Math.floor((this.index()) / this.tasks().length * 100);
+  }
+
+  calculateMax(): number {
+    return Math.floor((this.maxIndex) / this.tasks().length * 100);
+  }
 }

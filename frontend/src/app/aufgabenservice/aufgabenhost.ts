@@ -37,11 +37,11 @@ export class AufgabenHostComponent {
 
   // Progess für Progress Bar
   calculateProgress(): number {
-    return Math.floor((this.service.index()) / this.service.tasks().length * 100);
+    return this.service.calculateProgress();
   }
 
   calculateMax(): number {
-    return Math.floor((this.service.maxIndex) / this.service.tasks().length * 100);
+    return this.service.calculateMax();
   }
 }
 
