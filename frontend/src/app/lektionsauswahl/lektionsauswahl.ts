@@ -27,4 +27,8 @@ export class Lektionsauswahl {
   calculateProgressForBeginner() {
     return this.host.calculateProgress();
   }
+
+  calculateMax() {
+    return this.host.calculateMax();
+  }
 }
