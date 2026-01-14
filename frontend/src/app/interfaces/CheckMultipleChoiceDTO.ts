@@ -1,4 +1,3 @@
-import {VocabularyDTO} from './VocabularyDTO';
 
 export interface CheckMultipleChoiceDTO{
 

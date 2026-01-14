@@ -1,9 +1,10 @@
 package com.sep.sep_backend.exercise;
 
+import com.sep.sep_backend.exercise.exerciseTypes.CheckAnswerResponseDTO;
+import com.sep.sep_backend.exercise.exerciseTypes.SingleChoiceAnswerDTO;
 import com.sep.sep_backend.exercise.exerciseTypes.SingleChoiceDTO;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -20,5 +21,11 @@ public class ExerciseController {
     @GetMapping("/beginnerCourse")
     public List<SingleChoiceDTO> loadOnlySingleChoiceExercises() {
         return exerciseService.loadOnlySingleChoiceExercises();
+    }
+
+    @PostMapping("/singleChoice/check")
+    public ResponseEntity<CheckAnswerResponseDTO> checkSingleChoice(@RequestBody SingleChoiceAnswerDTO singleChoiceAnswerDTO) {
+        boolean check = this.exerciseService.checkSingleChoiceAnswer(singleChoiceAnswerDTO);
+        return ResponseEntity.ok(new CheckAnswerResponseDTO(check));
     }
 }

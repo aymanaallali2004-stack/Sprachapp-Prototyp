@@ -18,7 +18,7 @@ export class AufgabenService {
   // Computed Signal: Aktualisiert sich automatisch, wenn tasks oder index sich ändern
   currentTask = computed(() => {
     const currentTasks = this.tasks();
-    return currentTasks.length > 0 ? currentTasks[this.index()] : null;
+    return currentTasks.length > 0 ? currentTasks[this.index()] : " ";
   });
 
   constructor(private http: HttpClient, private router: Router) {
@@ -28,8 +28,10 @@ export class AufgabenService {
   loadTasks() {
     this.http.get<any[]>(this.apiUrl).subscribe({
       next: (data) => {
-        // Mapping: Wir wandeln das Backend-Format in dein gewünschtes Frontend-Format um
+        // Mapping: Wir wandeln das Backend-Format in das gewünschtes Frontend-Format um
         const mappedTasks = data.map(task => ({
+          exerciseId: task.exerciseId,
+          vocabularyId: task.vocabularyId,
           eType: task.type === 'SingleChoice' ? 'SC' : task.type,
           question: task.question,
           answer: task.answer,

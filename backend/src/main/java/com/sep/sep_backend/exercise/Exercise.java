@@ -14,7 +14,7 @@ import org.hibernate.type.SqlTypes;
 public class Exercise {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long exerciseID;
 
     private String type;

@@ -30,7 +30,7 @@ export class AufgabenHostComponent {
 
   onForwards(){
     const nextIndex = this.service.index() +1;
-    if (nextIndex <= 10){
+    if (nextIndex <= this.service.maxIndex){
       this.service.next();
     }
   }

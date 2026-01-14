@@ -3,7 +3,7 @@
 
   <!-- Progress Bar -->
   <div class="w-full bg-gray-300 rounded-none h-4 relative overflow-hidden">
-    <div class="absolute top-0 left-0 h-4 transition-[width] duration-1000 rounded-r-full bg-blue-300 p-0.5 leading-none h-4 flex items-center justify-center" [style.width.%]="10"></div>
+    <div class="absolute top-0 left-0 h-4 transition-[width] duration-1000 rounded-r-full bg-blue-300 p-0.5 leading-none h-4 flex items-center justify-center" [style.width.%]="calculateMax()"></div>
     <div class="absolute top-0 left-0 h-4 transition-[width] duration-1000 rounded-r-full bg-primary font-medium text-white text-center text-sm p-0.5 leading-none h-4 flex items-center justify-center" [style.width.%]="calculateProgress()"> {{calculateProgress()}} % </div>
   </div>
 
@@ -51,7 +51,7 @@
       *ngIf="!(this.service.index() == 0)" type="button" class="fixed bottom-6 left-2 translate-x-1/2 gap-2 bg-primary font-slim px-20 py-3 rounded-lg text-white shadow-md hover:scale-[1.09] transition duration-200" (click)="onBackwards()"> Zurück
     </button>
     <button
-      *ngIf="(service.index() < 10)" type="button" class="fixed bottom-6 right-2 -translate-x-1/2 gap-2 bg-primary font-slim px-20 py-3 text-white rounded-lg shadow-md hover:scale-[1.09] transition duration-200" (click)="onForwards()"> Weiter
+      *ngIf="(service.index() < service.maxIndex)" type="button" class="fixed bottom-6 right-2 -translate-x-1/2 gap-2 bg-primary font-slim px-20 py-3 text-white rounded-lg shadow-md hover:scale-[1.09] transition duration-200" (click)="onForwards()"> Weiter
     </button>
   </div>
 
