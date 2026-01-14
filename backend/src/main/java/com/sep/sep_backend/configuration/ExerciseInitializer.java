@@ -40,6 +40,11 @@ public class ExerciseInitializer {
             exerciseService.createSingleChoiceExercise("Sun", courseAnfaenger);
             exerciseService.createSingleChoiceExercise("House", courseAnfaenger);
             exerciseService.createSingleChoiceExercise("Holiday", courseAnfaenger);
+            exerciseService.createSingleChoiceExercise("Food", courseAnfaenger);
+            exerciseService.createSingleChoiceExercise("Breakfast", courseAnfaenger);
+            exerciseService.createSingleChoiceExercise("is", courseAnfaenger);
+            exerciseService.createSingleChoiceExercise("I", courseAnfaenger);
+            exerciseService.createSingleChoiceExercise("Boat", courseAnfaenger);
 
 
 

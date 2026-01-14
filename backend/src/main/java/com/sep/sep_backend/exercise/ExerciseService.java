@@ -50,6 +50,7 @@ public class ExerciseService {
 
     }
 
+    // Diese Methode nimmt einen String und einen Course entgegen, um dafür eine SingleChoiceExercise zu erstellen.
     @Transactional
     public void createSingleChoiceExercise(String englishWord, Course course){
         Vocabulary voc = vocabularyRepository.findByEnglishWord(englishWord);
@@ -85,7 +86,7 @@ public class ExerciseService {
         }
     }
 
-    // Hier werden die eigentlichen DTO's geladen.
+    // Hier werden die eigentlichen SingleChoiceDTOs geladen.
     public List<SingleChoiceDTO> loadOnlySingleChoiceExercises() {
         Course anfaenger = courseRepository.findByCourseName("Anfängerkurs");
         // 1. Hole alle Exercises vom Typ 'SingleChoice' und die, die mit Anfängerkurs verbunden sind.
@@ -114,6 +115,9 @@ public class ExerciseService {
         return dto;
     }
 
+    // Diese Methode ist dafür da, um die angekreuzte Option aus dem Backend zu überprüfen.
+    // Sie nimmt eine SingleChoiceDTO entgegen.
+    // Und gibt ein boolean zurück.
     public boolean checkSingleChoiceAnswer(SingleChoiceAnswerDTO dto) {
 
         Long userId = userService.getById(dto.getUserId()).getId();

@@ -18,6 +18,7 @@ public class ExerciseController {
         this.exerciseService = exerciseService;
     }
 
+    // Ruft den Service für das Laden von SingleChoice Aufgaben auf.
     @GetMapping("/beginnerCourse")
     public List<SingleChoiceDTO> loadOnlySingleChoiceExercises() {
         return exerciseService.loadOnlySingleChoiceExercises();
