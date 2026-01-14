@@ -10,15 +10,15 @@ export class AufgabenService {
     tasks: [
       {
         eType: 'MC',
-        task: 'Ich will heute abend ein Match veranstalten, hast du lust mitzuspielen? :)',
-        askIfCorrect: 'True',
-        answers: ['Streichholz', 'Spiel', 'Gegner'],
-        falseAnswers: ['Sieg', 'Verloren', 'Herz']
+        task: 'Welche Bedeutungen hat "Light"?',
+        askIfCorrect: 'false',
+        answers: ['Spiel', 'Sanft', 'Nacht'],
+        falseAnswers: ['Licht', 'Leicht']
       },
       {
         eType: 'MC',
-        task: 'Match',
-        askIfCorrect: 'True',
+        task: 'Was heißt "Match" nochmal alles auf Deutsch?',
+        askIfCorrect: 'true',
         answers: ['Streichholz', 'Spiel', 'Gegner'],
         falseAnswers: ['Sieg', 'Verloren', 'Herz']
       },

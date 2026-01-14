@@ -15,7 +15,7 @@ export class MultipleChoice {
   @Output() correct = new EventEmitter<void>(); // Emitted Signal, wenn Antwort richtig sein sollte
 
   task = '';
-  askIfCorrect = true;
+  askIfCorrect = '';
   answers: string[] = [];
   falseAnswers: string[] = [];
   allAnswers: string[] = [];
@@ -34,7 +34,7 @@ export class MultipleChoice {
     this.falseAnswers = d.falseAnswers;
 
     this.allAnswers = [...this.answers, ...this.falseAnswers].sort(() => Math.random() - 0.5);
-    if(this.askIfCorrect){this.question = 'Wähle die richtigen Antworten aus!'}
+    if(this.askIfCorrect.toLowerCase() == 'true'){this.question = 'Wähle die richtigen Antworten aus!'}
     else{this.question = 'Wähle die falschen Antworten aus!'}
   }
 
