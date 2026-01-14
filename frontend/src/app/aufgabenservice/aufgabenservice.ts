@@ -10,6 +10,13 @@ export class AufgabenService {
     tasks: [
       {
         eType: 'MC',
+        task: 'Ich will heute abend ein Match veranstalten, hast du lust mitzuspielen? :)',
+        askIfCorrect: 'True',
+        answers: ['Streichholz', 'Spiel', 'Gegner'],
+        falseAnswers: ['Sieg', 'Verloren', 'Herz']
+      },
+      {
+        eType: 'MC',
         task: 'Match',
         askIfCorrect: 'True',
         answers: ['Streichholz', 'Spiel', 'Gegner'],

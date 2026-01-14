@@ -1,1 +1,66 @@
-<p>multiple-choice works!</p>
+<div class="w-full max-w-3xl mx-auto p-6" xmlns="http://www.w3.org/1999/html">
+
+  <div class ="py-3"></div>
+
+  <!-- Template von https://flowbite.com/docs/components/chat-bubble/ -->
+  <div class="flex items-start gap-2.5">
+
+  <!-- Avatar (Roalty Free Bild)-->
+  <img
+    src="https://images.unsplash.com/photo-1540569014015-19a7be504e3a?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    class="w-12 h-12 rounded-full object-cover"
+  />
+
+    <!-- Speech Bubble -->
+    <div class="flex flex-col max-w-md p-4 bg-gray-200 rounded-lg rounded-tl-none">
+    <div class="flex items-center space-x-1.5 rtl:space-x-reverse">
+
+      <span class="text-sm font-semibold text-heading">Max Mustermann</span>
+      <span class="text-sm text-body">10:46</span>
+    </div>
+    <p class="text-l py-2.5 text-body"> {{ this.task }} </p>
+    <span class="text-sm text-body opacity-75"> Gesendet </span>
+  </div>
+</div>
+
+  <!-- Frage -->
+
+  <div class="py-3"></div>
+
+  <div class="px-2 py-4 text-xl font-bold"> {{ this.question }}</div>
+
+  <!-- Antwortmöglichkeiten als Checkbox (modifiziert von flowbite.com/docs/forms/checkbox/)  -->
+
+  <div class="px-2 text-l font-bold text-left mb-2 "> Antwortmöglichkeiten</div>
+
+  <ul
+    class="px-2 grid grid-cols-2 md:grid-cols-4 gap-4 w-full select-none list-none p-0 m-0">
+    <li *ngFor="let word of allAnswers"
+        class="w-full">
+      <label
+        class="flex items-center gap-3 p-4 rounded-xl rounded-tr-none cursor-pointertransition-all duration-200 shadow-sm bg-slate-100 hover:bg-slate-200"
+        [ngClass]="{'bg-blue-300 ring-2 ring-blue-500 text-blue-900 shadow-md':givenSolution.includes(word) }">
+
+        <input
+          #cb type="checkbox" [checked]="givenSolution.includes(word)"  (change)="toggle(word, cb.checked)" class="sr-only"/>
+        <span class="text-sm font-semibold"> {{ word }} </span>
+      </label>
+    </li>
+  </ul>
+
+  <!-- Abgabe Button -->
+  <div class="mb-3"></div>
+  <button class=" w-full bg-primary text-white text-3xl font-bold py-3 rounded-lg shadow-md
+         hover:bg-opacity-90 flex items-center justify-center gap-2
+         hover:scale-[1.09] transition duration-200"
+          (click)="checkSolution()"> >
+  </button>
+
+  <!-- Snackbar für Antwort -->
+  <div
+    *ngIf="snackbarVisible"
+    class="fixed bottom-7 left-1/2 -translate-x-1/2 bg-primary text-white px-4 py-2 rounded-lg shadow-lg animate-fade-in transition-opacity duration-300 hover:scale-[1.09] transition duration-600 z-[9999]">
+    Falsch
+  </div>
+
+</div>
