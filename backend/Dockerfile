@@ -5,13 +5,13 @@ WORKDIR /app
 
 # Copy Gradle wrapper and build files first (for caching)
 COPY build.gradle settings.gradle ./
-RUN gradle --version
+RUN gradle dependencies --no-daemon
 
 # Copy source code
 COPY src src
 
 # Build the app (skip tests for speed in CI/CD)
-RUN gradle clean bootJar -x test
+RUN gradle clean bootJar -x test --no-daemon
 
 # ---- Stage 2: Run the application ----
 FROM eclipse-temurin:21-jre

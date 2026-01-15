@@ -474,4 +474,25 @@ export class Profile implements OnInit, OnDestroy {
   isCourseActive(courseId: number): boolean {
     return this.userLanguages.some(l => l.courseId === courseId);
   }
+
+  setLanguage(lang: string) {
+    localStorage.setItem('selectedLanguage', lang);
+    this.showSnackbar(`Sprache gewechselt zu: ${lang}`);
+    // Optional: Refresh page or navigate if needed
+  }
+  activateCourse(course: VisitedCourseDto) {
+    const lang = this.getLanguageFromCourseName(course.courseName);
+    localStorage.setItem('selectedLanguage', lang);
+    this.showSnackbar(`Sprache gewechselt zu: ${lang}`);
+    // Optional: Navigate directly to lektionsauswahl
+    // this.router.navigate(['/lektionsauswahl']);
+  }
+
+  private getLanguageFromCourseName(name: string): string {
+    const frenchCourses = ['Débutant', 'Avancé', 'Expert'];
+    if (frenchCourses.includes(name)) {
+      return 'French';
+    }
+    return 'English';
+  }
 }

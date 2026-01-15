@@ -1,11 +1,11 @@
 // Importiert grundlegende Angular-Funktionen
 import { Component } from '@angular/core';
 // Router wird für Navigation benötigt
-import { Router } from '@angular/router';
 // RouterModule ermöglicht routerLink, routerLinkActive usw.
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 // CommonModule enthält Direktiven wie *ngIf, *ngFor usw.
-import { CommonModule } from '@angular/common';
+import { CommonModule } from '@angular/common'; // Import CommonModule
+import { AuthService } from '../auth/auth.service';
 
 @Component({
   standalone: true,
@@ -15,10 +15,22 @@ import { CommonModule } from '@angular/common';
   imports: [CommonModule, RouterModule]
 })
 export class Lektionsauswahl {
-  constructor(private router: Router) { }
-  // Sobald das auf einen Button geklickt wird "navigateTo('/..')" aufgerufen, der die Route schon bereitstellt
+  selectedLanguage: string = 'English';
+
+  constructor(private router: Router, private authService: AuthService) {
+    this.selectedLanguage = localStorage.getItem('selectedLanguage') || 'English';
+  }
   navigateTo(route: string, language: string = 'English') {
     localStorage.setItem('selectedLanguage', language);
+
+    // Cache leeren, damit neue Wörter geladen werden (wichtig beim Sprachwechsel!)
+    const userId = this.authService.getUserId();
+    if (userId) {
+      localStorage.removeItem(`quiz_state_user_${userId}`);
+    } else {
+      localStorage.removeItem('quiz_state_guest');
+    }
+
     this.router.navigate([route]);
   }
 }

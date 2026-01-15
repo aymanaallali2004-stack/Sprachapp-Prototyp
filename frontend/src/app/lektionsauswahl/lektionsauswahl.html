@@ -2,115 +2,119 @@
 <div class="max-w-4xl mx-auto bg-white-200 dark:bg-gray-600 font-display min-h-screen p-6 pt-6">
 
   <!-- Klasse der Englisch Buttons mit Überschrift -->
-  <h1 class="text-3xl font-bold mb-3 text-left ">English</h1>
+  <div *ngIf="selectedLanguage === 'English'">
+    <h1 class="text-3xl font-bold mb-3 text-left ">English</h1>
 
-  <!-- Anfänger Button in Grün, "w-full" beschreibt die Breite, "p-10" den Abstand zum unteren Element, gilt für alle folgenden Elemente ebenso-->
-  <div
-    class="w-full bg-green-500 dark:bg-green-700 p-10 rounded-2xl shadow cursor-pointer hover:scale-[1.05] transition duration-800"
-    (click)="navigateTo('/multipleChoice', 'English')">
-    <div class="flex justify-between items-center mb-2 text-green">
-      <span class="text-lg font-semibold">Anfänger</span>
+    <!-- Anfänger Button in Grün, "w-full" beschreibt die Breite, "p-10" den Abstand zum unteren Element, gilt für alle folgenden Elemente ebenso-->
+    <div
+      class="w-full bg-green-500 dark:bg-green-700 p-10 rounded-2xl shadow cursor-pointer hover:scale-[1.05] transition duration-800"
+      (click)="navigateTo('/multipleChoice', 'English')">
+      <div class="flex justify-between items-center mb-2 text-green">
+        <span class="text-lg font-semibold">Anfänger</span>
+        <!-- TODO: Backend implementieren -->
+        <span class="text-sm text-black-600">15/110</span>
+      </div>
+      <!-- Progress Bar -->
       <!-- TODO: Backend implementieren -->
-      <span class="text-sm text-black-600">15/110</span>
+      <div class="w-full bg-black rounded-full h-2">
+        <div class="bg-gray-300 h-2 rounded-full" style="width: 10%;"></div>
+      </div>
     </div>
-    <!-- Progress Bar -->
-    <!-- TODO: Backend implementieren -->
-    <div class="w-full bg-black rounded-full h-2">
-      <div class="bg-gray-300 h-2 rounded-full" style="width: 10%;"></div>
-    </div>
-  </div>
 
-  <div class="p-1"></div>
+    <div class="p-1"></div>
 
-  <!-- Fortgeschritten Button, beim Hovern wird der Button größer und der Cursor wird zum pointer-->
-  <div
-    class="w-full bg-yellow-500 dark:bg-green-700 p-10 rounded-2xl shadow cursor-pointer hover:scale-[1.05] transition duration-800"
-    (click)="navigateTo('/multipleChoice', 'English')">
-    <div class="flex justify-between items-center mb-2 text-green">
-      <span class="text-lg font-semibold">Fortgeschritten</span>
+    <!-- Fortgeschritten Button, beim Hovern wird der Button größer und der Cursor wird zum pointer-->
+    <div
+      class="w-full bg-yellow-500 dark:bg-green-700 p-10 rounded-2xl shadow cursor-pointer hover:scale-[1.05] transition duration-800"
+      (click)="navigateTo('/multipleChoice', 'English')">
+      <div class="flex justify-between items-center mb-2 text-green">
+        <span class="text-lg font-semibold">Fortgeschritten</span>
+        <!-- TODO: Backend implementieren -->
+        <span class="text-sm text-black-600">51/93</span>
+      </div>
+
+      <!-- Progress Bar -->
       <!-- TODO: Backend implementieren -->
-      <span class="text-sm text-black-600">51/93</span>
+      <div class="w-full bg-black rounded-full h-2">
+        <div class="bg-gray-300 h-2 rounded-full" style="width: 60%;"></div>
+      </div>
     </div>
 
-    <!-- Progress Bar -->
-    <!-- TODO: Backend implementieren -->
-    <div class="w-full bg-black rounded-full h-2">
-      <div class="bg-gray-300 h-2 rounded-full" style="width: 60%;"></div>
-    </div>
-  </div>
+    <div class="p-1"></div>
 
-  <div class="p-1"></div>
+    <div
+      class="w-full bg-red-500 dark:bg-green-700 p-10 rounded-2xl shadow cursor-pointer hover:scale-[1.05] transition duration-800"
+      (click)="navigateTo('/multipleChoice', 'English')">
+      <div class="flex justify-between items-center mb-2 text-green">
+        <span class="text-lg font-semibold">Experte</span>
+        <!-- TODO: Backend implementieren -->
+        <span class="text-sm text-black-600">41/42</span>
+      </div>
 
-  <div
-    class="w-full bg-red-500 dark:bg-green-700 p-10 rounded-2xl shadow cursor-pointer hover:scale-[1.05] transition duration-800"
-    (click)="navigateTo('/multipleChoice', 'English')">
-    <div class="flex justify-between items-center mb-2 text-green">
-      <span class="text-lg font-semibold">Experte</span>
+      <!-- Progress Bar -->
       <!-- TODO: Backend implementieren -->
-      <span class="text-sm text-black-600">41/42</span>
-    </div>
-
-    <!-- Progress Bar -->
-    <!-- TODO: Backend implementieren -->
-    <div class="w-full bg-black rounded-full h-2">
-      <div class="bg-gray-300 h-2 rounded-full" style="width: 98%;"></div>
+      <div class="w-full bg-black rounded-full h-2">
+        <div class="bg-gray-300 h-2 rounded-full" style="width: 98%;"></div>
+      </div>
     </div>
   </div>
 
   <div class="p-2"></div>
 
-  <h1 class="text-3xl font-bold mb-3 text-left ">Français</h1>
+  <div *ngIf="selectedLanguage === 'French'">
+    <h1 class="text-3xl font-bold mb-3 text-left ">Français</h1>
 
-  <!-- Anfänger Button in Grün, "w-full" beschreibt die Breite, "p-10" den Abstand zum unteren Element, gilt für alle folgenden Elemente ebenso-->
-  <div
-    class="w-full bg-green-500 dark:bg-green-700 p-10 rounded-2xl shadow cursor-pointer hover:scale-[1.05] transition duration-800"
-    (click)="navigateTo('/multipleChoice', 'French')">
-    <div class="flex justify-between items-center mb-2 text-green">
-      <span class="text-lg font-semibold">Débutant</span>
+    <!-- Anfänger Button in Grün, "w-full" beschreibt die Breite, "p-10" den Abstand zum unteren Element, gilt für alle folgenden Elemente ebenso-->
+    <div
+      class="w-full bg-green-500 dark:bg-green-700 p-10 rounded-2xl shadow cursor-pointer hover:scale-[1.05] transition duration-800"
+      (click)="navigateTo('/multipleChoice', 'French')">
+      <div class="flex justify-between items-center mb-2 text-green">
+        <span class="text-lg font-semibold">Débutant</span>
+        <!-- TODO: Backend implementieren -->
+        <span class="text-sm text-black-600">0/110</span>
+      </div>
+      <!-- Progress Bar -->
       <!-- TODO: Backend implementieren -->
-      <span class="text-sm text-black-600">0/110</span>
+      <div class="w-full bg-black rounded-full h-2">
+        <div class="bg-gray-300 h-2 rounded-full" style="width: 0%;"></div>
+      </div>
     </div>
-    <!-- Progress Bar -->
-    <!-- TODO: Backend implementieren -->
-    <div class="w-full bg-black rounded-full h-2">
-      <div class="bg-gray-300 h-2 rounded-full" style="width: 0%;"></div>
-    </div>
-  </div>
 
-  <div class="p-1"></div>
+    <div class="p-1"></div>
 
-  <!-- Fortgeschritten Button, beim Hovern wird der Button größer und der Cursor wird zum pointer-->
-  <div
-    class="w-full bg-yellow-500 dark:bg-green-700 p-10 rounded-2xl shadow cursor-pointer hover:scale-[1.05] transition duration-800"
-    (click)="navigateTo('/multipleChoice', 'French')">
-    <div class="flex justify-between items-center mb-2 text-green">
-      <span class="text-lg font-semibold">Avancé</span>
+    <!-- Fortgeschritten Button, beim Hovern wird der Button größer und der Cursor wird zum pointer-->
+    <div
+      class="w-full bg-yellow-500 dark:bg-green-700 p-10 rounded-2xl shadow cursor-pointer hover:scale-[1.05] transition duration-800"
+      (click)="navigateTo('/multipleChoice', 'French')">
+      <div class="flex justify-between items-center mb-2 text-green">
+        <span class="text-lg font-semibold">Avancé</span>
+        <!-- TODO: Backend implementieren -->
+        <span class="text-sm text-black-600">0/93</span>
+      </div>
+
+      <!-- Progress Bar -->
       <!-- TODO: Backend implementieren -->
-      <span class="text-sm text-black-600">0/93</span>
+      <div class="w-full bg-black rounded-full h-2">
+        <div class="bg-gray-300 h-2 rounded-full" style="width: 0%;"></div>
+      </div>
     </div>
 
-    <!-- Progress Bar -->
-    <!-- TODO: Backend implementieren -->
-    <div class="w-full bg-black rounded-full h-2">
-      <div class="bg-gray-300 h-2 rounded-full" style="width: 0%;"></div>
-    </div>
-  </div>
+    <div class="p-1"></div>
 
-  <div class="p-1"></div>
+    <div
+      class="w-full bg-red-500 dark:bg-green-700 p-10 rounded-2xl shadow cursor-pointer hover:scale-[1.05] transition duration-800"
+      (click)="navigateTo('/multipleChoice', 'French')">
+      <div class="flex justify-between items-center mb-2 text-green">
+        <span class="text-lg font-semibold">Expert</span>
+        <!-- TODO: Backend implementieren -->
+        <span class="text-sm text-black-600">0/42</span>
+      </div>
 
-  <div
-    class="w-full bg-red-500 dark:bg-green-700 p-10 rounded-2xl shadow cursor-pointer hover:scale-[1.05] transition duration-800"
-    (click)="navigateTo('/multipleChoice', 'French')">
-    <div class="flex justify-between items-center mb-2 text-green">
-      <span class="text-lg font-semibold">Expert</span>
+      <!-- Progress Bar -->
       <!-- TODO: Backend implementieren -->
-      <span class="text-sm text-black-600">0/42</span>
-    </div>
-
-    <!-- Progress Bar -->
-    <!-- TODO: Backend implementieren -->
-    <div class="w-full bg-black rounded-full h-2">
-      <div class="bg-gray-300 h-2 rounded-full" style="width: 0%;"></div>
+      <div class="w-full bg-black rounded-full h-2">
+        <div class="bg-gray-300 h-2 rounded-full" style="width: 0%;"></div>
+      </div>
     </div>
   </div>
 

@@ -20,96 +20,40 @@ public class DataInitializer {
             CourseVocabularyRepository courseVocabularyRepository) {
         return args -> {
 
-            if (!vocabularyRepository.existsByEnglishWord("Banana")) {
-                vocabularyRepository.save(new Vocabulary("Banane", "Banana", "Banane", "easy"));
-            }
-            if (!vocabularyRepository.existsByEnglishWord("Holiday")) {
-                vocabularyRepository.save(new Vocabulary("Urlaub", "Holiday", "Vacances", "easy"));
-            }
-            if (!vocabularyRepository.existsByEnglishWord("Lunch")) {
-                vocabularyRepository.save(new Vocabulary("Mittagessen", "Lunch", "Déjeuner", "easy"));
-            }
-            if (!vocabularyRepository.existsByEnglishWord("Breakfast")) {
-                vocabularyRepository.save(new Vocabulary("Frühstück", "Breakfast", "Petit Déjeuner", "easy"));
-            }
-            if (!vocabularyRepository.existsByEnglishWord("Summer")) {
-                vocabularyRepository.save(new Vocabulary("Sommer", "Summer", "Été", "easy"));
-            }
-            if (!vocabularyRepository.existsByEnglishWord("Boat")) {
-                vocabularyRepository.save(new Vocabulary("Boot", "Boat", "Bateau", "easy"));
-            }
-            if (!vocabularyRepository.existsByEnglishWord("Water")) {
-                vocabularyRepository.save(new Vocabulary("Wasser", "Water", "Eau", "easy"));
-            }
-            if (!vocabularyRepository.existsByEnglishWord("hot")) {
-                vocabularyRepository.save(new Vocabulary("heiß", "hot", "Chaud", "easy"));
-            }
-            if (!vocabularyRepository.existsByEnglishWord("is")) {
-                vocabularyRepository.save(new Vocabulary("ist", "is", "est", "easy"));
-            }
-            if (!vocabularyRepository.existsByEnglishWord("The")) {
-                vocabularyRepository.save(new Vocabulary("Der/Die/Das", "The", "Le/La/Les", "easy"));
-            }
-            if (!vocabularyRepository.existsByEnglishWord("Where")) {
-                vocabularyRepository.save(new Vocabulary("Wo", "Where", "Où", "easy"));
-            }
-            if (!vocabularyRepository.existsByEnglishWord("happy")) {
-                vocabularyRepository.save(new Vocabulary("glücklich", "happy", "Heureux", "easy"));
-            }
-            if (!vocabularyRepository.existsByEnglishWord("I")) {
-                vocabularyRepository.save(new Vocabulary("Ich", "I", "Je", "easy"));
-            }
-            if (!vocabularyRepository.existsByEnglishWord("am")) {
-                vocabularyRepository.save(new Vocabulary("bin", "am", "suis", "easy"));
-            }
-            if (!vocabularyRepository.existsByEnglishWord("old")) {
-                vocabularyRepository.save(new Vocabulary("alt", "old", "Vieux", "easy"));
-            }
-            if (!vocabularyRepository.existsByEnglishWord("House")) {
-                vocabularyRepository.save(new Vocabulary("Haus", "House", "Maison", "easy"));
-            }
-            if (!vocabularyRepository.existsByEnglishWord("Sun")) {
-                vocabularyRepository.save(new Vocabulary("Sonne", "Sun", "Soleil", "easy"));
-            }
-            if (!vocabularyRepository.existsByEnglishWord("Food")) {
-                vocabularyRepository.save(new Vocabulary("Essen", "Food", "Nourriture", "easy"));
-            }
-            if (!vocabularyRepository.existsByEnglishWord("Table")) {
-                vocabularyRepository.save(new Vocabulary("Tisch", "Table", "Table", "easy"));
-            }
-            if (!vocabularyRepository.existsByEnglishWord("Chair")) {
-                vocabularyRepository.save(new Vocabulary("Stuhl", "Chair", "Chaise", "easy"));
-            }
-            if (!vocabularyRepository.existsByEnglishWord("I am learning Java")) {
-                vocabularyRepository
-                        .save(new Vocabulary("Ich lerne Java", "I am learning Java", "J'apprends Java", "easy"));
-            }
+            createOrUpdateVocabulary(vocabularyRepository, "Banane", "Banana", "Banane", "easy");
+            createOrUpdateVocabulary(vocabularyRepository, "Urlaub", "Holiday", "Vacances", "easy");
+            createOrUpdateVocabulary(vocabularyRepository, "Mittagessen", "Lunch", "Déjeuner", "easy");
+            createOrUpdateVocabulary(vocabularyRepository, "Frühstück", "Breakfast", "Petit Déjeuner", "easy");
+            createOrUpdateVocabulary(vocabularyRepository, "Sommer", "Summer", "Été", "easy");
+            createOrUpdateVocabulary(vocabularyRepository, "Boot", "Boat", "Bateau", "easy");
+            createOrUpdateVocabulary(vocabularyRepository, "Wasser", "Water", "Eau", "easy");
+            createOrUpdateVocabulary(vocabularyRepository, "heiß", "hot", "Chaud", "easy");
+            createOrUpdateVocabulary(vocabularyRepository, "ist", "is", "est", "easy");
+            createOrUpdateVocabulary(vocabularyRepository, "Der/Die/Das", "The", "Le/La/Les", "easy");
+            createOrUpdateVocabulary(vocabularyRepository, "Wo", "Where", "Où", "easy");
+            createOrUpdateVocabulary(vocabularyRepository, "glücklich", "happy", "Heureux", "easy");
+            createOrUpdateVocabulary(vocabularyRepository, "Ich", "I", "Je", "easy");
+            createOrUpdateVocabulary(vocabularyRepository, "bin", "am", "suis", "easy");
+            createOrUpdateVocabulary(vocabularyRepository, "alt", "old", "Vieux", "easy");
+            createOrUpdateVocabulary(vocabularyRepository, "Haus", "House", "Maison", "easy");
+            createOrUpdateVocabulary(vocabularyRepository, "Sonne", "Sun", "Soleil", "easy");
+            createOrUpdateVocabulary(vocabularyRepository, "Essen", "Food", "Nourriture", "easy");
+            createOrUpdateVocabulary(vocabularyRepository, "Tisch", "Table", "Table", "easy");
+            createOrUpdateVocabulary(vocabularyRepository, "Stuhl", "Chair", "Chaise", "easy");
 
-            if (!vocabularyRepository.existsByEnglishWord("She drinks coffee every morning")) {
-                vocabularyRepository.save(new Vocabulary("Sie trinkt jeden Morgen Kaffee",
-                        "She drinks coffee every morning", "Elle boit du café tous les matins", "easy"));
-            }
-
-            if (!vocabularyRepository.existsByEnglishWord("We are developing a web application")) {
-                vocabularyRepository.save(new Vocabulary("Wir entwickeln eine Webanwendung",
-                        "We are developing a web application", "Nous développons une application web", "medium"));
-            }
-
-            if (!vocabularyRepository.existsByEnglishWord("The application failed to start")) {
-                vocabularyRepository.save(new Vocabulary("Die Anwendung konnte nicht gestartet werden",
-                        "The application failed to start", "L'application n'a pas pu démarrer", "medium"));
-            }
-
-            if (!vocabularyRepository.existsByEnglishWord("He forgot to save the file")) {
-                vocabularyRepository.save(new Vocabulary("Er hat vergessen, die Datei zu speichern",
-                        "He forgot to save the file", "Il a oublié d'enregistrer le fichier", "easy"));
-            }
-
-            if (!vocabularyRepository.existsByEnglishWord("Spring Boot simplifies backend development")) {
-                vocabularyRepository.save(new Vocabulary("Spring Boot vereinfacht die Backend-Entwicklung",
-                        "Spring Boot simplifies backend development", "Spring Boot simplifie le développement backend",
-                        "medium"));
-            }
+            createOrUpdateVocabulary(vocabularyRepository, "Ich lerne Java", "I am learning Java", "J'apprends Java",
+                    "easy");
+            createOrUpdateVocabulary(vocabularyRepository, "Sie trinkt jeden Morgen Kaffee",
+                    "She drinks coffee every morning", "Elle boit du café tous les matins", "easy");
+            createOrUpdateVocabulary(vocabularyRepository, "Wir entwickeln eine Webanwendung",
+                    "We are developing a web application", "Nous développons une application web", "medium");
+            createOrUpdateVocabulary(vocabularyRepository, "Die Anwendung konnte nicht gestartet werden",
+                    "The application failed to start", "L'application n'a pas pu démarrer", "medium");
+            createOrUpdateVocabulary(vocabularyRepository, "Er hat vergessen, die Datei zu speichern",
+                    "He forgot to save the file", "Il a oublié d'enregistrer le fichier", "easy");
+            createOrUpdateVocabulary(vocabularyRepository, "Spring Boot vereinfacht die Backend-Entwicklung",
+                    "Spring Boot simplifies backend development", "Spring Boot simplifie le développement backend",
+                    "medium");
 
             // Kurse
             if (!courseRepository.existsByCourseName("Anfängerkurs")) {
@@ -146,5 +90,22 @@ public class DataInitializer {
                 }
             }
         };
+    }
+
+    private void createOrUpdateVocabulary(VocabularyRepository repository, String german, String english, String french,
+            String difficulty) {
+        Optional<Vocabulary> existing = repository.findByEnglishWord(english);
+        if (existing.isPresent()) {
+            Vocabulary v = existing.get();
+            if (v.getFrenchWord() == null || !v.getFrenchWord().equals(french)) {
+                v.setFrenchWord(french);
+                // Ensure other fields are up to date too if needed
+                v.setGermanWord(german);
+                v.setDifficulty(difficulty);
+                repository.save(v);
+            }
+        } else {
+            repository.save(new Vocabulary(german, english, french, difficulty));
+        }
     }
 }

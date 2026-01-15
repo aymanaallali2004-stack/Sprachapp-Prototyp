@@ -150,38 +150,30 @@
 
         <!-- Languages Section -->
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 mt-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <h2 class="text-xl font-bold text-gray-800 dark:text-white">Meine Sprachen</h2>
-            <button (click)="openAddModal()"
-              class="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition font-bold text-sm shadow-sm">
-              <span class="material-symbols-outlined text-lg">add</span>
-              Sprache hinzufügen
-            </button>
-          </div>
-
           <div class="space-y-4">
-            @for (lang of userLanguages; track lang.courseId) {
+            <!-- Static English Card -->
             <div class="flex items-center justify-between p-4 rounded-lg bg-gray-50 dark:bg-gray-700">
               <div>
-                <h3 class="font-bold text-gray-800 dark:text-white">{{ lang.courseName }}</h3>
-                <span class="text-sm text-gray-500 dark:text-gray-400">{{ lang.completed ? 'Abgeschlossen' : 'Laufend'
-                  }}</span>
+                <h3 class="font-bold text-gray-800 dark:text-white">English</h3>
+                <span class="text-sm text-gray-500 dark:text-gray-400">Sprache</span>
               </div>
-              <button (click)="openSwitchModal(lang.courseId)"
+              <button (click)="setLanguage('English')"
                 class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition font-medium text-sm">
-                Wechseln
+                Auswählen
               </button>
             </div>
-            }
-            @if (userLanguages.length === 0) {
-            <div class="text-center py-8 bg-gray-50 dark:bg-gray-700 rounded-lg">
-              <p class="text-gray-500 dark:text-gray-400 mb-4">Du hast noch keine Sprache ausgewählt.</p>
-              <button (click)="openAddModal()"
-                class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 font-bold">
-                Jetzt erste Sprache starten
+
+            <!-- Static French Card -->
+            <div class="flex items-center justify-between p-4 rounded-lg bg-gray-50 dark:bg-gray-700">
+              <div>
+                <h3 class="font-bold text-gray-800 dark:text-white">Français</h3>
+                <span class="text-sm text-gray-500 dark:text-gray-400">Langue</span>
+              </div>
+              <button (click)="setLanguage('French')"
+                class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition font-medium text-sm">
+                Auswählen
               </button>
             </div>
-            }
           </div>
         </div>
 
