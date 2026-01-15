@@ -1,14 +1,16 @@
 # Lingua
 
+Lingua ist eine Sprachlernapp, bei der Nutzer durch verschiedenste Lektionen mit unterschiedlichsten Aufgabentypen mit gamification Elementen dazu angeregt werden, so viele Lektionen wie möglich abzuschließen.
+
 ## Erste Initialisierung
 
 Wenn das Projekt das aller erste mal augerufen wird, muss vor dem Starten das Frontend und Backend initialisiert werden. 
 
-Hierfür nutzen wir den Befehl: 
+Hierfür muss dieser Befehl im Terminal ausgeführt werden: 
 
 ```docker compose up --build```
 
-Dies kann einige Augenblicke in anspruch nehmen, dies ist aber nur beim ersten builden der Fall.
+Dies kann einige Augenblicke in anspruch nehmen, dies ist aber nur beim start notwendig.
 
 ## Projekt starten
 
@@ -18,29 +20,31 @@ Wenn der erste build angeschlossen ist, so sollte man fortan mit
 
 das Projekt jederzeit starten und beenden können.
 
-## Integrate with your tools
+## Technologien
+- Frontend:
+- Styling: Tailwind CSS
+- Backend: Springboot
 
-- [ ] [Set up project integrations](https://git.uni-due.de/sep-winter-2025/templates/team-repo/-/settings/integrations)
+## Beschreibung
 
-## Collaborate with your team
+Linguas zeichnet sich durch 2 Aspekte aus: Dem Lernen einer Sprache und der Gamification.
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+Beim lernen einer Sprache durchläuft ein User mehrere Lektionen, alle unterschiedlich im Schwierigkeitsgrad der Aufgaben. Aufgabentypem umfassen simples Single & Multiple Choice, aber auch Freitext, Lückentext und Drag-and-Drop Aufgaben sowie dialogbasiertes lernen. 
+Alle Wörter die innerhalb dieser Lektionen genernt werden können direkt in einer Vokabel-Tabelle nachgeschlagen werden, um diese nochmals zu vertiefen.
 
-## Test and Deploy
+Um Spaß und Ansporn erhöhen, erhält ein Nutzer nach jeder abgeschlossen Aufgabe & Lektion eine Anzahl an Experience Points (XP). Mit diesen kann er level aufsteigen, wobei dieser sich in einer Rangliste gegen alle anderen Nutzer vergleichen kann. 
+Auch eine 'Daily Streak' kann beim Einloggen täglich abgehakt werden, um ein tägliches nutzen anzuregen.
+Aktive Nutzer können ebenfalls Erfolge freischalten, die sie zum einen auf ihrer Startseite, als auch auch in ihrem Profil sehen können. 
 
-Use the built-in continuous integration in GitLab.
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
 
-***
+
+
+
+
+
+
+
 
 # Editing this README
 
