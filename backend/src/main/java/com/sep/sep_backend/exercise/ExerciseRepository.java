@@ -16,7 +16,13 @@ public interface ExerciseRepository extends JpaRepository<Exercise, Long> {
     // Findet Exercise anhand des Kurses und des Typen.
     List<Exercise> findByTypeAndCourse(String type, Course course);
 
-    //Methode ünerprüft, on es einträge gibt mit einem bestimmten Kurs und Typen gibt
-    @Query("SELECT e.course.courseId FROM Exercise e WHERE e.course.courseId = :courseID AND e.type = :type")
-    boolean existsByCourseIdAndType(@Param("courseID") Long courseID, @Param("type") String type);
+    //Methode ünerprüft, ob es einträge mit einer bestimmten KursId gibt
+    @Query("""
+            SELECT CASE WHEN COUNT(e) > 0 THEN true ELSE false END
+                FROM Exercise e
+                    WHERE e.course.courseId = :courseID
+            """)
+    boolean existsByCourseId(@Param("courseID") Long courseID);
+
+    String course(Course course);
 }

@@ -1,6 +1,9 @@
 package com.sep.sep_backend.configuration;
 
+import com.sep.sep_backend.exercise.Exercise;
+import com.sep.sep_backend.exercise.ExerciseRepository;
 import com.sep.sep_backend.exercise.ExerciseService;
+import com.sep.sep_backend.exercise.exerciseTypes.SingleChoiceDTO;
 import jakarta.transaction.Transactional;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
@@ -22,7 +25,7 @@ public class ExerciseInitializer {
     @Bean
     @Order(3)
     @Transactional
-    CommandLineRunner exerciseInit(CourseRepository courseRepository) {
+    CommandLineRunner exerciseInit(CourseRepository courseRepository, ExerciseRepository exerciseRepository) {
 
         return args -> {
             //Hier werden die Kurse nochmal geladen, damit der Initialisierer weiß, um welche Kurse es sich handelt.
@@ -30,21 +33,23 @@ public class ExerciseInitializer {
             Course fortgeschritten = courseRepository.findByCourseName("Fortgeschrittenenkurs");
             Course experte = courseRepository.findByCourseName("Expertenkurs");
 
-            exerciseService.createSingleChoiceExercise("Banana", courseAnfaenger);
-            exerciseService.createSingleChoiceExercise("hot", courseAnfaenger);
-            exerciseService.createSingleChoiceExercise("old", courseAnfaenger);
-            exerciseService.createSingleChoiceExercise("Water", courseAnfaenger);
-            exerciseService.createSingleChoiceExercise("Chair", courseAnfaenger);
-            exerciseService.createSingleChoiceExercise("Table", courseAnfaenger);
-            exerciseService.createSingleChoiceExercise("Summer", courseAnfaenger);
-            exerciseService.createSingleChoiceExercise("Sun", courseAnfaenger);
-            exerciseService.createSingleChoiceExercise("House", courseAnfaenger);
-            exerciseService.createSingleChoiceExercise("Holiday", courseAnfaenger);
-            exerciseService.createSingleChoiceExercise("Food", courseAnfaenger);
-            exerciseService.createSingleChoiceExercise("Breakfast", courseAnfaenger);
-            exerciseService.createSingleChoiceExercise("is", courseAnfaenger);
-            exerciseService.createSingleChoiceExercise("I", courseAnfaenger);
-            exerciseService.createSingleChoiceExercise("Boat", courseAnfaenger);
+            if(!exerciseRepository.existsByCourseId(courseAnfaenger.getCourseId())){
+                exerciseService.createSingleChoiceExercise("Banana", courseAnfaenger);
+                exerciseService.createSingleChoiceExercise("hot", courseAnfaenger);
+                exerciseService.createSingleChoiceExercise("old", courseAnfaenger);
+                exerciseService.createSingleChoiceExercise("Water", courseAnfaenger);
+                exerciseService.createSingleChoiceExercise("Chair", courseAnfaenger);
+                exerciseService.createSingleChoiceExercise("Table", courseAnfaenger);
+                exerciseService.createSingleChoiceExercise("Summer", courseAnfaenger);
+                exerciseService.createSingleChoiceExercise("Sun", courseAnfaenger);
+                exerciseService.createSingleChoiceExercise("House", courseAnfaenger);
+                exerciseService.createSingleChoiceExercise("Holiday", courseAnfaenger);
+                exerciseService.createSingleChoiceExercise("Food", courseAnfaenger);
+                exerciseService.createSingleChoiceExercise("Breakfast", courseAnfaenger);
+                exerciseService.createSingleChoiceExercise("is", courseAnfaenger);
+                exerciseService.createSingleChoiceExercise("I", courseAnfaenger);
+                exerciseService.createSingleChoiceExercise("Boat", courseAnfaenger);
+            }
 
 
 
