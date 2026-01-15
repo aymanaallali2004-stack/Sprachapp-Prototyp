@@ -73,13 +73,13 @@
 
       <!-- My Courses -->
       <div class="p-4 mt-6">
-        <h2 class="text-[22px] font-bold pb-3 pt-5">My Courses</h2>
+        <h2 class="text-[22px] font-bold pb-3 pt-5">Meine Kurse</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           <!-- Karte 1 -->
           <div
             class="flex flex-col gap-3 pb-3 bg-white dark:bg-slate-800 rounded-xl shadow-sm overflow-hidden transition-transform hover:scale-[1.02]"
           >
-            <button routerLink="/exercise1">
+            <button routerLink="/aufgaben">
             <div
               class="w-full bg-center bg-cover aspect-video"
               style="
@@ -87,12 +87,12 @@
               "
             ></div>
             <div class="p-4">
-              <p class="text-lg font-bold">Spanish for Beginners</p>
+              <p class="text-lg font-bold">Englisch für Anfänger</p>
               <div class="flex flex-col gap-2 mt-2">
                 <div class="rounded-full bg-slate-200 dark:bg-slate-700">
-                  <div class="h-2 rounded-full bg-secondary" style="width: 25%"></div>
+                  <div class="h-2 rounded-full bg-secondary" [style.width.%]="calculateProgressForBeginnerCourse()">      </div>
                 </div>
-                <p class="text-sm opacity-80">25% complete</p>
+                <p class="text-sm opacity-80"> {{calculateProgressForBeginnerCourse()}}% abgeschlossen</p>
               </div>
             </div>
             </button>
@@ -108,12 +108,12 @@
               "
             ></div>
             <div class="p-4">
-              <p class="text-lg font-bold">Advanced French</p>
+              <p class="text-lg font-bold">Englisch für Fortgeschrittene</p>
               <div class="flex flex-col gap-2 mt-2">
                 <div class="rounded-full bg-slate-200 dark:bg-slate-700">
                   <div class="h-2 rounded-full bg-secondary" style="width: 75%"></div>
                 </div>
-                <p class="text-sm opacity-80">75% complete</p>
+                <p class="text-sm opacity-80">75% abgeschlossen</p>
               </div>
             </div>
           </div>
@@ -128,12 +128,12 @@
               "
             ></div>
             <div class="p-4">
-              <p class="text-lg font-bold">Conversational German</p>
+              <p class="text-lg font-bold">Englisch für Experten</p>
               <div class="flex flex-col gap-2 mt-2">
                 <div class="rounded-full bg-slate-200 dark:bg-slate-700">
                   <div class="h-2 rounded-full bg-secondary" style="width: 50%"></div>
                 </div>
-                <p class="text-sm opacity-80">50% complete</p>
+                <p class="text-sm opacity-80">50% abgeschlossen</p>
               </div>
             </div>
           </div>
