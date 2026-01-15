@@ -14,13 +14,13 @@
       <!-- Welcome + CTA -->
       <div class="flex flex-wrap justify-between gap-3 p-4 items-center">
         <h1 class="text-slate-900 dark:text-white text-4xl font-black tracking-tight min-w-72">
-          Welcome back, {{ progress?.firstName || 'Learner' }}!
+          Wilkommen zurück, {{ progress?.firstName || 'Learner' }}!
         </h1>
         <button
           class="bg-secondary text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-opacity-90 transition flex items-center gap-2"
           (click)="continueLearning()"
         >
-          Continue Learning
+          Weiter lernen
           <span class="material-symbols-outlined">arrow_forward</span>
         </button>
 
@@ -38,10 +38,10 @@
       <!-- Progress + Achievements -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 p-4 mt-6">
         <div class="lg:col-span-2 bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm">
-          <h2 class="text-[22px] font-bold pb-3 pt-2">Overall Progress</h2>
+          <h2 class="text-[22px] font-bold pb-3 pt-2">Allgemeiner Fortschritt</h2>
           <div class="flex flex-col gap-3">
             <div class="flex gap-6 justify-between items-center">
-              <p class="text-base font-medium">You've completed {{ progress?.overallPercentage ?? 0 }}% of your goals. Keep it up!</p>
+              <p class="text-base font-medium">Du hast {{ progress?.overallPercentage ?? 0 }}% von deinem Ziel erreicht. Weiter so!</p>
               <p class="text-lg font-bold">{{ progress?.overallPercentage ?? 0 }}%</p>
             </div>
             <div class="rounded-full bg-slate-200 dark:bg-slate-700">
@@ -51,14 +51,14 @@
           <div class="mt-6 grid grid-cols-2 md:grid-cols-3 gap-4 text-center">
             <div class="bg-primary/10 dark:bg-primary/20 p-4 rounded-lg">
               <p class="text-primary text-3xl font-bold">{{ progress?.lessonsCompleted ?? 0 }}</p>
-              <p class="text-sm mt-1">Lessons Completed</p>
+              <p class="text-sm mt-1">Abgeschlossene Lektionen</p>
             </div>
             <div class="bg-primary/10 dark:bg-primary/20 p-4 rounded-lg">
               <p class="text-primary text-3xl font-bold">{{ progress?.wordsLearned ?? 0 }}</p>
-              <p class="text-sm mt-1">Words Learned</p>
+              <p class="text-sm mt-1">Gelernte Wörter</p>
 
               <button class="mt-3 text-xs bg-secondary text-white py-1 px-3 rounded-full"
-                      routerLink="/learnedWords">View Vocabulary!</button>
+                      routerLink="/learnedWords">Vokabeln einsehen!</button>
 
             </div>
 
@@ -73,7 +73,7 @@
 
       <!-- My Courses -->
       <div class="p-4 mt-6">
-        <h2 class="text-[22px] font-bold pb-3 pt-5">My Courses</h2>
+        <h2 class="text-[22px] font-bold pb-3 pt-5">Meine Kurse</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           <!-- Karte 1 -->
           <div
@@ -86,12 +86,12 @@
               "
             ></div>
             <div class="p-4">
-              <p class="text-lg font-bold">Spanish for Beginners</p>
+              <p class="text-lg font-bold">Spanisch für Anfänger</p>
               <div class="flex flex-col gap-2 mt-2">
                 <div class="rounded-full bg-slate-200 dark:bg-slate-700">
                   <div class="h-2 rounded-full bg-secondary" style="width: 25%"></div>
                 </div>
-                <p class="text-sm opacity-80">25% complete</p>
+                <p class="text-sm opacity-80">25% abgeschlossen</p>
               </div>
             </div>
           </div>
@@ -106,12 +106,12 @@
               "
             ></div>
             <div class="p-4">
-              <p class="text-lg font-bold">Advanced French</p>
+              <p class="text-lg font-bold">Fortgeschrittenes Französisch</p>
               <div class="flex flex-col gap-2 mt-2">
                 <div class="rounded-full bg-slate-200 dark:bg-slate-700">
                   <div class="h-2 rounded-full bg-secondary" style="width: 75%"></div>
                 </div>
-                <p class="text-sm opacity-80">75% complete</p>
+                <p class="text-sm opacity-80">75% abgeschlossen</p>
               </div>
             </div>
           </div>
@@ -126,12 +126,12 @@
               "
             ></div>
             <div class="p-4">
-              <p class="text-lg font-bold">Conversational German</p>
+              <p class="text-lg font-bold">Alltägliches Deutsch</p>
               <div class="flex flex-col gap-2 mt-2">
                 <div class="rounded-full bg-slate-200 dark:bg-slate-700">
                   <div class="h-2 rounded-full bg-secondary" style="width: 50%"></div>
                 </div>
-                <p class="text-sm opacity-80">50% complete</p>
+                <p class="text-sm opacity-80">50% abgeschlossen</p>
               </div>
             </div>
           </div>
@@ -139,7 +139,7 @@
 
         <!-- Course Achievements -->
          <div class="mt-8">
-            <h3 class="text-lg font-bold mb-4">Course Achievements</h3>
+            <h3 class="text-lg font-bold mb-4">Kurserfolge</h3>
             <app-achievements [userId]="userId"></app-achievements>
          </div>
       </div>
