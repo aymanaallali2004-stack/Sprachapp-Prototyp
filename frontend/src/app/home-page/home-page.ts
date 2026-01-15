@@ -28,8 +28,6 @@ export class HomePage implements OnInit {
 
 
   showStreakWarning = false;
-  snackbarVisible = false;
-  snackbarMessage = '';
 
   constructor(
     private progressService: ProgressService,
@@ -51,17 +49,9 @@ export class HomePage implements OnInit {
     this.getLearnedWords();
   }
 
-  showSnackbar(message: string) {
-    this.snackbarMessage = message;
-    this.snackbarVisible = true;
-
-    setTimeout(() => {
-      this.snackbarVisible = false;
-    }, 5000); // disappear after 3 sec
-  }
-
   continueLearning() {
-    this.showSnackbar("Es geht später weiter, diese Implementierung fehlt noch :)");
+    this.router.navigate(['/lektionsauswahl']);
+    return;
   }
 
   // Diese Methode lädt die Anzahl an gelernten Vokabeln, in dem es den progressService aufruft.
