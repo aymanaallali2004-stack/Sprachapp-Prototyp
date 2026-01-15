@@ -1,6 +1,6 @@
 import {Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
-import {SingleChoiceAnswerDTO} from '../interfaces/SingleChoiceAnswerDTO';
+import {CheckSingleChoiceDTO} from '../interfaces/CheckSingleChoiceDTO';
 import {CheckAnswerResponseDTO} from '../interfaces/CheckAnswerResponseDTO';
 
 @Injectable({
@@ -12,10 +12,10 @@ export class ExerciseService {
 
   }
   // API-Aufruf an die Controller-Klasse, die den Service aufruft.
-  checkSingleChoiceAnswer(singleChoiceAnswerDTO: SingleChoiceAnswerDTO) {
+  checkSingleChoiceAnswer(checkSingleChoiceDTO: CheckSingleChoiceDTO) {
    return this.http.post<CheckAnswerResponseDTO>(
       'http://localhost:8080/api/exercises/singleChoice/check',
-      singleChoiceAnswerDTO);
+      checkSingleChoiceDTO);
   }
 
 }

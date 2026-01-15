@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import {ExerciseService} from '../exercise-service';
 import {AuthService} from '../../auth/auth.service';
 import {AufgabenService} from '../../aufgabenservice/aufgabenservice';
-import {SingleChoiceAnswerDTO} from '../../interfaces/SingleChoiceAnswerDTO';
+import {CheckSingleChoiceDTO} from '../../interfaces/CheckSingleChoiceDTO';
 
 @Component({
   selector: 'app-single-choice',
@@ -34,30 +34,43 @@ export class SingleChoice{
 
   task!: string;
   correctAnswer!: string;
-  falseAnswer: string[] = [];
-
   allSolutions: string[] = [];
   selectedAnswer: string | null = null;
-  filledbars: number = Math.floor(Math.random() * 5) + 1; // developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Math/random
+  filledBars: number = Math.floor(Math.random() * 5) + 1; // developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Math/random
 
 
   snackbarVisible = false;
 
   @Input()
-  set data(d: any) { // Alle Daten werden vom Backend/Aufgabenservice in die Daten die, die Single Choice Komponente benutzen kann umgewandelt
-    this.task = d.question;
-    this.correctAnswer = d.answer;
-    this.falseAnswer = d.falseAnswers;
+  set data(d: any) {
+      if (!d || d === " ") return;
 
-    this.filledbars = Math.floor(Math.random() * 5) + 1; // developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Math/random
+      this.task = d.question;
+      this.correctAnswer = d.answer;
+      this.allSolutions = d.allSolutions;
 
-    this.selectedAnswer = null;
-    this.allSolutions = [
-      this.correctAnswer,
-      ...this.falseAnswer
-    ].sort(() => Math.random() - 0.5);
+      const currentIndex = this.aufgabenService.index();
+      const savedAnswers = this.aufgabenService.clicked();
+
+      if (savedAnswers && savedAnswers[currentIndex]) {
+        this.selectedAnswer = savedAnswers[currentIndex];
+      } else {
+        this.selectedAnswer = null;
+      }
   }
 
+  saveProgress() {
+    const currentIndex = this.aufgabenService.index();
+    const currentClicked = [...this.aufgabenService.clicked()];
+
+    while (currentClicked.length <= currentIndex) {
+      currentClicked.push('');
+    }
+
+    currentClicked[currentIndex] = this.selectedAnswer ?? '';
+    this.aufgabenService.clicked.set(currentClicked);
+    this.aufgabenService.saveGameState();
+  }
   checkSolution() {
     const task = this.aufgabenService.currentTask();
 
@@ -65,17 +78,26 @@ export class SingleChoice{
     if (!this.selectedAnswer || !task || !this.userId) return;
 
     // Erstelle ein Objekt, das exakt dem Interface entspricht
-    const answerDTO: SingleChoiceAnswerDTO = {
+    const answerDTO: CheckSingleChoiceDTO = {
       userId: Number(this.userId),
       vocabularyId: Number(task.vocabularyId),
       exerciseId: Number(task.exerciseId),
-      selectedAnswer: this.selectedAnswer // Deine Variable aus der Komponente!
+      selectedAnswer: this.selectedAnswer,
+      index: this.aufgabenService.index(),
+      clicked: this.aufgabenService.clicked()
     };
 
     this.exerciseService.checkSingleChoiceAnswer(answerDTO).subscribe({
       next: (response: any) => {
         if (response && response.check) {
           this.correct.emit();
+          // Wenn Backend sagt is true, dann wird der IsCorrect-Array geupdated an der Stelle am Index.
+          if(response.check === true) {
+            this.aufgabenService.updateIsCorrectArray();
+          }
+          else {
+            return;
+          }
         } else {
           this.snackbarVisible = true;
           setTimeout(() => this.snackbarVisible = false, 2000);

@@ -13,7 +13,7 @@ public class TokenService {
     private final AuthTokenRepository authTokenRepository;
 
     // Token-Gültigkeit: 30 Minuten (kannst du bei Bedarf anpassen)
-    private final Duration tokenLifetime = Duration.ofMinutes(30);
+    private final Duration tokenLifetime = Duration.ofMinutes(60);
 
     public TokenService(AuthTokenRepository authTokenRepository) {
         this.authTokenRepository = authTokenRepository;

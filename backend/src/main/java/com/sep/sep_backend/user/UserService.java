@@ -7,7 +7,6 @@ import com.sep.sep_backend.userVocabulary.UserVocabularyRepository;
 import com.sep.sep_backend.vocabulary.VocabularyRepository;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 import com.sep.sep_backend.leaderboard.LeaderboardDTO;
 
@@ -64,6 +63,7 @@ public class UserService {
             userVocabulary.setLearned(false);
             userVocabularyRepository.save(userVocabulary);
         }
+
 
         // 4. Speichern
         return savedUser;

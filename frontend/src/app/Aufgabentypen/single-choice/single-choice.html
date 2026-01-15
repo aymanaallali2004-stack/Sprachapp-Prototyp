@@ -60,8 +60,8 @@
       <div
         *ngFor="let i of [1,2,3,4,5]; let idx = index"
         class="w-10 h-1 rounded"
-        [class.bg-black]="idx < filledbars"
-        [class.bg-gray-300]="idx >= filledbars">
+        [class.bg-black]="idx < filledBars"
+        [class.bg-gray-300]="idx >= filledBars">
       </div>
       <svg class="w-[18px] h-[18px] text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 11h2v5m-2 0h4m-2.592-8.5h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
@@ -98,7 +98,7 @@
           class="w-full border-b border-default sm:border-b-0 sm:border-r flex-1">
         <label
           class="flex items-center ps-3 py-3 cursor-pointer hover:bg-neutral-secondary-soft select-none">
-          <input type="radio" name="antwort" [value]="wort" [(ngModel)]="selectedAnswer"
+          <input type="radio" name="antwort" [value]="wort" [(ngModel)]="selectedAnswer" (ngModelChange)="saveProgress()"
                  class="w-4 h-4 mr-2 border border-default-medium rounded-full bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft cursor-pointer"/>
           <span class="text-sm font-medium text-heading"> {{ wort }} </span>
         </label>
@@ -111,7 +111,7 @@
   <button class=" w-full bg-primary text-white text-3xl font-bold py-3 rounded-lg shadow-md
          hover:bg-opacity-90 flex items-center justify-center gap-2
          hover:scale-[1.09] transition duration-200"
-          (click)="checkSolution()"> >
+          (click)="checkSolution()"> Überprüfung
   </button>
 
   <!-- Snackbar für Antwort -->
