@@ -1,6 +1,10 @@
-import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import {Component, Input, Output, EventEmitter, inject,} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import {ExerciseService} from '../exercise-service';
+import {AuthService} from '../../auth/auth.service';
+import {AufgabenService} from '../../aufgabenservice/aufgabenservice';
+import {SingleChoiceAnswerDTO} from '../../interfaces/SingleChoiceAnswerDTO';
 
 @Component({
   selector: 'app-single-choice',
@@ -18,6 +22,13 @@ import { FormsModule } from '@angular/forms';
 */
 
 export class SingleChoice{
+
+  private exerciseService= inject(ExerciseService);
+  private  authService = inject(AuthService);
+  private aufgabenService = inject(AufgabenService);
+
+
+  userId = this.authService.getUserId();
 
   @Output() correct = new EventEmitter<void>(); // Emitted Signal wenn Antwort richtig sein sollte
 
@@ -48,13 +59,29 @@ export class SingleChoice{
   }
 
   checkSolution() {
-    if (this.selectedAnswer === this.correctAnswer) {
-      this.correct.emit();
-    } else {
-      this.snackbarVisible = true;
-      setTimeout(() => {
-        this.snackbarVisible = false;
-      }, 2000); // disappear after 2 sec
-    }
+    const task = this.aufgabenService.currentTask();
+
+    // Sicherheitscheck: Nur weitermachen, wenn alles da ist
+    if (!this.selectedAnswer || !task || !this.userId) return;
+
+    // Erstelle ein Objekt, das exakt dem Interface entspricht
+    const answerDTO: SingleChoiceAnswerDTO = {
+      userId: Number(this.userId),
+      vocabularyId: Number(task.vocabularyId),
+      exerciseId: Number(task.exerciseId),
+      selectedAnswer: this.selectedAnswer // Deine Variable aus der Komponente!
+    };
+
+    this.exerciseService.checkSingleChoiceAnswer(answerDTO).subscribe({
+      next: (response: any) => {
+        if (response && response.check) {
+          this.correct.emit();
+        } else {
+          this.snackbarVisible = true;
+          setTimeout(() => this.snackbarVisible = false, 2000);
+        }
+      },
+      error: (err) => console.error('Fehler bei der Prüfung:', err)
+    });
   }
 }

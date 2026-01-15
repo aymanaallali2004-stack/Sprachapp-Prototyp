@@ -3,72 +3,141 @@ package com.sep.sep_backend.exercise;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sep.sep_backend.course.Course;
 import com.sep.sep_backend.course.CourseRepository;
+import com.sep.sep_backend.exercise.exerciseTypes.SingleChoiceAnswerDTO;
 import com.sep.sep_backend.exercise.exerciseTypes.SingleChoiceDTO;
+import com.sep.sep_backend.user.UserService;
 import com.sep.sep_backend.vocabulary.Vocabulary;
 import com.sep.sep_backend.vocabulary.VocabularyService;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.sep.sep_backend.vocabulary.VocabularyRepository;
+import com.sep.sep_backend.userVocabulary.UserVocabularyService;
+
 import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class ExerciseService {
 
+    private final UserVocabularyService userVocabularyService;
+
     private final ExerciseRepository exerciseRepository;
+
     private final VocabularyRepository vocabularyRepository;
 
     private final CourseRepository courseRepository;
 
     private final VocabularyService vocabularyService;
 
+    private final UserService userService;
+
     @Autowired
     private ObjectMapper objectMapper; // Verwandelt JSON-Strings in Java-Objekte
-    public ExerciseService(ExerciseRepository exerciseRepository,
-                           VocabularyRepository vocabularyRepository, CourseRepository courseRepository, VocabularyService vocabularyService) {
+    public ExerciseService(UserVocabularyService userVocabularyService,
+                           ExerciseRepository exerciseRepository,
+                           VocabularyRepository vocabularyRepository,
+                           CourseRepository courseRepository,
+                           VocabularyService vocabularyService,
+                           UserService userService) {
+
+        this.userVocabularyService = userVocabularyService;
         this.exerciseRepository = exerciseRepository;
         this.vocabularyRepository = vocabularyRepository;
         this.courseRepository = courseRepository;
         this.vocabularyService = vocabularyService;
+        this.userService = userService;
+
     }
 
+    // Diese Methode nimmt einen String und einen Course entgegen, um dafür eine SingleChoiceExercise zu erstellen.
     @Transactional
     public void createSingleChoiceExercise(String englishWord, Course course){
-        if (vocabularyRepository.existsByEnglishWord(englishWord)) {
-            Vocabulary voc = vocabularyRepository.findByEnglishWord(englishWord);
-            List<Vocabulary> list = vocabularyService.loadVocabularyForSingleChoice(voc.getEnglishWord(), voc.getDifficulty(), false);
+        Vocabulary voc = vocabularyRepository.findByEnglishWord(englishWord);
+        if (voc == null) {
+            System.out.println("WARNUNG: Vokabel " + englishWord + " fehlt!");
+            return;
+        }
+        List<Vocabulary> list = vocabularyService.loadVocabularyForSingleChoice(voc.getEnglishWord(), voc.getDifficulty(), false);
 
-            SingleChoiceDTO dto = new SingleChoiceDTO();
-            dto.setAnswer(voc.getEnglishWord());
-            dto.setQuestion(voc.getGermanWord());
-
-            List<String> falseAnswers = new ArrayList<>();
-            for (Vocabulary v : list) {
+        List<String> falseAnswers = new ArrayList<>();
+        for (Vocabulary v : list) {
                 falseAnswers.add(v.getEnglishWord());
-            }
-            dto.setFalseAnswers(falseAnswers);
+        }
+        // Hier wird das SingleChoiceDTO erstellt.
+        SingleChoiceDTO dto = new SingleChoiceDTO();
+        dto.setVocabularyId(voc.getVocabularyId());
+        dto.setAnswer(voc.getEnglishWord());
+        dto.setQuestion(voc.getGermanWord());
+        dto.setFalseAnswers(falseAnswers);
 
-            Exercise exercise = new Exercise();
-            exercise.setType("SingleChoice");
-            exercise.setExerciseContentDTO(dto);
-            exercise.setCourse(course);
+        Exercise exercise = new Exercise();
+        exercise.setExerciseContentDTO(dto);
+        if (course == null) {
+            throw new IllegalArgumentException("Kurs darf nicht null sein!");
+        }
+        exercise.setCourse(course);
 
-            // Speichern nur, wenn diese spezifische Übung noch nicht existiert
+        try {
             exerciseRepository.saveAndFlush(exercise);
-            System.out.println("Exercise für " + englishWord + " erstellt.");
-        } else {
-            System.out.println("WARNUNG: Vokabel " + englishWord + " fehlt in der DB!");
+            System.out.println("Erfolgreich gespeichert: " + englishWord);
+        } catch (Exception e) {
+            System.err.println("Fehler beim Speichern von " + englishWord + ": " + e.getMessage());
         }
     }
 
+    // Hier werden die eigentlichen SingleChoiceDTOs geladen.
     public List<SingleChoiceDTO> loadOnlySingleChoiceExercises() {
         Course anfaenger = courseRepository.findByCourseName("Anfängerkurs");
         // 1. Hole alle Exercises vom Typ 'SingleChoice' und die, die mit Anfängerkurs verbunden sind.
         List<Exercise> exercises = exerciseRepository.findByTypeAndCourse("SingleChoice", anfaenger);
-        return exercises.stream().map(e -> {
-            // Wandelt das Objekt direkt in das Ziel-DTO um (ohne String-Umweg)
-            return objectMapper.convertValue(e.getExerciseContentDTO(), SingleChoiceDTO.class);
-        }).toList();
+        return exercises.stream()
+                .map(this::toSingleChoiceDTO)
+                .toList();
     }
+
+    //Methode wird benutzt, um ein korrektes DTO für das Frontend zu bauen.
+    public SingleChoiceDTO toSingleChoiceDTO(Exercise exercise) {
+
+        SingleChoiceDTO content =
+                objectMapper.convertValue(
+                        exercise.getExerciseContentDTO(),
+                        SingleChoiceDTO.class
+                );
+
+        SingleChoiceDTO dto = new SingleChoiceDTO();
+        dto.setExerciseId(exercise.getExerciseID());
+        dto.setVocabularyId(content.getVocabularyId());
+        dto.setQuestion(content.getQuestion());
+        dto.setAnswer(content.getAnswer());
+        dto.setFalseAnswers(content.getFalseAnswers());
+
+        return dto;
+    }
+
+    // Diese Methode ist dafür da, um die angekreuzte Option aus dem Backend zu überprüfen.
+    // Sie nimmt eine SingleChoiceDTO entgegen.
+    // Und gibt ein boolean zurück.
+    public boolean checkSingleChoiceAnswer(SingleChoiceAnswerDTO dto) {
+
+        Long userId = userService.getById(dto.getUserId()).getId();
+
+        Exercise exercise = exerciseRepository
+                .findById(dto.getExerciseId())
+                .orElseThrow();
+
+        SingleChoiceDTO content =
+                objectMapper.convertValue(
+                        exercise.getExerciseContentDTO(),
+                        SingleChoiceDTO.class
+                );
+
+        if(content.getAnswer().equals(dto.getSelectedAnswer())) {
+            this.userVocabularyService.markVocabularyAsLearned(userId, dto.getVocabularyId());
+            return true;
+        }
+        else
+            return false;
+    }
+
 }

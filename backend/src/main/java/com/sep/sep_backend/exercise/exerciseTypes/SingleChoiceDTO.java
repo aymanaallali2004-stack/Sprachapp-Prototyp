@@ -10,6 +10,10 @@ import java.util.List;
 @Setter
 public class SingleChoiceDTO extends ExerciseContentDTO {
 
+    private Long exerciseId;
+
+    private Long vocabularyId;
+
     private String question;
 
     private String answer;

@@ -5,12 +5,12 @@ import jakarta.transaction.Transactional;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.DependsOn;
 import org.springframework.core.annotation.Order;
 import com.sep.sep_backend.course.CourseRepository;
 import com.sep.sep_backend.course.Course;
 
 @Configuration
-@Order(3)
 public class ExerciseInitializer {
 
     private final ExerciseService exerciseService;
@@ -20,6 +20,7 @@ public class ExerciseInitializer {
     }
 
     @Bean
+    @Order(3)
     @Transactional
     CommandLineRunner exerciseInit(CourseRepository courseRepository) {
 
@@ -39,6 +40,11 @@ public class ExerciseInitializer {
             exerciseService.createSingleChoiceExercise("Sun", courseAnfaenger);
             exerciseService.createSingleChoiceExercise("House", courseAnfaenger);
             exerciseService.createSingleChoiceExercise("Holiday", courseAnfaenger);
+            exerciseService.createSingleChoiceExercise("Food", courseAnfaenger);
+            exerciseService.createSingleChoiceExercise("Breakfast", courseAnfaenger);
+            exerciseService.createSingleChoiceExercise("is", courseAnfaenger);
+            exerciseService.createSingleChoiceExercise("I", courseAnfaenger);
+            exerciseService.createSingleChoiceExercise("Boat", courseAnfaenger);
 
 
 
