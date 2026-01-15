@@ -7,6 +7,9 @@ import com.sep.sep_backend.userVocabulary.UserVocabularyRepository;
 import com.sep.sep_backend.vocabulary.VocabularyRepository;
 
 import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
+import com.sep.sep_backend.leaderboard.LeaderboardDTO;
 
 import org.springframework.transaction.annotation.Transactional;
 
@@ -88,5 +91,16 @@ public class UserService {
 
     public User save(User user) {
         return userRepository.save(user);
+    }
+
+    @Transactional(readOnly = true)
+    public List<LeaderboardDTO> getLeaderboard() {
+        return userRepository.findAllByOrderByLevelDescCurrentXpDesc().stream()
+                .map(user -> new LeaderboardDTO(
+                        user.getId(),
+                        user.getUsername(),
+                        user.getLevel(),
+                        user.getCurrentXp()))
+                .collect(Collectors.toList());
     }
 }

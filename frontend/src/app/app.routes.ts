@@ -7,9 +7,9 @@ import { authGuard } from './auth/auth.guard';
 import { Satzbau } from './Aufgabentypen/satzbau/satzbau';
 import {Login} from './login/login';
 import { Lektionsauswahl } from './lektionsauswahl/lektionsauswahl';
-import {LearnedWords} from './home-page/learnedWords/learnedWords';
-import {SingleChoice} from './Aufgabentypen/single-choice/single-choice';
-import {Exercise1} from './course/exercise1/exercise1';
+import { LearnedWords } from './home-page/learnedWords/learnedWords';
+import { SingleChoice } from './Aufgabentypen/single-choice/single-choice';
+import { Leaderboard } from './leaderboard/leaderboard';
 
 export const routes: Routes = [
   // Startseite → Redirect zu /auth/register
@@ -32,10 +32,10 @@ export const routes: Routes = [
   { path: 'satzbau' , component: Satzbau, canActivate: [authGuard]},
   //Single Choice
   { path: 'single-choice', component: SingleChoice, canActivate: [authGuard]},
-  //Beginner Lexion
-  { path: 'exercise1', component: Exercise1, canActivate: [authGuard]},
   // Aufgaben werden geladen
   { path: 'aufgaben', loadComponent: () => import('./aufgabenservice/aufgabenhost').then(m => m.AufgabenHostComponent), canActivate: [authGuard]},
+  // Rangliste (geschützt)
+  { path: 'leaderboard', component: Leaderboard, canActivate: [authGuard] },
 
   // Fallback
   { path: '**', redirectTo: '' },

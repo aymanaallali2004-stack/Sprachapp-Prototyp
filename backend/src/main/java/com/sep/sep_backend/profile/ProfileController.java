@@ -1,6 +1,8 @@
 package com.sep.sep_backend.profile;
 
 import com.sep.sep_backend.levelsystem.LevelConfig;
+import com.sep.sep_backend.levelsystem.LevelProgress;
+import com.sep.sep_backend.levelsystem.LevelSystemService;
 import com.sep.sep_backend.user.User;
 import com.sep.sep_backend.user.UserService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -10,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * REST-Controller für das Benutzerprofil.
@@ -28,10 +31,13 @@ public class ProfileController {
 
     private final UserService userService;
     private final ProfileImageService profileImageService;
+    private final LevelSystemService levelSystemService;
 
-    public ProfileController(UserService userService, ProfileImageService profileImageService) {
+    public ProfileController(UserService userService, ProfileImageService profileImageService,
+            LevelSystemService levelSystemService) {
         this.userService = userService;
         this.profileImageService = profileImageService;
+        this.levelSystemService = levelSystemService;
     }
 
     @GetMapping
@@ -58,8 +64,6 @@ public class ProfileController {
         if (maxLevel) {
             currentXp = 0;
             xpToNextLevel = 0;
-        } else if (xpToNextLevel > 0) {
-            currentXp = Math.min(currentXp, xpToNextLevel - 1);
         }
 
         int totalXp = Math.max(0, user.getTotalXp());
@@ -148,6 +152,7 @@ public class ProfileController {
     // Test 5 XP hinzufügen
     @PostMapping(path = "/test-xp")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Transactional
     public void addTestXp(HttpServletRequest request) {
 
         Long userId = (Long) request.getAttribute("authUserId");
@@ -162,17 +167,12 @@ public class ProfileController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage());
         }
 
-        // 5 XP hinzufügen
-        user.setTotalXp(user.getTotalXp() + 5);
-        user.setCurrentXp(user.getCurrentXp() + 5);
+        // wir benutzen LevelSystemService um xp hinzuzufügen
+        LevelProgress result = levelSystemService.addXp(user.getLevel(), user.getCurrentXp(), 5);
 
-        // Level-Up Logik
-        int xpNeeded = LevelConfig.xpNeededForNextLevel(user.getLevel());
-        while (user.getCurrentXp() >= xpNeeded && !LevelConfig.isMaxLevel(user.getLevel())) {
-            user.setCurrentXp(user.getCurrentXp() - xpNeeded);
-            user.setLevel(user.getLevel() + 1);
-            xpNeeded = LevelConfig.xpNeededForNextLevel(user.getLevel());
-        }
+        user.setLevel(result.newLevel());
+        user.setCurrentXp(result.newCurrentXp());
+        user.setTotalXp(user.getTotalXp() + 5);
 
         // Speichern
         userService.save(user);
