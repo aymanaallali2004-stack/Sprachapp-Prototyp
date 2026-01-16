@@ -75,7 +75,10 @@ export class SingleChoice{
 
   checkSolution() {
     const task = this.aufgabenService.currentTask();
+    const currentIndex = this.aufgabenService.index();
+
     if (!this.selectedAnswer || !task || !this.userId) return;
+    this.saveProgress();
 
     // SÄUBERUNG: Wir stellen sicher, dass JEDES Element im clicked-Array ein String ist
     const cleanedClicked = this.aufgabenService.clicked().map(item => {
@@ -88,26 +91,19 @@ export class SingleChoice{
       vocabularyId: Number(task.vocabularyId),
       exerciseId: Number(task.exerciseId),
       selectedAnswer: String(this.selectedAnswer),
-      index: Number(this.aufgabenService.index()),
+      index: currentIndex,
       clicked: cleanedClicked // Hier das gesäuberte Array nutzen
     };
 
     this.exerciseService.checkSingleChoiceAnswer(answerDTO).subscribe({
       next: (response: any) => {
-        if (response && response.check) {
+        if (response?.check === true) {
+          this.aufgabenService.updateIsCorrectArray();
           this.correct.emit();
-          // Wenn Backend sagt is true, dann wird der IsCorrect-Array geupdated an der Stelle am Index.
-          if(response.check === true) {
-            this.aufgabenService.updateIsCorrectArray();
-          }
-          else {
-            return;
-          }
         } else {
           this.snackbarVisible = true;
           setTimeout(() => this.snackbarVisible = false, 2000);
         }
-        this.saveProgress();
       },
       error: (err) => console.error('Fehler bei der Prüfung:' + JSON.stringify(answerDTO), err)
     });
