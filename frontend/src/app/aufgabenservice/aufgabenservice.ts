@@ -9,6 +9,20 @@ export class AufgabenService {
     kursId: 'EN_anfaenger',
     tasks: [
       {
+        eType: 'MC',
+        task: 'Welche Bedeutungen hat "Light"?',
+        askIfCorrect: 'false',
+        answers: ['Spiel', 'Sanft', 'Nacht'],
+        falseAnswers: ['Licht', 'Leicht']
+      },
+      {
+        eType: 'MC',
+        task: 'Was heißt "Match" nochmal alles auf Deutsch?',
+        askIfCorrect: 'true',
+        answers: ['Streichholz', 'Spiel', 'Gegner'],
+        falseAnswers: ['Sieg', 'Verloren', 'Herz']
+      },
+      {
         eType: 'Freitext',
         question: 'Money',
         answer: 'Geld',
@@ -83,5 +97,6 @@ export class AufgabenService {
   reset(){
     this.index.set(0);
     this.currentTask.set(this.daten.tasks[0]);
+    this.maxIndex = 0;
   }
 }
