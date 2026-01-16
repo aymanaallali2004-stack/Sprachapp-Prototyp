@@ -17,4 +17,5 @@ export class ExerciseService {
       'http://localhost:8080/api/exercises/singleChoice/check',
       checkSingleChoiceDTO);
   }
+
 }

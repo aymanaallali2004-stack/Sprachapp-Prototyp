@@ -38,6 +38,7 @@ export class HomePage implements OnInit {
     private streakService: StreakService,
     private router: Router,
 ) { }
+
   private host = inject(BeginnerCourseService);
 
   ngOnInit(): void {

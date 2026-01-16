@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BeginnerCourseService } from './beginner-course.service';
 import { SingleChoice } from '../Aufgabentypen/single-choice/single-choice';
@@ -11,7 +11,7 @@ import { Freitext } from '../Aufgabentypen/freitext/freitext';
   imports: [CommonModule, SingleChoice, Satzbau, Freitext],
   templateUrl: './beginnercourse-host.html'
 })
-export class AufgabenHostComponent implements OnInit{
+export class BeginnerCourseHost implements OnInit{
   constructor(public service: BeginnerCourseService) {}
   snackbarVisible = false;
   userID = 1;

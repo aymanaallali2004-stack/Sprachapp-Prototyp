@@ -2,7 +2,7 @@ import { TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { BeginnerCourseService } from './beginner-course.service';
 
-describe('BeginnerCourse', () => {
+describe('BeginnerCourseService', () => {
   let service: BeginnerCourseService;
 
   beforeEach(() => {

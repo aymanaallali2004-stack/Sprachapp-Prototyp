@@ -132,7 +132,6 @@ export class BeginnerCourseService {
     this.saveGameState();
   }
 
-
   back() {
     if (this.index() > 0) {
       this.index.set(this.index()-1);
@@ -159,11 +158,22 @@ export class BeginnerCourseService {
 
   // Berechnet den Fortschritt von den geladenen Aufgaben.
   calculateProgress(): number{
-    return Math.floor((this.index()) / this.tasks().length * 100);
+    const progress = Math.floor((this.index()) / this.tasks().length * 100);
+    if(!progress) {
+      return 0;
+    }
+    else
+    return progress;
   }
 
+  //Berechnet das Maximum anhand der geladenen Daten.
   calculateMax(): number {
-    return Math.floor((this.maxIndex) / this.tasks().length * 100);
+    const max = Math.floor((this.maxIndex) / this.tasks().length * 100);
+    if(!max) {
+      return 0;
+    }
+    else
+    return max;
   }
 
   // Updatet das isCorrect-Array, dass für das weiter clicken in dem Kurs ist.

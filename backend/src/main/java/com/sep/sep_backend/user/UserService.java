@@ -62,6 +62,7 @@ public class UserService {
         // UserVocabularyEntity verbunden
         // und erhält Zugriff auf seine eigenen Vokabeln.
         List<Vocabulary> Vocabularies = vocabularyRepository.findVocabularyByDifficulty("easy");
+
         for (Vocabulary vocs : Vocabularies) {
             UserVocabulary userVocabulary = new UserVocabulary();
             userVocabulary.setUser(savedUser);

@@ -98,7 +98,7 @@
           class="w-full border-b border-default sm:border-b-0 sm:border-r flex-1">
         <label
           class="flex items-center ps-3 py-3 cursor-pointer hover:bg-neutral-secondary-soft select-none">
-          <input type="radio" name="antwort" [value]="wort" [(ngModel)]="selectedAnswer"
+          <input type="radio" name="antwort" [value]="wort" [(ngModel)]="selectedAnswer" (ngModelChange)="saveProgress()"
                  class="w-4 h-4 mr-2 border border-default-medium rounded-full bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft cursor-pointer"/>
           <span class="text-sm font-medium text-heading"> {{ wort }} </span>
         </label>
@@ -111,7 +111,7 @@
   <button class=" w-full bg-primary text-white text-3xl font-bold py-3 rounded-lg shadow-md
          hover:bg-opacity-90 flex items-center justify-center gap-2
          hover:scale-[1.09] transition duration-200"
-          (click)="checkSolution()"> >
+          (click)="checkSolution()"> Überprüfung
   </button>
 
   <!-- Snackbar für Antwort -->
