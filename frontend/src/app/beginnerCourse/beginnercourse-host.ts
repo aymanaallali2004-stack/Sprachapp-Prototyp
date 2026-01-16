@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BeginnerCourseService } from './beginner-course.service';
 import { SingleChoice } from '../Aufgabentypen/single-choice/single-choice';
@@ -11,15 +11,17 @@ import { Freitext } from '../Aufgabentypen/freitext/freitext';
   imports: [CommonModule, SingleChoice, Satzbau, Freitext],
   templateUrl: './beginnercourse-host.html'
 })
-export class AufgabenHostComponent {
+export class AufgabenHostComponent implements OnInit{
   constructor(public service: BeginnerCourseService) {}
   snackbarVisible = false;
   userID = 1;
   courseID = 1;
 
+  ngOnInit(): void {
+    this.service.loadTasks();
+  }
   // Wenn korrekt, Service aufrufen
   onCorrect() {
-    console.log("onCorrect wurde ausgelöst!")
     this.service.next();
     this.snackbarVisible = true;
     setTimeout(() => {

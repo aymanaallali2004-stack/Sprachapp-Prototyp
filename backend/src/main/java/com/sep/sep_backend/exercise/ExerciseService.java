@@ -5,9 +5,9 @@ import com.sep.sep_backend.course.Course;
 import com.sep.sep_backend.course.CourseRepository;
 import com.sep.sep_backend.exercise.exerciseTypes.CheckSingleChoiceDTO;
 import com.sep.sep_backend.exercise.exerciseTypes.SingleChoiceDTO;
-import com.sep.sep_backend.user.UserService;
 import com.sep.sep_backend.vocabulary.Vocabulary;
 import com.sep.sep_backend.vocabulary.VocabularyService;
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -30,29 +30,26 @@ public class ExerciseService {
 
     private final VocabularyService vocabularyService;
 
-    private final UserService userService;
-
     @Autowired
     private ObjectMapper objectMapper; // Verwandelt JSON-Strings in Java-Objekte
+
     public ExerciseService(UserVocabularyService userVocabularyService,
                            ExerciseRepository exerciseRepository,
                            VocabularyRepository vocabularyRepository,
                            CourseRepository courseRepository,
-                           VocabularyService vocabularyService,
-                           UserService userService) {
+                           VocabularyService vocabularyService
+                           ) {
 
         this.userVocabularyService = userVocabularyService;
         this.exerciseRepository = exerciseRepository;
         this.vocabularyRepository = vocabularyRepository;
         this.courseRepository = courseRepository;
         this.vocabularyService = vocabularyService;
-        this.userService = userService;
-
     }
 
     // Diese Methode nimmt einen String und einen Course entgegen, um dafür eine SingleChoiceExercise zu erstellen.
     @Transactional
-    public void createSingleChoiceExercise(String englishWord, Course course){
+    public void createSingleChoiceExercise(String englishWord, Course course) {
         Vocabulary voc = vocabularyRepository.findByEnglishWord(englishWord);
         if (voc == null) {
             System.out.println("WARNUNG: Vokabel " + englishWord + " fehlt!");
@@ -62,7 +59,7 @@ public class ExerciseService {
 
         List<String> falseAnswers = new ArrayList<>();
         for (Vocabulary v : list) {
-                falseAnswers.add(v.getEnglishWord());
+            falseAnswers.add(v.getEnglishWord());
         }
         // Hier wird das SingleChoiceDTO erstellt.
         SingleChoiceDTO dto = new SingleChoiceDTO();
@@ -119,25 +116,29 @@ public class ExerciseService {
     // Sie nimmt eine SingleChoiceDTO entgegen.
     // Und gibt ein boolean zurück.
     public boolean checkSingleChoiceAnswer(CheckSingleChoiceDTO dto) {
+        if (dto.getClicked() == null || dto.getClicked().size() <= dto.getIndex()) {
+            return false;
+        }
 
-        Long userId = userService.getById(dto.getUserId()).getId();
+        String selectedAnswer = dto.getClicked().get(dto.getIndex());
+
+        if (selectedAnswer == null || selectedAnswer.isEmpty()) {
+            return false;
+        }
 
         Exercise exercise = exerciseRepository
                 .findById(dto.getExerciseId())
-                .orElseThrow();
+                .orElseThrow(() -> new EntityNotFoundException("Übung nicht gefunden"));
 
-        SingleChoiceDTO content =
-                objectMapper.convertValue(
-                        exercise.getExerciseContentDTO(),
-                        SingleChoiceDTO.class
-                );
+        SingleChoiceDTO content = objectMapper.convertValue(
+                exercise.getExerciseContentDTO(),
+                SingleChoiceDTO.class
+        );
 
-        if(content.getAnswer().equals(dto.getSelectedAnswer())) {
-            this.userVocabularyService.markVocabularyAsLearned(userId, dto.getVocabularyId());
+        if (content.getAnswer().equals(selectedAnswer)) {
+            this.userVocabularyService.markVocabularyAsLearned(dto.getUserId(), dto.getVocabularyId());
             return true;
         }
-        else
-            return false;
+        return false;
     }
-
 }

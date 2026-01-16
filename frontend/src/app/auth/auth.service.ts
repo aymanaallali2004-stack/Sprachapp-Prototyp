@@ -1,7 +1,8 @@
-import { Injectable } from '@angular/core';
+import {inject, Injectable, Injector} from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { Router } from '@angular/router';
+import {BeginnerCourseService} from '../beginnerCourse/beginner-course.service';
 
 // muss zu AuthResponse im Backend passen
 export interface AuthResponse {
@@ -22,6 +23,8 @@ export class AuthService {
 
   constructor(private http: HttpClient, private router: Router) {}
 
+  //Wegen der zirkulären Dependency
+  private injector = inject(Injector);
   // Login an das Backend schicken
   login(username: string, password: string): Observable<AuthResponse> {
     return this.http
@@ -35,6 +38,9 @@ export class AuthService {
           localStorage.setItem(this.TOKEN_KEY, res.token);
           localStorage.setItem(this.USERNAME_KEY, res.username);
           localStorage.setItem('userId', res.userId.toString());
+
+          const beginnerCourseService = this.injector.get(BeginnerCourseService);
+          beginnerCourseService.loadTasks();
         })
       );
   }
@@ -64,6 +70,9 @@ export class AuthService {
     localStorage.removeItem(this.TOKEN_KEY);
     localStorage.removeItem(this.USERNAME_KEY);
     localStorage.removeItem('userId');
+
+    const beginnerCourseService = this.injector.get(BeginnerCourseService);
+    beginnerCourseService.resetCompletely()
   }
 
   getToken(): string | null {

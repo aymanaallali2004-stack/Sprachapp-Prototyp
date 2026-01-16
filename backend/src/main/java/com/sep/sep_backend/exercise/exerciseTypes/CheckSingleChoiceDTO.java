@@ -3,6 +3,8 @@ package com.sep.sep_backend.exercise.exerciseTypes;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.List;
+
 @Getter
 @Setter
 public class CheckSingleChoiceDTO {
@@ -15,4 +17,7 @@ public class CheckSingleChoiceDTO {
 
     private String selectedAnswer;
 
+    private int index;
+
+    private List<String> clicked;
 }

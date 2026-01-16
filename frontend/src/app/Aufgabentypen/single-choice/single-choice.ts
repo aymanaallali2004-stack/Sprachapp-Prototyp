@@ -34,54 +34,82 @@ export class SingleChoice{
 
   task!: string;
   correctAnswer!: string;
-  falseAnswer: string[] = [];
-
   allSolutions: string[] = [];
   selectedAnswer: string | null = null;
-  filledbars: number = Math.floor(Math.random() * 5) + 1; // developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Math/random
+  filledBars: number = Math.floor(Math.random() * 5) + 1; // developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Math/random
 
 
   snackbarVisible = false;
 
   @Input()
-  set data(d: any) { // Alle Daten werden vom Backend/Aufgabenservice in die Daten die, die Single Choice Komponente benutzen kann umgewandelt
+  set data(d: any) {
+    if (!d || d === " ") return;
+
     this.task = d.question;
     this.correctAnswer = d.answer;
-    this.falseAnswer = d.falseAnswers;
+    this.allSolutions = d.allSolutions;
 
-    this.filledbars = Math.floor(Math.random() * 5) + 1; // developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Math/random
+    const currentIndex = this.aufgabenService.index();
+    const savedAnswers = this.aufgabenService.clicked();
+    const savedValue = savedAnswers[currentIndex];
 
-    this.selectedAnswer = null;
-    this.allSolutions = [
-      this.correctAnswer,
-      ...this.falseAnswer
-    ].sort(() => Math.random() - 0.5);
+    if (typeof savedValue === 'string' && savedValue.trim() !== '') {
+      this.selectedAnswer = savedValue;
+    } else {
+      this.selectedAnswer = null;
+    }
+  }
+
+  saveProgress() {
+    const currentIndex = this.aufgabenService.index();
+    const currentClicked = [...this.aufgabenService.clicked()];
+
+    while (currentClicked.length <= currentIndex) {
+      currentClicked.push('');
+    }
+
+    currentClicked[currentIndex] = this.selectedAnswer ?? '';
+    this.aufgabenService.clicked.set(currentClicked);
+    this.aufgabenService.saveGameState();
   }
 
   checkSolution() {
     const task = this.aufgabenService.currentTask();
-
-    // Sicherheitscheck: Nur weitermachen, wenn alles da ist
     if (!this.selectedAnswer || !task || !this.userId) return;
 
-    // Erstelle ein Objekt, das exakt dem Interface entspricht
+    // SÄUBERUNG: Wir stellen sicher, dass JEDES Element im clicked-Array ein String ist
+    const cleanedClicked = this.aufgabenService.clicked().map(item => {
+      if (typeof item === 'string') return item;
+      return "";
+    });
+
     const answerDTO: CheckSingleChoiceDTO = {
       userId: Number(this.userId),
       vocabularyId: Number(task.vocabularyId),
       exerciseId: Number(task.exerciseId),
-      selectedAnswer: this.selectedAnswer, // Deine Variable aus der Komponente!
+      selectedAnswer: String(this.selectedAnswer),
+      index: Number(this.aufgabenService.index()),
+      clicked: cleanedClicked // Hier das gesäuberte Array nutzen
     };
 
     this.exerciseService.checkSingleChoiceAnswer(answerDTO).subscribe({
       next: (response: any) => {
         if (response && response.check) {
           this.correct.emit();
+          // Wenn Backend sagt is true, dann wird der IsCorrect-Array geupdated an der Stelle am Index.
+          if(response.check === true) {
+            this.aufgabenService.updateIsCorrectArray();
+          }
+          else {
+            return;
+          }
         } else {
           this.snackbarVisible = true;
           setTimeout(() => this.snackbarVisible = false, 2000);
         }
+        this.saveProgress();
       },
-      error: (err) => console.error('Fehler bei der Prüfung:', err)
+      error: (err) => console.error('Fehler bei der Prüfung:' + JSON.stringify(answerDTO), err)
     });
   }
 }

@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, inject} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { ProgressService } from '../progress/progress.service';
@@ -37,9 +37,8 @@ export class HomePage implements OnInit {
     private profileService: ProfileService,
     private streakService: StreakService,
     private router: Router,
-    private host: BeginnerCourseService
-
 ) { }
+  private host = inject(BeginnerCourseService);
 
   ngOnInit(): void {
     if (!this.userId || isNaN(this.userId)) {

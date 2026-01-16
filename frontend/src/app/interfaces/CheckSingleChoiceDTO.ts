@@ -3,4 +3,6 @@ export interface CheckSingleChoiceDTO {
   vocabularyId: number;
   exerciseId: number;
   selectedAnswer: string;
+  index: number;
+  clicked: string [];
 }

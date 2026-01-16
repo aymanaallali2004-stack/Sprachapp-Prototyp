@@ -12,9 +12,9 @@ export class ExerciseService {
 
   }
   // API-Aufruf an die Controller-Klasse, die den Service aufruft.
-  checkSingleChoiceAnswer(singleChoiceAnswerDTO: CheckSingleChoiceDTO) {
+  checkSingleChoiceAnswer(checkSingleChoiceDTO: CheckSingleChoiceDTO) {
    return this.http.post<CheckAnswerResponseDTO>(
       'http://localhost:8080/api/exercises/singleChoice/check',
-      singleChoiceAnswerDTO);
+      checkSingleChoiceDTO);
   }
 }
