@@ -25,9 +25,9 @@ export const routes: Routes = [
   { path: 'dialogLearning', component: DialogLearning, canActivate: [authGuard] },
   // Profil (geschützt)
   { path: 'profile', component: Profile, canActivate: [authGuard] },  // /profile zeigt Profilseite
-  //Für das Einsehen von Vokabeln
+  // Für das Einsehen von Vokabeln
   {path: 'learnedWords', component: LearnedWords},
-  //Für die Lektionsauswahl
+  // Für die Lektionsauswahl
   { path: 'lektionsauswahl', component: Lektionsauswahl, canActivate: [authGuard]},
   // Aufgaben werden geladen
   { path: 'aufgaben', loadComponent: () => import('./aufgabenservice/aufgabenhost').then(m => m.AufgabenHostComponent), canActivate: [authGuard]},
