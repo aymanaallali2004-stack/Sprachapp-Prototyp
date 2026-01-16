@@ -51,10 +51,9 @@ export class SingleChoice{
 
     const currentIndex = this.aufgabenService.index();
     const savedAnswers = this.aufgabenService.clicked();
-
     const savedValue = savedAnswers[currentIndex];
 
-    if (savedValue && savedValue.trim() !== '') {
+    if (typeof savedValue === 'string' && savedValue.trim() !== '') {
       this.selectedAnswer = savedValue;
     } else {
       this.selectedAnswer = null;
@@ -75,18 +74,21 @@ export class SingleChoice{
   }
   checkSolution() {
     const task = this.aufgabenService.currentTask();
-
-    // Sicherheitscheck: Nur weitermachen, wenn alles da ist
     if (!this.selectedAnswer || !task || !this.userId) return;
 
-    // Erstelle ein Objekt, das exakt dem Interface entspricht
+    // SÄUBERUNG: Wir stellen sicher, dass JEDES Element im clicked-Array ein String ist
+    const cleanedClicked = this.aufgabenService.clicked().map(item => {
+      if (typeof item === 'string') return item;
+      return "";
+    });
+
     const answerDTO: CheckSingleChoiceDTO = {
       userId: Number(this.userId),
       vocabularyId: Number(task.vocabularyId),
       exerciseId: Number(task.exerciseId),
       selectedAnswer: String(this.selectedAnswer),
       index: Number(this.aufgabenService.index()),
-      clicked: (this.aufgabenService.clicked())
+      clicked: cleanedClicked // Hier das gesäuberte Array nutzen
     };
 
     this.exerciseService.checkSingleChoiceAnswer(answerDTO).subscribe({

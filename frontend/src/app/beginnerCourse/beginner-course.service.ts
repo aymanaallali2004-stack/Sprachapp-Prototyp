@@ -26,7 +26,6 @@ export class BeginnerCourse {
   });
 
   constructor(private http: HttpClient, private router: Router) {
-    this.loadTasks();
   }
 
   // Stellt den Fortschritt eines Nutzers wieder her.
@@ -60,6 +59,8 @@ export class BeginnerCourse {
 
   // Lädt die SingleChoiceDTOs aus dem Backend und mappt sie auf das tasks Array.
   loadTasks() {
+    this.resetCompletely();
+
     const wasRestored = this.restoreGameState();
 
     if (!wasRestored || this.tasks().length === 0) {
