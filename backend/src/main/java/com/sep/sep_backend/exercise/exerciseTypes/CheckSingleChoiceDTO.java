@@ -5,7 +5,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class SingleChoiceAnswerDTO {
+public class CheckSingleChoiceDTO {
 
     private Long userId;
 

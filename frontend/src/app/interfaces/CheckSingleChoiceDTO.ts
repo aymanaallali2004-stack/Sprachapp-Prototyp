@@ -1,4 +1,4 @@
-export interface SingleChoiceAnswerDTO {
+export interface CheckSingleChoiceDTO {
   userId: number;
   vocabularyId: number;
   exerciseId: number;

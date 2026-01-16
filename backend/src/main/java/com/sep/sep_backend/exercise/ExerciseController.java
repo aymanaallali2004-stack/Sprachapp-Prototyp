@@ -1,7 +1,7 @@
 package com.sep.sep_backend.exercise;
 
 import com.sep.sep_backend.exercise.exerciseTypes.CheckAnswerResponseDTO;
-import com.sep.sep_backend.exercise.exerciseTypes.SingleChoiceAnswerDTO;
+import com.sep.sep_backend.exercise.exerciseTypes.CheckSingleChoiceDTO;
 import com.sep.sep_backend.exercise.exerciseTypes.SingleChoiceDTO;
 import com.sep.sep_backend.visitedCourse.VisitedCourseService;
 import org.springframework.http.ResponseEntity;
@@ -31,8 +31,8 @@ public class ExerciseController {
 
     // Nimmt ein RequestBody entgegen, indem Daten enthalten sind für die Überprüfung einer Antwortmöglichkeit.
     @PostMapping("/singleChoice/check")
-    public ResponseEntity<CheckAnswerResponseDTO> checkSingleChoice(@RequestBody SingleChoiceAnswerDTO singleChoiceAnswerDTO) {
-        boolean check = this.exerciseService.checkSingleChoiceAnswer(singleChoiceAnswerDTO);
+    public ResponseEntity<CheckAnswerResponseDTO> checkSingleChoice(@RequestBody CheckSingleChoiceDTO checkSingleChoiceDTO) {
+        boolean check = this.exerciseService.checkSingleChoiceAnswer(checkSingleChoiceDTO);
         return ResponseEntity.ok(new CheckAnswerResponseDTO(check));
     }
 

@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import {ExerciseService} from '../exercise-service';
 import {AuthService} from '../../auth/auth.service';
 import {BeginnerCourseService} from '../../beginnerCourse/beginner-course.service';
-import {SingleChoiceAnswerDTO} from '../../interfaces/SingleChoiceAnswerDTO';
+import {CheckSingleChoiceDTO} from '../../interfaces/CheckSingleChoiceDTO';
 
 @Component({
   selector: 'app-single-choice',
@@ -65,7 +65,7 @@ export class SingleChoice{
     if (!this.selectedAnswer || !task || !this.userId) return;
 
     // Erstelle ein Objekt, das exakt dem Interface entspricht
-    const answerDTO: SingleChoiceAnswerDTO = {
+    const answerDTO: CheckSingleChoiceDTO = {
       userId: Number(this.userId),
       vocabularyId: Number(task.vocabularyId),
       exerciseId: Number(task.exerciseId),

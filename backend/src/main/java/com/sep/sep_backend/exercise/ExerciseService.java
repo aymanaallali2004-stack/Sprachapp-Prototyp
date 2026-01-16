@@ -3,7 +3,7 @@ package com.sep.sep_backend.exercise;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sep.sep_backend.course.Course;
 import com.sep.sep_backend.course.CourseRepository;
-import com.sep.sep_backend.exercise.exerciseTypes.SingleChoiceAnswerDTO;
+import com.sep.sep_backend.exercise.exerciseTypes.CheckSingleChoiceDTO;
 import com.sep.sep_backend.exercise.exerciseTypes.SingleChoiceDTO;
 import com.sep.sep_backend.user.UserService;
 import com.sep.sep_backend.vocabulary.Vocabulary;
@@ -118,7 +118,7 @@ public class ExerciseService {
     // Diese Methode ist dafür da, um die angekreuzte Option aus dem Backend zu überprüfen.
     // Sie nimmt eine SingleChoiceDTO entgegen.
     // Und gibt ein boolean zurück.
-    public boolean checkSingleChoiceAnswer(SingleChoiceAnswerDTO dto) {
+    public boolean checkSingleChoiceAnswer(CheckSingleChoiceDTO dto) {
 
         Long userId = userService.getById(dto.getUserId()).getId();
 
