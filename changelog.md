@@ -23,7 +23,9 @@
     * Anstatt das Back- und Frontent seperat starten zu müssen, reicht heute ein `docker compose up --build` bei der ersten initialisation und fortan nur `docker compose up` um alles zu starten
 * Vereinheitlichung der Sprache
     * Während vorher die Website ein Mix aus deutsch und englisch war, so ist sie jetzt komplett auf deutsch übersetzt
-
+* Navbar ist vollständig Responsive
+    * Sollte die breite des Bildschirms zu klein sein um die Navbar anzeigen zu können, so erscheint fortan ein ">" Symbol neben dem   Lingua Icon, welcher beim anklicken ein Dropdown Menu aller Funktionen öffnet
+    
 # Version 1.0.15
 
 ### Neue Features:
