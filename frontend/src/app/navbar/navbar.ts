@@ -19,6 +19,7 @@ export class Navbar implements OnInit, OnDestroy {
 
   // Boolean, der steuert, ob das Menü angezeigt wird
   isMenuOpen = false;
+  isMobileDropdownOpen = false;
 
   // Default Bild (Fallback)
   private readonly defaultProfileImageUrl =
@@ -106,6 +107,10 @@ export class Navbar implements OnInit, OnDestroy {
   // Wird aufgerufen, wenn auf den Avatar / Button geklickt wird
   toggleMenu() {
     this.isMenuOpen = !this.isMenuOpen;
+  }
+
+  toggleDropdown(){
+    this.isMobileDropdownOpen = !this.isMobileDropdownOpen;
   }
 
   // Logout ruft jetzt den AuthService auf
