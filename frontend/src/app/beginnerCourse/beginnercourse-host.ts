@@ -4,6 +4,7 @@ import { BeginnerCourseService } from './beginner-course.service';
 import { SingleChoice } from '../Aufgabentypen/single-choice/single-choice';
 import { Satzbau } from '../Aufgabentypen/satzbau/satzbau';
 import { Freitext } from '../Aufgabentypen/freitext/freitext';
+import {MultipleChoice} from '../Aufgabentypen/multiple-choice/multiple-choice';
 
 @Component({
   selector: 'app-aufgaben-host',

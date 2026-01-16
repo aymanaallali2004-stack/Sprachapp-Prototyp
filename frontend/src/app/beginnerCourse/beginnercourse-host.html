@@ -26,7 +26,6 @@
       (correct)="onCorrect()">
     </app-single-choice>
 
-    <!-- TODO: Satzbau einfügen -->
     <app-satzbau
       *ngSwitchCase="'Satzbau'"
       [data]="service.currentTask()"
@@ -39,7 +38,12 @@
       (correct)="onCorrect()">
     </app-freitext>
 
-    <!-- TODO: Multiple Choice einfügen -->
+    <app-multiple-choice
+      *ngSwitchCase="'MC'"
+      [data]="service.currentTask()"
+      (correct)="onCorrect()">
+    </app-multiple-choice>
+
 
     <!-- TODO: Dialog einfügen einfügen -->
 

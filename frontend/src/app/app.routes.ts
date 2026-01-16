@@ -2,10 +2,10 @@ import { Routes } from '@angular/router';
 import { Register } from './register/register';
 import { HomePage } from './home-page/home-page';
 import { VokabularMc } from './Aufgabentypen/vokabular-mc/vokabular-mc';
+import { DialogLearning } from './Aufgabentypen/dialog-learning/dialog-learning';
 import { Profile } from './profile/profile';
 import { authGuard } from './auth/auth.guard';
-import { Satzbau } from './Aufgabentypen/satzbau/satzbau';
-import {Login} from './login/login';
+import { Login } from './login/login';
 import { Lektionsauswahl } from './lektionsauswahl/lektionsauswahl';
 import { LearnedWords } from './home-page/learnedWords/learnedWords';
 import { SingleChoice } from './Aufgabentypen/single-choice/single-choice';
@@ -22,12 +22,14 @@ export const routes: Routes = [
   { path: 'homepage', component: HomePage},
   // Multiple-Choice-Link (geschützt)
   { path: 'multipleChoice' , component: VokabularMc},
+  // Dialog-Lernen (geschützt)
+  { path: 'dialogLearning', component: DialogLearning, canActivate: [authGuard] },
   // Profil (geschützt)
   { path: 'profile', component: Profile, canActivate: [authGuard] },  // /profile zeigt Profilseite
-  // Lektionsauswahl
+  // Für das Einsehen von Vokabeln
+  {path: 'learnedWords', component: LearnedWords},
+  // Für die Lektionsauswahl
   { path: 'lektionsauswahl', component: Lektionsauswahl, canActivate: [authGuard]},
-  //Für das Einsehen von Vokabeln
-  {path: 'learnedWords', component: LearnedWords, canActivate: [authGuard]},
   //Satzbau (geschützt)
   { path: 'satzbau' , component: Satzbau, canActivate: [authGuard]},
   //Single Choice
