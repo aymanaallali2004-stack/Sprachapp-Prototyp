@@ -33,7 +33,7 @@ export const routes: Routes = [
   //Single Choice
   { path: 'single-choice', component: SingleChoice, canActivate: [authGuard]},
   // Aufgaben werden geladen
-  { path: 'aufgaben', loadComponent: () => import('./aufgabenservice/aufgabenhost').then(m => m.AufgabenHostComponent), canActivate: [authGuard]},
+  { path: 'aufgaben', loadComponent: () => import('./beginnerCourse/beginnercourse-host').then(m => m.BeginnerCourseHost), canActivate: [authGuard]},
   // Rangliste (geschützt)
   { path: 'leaderboard', component: Leaderboard, canActivate: [authGuard] },
 

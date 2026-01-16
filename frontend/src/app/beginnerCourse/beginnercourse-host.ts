@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AufgabenService } from './aufgabenservice';
+import { BeginnerCourse } from './beginner-course.service';
 import { SingleChoice } from '../Aufgabentypen/single-choice/single-choice';
 import { Satzbau } from '../Aufgabentypen/satzbau/satzbau';
 import { Freitext } from '../Aufgabentypen/freitext/freitext';
@@ -9,10 +9,10 @@ import { Freitext } from '../Aufgabentypen/freitext/freitext';
   selector: 'app-aufgaben-host',
   standalone: true,
   imports: [CommonModule, SingleChoice, Satzbau, Freitext],
-  templateUrl: './aufgabenhost.html'
+  templateUrl: './beginnercourse-host.html'
 })
-export class AufgabenHostComponent {
-  constructor(public service: AufgabenService) {}
+export class BeginnerCourseHost {
+  constructor(public service: BeginnerCourse) {}
   snackbarVisible = false;
 
   // Wenn korrekt, Service aufrufen

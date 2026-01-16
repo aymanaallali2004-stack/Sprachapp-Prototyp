@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {ExerciseService} from '../exercise-service';
 import {AuthService} from '../../auth/auth.service';
-import {AufgabenService} from '../../aufgabenservice/aufgabenservice';
+import {BeginnerCourse} from '../../beginnerCourse/beginner-course.service';
 import {CheckSingleChoiceDTO} from '../../interfaces/CheckSingleChoiceDTO';
 
 @Component({
@@ -25,7 +25,7 @@ export class SingleChoice{
 
   private exerciseService= inject(ExerciseService);
   private  authService = inject(AuthService);
-  private aufgabenService = inject(AufgabenService);
+  private aufgabenService = inject(BeginnerCourse);
 
 
   userId = this.authService.getUserId();
@@ -43,20 +43,22 @@ export class SingleChoice{
 
   @Input()
   set data(d: any) {
-      if (!d || d === " ") return;
+    if (!d || d === " ") return;
 
-      this.task = d.question;
-      this.correctAnswer = d.answer;
-      this.allSolutions = d.allSolutions;
+    this.task = d.question;
+    this.correctAnswer = d.answer;
+    this.allSolutions = d.allSolutions;
 
-      const currentIndex = this.aufgabenService.index();
-      const savedAnswers = this.aufgabenService.clicked();
+    const currentIndex = this.aufgabenService.index();
+    const savedAnswers = this.aufgabenService.clicked();
 
-      if (savedAnswers && savedAnswers[currentIndex]) {
-        this.selectedAnswer = savedAnswers[currentIndex];
-      } else {
-        this.selectedAnswer = null;
-      }
+    const savedValue = savedAnswers[currentIndex];
+
+    if (savedValue && savedValue.trim() !== '') {
+      this.selectedAnswer = savedValue;
+    } else {
+      this.selectedAnswer = null;
+    }
   }
 
   saveProgress() {
@@ -82,9 +84,9 @@ export class SingleChoice{
       userId: Number(this.userId),
       vocabularyId: Number(task.vocabularyId),
       exerciseId: Number(task.exerciseId),
-      selectedAnswer: this.selectedAnswer,
-      index: this.aufgabenService.index(),
-      clicked: this.aufgabenService.clicked()
+      selectedAnswer: String(this.selectedAnswer),
+      index: Number(this.aufgabenService.index()),
+      clicked: (this.aufgabenService.clicked())
     };
 
     this.exerciseService.checkSingleChoiceAnswer(answerDTO).subscribe({
@@ -102,8 +104,9 @@ export class SingleChoice{
           this.snackbarVisible = true;
           setTimeout(() => this.snackbarVisible = false, 2000);
         }
+        this.saveProgress();
       },
-      error: (err) => console.error('Fehler bei der Prüfung:', err)
+      error: (err) => console.error('Fehler bei der Prüfung:' + JSON.stringify(answerDTO), err)
     });
   }
 }

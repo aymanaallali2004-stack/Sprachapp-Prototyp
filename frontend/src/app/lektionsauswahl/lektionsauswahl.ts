@@ -6,7 +6,7 @@ import { Router } from '@angular/router';
 import { RouterModule } from '@angular/router';
 // CommonModule enthält Direktiven wie *ngIf, *ngFor usw.
 import { CommonModule } from '@angular/common';
-import {AufgabenService} from '../aufgabenservice/aufgabenservice';
+import {BeginnerCourse} from '../beginnerCourse/beginner-course.service';
 
 @Component({
   standalone: true,
@@ -18,7 +18,7 @@ import {AufgabenService} from '../aufgabenservice/aufgabenservice';
 export class Lektionsauswahl {
   constructor(private router: Router) {}
 
-  private host = inject(AufgabenService);
+  private host = inject(BeginnerCourse);
   // Sobald das auf einen Button geklickt wird "navigateTo('/..')" aufgerufen, der die Route schon bereitstellt
   navigateTo(route: string) {
     this.router.navigate([route]);

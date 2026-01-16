@@ -5,7 +5,7 @@ import {HttpClient} from '@angular/common/http';
 import {AuthService} from '../auth/auth.service';
 
 @Injectable({ providedIn: 'root' })
-export class AufgabenService {
+export class BeginnerCourse {
 
   private authService = inject(AuthService);
   private apiUrl = 'http://localhost:8080/api/exercises/beginnerCourse';
@@ -32,42 +32,63 @@ export class AufgabenService {
   // Stellt den Fortschritt eines Nutzers wieder her.
   private restoreGameState() {
     const saved = localStorage.getItem(this.getStorageKey());
-    if (!saved) return;
+    // Wenn nichts gespeichert ist, breche ab
+    if (!saved) {
+      this.resetCompletely();
+      return false;
+    }
 
     const data = JSON.parse(saved);
 
+    // 1. Tasks wiederherstellen (falls vorhanden)
+    if (data.tasks && Array.isArray(data.tasks) && data.tasks.length > 0) {
+      this.tasks.set(data.tasks);
+    }
+
+    // 3. Den Rest des States wiederherstellen
     this.index.set(data.index ?? 0);
     this.maxIndex = data.maxIndex ?? 0;
-    this.clicked.set(data.clicked ?? []);
+
+    // Beim 'completed' Signal aufpassen: boolean wiederherstellen
+    this.completed.set(data.completed ?? false);
+
+    this.clicked.set(data.clicked || []);
     this.isCorrect.set(data.isCorrect ?? []);
+
+    return true;
   }
 
   // Lädt die SingleChoiceDTOs aus dem Backend und mappt sie auf das tasks Array.
   loadTasks() {
-    this.http.get<any[]>(this.apiUrl).subscribe({
-      next: (data) => {
-        const mappedTasks = data.map(task => ({
-          exerciseId: task.exerciseId,
-          vocabularyId: task.vocabularyId,
-          eType: task.type === 'SingleChoice' ? 'SC' : task.type,
-          question: task.question,
-          answer: task.answer,
-          allSolutions: [task.answer, ...task.falseAnswers]
-            .sort(() => Math.random() - 0.5)
-        }));
+    const wasRestored = this.restoreGameState();
 
-        this.tasks.set(mappedTasks);
+    if (!wasRestored || this.tasks().length === 0) {
+      this.http.get<any[]>(this.apiUrl).subscribe({
+        next: (data) => {
+          const mappedTasks = data.map(task => ({
+            exerciseId: task.exerciseId,
+            vocabularyId: task.vocabularyId,
+            eType: task.type === 'SingleChoice' ? 'SC' : task.type,
+            question: task.question,
+            answer: task.answer,
+            allSolutions: [task.answer, ...task.falseAnswers]
+              .sort(() => Math.random() - 0.5)
+          }));
 
-        this.restoreGameState();
-      }
-    });
+          this.tasks.set(mappedTasks);
+          this.saveGameState(); // Sofort speichern, damit die Sortierung fix bleibt
+        }
+      });
+    }
   }
 
   // Speichert den Fortschritt eines Nutzers.
   saveGameState() {
     const state = {
+      tasks: this.tasks(),
       index: this.index(),
       maxIndex: this.maxIndex,
+      completed: this.completed,
       clicked: this.clicked(),
       isCorrect: this.isCorrect()
     };
@@ -84,8 +105,15 @@ export class AufgabenService {
     const nextIndex = this.index() + 1;
     if (nextIndex < this.tasks().length) {
       if(nextIndex>this.maxIndex) {this.maxIndex=nextIndex}
+
       this.index.set(nextIndex);
-    } else {
+      this.clicked.update(aktuellesArray => {
+        const neuesArray = [...aktuellesArray];
+        neuesArray[this.index()] = " ";
+        return neuesArray;
+      });
+    }
+    else {
         this.completed.set(true);
         setTimeout(() => {
           this.router.navigate(['/lektionsauswahl']);
@@ -129,5 +157,18 @@ export class AufgabenService {
     arr[this.index()] = true;
     this.isCorrect.set(arr);
     this.saveGameState();
+  }
+
+  logout() {
+  this.resetCompletely();
+  localStorage.clear();
+  }
+  resetCompletely() {
+  this.tasks.set([]);
+  this.index.set(0);
+  this.maxIndex = 0;
+  this.completed.set(false);
+  this.clicked.set([]);
+  this.isCorrect.set([]);
   }
 }
