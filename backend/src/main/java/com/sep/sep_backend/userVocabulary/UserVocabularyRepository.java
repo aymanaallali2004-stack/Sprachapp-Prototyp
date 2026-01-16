@@ -13,9 +13,14 @@ public interface UserVocabularyRepository extends JpaRepository<UserVocabulary, 
     // sich.
     Optional<UserVocabulary> findByUser_IdAndVocabulary_vocabularyId(Long userID, Long vocabularyID);
 
+    Optional<UserVocabulary> findByUser_IdAndVocabulary_vocabularyIdAndLanguage(Long userId, Long vocabularyId,
+            String language);
+
     // Diese Methode zählt die gelernten Vokabeln pro User und gibt die Anzahl auch
     // aus.
     long countByUserIdAndLearned(Long userId, boolean learned);
+
+    long countByUserIdAndLearnedAndLanguage(Long userId, boolean learned, String language);
 
     // Diese Methode sucht nach den Vokabeln eines Users und danach, dass er diese
     // Vokabel gelernt haben muss.

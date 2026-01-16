@@ -63,7 +63,8 @@ public class MultipleChoiceService {
             String rightAnswer,
             int index,
             List<List<String>> clicked,
-            List<String> options) {
+            List<String> options,
+            String language) {
 
         if (clicked.size() <= index || clicked.get(index).isEmpty()) {
             return new MultipleChoiceResultDTO(false, "Wähle eine Antwort aus!");
@@ -79,7 +80,7 @@ public class MultipleChoiceService {
                 && !selected.contains(rightAnswer);
 
         if (correct) {
-            userVocabularyService.markVocabularyAsLearned(userID, vocabularyID);
+            userVocabularyService.markVocabularyAsLearned(userID, vocabularyID, language);
         }
         return new MultipleChoiceResultDTO(correct, correct ? "Super" : "Versuche es nochmal!");
 

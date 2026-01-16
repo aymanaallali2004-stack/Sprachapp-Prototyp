@@ -15,24 +15,26 @@ public class UserVocabularyService {
     private final UserRepository userRepository;
     private final VocabularyRepository vocabularyRepository;
     private final AchievementService achievementService;
-            
 
-    public UserVocabularyService(UserVocabularyRepository userVocabularyRepository, UserRepository userRepository, VocabularyRepository vocabularyRepository, AchievementService achievementService) {
+    public UserVocabularyService(UserVocabularyRepository userVocabularyRepository, UserRepository userRepository,
+            VocabularyRepository vocabularyRepository, AchievementService achievementService) {
         this.userVocabularyRepository = userVocabularyRepository;
         this.userRepository = userRepository;
         this.vocabularyRepository = vocabularyRepository;
         this.achievementService = achievementService;
-    // 
+        //
     }
-    // 
+    //
 
-    // Diese Methode markiert für einen Nutzer, dass er eine Vokabel gelernt hat. Dafür nimmt sie eine userID vom Typ Long
-    // und  auch die vocabularyID, um die Vokabel anzupassen. Die Methode wird aktuell nur vom MultipleChoiceService benutzt,
+    // Diese Methode markiert für einen Nutzer, dass er eine Vokabel gelernt hat.
+    // Dafür nimmt sie eine userID vom Typ Long
+    // und auch die vocabularyID, um die Vokabel anzupassen. Die Methode wird
+    // aktuell nur vom MultipleChoiceService benutzt,
     // aber sie eignet sich auch für andere Aufgabentypen.
-    public void markVocabularyAsLearned(Long userID, Long vocabularyID) {
-        //Schauen, ob der User und die Vokabel überhaupt existieren.
+    public void markVocabularyAsLearned(Long userID, Long vocabularyID, String language) {
+        // Schauen, ob der User und die Vokabel überhaupt existieren.
         UserVocabulary userVocab = userVocabularyRepository
-                .findByUser_IdAndVocabulary_vocabularyId(userID, vocabularyID)
+                .findByUser_IdAndVocabulary_vocabularyIdAndLanguage(userID, vocabularyID, language)
                 .orElseGet(() -> {
 
                     User user = userRepository.findById(userID)
@@ -42,20 +44,22 @@ public class UserVocabularyService {
 
                     UserVocabulary newEntry = new UserVocabulary();
                     newEntry.setUser(user);
-                     newEntry.setVocabulary(vocab);
+                    newEntry.setVocabulary(vocab);
+                    newEntry.setLanguage(language);
                     return newEntry;
                 });
-        //Auf True setzen.
+        // Auf True setzen.
         userVocab.setLearned(true);
-         userVocabularyRepository.save(userVocab);
-    // 
+        userVocabularyRepository.save(userVocab);
+        //
 
         // Achievement Check
         int count = (int) userVocabularyRepository.countByUserIdAndLearned(userID, true);
         achievementService.checkVocab(userID, count);
     }
 
-    //Methode nimmt eine userID vom Typ Long und findet alle Vokabeln die vom User gelernt worden sind.
+    // Methode nimmt eine userID vom Typ Long und findet alle Vokabeln die vom User
+    // gelernt worden sind.
     public List<Vocabulary> getLearnedVocabularies(Long userId) {
         return userVocabularyRepository.findLearnedVocabulariesByUserId(userId);
     }

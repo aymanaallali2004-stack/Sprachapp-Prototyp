@@ -4,10 +4,10 @@ import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.*;
+
 @Getter
 @Setter
 public class CheckMultipleChoiceDTO {
-
 
     private Long userId;
 
@@ -20,4 +20,6 @@ public class CheckMultipleChoiceDTO {
     private List<List<String>> clicked;
 
     private List<String> options;
+
+    private String language;
 }

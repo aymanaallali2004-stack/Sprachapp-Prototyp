@@ -32,7 +32,8 @@ export class VokabularMc implements OnInit {
     index: number;
     correctAnswer: string;
     userId: number | null;
-    clicked: string[][]
+    clicked: string[][];
+    language: string;
   };
 
   currentLanguage: string = 'English';
@@ -168,7 +169,8 @@ export class VokabularMc implements OnInit {
         correctAnswer: correctWord,
         index: this.actualQuestionIndex,
         clicked: this.clicked, // Übergibt das gesamte Array-System
-        options: optionsWords
+        options: optionsWords,
+        language: lang
       };
       this.answerChecked = false; // Reset für neue Frage
     }

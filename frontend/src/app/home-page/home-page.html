@@ -33,7 +33,7 @@
       </div>
 
       <!-- Progress + Achievements -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 p-4 mt-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 p-4 mt-6 items-start">
         <div class="lg:col-span-2 bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm">
           <h2 class="text-[22px] font-bold pb-3 pt-2">Overall Progress</h2>
           <div class="flex flex-col gap-3">
@@ -42,7 +42,7 @@
                 Keep it up!</p>
               <p class="text-lg font-bold">{{ progress?.overallPercentage ?? 0 }}%</p>
             </div>
-            <div class="rounded-full bg-slate-200 dark:bg-slate-700">
+            <div class="rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
               <div class="h-3 rounded-full bg-primary" [style.width.%]="progress?.overallPercentage ?? 0"></div>
             </div>
           </div>
@@ -72,7 +72,7 @@
       <!-- My Courses -->
       <div class="p-4 mt-6">
         <h2 class="text-[22px] font-bold pb-3 pt-5">My Courses</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <!-- Karte 1: English -->
           <div
             class="flex flex-col gap-3 pb-3 bg-white dark:bg-slate-800 rounded-xl shadow-sm overflow-hidden transition-transform hover:scale-[1.02]">
@@ -82,10 +82,10 @@
             <div class="p-4">
               <p class="text-lg font-bold">English Course</p>
               <div class="flex flex-col gap-2 mt-2">
-                <div class="rounded-full bg-slate-200 dark:bg-slate-700">
-                  <div class="h-2 rounded-full bg-secondary" [style.width.%]="progress?.overallPercentage || 0"></div>
+                <div class="rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                  <div class="h-2 rounded-full bg-secondary" [style.width.%]="progress?.englishPercentage || 0"></div>
                 </div>
-                <p class="text-sm opacity-80">{{ progress?.overallPercentage || 0 }}% complete</p>
+                <p class="text-sm opacity-80">{{ progress?.englishPercentage || 0 }}% complete</p>
               </div>
             </div>
           </div>
@@ -98,10 +98,10 @@
             <div class="p-4">
               <p class="text-lg font-bold">Cours de Français</p>
               <div class="flex flex-col gap-2 mt-2">
-                <div class="rounded-full bg-slate-200 dark:bg-slate-700">
-                  <div class="h-2 rounded-full bg-secondary" [style.width.%]="progress?.overallPercentage || 0"></div>
+                <div class="rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                  <div class="h-2 rounded-full bg-secondary" [style.width.%]="progress?.frenchPercentage || 0"></div>
                 </div>
-                <p class="text-sm opacity-80">{{ progress?.overallPercentage || 0 }}% complete</p>
+                <p class="text-sm opacity-80">{{ progress?.frenchPercentage || 0 }}% complete</p>
               </div>
             </div>
           </div>

@@ -6,7 +6,7 @@ import com.sep.sep_backend.vocabulary.Vocabulary;
 import jakarta.persistence.*;
 
 @Entity
- public class UserVocabulary {
+public class UserVocabulary {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long UserVocabularyId;
@@ -22,6 +22,18 @@ import jakarta.persistence.*;
     private User user;
 
     private boolean learned;
+
+    @Column(name = "language")
+    private String language;
+
+    public String getLanguage() {
+        return language;
+    }
+
+    public void setLanguage(String language) {
+        this.language = language;
+    }
+
     public long getUserVocabularyId() {
         return UserVocabularyId;
     }

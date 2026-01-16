@@ -29,7 +29,8 @@ public class MultipleChoiceController {
             System.out.println("Fehler: userId oder vocabularyId fehlt im Request!");
         }
         return multipleChoiceService.checkAnswer(request.getUserId(), request.getVocabularyId(),
-                request.getCorrectAnswer(), request.getIndex(), request.getClicked(), request.getOptions());
+                request.getCorrectAnswer(), request.getIndex(), request.getClicked(), request.getOptions(),
+                request.getLanguage());
     }
 
     @GetMapping("/vocabularies")
