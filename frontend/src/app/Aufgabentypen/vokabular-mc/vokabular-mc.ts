@@ -42,30 +42,27 @@ export class VokabularMc implements OnInit{
 
   //Hier werden die Fragen und Antwortoptionen initialisiert. Außerdem wird hier geprüft, ob es ein aktuellen gespeicherten Zustand vom Nutzer existiert.
   ngOnInit() {
-    const savedState = localStorage.getItem(this.getStorageKey());
-    if (savedState) {
-      try {
-        const data = JSON.parse(savedState);
+    const savedState = localStorage.getItem(this.getStorageKey())
+    if(savedState) {
+      const data = JSON.parse(savedState);
 
-        if (data && data.questions && data.questions.length > 0) {
-          this.questions = data.questions;
-          this.answers = data.answers;
-          this.actualQuestionIndex = data.actualQuestionIndex || 0;
-          this.isCorrect = data.isCorrect || [];
-          this.isFalse = data.isFalse || [];
-          this.clicked = data.clicked || [];
-          this.result = data.result || [];
-
-          this.updateCheckDTO();
-        } else {
-          this.loadRandomWord('easy', false);
-        }
-      } catch (e) {
-        console.error("Fehler beim Laden des State:", e);
-        this.loadRandomWord('easy', false);
+      if(data.quizFinished) {
+        localStorage.removeItem('quiz_state');
+        this.loadRandomWord('easy',false);
+        return;
       }
-    } else {
-      this.loadRandomWord('easy', false);
+      // Fortschritt wiederherstellen
+      this.questions = data.questions;
+      this.answers = data.answers;
+      this.actualQuestionIndex = data.actualQuestionIndex;
+      this.isCorrect = data.isCorrect;
+      this.isFalse = data.isFalse;
+      this.clicked = data.clicked;
+      this.result = data.result;
+      this.updateCheckDTO();
+    }
+    else {
+      this.loadRandomWord('easy',false);
     }
   }
 
@@ -150,30 +147,23 @@ export class VokabularMc implements OnInit{
 
   // Diese Methode baut das CheckDTO immer passend zur aktuellen Frage zusammen.
   updateCheckDTO() {
-    // 1. Sicherstellen, dass die Arrays überhaupt existieren
-    if (!this.questions || !this.answers) {
-      console.warn("UpdateCheckDTO: Arrays sind noch nicht initialisiert.");
-      return;
-    }
-
     const vocab = this.questions[this.actualQuestionIndex];
     const options = this.answers[this.actualQuestionIndex];
 
-    // 2. Prüfen, ob an diesem Index wirklich Daten liegen
     if (vocab && options) {
       this.CheckDTO = {
+
         userId: this.authService.getUserId(),
         vocabularyId: vocab.vocabularyId,
+
         correctAnswer: vocab.englishWord,
         index: this.actualQuestionIndex,
-        clicked: this.clicked || [], // Falls clicked undefined ist
-        // 3. Sicherstellen, dass jedes Element in options existiert
-        options: options.map(v => v ? v.englishWord : '')
+        clicked: this.clicked, // Übergibt das gesamte Array-System
+        options: options.map(v => v.englishWord)
       };
-      this.answerChecked = false;
-    } else {
-      console.error("UpdateCheckDTO: Kein Vocab oder Options am Index", this.actualQuestionIndex);
+      this.answerChecked = false; // Reset für neue Frage
     }
+    console.log("Hier gucken:" + JSON.stringify(this.CheckDTO))
   }
 
   //Methode die den Service ruft, um Nutzereingaben zu überprüfen.

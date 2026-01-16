@@ -1,12 +1,17 @@
 package com.sep.sep_backend.user;
 
+import com.sep.sep_backend.course.Course;
+import com.sep.sep_backend.course.CourseRepository;
 import com.sep.sep_backend.userVocabulary.UserVocabulary;
+import com.sep.sep_backend.visitedCourse.VisitedCourse;
+import com.sep.sep_backend.visitedCourse.VisitedCourseRepository;
 import com.sep.sep_backend.vocabulary.Vocabulary;
 import org.springframework.stereotype.Service;
 import com.sep.sep_backend.userVocabulary.UserVocabularyRepository;
 import com.sep.sep_backend.vocabulary.VocabularyRepository;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import com.sep.sep_backend.leaderboard.LeaderboardDTO;
 
@@ -18,15 +23,18 @@ public class UserService {
     private final UserRepository userRepository;
     private final VocabularyRepository vocabularyRepository;
     private final UserVocabularyRepository userVocabularyRepository;
+    private final CourseRepository courseRepository;
+    private final VisitedCourseRepository visitedCourseRepository;
 
     public UserService(UserRepository userRepository,
-            VocabularyRepository vocabularyRepository,
-            UserVocabularyRepository userVocabularyRepository) {
+                       VocabularyRepository vocabularyRepository,
+                       UserVocabularyRepository userVocabularyRepository, CourseRepository courseRepository, VisitedCourseRepository visitedCourseRepository) {
 
         this.userRepository = userRepository;
         this.vocabularyRepository = vocabularyRepository;
         this.userVocabularyRepository = userVocabularyRepository;
-
+        this.courseRepository = courseRepository;
+        this.visitedCourseRepository = visitedCourseRepository;
     }
 
     public User register(RegisterRequest request) {
@@ -55,7 +63,6 @@ public class UserService {
         // UserVocabularyEntity verbunden
         // und erhält Zugriff auf seine eigenen Vokabeln.
         List<Vocabulary> Vocabularies = vocabularyRepository.findVocabularyByDifficulty("easy");
-
         for (Vocabulary vocs : Vocabularies) {
             UserVocabulary userVocabulary = new UserVocabulary();
             userVocabulary.setUser(savedUser);
@@ -64,6 +71,14 @@ public class UserService {
             userVocabularyRepository.save(userVocabulary);
         }
 
+        List<Course> Courses = courseRepository.findAll();
+        for (Course course : Courses) {
+            VisitedCourse visitedCourse = new VisitedCourse();
+            visitedCourse.setCourse(course);
+            visitedCourse.setUser(savedUser);
+            visitedCourse.setCompleted(false);
+            visitedCourseRepository.save(visitedCourse);
+        }
 
         // 4. Speichern
         return savedUser;

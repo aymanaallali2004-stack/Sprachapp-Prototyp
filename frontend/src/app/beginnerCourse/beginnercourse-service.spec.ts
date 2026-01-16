@@ -1,17 +1,17 @@
 import { TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
-import { BeginnerCourse } from './beginner-course.service';
+import { BeginnerCourseService } from './beginner-course.service';
 
-describe('BeginnerCourse', () => {
-  let service: BeginnerCourse;
+describe('BeginnerCourseService', () => {
+  let service: BeginnerCourseService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [RouterTestingModule],
-      providers: [BeginnerCourse]
+      providers: [BeginnerCourseService]
     });
 
-    service = TestBed.inject(BeginnerCourse);
+    service = TestBed.inject(BeginnerCourseService);
   });
 
  // Grundzustand

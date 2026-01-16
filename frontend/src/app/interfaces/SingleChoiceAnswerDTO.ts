@@ -1,8 +1,6 @@
-export interface CheckSingleChoiceDTO {
+export interface SingleChoiceAnswerDTO {
   userId: number;
   vocabularyId: number;
   exerciseId: number;
   selectedAnswer: string;
-  index: number;
-  clicked: string [];
 }

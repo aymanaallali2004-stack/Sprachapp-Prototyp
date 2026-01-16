@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { BeginnerCourse } from './beginner-course.service';
+import { BeginnerCourseService } from './beginner-course.service';
 import { SingleChoice } from '../Aufgabentypen/single-choice/single-choice';
 import { Satzbau } from '../Aufgabentypen/satzbau/satzbau';
 import { Freitext } from '../Aufgabentypen/freitext/freitext';
@@ -11,15 +11,15 @@ import { Freitext } from '../Aufgabentypen/freitext/freitext';
   imports: [CommonModule, SingleChoice, Satzbau, Freitext],
   templateUrl: './beginnercourse-host.html'
 })
-export class BeginnerCourseHost implements OnInit{
-  constructor(public service: BeginnerCourse) {}
+export class AufgabenHostComponent {
+  constructor(public service: BeginnerCourseService) {}
   snackbarVisible = false;
+  userID = 1;
+  courseID = 1;
 
-  ngOnInit(): void {
-    this.service.loadTasks();
-  }
   // Wenn korrekt, Service aufrufen
   onCorrect() {
+    console.log("onCorrect wurde ausgelöst!")
     this.service.next();
     this.snackbarVisible = true;
     setTimeout(() => {
@@ -46,7 +46,5 @@ export class BeginnerCourseHost implements OnInit{
   calculateMax(): number {
     return this.service.calculateMax();
   }
-
-
 }
 
