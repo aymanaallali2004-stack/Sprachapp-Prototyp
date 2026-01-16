@@ -1,6 +1,32 @@
+# Version 1.0.2
+
+### Neue Features:
+* Addition vollständiger Lektionen
+    * Addition eines Aufgabenservices & -hosts, der bei aufruf einer Lektion alle Aufgaben inklusive einer Progress Bar, sowie Vor- und Zurück Buttons darstellt
+* Addition von XP & Leveln
+    * Beim beantworten von Fragen, sowie bei Abschluss einer Lektion erhält der Nutzer Experience Points, mit denen er Level aufsteigen kann - einsehbar im Profil
+* Addition einer Rangliste
+    * Unter dem Tab 'Rangliste' werden alle Nutzer durch die Anzahl der XP und Level in einer globalen Rangliste gerankt
+* Addition von Aufgabentypen
+    * Single Choice: Hier muss ein Wort übersetzt werden, eine richtige Übersetzung muss angeklickt werden
+    * Dialogbasiertes lernen: Innerhalb eines 'Chatfensters' muss richtig auf eine Textnachricht geantwortet werden
+    * Freitext Aufgabe: Es gilt, das zu übersetzende Wort aufzuschreiben, bei 3-maligem falsch beantworten gibt es eine Hilfe
+* Addition einer Vokabel-einsehen Seite
+    * Sowohl auf der Startseite als auch im Profil können nun alle Aufgaben, die korrekt in den Lektionen beantwortet wurden, eingesehen werden
+* Addition von wechselnder Zielsprache
+    * Nutzer können fortan mit einem schnellen Klick die Zielsprache ändern, die sie lernen wollen
+
+### Improvements:
+* Verbesserte Lektionsauswahl Seite
+    * Diese erstahlt nun im neuen Look und erlaubt alle Kurse die zur Auswahl stehen auf einen Blick zu sehen und zu filtern
+* Einführung von Docker Compose up
+    * Anstatt das Back- und Frontent seperat starten zu müssen, reicht heute ein `docker compose up --build` bei der ersten initialisation und fortan nur `docker compose up` um alles zu starten
+* Vereinheitlichung der Sprache
+    * Während vorher die Website ein Mix aus deutsch und englisch war, so ist sie jetzt komplett auf deutsch übersetzt
+
 # Version 1.0.15
 
-### Neue Featues:
+### Neue Features:
 * Addition des Satzbau Aufgabentyps
     * Nutzer müssen aus Satzteilen einen vollständigen Satz bilden
 * Addition einer Lektionsauswahl Seite
