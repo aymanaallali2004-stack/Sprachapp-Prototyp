@@ -128,6 +128,7 @@ export class Navbar implements OnInit, OnDestroy {
     const inside = target.closest('app-navbar');
     if (!inside) {
       this.isMenuOpen = false;
+      this.isMobileDropdownOpen = false;
     }
   }
 }
