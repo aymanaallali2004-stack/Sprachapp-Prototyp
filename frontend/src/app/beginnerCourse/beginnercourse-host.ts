@@ -9,7 +9,7 @@ import {MultipleChoice} from '../Aufgabentypen/multiple-choice/multiple-choice';
 @Component({
   selector: 'app-aufgaben-host',
   standalone: true,
-  imports: [CommonModule, SingleChoice, Satzbau, Freitext],
+  imports: [CommonModule, SingleChoice, Satzbau, Freitext, MultipleChoice],
   templateUrl: './beginnercourse-host.html'
 })
 export class BeginnerCourseHost implements OnInit{

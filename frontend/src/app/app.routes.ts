@@ -10,6 +10,7 @@ import { Lektionsauswahl } from './lektionsauswahl/lektionsauswahl';
 import { LearnedWords } from './home-page/learnedWords/learnedWords';
 import { SingleChoice } from './Aufgabentypen/single-choice/single-choice';
 import { Leaderboard } from './leaderboard/leaderboard';
+import {Satzbau} from './Aufgabentypen/satzbau/satzbau';
 
 export const routes: Routes = [
   // Startseite → Redirect zu /auth/register
