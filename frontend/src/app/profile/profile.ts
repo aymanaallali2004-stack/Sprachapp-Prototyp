@@ -21,6 +21,7 @@ export interface Profile {
   level: number;
   currentXp: number;
   levelXp: number;
+  totalXp: number;
   learnedWords: number;
 }
 
@@ -494,5 +495,15 @@ export class Profile implements OnInit, OnDestroy {
       return 'French';
     }
     return 'English';
+  }
+
+  onTestXp() {
+    this.profileService.addTestXp().subscribe({
+      next: () => {
+        this.showSnackbar('5 XP added!');
+        this.loadProfile();
+      },
+      error: (err) => console.error('Failed to add XP', err)
+    });
   }
 }

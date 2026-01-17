@@ -27,6 +27,10 @@ public interface UserVocabularyRepository extends JpaRepository<UserVocabulary, 
     @Query("SELECT uv.vocabulary FROM UserVocabulary uv WHERE uv.user.id = :userId AND uv.learned = TRUE ")
     List<Vocabulary> findLearnedVocabulariesByUserId(@Param("userId") Long userId);
 
+    @Query("SELECT uv.vocabulary FROM UserVocabulary uv WHERE uv.user.id = :userId AND uv.language = :language AND uv.learned = TRUE")
+    List<Vocabulary> findLearnedVocabulariesByUserIdAndLanguage(@Param("userId") Long userId,
+            @Param("language") String language);
+
     @Query("SELECT COUNT(uv) FROM UserVocabulary uv JOIN uv.vocabulary v JOIN v.courseVocabularies cv WHERE uv.user.id = :userId AND cv.course.courseId = :courseId AND uv.learned = TRUE")
     long countLearnedByUserIdAndCourseId(@Param("userId") Long userId, @Param("courseId") Long courseId);
 }

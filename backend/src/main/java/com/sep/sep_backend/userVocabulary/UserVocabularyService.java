@@ -60,7 +60,10 @@ public class UserVocabularyService {
 
     // Methode nimmt eine userID vom Typ Long und findet alle Vokabeln die vom User
     // gelernt worden sind.
-    public List<Vocabulary> getLearnedVocabularies(Long userId) {
+    public List<Vocabulary> getLearnedVocabularies(Long userId, String language) {
+        if (language != null && !language.isEmpty()) {
+            return userVocabularyRepository.findLearnedVocabulariesByUserIdAndLanguage(userId, language);
+        }
         return userVocabularyRepository.findLearnedVocabulariesByUserId(userId);
     }
 }
