@@ -1,0 +1,50 @@
+{
+  "kursId": "EN_anfaenger",
+  "aufgaben": [
+
+    {
+      "aufgabentyp": "SATZBAU",
+      "aufgabe": "I like to learn SEP as a Test of my skills",
+      "antwort": "Ich lerne gerne SEP als Test, um meine Fähigkeiten zu prüfen"
+    },
+
+    {
+      "aufgabentyp": "SATZBAU",
+      "aufgabe": "She drinks coffee every morning",
+      "antwort": "Sie trinkt jeden Morgen Kaffee"
+    },
+
+    {
+      "aufgabentyp": "MC",
+      "frage": "Welche Übersetzungen sind korrekt?",
+      "aufgabe": "I like coffee",
+      "optionen": [
+        "Ich bin ein Roboter",
+        "Ich mag Kaffee",
+        "Ich bin grün",
+        "Ich hasse Kaffee"
+      ],
+      "antwort": [
+        "Ich mag Kaffee"
+      ]
+    },
+
+    {
+      "aufgabentyp": "MC",
+      "frage": "Welche Aussagen treffen zu?",
+      "aufgabe": "I am learning Java",
+      "optionen": ["Ich lerne Java", "Ich schlafe", "Ich programmiere", "Ich bin ein Auto"],
+      "antwort": ["Ich lerne Java", "Ich programmiere"
+      ]
+    },
+
+    {
+      "aufgabentyp": "SC",
+      "frage": "Was ist die richtige Übersetzung?",
+      "aufgabe": "Good morning",
+      "optionen": ["Gute Nacht", "Guten Morgen", "Guten Abend"
+      ],
+      "antwort": "Guten Morgen"
+    }
+  ]
+}

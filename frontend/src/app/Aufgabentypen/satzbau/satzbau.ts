@@ -1,31 +1,42 @@
-import { Component } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-satzbau',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './satzbau.html',
   styleUrl: './satzbau.css'
 })
 export class Satzbau {
+  @Output() correct = new EventEmitter<void>(); // Emitted Signal wenn Antwort richtig sein sollte
 
-  // TODO: Mit Backend ersetzen
-  toTranslate = "I like to learn SEP as a Test"
+  toTranslate = '';
+  solution = '';
+
   givenSolution: string[] = [];
-  solution = "Ich lerne gerne SEP als Test";
-  selectionSorted = this.solution.split(" ");
-  selection = this.shuffle(this.selectionSorted);
+  selection: string[] = [];
+
+  @Input()
+  set data(d: any) {
+    if (!d) return;
+
+    this.toTranslate = d.question;
+    this.solution = d.answer;
+
+    const words = this.solution.split(' ');
+    this.selection = this.shuffle(words);
+    this.givenSolution = [];
+  }
 
   shuffle(arr: string[]) {
     return [...arr].sort(() => Math.random() - 0.5);
   }
 
+
   private selectedWord: string | null = null;
-
   snackbarVisible = false;
-  snackbarMessage = '';
-
 
   backToBottom() {
     if (this.givenSolution.length === 0) return;
@@ -37,9 +48,7 @@ export class Satzbau {
   checkSolution() {
     const builtSentence = this.givenSolution.join(' ').trim();
     if (builtSentence == this.solution) {
-      this.snackbarMessage = "Richtig!"
-    } else {
-      this.snackbarMessage = "Falsch!"
+      this.correct.emit();
     }
     this.snackbarVisible = true;
     setTimeout(() => {

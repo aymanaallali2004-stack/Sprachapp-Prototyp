@@ -9,7 +9,7 @@ import jakarta.persistence.*;
 public class UserVocabulary {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long UserVocabularyId;
+    private long userVocabularyId;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JsonIgnore
@@ -35,11 +35,11 @@ public class UserVocabulary {
     }
 
     public long getUserVocabularyId() {
-        return UserVocabularyId;
+        return userVocabularyId;
     }
 
     public void setUserVocabularyId(long userVocabularyId) {
-        UserVocabularyId = userVocabularyId;
+        this.userVocabularyId = userVocabularyId;
     }
 
     public Vocabulary getVocabulary() {

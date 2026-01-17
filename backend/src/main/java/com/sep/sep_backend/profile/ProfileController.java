@@ -1,5 +1,8 @@
 package com.sep.sep_backend.profile;
 
+import com.sep.sep_backend.levelsystem.LevelConfig;
+import com.sep.sep_backend.levelsystem.LevelProgress;
+import com.sep.sep_backend.levelsystem.LevelSystemService;
 import com.sep.sep_backend.user.User;
 import com.sep.sep_backend.user.UserService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -9,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * REST-Controller für das Benutzerprofil.
@@ -27,10 +31,13 @@ public class ProfileController {
 
     private final UserService userService;
     private final ProfileImageService profileImageService;
+    private final LevelSystemService levelSystemService;
 
-    public ProfileController(UserService userService, ProfileImageService profileImageService) {
+    public ProfileController(UserService userService, ProfileImageService profileImageService,
+            LevelSystemService levelSystemService) {
         this.userService = userService;
         this.profileImageService = profileImageService;
+        this.levelSystemService = levelSystemService;
     }
 
     @GetMapping
@@ -41,20 +48,54 @@ public class ProfileController {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Nicht eingeloggt");
         }
 
-        // später echte Daten aus DB
-        User user = userService.getById(userId);
+        final User user;
+        try {
+            user = userService.getById(userId);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage());
+        }
+
+        int level = clamp(user.getLevel(), LevelConfig.START_LEVEL, LevelConfig.MAX_LEVEL);
+        boolean maxLevel = LevelConfig.isMaxLevel(level);
+
+        int xpToNextLevel = LevelConfig.xpNeededForNextLevel(level);
+
+        int currentXp = Math.max(0, user.getCurrentXp());
+        if (maxLevel) {
+            currentXp = 0;
+            xpToNextLevel = 0;
+        }
+
+        int totalXp = Math.max(0, user.getTotalXp());
+        int learnedWords = Math.max(0, user.getLearnedWords());
+
+        System.out.println("Serving Profile for User: " + user.getUsername());
+        System.out.println("  Bio: " + user.getBio());
+        System.out.println("  Level: " + user.getLevel());
+        System.out.println("  CurrentXP (raw): " + user.getCurrentXp());
+        System.out.println("  CurrentXP (clamped): " + currentXp);
 
         return new ProfileDto(
-                user.getId(), // id
+                user.getId(),
                 user.getFirstName(), // firstName
                 user.getLastName(), // lastName
                 user.getUsername(), // username
-                "Noch keine Bio hinterlegt.", // bio text
-                1, // level (Dummy)
-                0, // current xp
-                100, // level xp
-                0 // lerned words
+                user.getBio() != null ? user.getBio() : "Noch keine Bio hinterlegt.", // bio text
+                user.getLevel(), // level
+                currentXp, // current xp (clamped)
+                xpToNextLevel, // level xp
+                totalXp, // total xp (clamped)
+                learnedWords // learned words (clamped)
         );
+
+    }
+
+    private static String nullToEmpty(String s) {
+        return s == null ? "" : s;
+    }
+
+    private static int clamp(int value, int min, int max) {
+        return Math.max(min, Math.min(max, value));
     }
 
     // Profilbild Upload (multipart/form-data)
@@ -106,5 +147,34 @@ public class ProfileController {
         }
 
         profileImageService.deleteProfileImage(userId);
+    }
+
+    // Test 5 XP hinzufügen
+    @PostMapping(path = "/test-xp")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Transactional
+    public void addTestXp(HttpServletRequest request) {
+
+        Long userId = (Long) request.getAttribute("authUserId");
+        if (userId == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Nicht eingeloggt");
+        }
+
+        User user;
+        try {
+            user = userService.getById(userId);
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage());
+        }
+
+        // wir benutzen LevelSystemService um xp hinzuzufügen
+        LevelProgress result = levelSystemService.addXp(user.getLevel(), user.getCurrentXp(), 5);
+
+        user.setLevel(result.newLevel());
+        user.setCurrentXp(result.newCurrentXp());
+        user.setTotalXp(user.getTotalXp() + 5);
+
+        // Speichern
+        userService.save(user);
     }
 }

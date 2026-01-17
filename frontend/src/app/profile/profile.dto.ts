@@ -7,6 +7,7 @@ export interface ProfileDto {
   level: number;
   currentXp: number;
   levelXp: number;
+  totalXp: number;
   learnedWords: number;
 }
 
