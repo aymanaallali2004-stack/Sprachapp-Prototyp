@@ -42,27 +42,30 @@ export class VokabularMc implements OnInit{
 
   //Hier werden die Fragen und Antwortoptionen initialisiert. Außerdem wird hier geprüft, ob es ein aktuellen gespeicherten Zustand vom Nutzer existiert.
   ngOnInit() {
-    const savedState = localStorage.getItem(this.getStorageKey())
-    if(savedState) {
-      const data = JSON.parse(savedState);
+    const savedState = localStorage.getItem(this.getStorageKey());
+    if (savedState) {
+      try {
+        const data = JSON.parse(savedState);
 
-      if(data.quizFinished) {
-        localStorage.removeItem('quiz_state');
-        this.loadRandomWord('easy');
-        return;
+        if (data && data.questions && data.questions.length > 0) {
+          this.questions = data.questions;
+          this.answers = data.answers;
+          this.actualQuestionIndex = data.actualQuestionIndex || 0;
+          this.isCorrect = data.isCorrect || [];
+          this.isFalse = data.isFalse || [];
+          this.clicked = data.clicked || [];
+          this.result = data.result || [];
+
+          this.updateCheckDTO();
+        } else {
+          this.loadRandomWord('easy', false);
+        }
+      } catch (e) {
+        console.error("Fehler beim Laden des State:", e);
+        this.loadRandomWord('easy', false);
       }
-      // Fortschritt wiederherstellen
-      this.questions = data.questions;
-      this.answers = data.answers;
-      this.actualQuestionIndex = data.actualQuestionIndex;
-      this.isCorrect = data.isCorrect;
-      this.isFalse = data.isFalse;
-      this.clicked = data.clicked;
-      this.result = data.result;
-      this.updateCheckDTO();
-    }
-    else {
-      this.loadRandomWord('easy');
+    } else {
+      this.loadRandomWord('easy', false);
     }
   }
 
@@ -99,15 +102,16 @@ export class VokabularMc implements OnInit{
    * Das wird mithilfe eines ForkJoins realisiert, weil es sonst zu asynchronen Datenzuständen kommt. Anschließend werden die Daten auf den Arrays kopiert.
    * Anmerkung: Um Duplikate zu vermeiden, lade ich extra mehr Vokabeln aus der Datenbank und filtere sie dann anschließend auf Unikate,
    * damit Vokabeln nicht doppelt abgefragt werden.
+   * @param isPhrase
    */
-  loadRandomWord(difficulty: string) {
+  loadRandomWord(difficulty: string, isPhrase: boolean) {
     const requests = [];
 
     // Wir erstellen 15 "Aufträge"
     for (let i = 0; i < 15; i++) {
-      const request = this.vokabService.loadRandomVocabulary(difficulty).pipe(
+      const request = this.vokabService.loadRandomVocabulary(difficulty, isPhrase).pipe(
         switchMap(vocab =>
-          this.vokabService.loadVocabularies(vocab.englishWord, difficulty).pipe(
+          this.vokabService.loadVocabularies(vocab.englishWord, difficulty, false).pipe(
             map(answers => ({ vocab, answers }))
           )
         )
@@ -146,23 +150,30 @@ export class VokabularMc implements OnInit{
 
   // Diese Methode baut das CheckDTO immer passend zur aktuellen Frage zusammen.
   updateCheckDTO() {
+    // 1. Sicherstellen, dass die Arrays überhaupt existieren
+    if (!this.questions || !this.answers) {
+      console.warn("UpdateCheckDTO: Arrays sind noch nicht initialisiert.");
+      return;
+    }
+
     const vocab = this.questions[this.actualQuestionIndex];
     const options = this.answers[this.actualQuestionIndex];
 
+    // 2. Prüfen, ob an diesem Index wirklich Daten liegen
     if (vocab && options) {
       this.CheckDTO = {
-
         userId: this.authService.getUserId(),
         vocabularyId: vocab.vocabularyId,
-
         correctAnswer: vocab.englishWord,
         index: this.actualQuestionIndex,
-        clicked: this.clicked, // Übergibt das gesamte Array-System
-        options: options.map(v => v.englishWord)
+        clicked: this.clicked || [], // Falls clicked undefined ist
+        // 3. Sicherstellen, dass jedes Element in options existiert
+        options: options.map(v => v ? v.englishWord : '')
       };
-      this.answerChecked = false; // Reset für neue Frage
+      this.answerChecked = false;
+    } else {
+      console.error("UpdateCheckDTO: Kein Vocab oder Options am Index", this.actualQuestionIndex);
     }
-    console.log("Hier gucken:" + JSON.stringify(this.CheckDTO))
   }
 
   //Methode die den Service ruft, um Nutzereingaben zu überprüfen.
@@ -256,7 +267,7 @@ export class VokabularMc implements OnInit{
 
     console.log("Das Quiz wurde neu gestartet.");
 
-    this.loadRandomWord("easy");
+    this.loadRandomWord("easy", false);
   }
 }
 

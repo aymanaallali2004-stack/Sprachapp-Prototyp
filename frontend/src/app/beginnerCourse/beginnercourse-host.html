@@ -52,10 +52,11 @@
   <!-- Vorwärts & Backwards Button die nur angezeigt werden wenn benutzt werden kann -->
   <div class ="items-flex-center">
     <button
-      *ngIf="!(this.service.index() == 0)" type="button" class="fixed bottom-6 left-2 translate-x-1/2 gap-2 bg-primary font-slim px-20 py-3 rounded-lg text-white shadow-md hover:scale-[1.09] transition duration-200" (click)="onBackwards()"> Zurück
+      *ngIf="(this.service.index() > 0)" type="button" class="fixed bottom-6 left-2 translate-x-1/2 gap-2 bg-primary font-slim px-20 py-3 rounded-lg text-white shadow-md hover:scale-[1.09] transition duration-200" (click)="onBackwards()"> Zurück
     </button>
     <button
-      *ngIf="(service.index() < service.maxIndex)" type="button" class="fixed bottom-6 right-2 -translate-x-1/2 gap-2 bg-primary font-slim px-20 py-3 text-white rounded-lg shadow-md hover:scale-[1.09] transition duration-200" (click)="onForwards()"> Weiter
+      *ngIf="(service.index() < service.maxIndex && service.isCorrect().at(this.service.index()) === true)"
+      type="button" class="fixed bottom-6 right-2 -translate-x-1/2 gap-2 bg-primary font-slim px-20 py-3 text-white rounded-lg shadow-md hover:scale-[1.09] transition duration-200" (click)="onForwards()"> Weiter
     </button>
   </div>
 

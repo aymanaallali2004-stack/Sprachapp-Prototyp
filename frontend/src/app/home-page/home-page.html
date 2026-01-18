@@ -69,6 +69,7 @@
           <div
             class="flex flex-col gap-3 pb-3 bg-white dark:bg-slate-800 rounded-xl shadow-sm overflow-hidden transition-transform hover:scale-[1.02]"
           >
+            <button routerLink="/aufgaben">
             <div
               class="w-full bg-center bg-cover aspect-video"
               style="
@@ -76,14 +77,15 @@
               "
             ></div>
             <div class="p-4">
-              <p class="text-lg font-bold">Spanisch für Anfänger</p>
+              <p class="text-lg font-bold">Englisch für Anfänger</p>
               <div class="flex flex-col gap-2 mt-2">
                 <div class="rounded-full bg-slate-200 dark:bg-slate-700">
-                  <div class="h-2 rounded-full bg-secondary" style="width: 25%"></div>
+                  <div class="h-2 rounded-full bg-secondary" [style.width.%]="calculateProgressForBeginnerCourse()">      </div>
                 </div>
-                <p class="text-sm opacity-80">25% abgeschlossen</p>
+                <p class="text-sm opacity-80"> {{calculateProgressForBeginnerCourse()}}% abgeschlossen</p>
               </div>
             </div>
+            </button>
           </div>
           <!-- Karte 2 -->
           <div
@@ -96,7 +98,7 @@
               "
             ></div>
             <div class="p-4">
-              <p class="text-lg font-bold">Fortgeschrittenes Französisch</p>
+              <p class="text-lg font-bold">Englisch für Fortgeschrittene</p>
               <div class="flex flex-col gap-2 mt-2">
                 <div class="rounded-full bg-slate-200 dark:bg-slate-700">
                   <div class="h-2 rounded-full bg-secondary" style="width: 75%"></div>
@@ -116,7 +118,7 @@
               "
             ></div>
             <div class="p-4">
-              <p class="text-lg font-bold">Alltägliches Deutsch</p>
+              <p class="text-lg font-bold">Englisch für Experten</p>
               <div class="flex flex-col gap-2 mt-2">
                 <div class="rounded-full bg-slate-200 dark:bg-slate-700">
                   <div class="h-2 rounded-full bg-secondary" style="width: 50%"></div>

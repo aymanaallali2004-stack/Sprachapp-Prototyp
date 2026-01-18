@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit, inject} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { ProgressService } from '../progress/progress.service';
@@ -9,6 +9,7 @@ import { StreakComponent } from '../streak/streak';
 import { StreakService } from '../streak/streak.service';
 import {VocabularyDTO} from '../interfaces/VocabularyDTO';
 import { AchievementsComponent } from '../achievements/achievements';
+import {BeginnerCourseService} from '../beginnerCourse/beginner-course.service';
 
 @Component({
   selector: 'app-home-page',
@@ -33,8 +34,10 @@ export class HomePage implements OnInit {
     private progressService: ProgressService,
     private profileService: ProfileService,
     private streakService: StreakService,
-    private router: Router
-  ) { }
+    private router: Router,
+) { }
+
+  private host = inject(BeginnerCourseService);
 
   ngOnInit(): void {
     if (!this.userId || isNaN(this.userId)) {
@@ -109,5 +112,13 @@ export class HomePage implements OnInit {
       next: (pr) => this.profile = pr,
       error: (err) => console.error('Error loading profile', err)
     });
+  }
+
+  calculateProgressForBeginnerCourse() {
+    return this.host.calculateProgress();
+  }
+
+  calculateMaxForBeginnerCourse() {
+    return this.host.calculateMax();
   }
 }

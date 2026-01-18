@@ -22,9 +22,14 @@ public interface VocabularyRepository extends JpaRepository<Vocabulary,Long> {
 
     //Hole eine zufällige Vokabel
     @Query(
-            value = "SELECT * FROM vocabulary WHERE difficulty = :difficulty ORDER BY RANDOM() LIMIT 1",
+            value = "SELECT * FROM vocabulary WHERE difficulty = :difficulty AND is_phrase =:isPhrase ORDER BY RANDOM() LIMIT 1",
             nativeQuery = true
     )
-    Vocabulary findRandomByDifficulty(@Param("difficulty") String difficulty);
+    Vocabulary findRandomByDifficultyAndIsPhrase(@Param("difficulty") String difficulty, @Param("isPhrase") boolean isPhrase);
 
+    //Findet Vokabel, anhand des englischen Strings.
+    Vocabulary findByEnglishWord(String word);
+
+    // Findet Vokabeln anhand ihrer Schwierigkeit und anhand der tatsache, bo sie ein Satz sind oder nur ein Wort.
+    List<Vocabulary> findAllVocabularyByDifficultyAndIsPhrase(String diff, boolean siPhrase);
 }

@@ -19,42 +19,6 @@ public class MultipleChoiceService {
         this.userVocabularyService = userVocabularyService;
     }
 
-    public Vocabulary loadRandomVocabulary(String difficulty) {
-        return vocabularyRepository.findRandomByDifficulty(difficulty);
-    }
-
-    public List<Vocabulary> loadVocabularies(String correctAnswer, String difficulty) {
-
-        List<Vocabulary> theVocs = vocabularyRepository.findVocabularyByDifficulty(difficulty);
-        List<Vocabulary> falseVocs = new ArrayList<>();
-
-        for (Vocabulary voc : theVocs) {
-            if (!Objects.equals(voc.getEnglishWord(), correctAnswer)) {
-                falseVocs.add(voc);
-            }
-        }
-
-        Collections.shuffle(falseVocs);
-
-
-        Vocabulary rightVoc = new Vocabulary();
-
-        for (Vocabulary theVoc : theVocs) {
-            if (Objects.equals(theVoc.getEnglishWord(), correctAnswer)) {
-                rightVoc = theVoc;
-            }
-        }
-
-        List<Vocabulary> answerPool = new ArrayList<>();
-        answerPool.add(rightVoc);
-        answerPool.add(falseVocs.get(1));
-        answerPool.add(falseVocs.get(2));
-
-        Collections.shuffle(answerPool);
-
-        return answerPool;
-    }
-
     public MultipleChoiceResultDTO checkAnswer(
                                Long userID,
                                Long vocabularyID,
