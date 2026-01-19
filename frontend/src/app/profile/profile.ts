@@ -6,9 +6,11 @@ import {ProgressService} from '../progress/progress.service';
 import {RouterLink} from '@angular/router';
 import { HttpResponse } from '@angular/common/http';
 import { AchievementsComponent } from '../achievements/achievements';
+import {forkJoin} from 'rxjs';
 
 import { ProfileDto } from './profile.dto';
 import { ProfileService } from './profile.service';
+import {FormsModule} from '@angular/forms';
 
 
 // interface erkaert wie JSON von backend aussieht, gleiche Felder wie ProfileDto
@@ -29,7 +31,7 @@ export interface Profile {
   // component name
   selector: 'app-profile',
   standalone: true,
-  imports: [CommonModule, AchievementsComponent, RouterLink],
+  imports: [CommonModule, AchievementsComponent, RouterLink, FormsModule],
   templateUrl: './profile.html',
   styleUrl: './profile.css'
 })
@@ -132,8 +134,7 @@ export class Profile implements OnInit, OnDestroy {
     // Cache-Bust, damit nach Refresh nicht kurz ein altes Bild aus Cache kommt
     const cb = Date.now();
 
-    this.http
-      .get(`${this.apiUrl}/image?cb=${cb}`, { responseType: 'blob', observe: 'response' })
+    this.profileService.getProfileImage(cb)
       .subscribe({
         next: (res: HttpResponse<Blob>) => {
           if (!res.body) {
@@ -223,7 +224,7 @@ export class Profile implements OnInit, OnDestroy {
     const formData = new FormData();
     formData.append('file', this.selectedProfileImageFile);
 
-    this.http.post(`${this.apiUrl}/image`, formData).subscribe({
+    this.profileService.uploadProfileImage(formData).subscribe({
       next: () => {
         this.profileImageSuccess = 'Profilbild wurde gespeichert.';
         this.showSnackbar('Profilbild gespeichert.');
@@ -259,7 +260,7 @@ export class Profile implements OnInit, OnDestroy {
     this.profileImageError = undefined;
     this.profileImageSuccess = undefined;
 
-    this.http.delete(`${this.apiUrl}/image`).subscribe({
+    this.profileService.deleteProfileImage().subscribe({
       next: () => {
         this.profileImageSuccess = 'Profilbild wurde entfernt.';
         this.showSnackbar('Profilbild entfernt.');
@@ -275,10 +276,6 @@ export class Profile implements OnInit, OnDestroy {
         this.showSnackbar(this.profileImageError);
       },
     });
-  }
-
-  closeSnackbar(): void {
-    this.snackbarVisible = false;
   }
 
   private showSnackbar(message: string): void {
@@ -332,9 +329,29 @@ export class Profile implements OnInit, OnDestroy {
     return (this.profile.currentXp / this.profile.levelXp) * 100;
   }
 
+  // Die Methode ruft einen Service auf, der Änderungen entgegennimmt und sie weiter an das Backend leitet.
   onSaveChanges() {
-    console.log('Save profile');
-    this.showSnackbar('Änderungen gespeichert.');
+    if (!this.profile) return;
+
+    // Hier werden alle Aufrufe vom Service gebündelt.
+    const jobs = {
+      firstname: this.profileService.changeFirstname(this.profile.firstName),
+      lastname: this.profileService.changeLastname(this.profile.lastName),
+      username: this.profileService.changeUsername(this.profile.username),
+      bio: this.profileService.changeBio(this.profile.bio)
+    };
+
+    //Hier sammeln wir sie und abonnieren sie.
+    forkJoin(jobs).subscribe({
+      next: () => {
+        this.showSnackbar('Alle Änderungen erfolgreich gespeichert!');
+      },
+      error: (err) => {
+        // Wenn ein Fehler auftritt, gehen wir davon aus, dass es der Username war!
+        console.error('Speicherfehler:', err);
+
+        this.showSnackbar('Der Nutzername ist bereits vergeben oder ungültig.');}
+    });
   }
 
   onTestXp() {
