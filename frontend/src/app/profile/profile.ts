@@ -350,6 +350,8 @@ export class Profile implements OnInit, OnDestroy {
         // Wenn ein Fehler auftritt, gehen wir davon aus, dass es der Username war!
         console.error('Speicherfehler:', err);
 
+        //Hier wird angenommen, dass der Nutzer einen bereits vergebenen Nutzernamen benutzt.
+        // Weil die anderen Informationen keine Einschränkungen haben.
         this.showSnackbar('Der Nutzername ist bereits vergeben oder ungültig.');}
     });
   }
