@@ -6,8 +6,8 @@ import {ProgressService} from '../progress/progress.service';
 import {RouterLink} from '@angular/router';
 import { HttpResponse } from '@angular/common/http';
 import { AchievementsComponent } from '../achievements/achievements';
-import {forkJoin} from 'rxjs';
-
+import {catchError} from 'rxjs/operators';
+import {concat, throwError} from 'rxjs';
 import { ProfileDto } from './profile.dto';
 import { ProfileService } from './profile.service';
 import {FormsModule} from '@angular/forms';
@@ -333,26 +333,26 @@ export class Profile implements OnInit, OnDestroy {
   onSaveChanges() {
     if (!this.profile) return;
 
-    // Hier werden alle Aufrufe vom Service gebündelt.
-    const jobs = {
-      firstname: this.profileService.changeFirstname(this.profile.firstName),
-      lastname: this.profileService.changeLastname(this.profile.lastName),
-      username: this.profileService.changeUsername(this.profile.username),
-      bio: this.profileService.changeBio(this.profile.bio)
-    };
+    // Wir definieren die Jobs einzeln, um beim Usernamen eine Sonderbehandlung einzubauen
+    const jobs = [
+      this.profileService.changeFirstname(this.profile.firstName),
+      this.profileService.changeLastname(this.profile.lastName),
+      this.profileService.changeUsername(this.profile.username).pipe(
+        catchError(err => {
+          this.showSnackbar('Der Nutzername ist bereits vergeben oder ungültig.');
+          return throwError(() => err);
+        })
+      ),
+      this.profileService.changeBio(this.profile.bio)
+    ];
 
-    //Hier sammeln wir sie und abonnieren sie.
-    forkJoin(jobs).subscribe({
-      next: () => {
-        this.showSnackbar('Alle Änderungen erfolgreich gespeichert!');
-      },
+    concat(...jobs).subscribe({
       error: (err) => {
-        // Wenn ein Fehler auftritt, gehen wir davon aus, dass es der Username war!
-        console.error('Speicherfehler:', err);
-
-        //Hier wird angenommen, dass der Nutzer einen bereits vergebenen Nutzernamen benutzt.
-        // Weil die anderen Informationen keine Einschränkungen haben.
-        this.showSnackbar('Der Nutzername ist bereits vergeben oder ungültig.');}
+        console.error('Allgemeiner Speicherfehler:', err);
+      },
+      complete: () => {
+        this.showSnackbar('Alle Änderungen erfolgreich gespeichert!');
+      }
     });
   }
 
