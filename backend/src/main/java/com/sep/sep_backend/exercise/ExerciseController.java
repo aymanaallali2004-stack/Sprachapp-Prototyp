@@ -30,10 +30,19 @@ public class ExerciseController {
         return exerciseService.loadOnlySingleChoiceExercises();
     }
 
-    // Nimmt ein RequestBody entgegen, indem Daten enthalten sind für die Überprüfung einer Antwortmöglichkeit.
+    // Lädt alle Aufgabentypen für den Fortgeschrittenenkurs
+    // Lädt alle Aufgabentypen für den Fortgeschrittenenkurs
+    @GetMapping("/advancedCourse")
+    public List<ExerciseContentDTO> loadAdvancedCourseExercises() {
+        return exerciseService.loadAdvancedCourseExercises();
+    }
+
+    // Nimmt ein RequestBody entgegen, indem Daten enthalten sind für die
+    // Überprüfung einer Antwortmöglichkeit.
     @PostMapping("/singleChoice/check")
-    public ResponseEntity<CheckAnswerResponseDTO> checkSingleChoice(@RequestBody CheckSingleChoiceDTO singleChoiceAnswerDTO) {
-        if(singleChoiceAnswerDTO.getSelectedAnswer().isEmpty()) {
+    public ResponseEntity<CheckAnswerResponseDTO> checkSingleChoice(
+            @RequestBody CheckSingleChoiceDTO singleChoiceAnswerDTO) {
+        if (singleChoiceAnswerDTO.getSelectedAnswer().isEmpty()) {
             return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).build();
         }
         boolean check = this.exerciseService.checkSingleChoiceAnswer(singleChoiceAnswerDTO);
@@ -44,11 +53,31 @@ public class ExerciseController {
     public ResponseEntity<Void> setCompleted(
             @PathVariable Long userID,
             @PathVariable Long courseID,
-            @RequestBody CompletedRequest request
-    ) {
+            @RequestBody CompletedRequest request) {
         visitedCourseService.setCompleted(userID, courseID, request.completed());
         return ResponseEntity.noContent().build();
     }
 
-    public record CompletedRequest(boolean completed) {}
+    public record CompletedRequest(boolean completed) {
+    }
+
+    @PatchMapping("/{userID}/{courseID}/progress")
+    public ResponseEntity<Void> updateProgress(
+            @PathVariable Long userID,
+            @PathVariable Long courseID,
+            @RequestBody ProgressRequest request) {
+        visitedCourseService.updateProgress(userID, courseID, request.index());
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/{userID}/{courseID}/progress")
+    public ResponseEntity<Integer> getProgress(
+            @PathVariable Long userID,
+            @PathVariable Long courseID) {
+        int progress = visitedCourseService.getProgress(userID, courseID);
+        return ResponseEntity.ok(progress);
+    }
+
+    public record ProgressRequest(int index) {
+    }
 }

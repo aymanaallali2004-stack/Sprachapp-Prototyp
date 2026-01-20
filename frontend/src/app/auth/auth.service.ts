@@ -1,8 +1,9 @@
-import {inject, Injectable, Injector} from '@angular/core';
+import { inject, Injectable, Injector } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { Router } from '@angular/router';
-import {BeginnerCourseService} from '../beginnerCourse/beginner-course.service';
+import { BeginnerCourseService } from '../beginnerCourse/beginner-course.service';
+import { AdvancedCourseService } from '../advancedCourse/advanced-course.service';
 
 // muss zu AuthResponse im Backend passen
 export interface AuthResponse {
@@ -21,7 +22,7 @@ export class AuthService {
   private readonly TOKEN_KEY = 'sep_auth_token';
   private readonly USERNAME_KEY = 'sep_auth_username';
 
-  constructor(private http: HttpClient, private router: Router) {}
+  constructor(private http: HttpClient, private router: Router) { }
 
   //Wegen der zirkulären Dependency
   private injector = inject(Injector);
@@ -41,6 +42,9 @@ export class AuthService {
 
           const beginnerCourseService = this.injector.get(BeginnerCourseService);
           beginnerCourseService.loadTasks();
+
+          const advancedCourseService = this.injector.get(AdvancedCourseService);
+          advancedCourseService.loadTasks();
         })
       );
   }
@@ -57,8 +61,8 @@ export class AuthService {
           { headers: { 'X-Auth-Token': token } }
         )
         .subscribe({
-          next: () => {},
-          error: () => {},
+          next: () => { },
+          error: () => { },
         });
     }
 
