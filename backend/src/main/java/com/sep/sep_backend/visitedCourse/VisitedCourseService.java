@@ -4,6 +4,8 @@ import com.sep.sep_backend.course.CourseRepository;
 import com.sep.sep_backend.user.UserRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class VisitedCourseService {
     private final VisitedCourseRepository visitedCourseRepository;
@@ -26,5 +28,13 @@ public class VisitedCourseService {
 
         visitedCourse.setCompleted(completed);
         visitedCourseRepository.save(visitedCourse);
+    }
+
+    public List<VisitedCourse> getCompletedCourse(Long userID) {
+        return visitedCourseRepository.findAllByUser_IdAndCompletedTrue(userID);
+    }
+
+    public List<VisitedCourse> findAllByUser_IdAndCompletedTrue(Long userID) {
+        return visitedCourseRepository.findAllByUser_IdAndCompletedTrue(userID);
     }
 }
