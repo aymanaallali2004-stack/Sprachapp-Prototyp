@@ -29,4 +29,20 @@ export class ProfileService {
   addTestXp(): Observable<any> {
     return this.http.post(`${this.baseUrl}/test-xp`, {});
   }
+
+  changeFirstname(firstname: string | undefined) {
+    return this.http.post(`${this.baseUrl}/firstname`, firstname);
+  }
+
+  changeLastname(lastname: string | undefined) {
+    return this.http.post(`${this.baseUrl}/lastname`, lastname);
+  }
+
+  changeUsername(userName: string | undefined) {
+    return this.http.post(`${this.baseUrl}/username`,userName);
+  }
+
+  changeBio(bio: string | undefined) {
+    return this.http.post(`${this.baseUrl}/bio`, bio);
+  }
 }

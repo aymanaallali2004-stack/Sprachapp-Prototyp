@@ -89,22 +89,24 @@
 
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 mt-6">
           <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-6">Accountinformationen</h2>
+          @if(profile) {
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="flex flex-col">
               <label class="text-gray-800 dark:text-gray-300 text-base font-medium pb-2">Vorname</label>
               <div class="flex items-center rounded-lg bg-gray-100 dark:bg-gray-700">
                 <input
                   class="form-input w-full bg-transparent border-none text-gray-800 dark:text-white h-12 p-3 focus:ring-0"
-                  [value]="profile?.firstName ?? '' " />
+                  [(ngModel)]="profile.firstName"/>
                 <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3">edit</span>
               </div>
             </div>
+
             <div class="flex flex-col">
               <label class="text-gray-800 dark:text-gray-300 text-base font-medium pb-2">Username</label>
               <div class="flex items-center rounded-lg bg-gray-100 dark:bg-gray-700">
                 <input
                   class="form-input w-full bg-transparent border-none text-gray-800 dark:text-white h-12 p-3 focus:ring-0"
-                  [value]="profile?.username ?? '' " />
+                  [(ngModel)]="profile.username" />
                 <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3">edit</span>
               </div>
             </div>
@@ -114,7 +116,7 @@
               <div class="flex items-center rounded-lg bg-gray-100 dark:bg-gray-700">
                 <input
                   class="form-input w-full bg-transparent border-none text-gray-800 dark:text-white h-12 p-3 focus:ring-0"
-                  [value]="profile?.lastName ?? '' " />
+                  [(ngModel)]="profile.lastName" />
                 <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3">edit</span>
               </div>
             </div>
@@ -123,9 +125,10 @@
               <label class="text-gray-800 dark:text-gray-300 text-base font-medium pb-2">Bio</label>
               <div class="flex items-start rounded-lg bg-gray-100 dark:bg-gray-700">
                 <textarea
+                  name="bio"
+                  [(ngModel)]="profile.bio"
                   class="form-textarea w-full bg-transparent border-none text-gray-800 dark:text-white p-3 focus:ring-0 resize-none"
-                  rows="3">{{ profile?.bio }}</textarea>
-
+                  rows="3"></textarea>
                 <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3">edit</span>
               </div>
             </div>
@@ -139,6 +142,7 @@
               <span class="truncate">Änderungen speichern</span>
             </button>
           </div>
+          }
 
           <div *ngIf="snackbarVisible" class="fixed bottom-4 left-1/2 -translate-x-1/2
          bg-blue-500 text-white px-4 py-2 rounded-lg shadow-lg
