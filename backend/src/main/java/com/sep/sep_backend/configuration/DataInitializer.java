@@ -22,40 +22,40 @@ public class DataInitializer {
             CourseVocabularyRepository courseVocabularyRepository) {
         return args -> {
 
-            createOrUpdateVocabulary(vocabularyRepository, "Banane", "Banana", "Banane", "easy");
-            createOrUpdateVocabulary(vocabularyRepository, "Urlaub", "Holiday", "Vacances", "easy");
-            createOrUpdateVocabulary(vocabularyRepository, "Mittagessen", "Lunch", "Déjeuner", "easy");
-            createOrUpdateVocabulary(vocabularyRepository, "Frühstück", "Breakfast", "Petit Déjeuner", "easy");
-            createOrUpdateVocabulary(vocabularyRepository, "Sommer", "Summer", "Été", "easy");
-            createOrUpdateVocabulary(vocabularyRepository, "Boot", "Boat", "Bateau", "easy");
-            createOrUpdateVocabulary(vocabularyRepository, "Wasser", "Water", "Eau", "easy");
-            createOrUpdateVocabulary(vocabularyRepository, "heiß", "hot", "Chaud", "easy");
-            createOrUpdateVocabulary(vocabularyRepository, "ist", "is", "est", "easy");
-            createOrUpdateVocabulary(vocabularyRepository, "Der/Die/Das", "The", "Le/La/Les", "easy");
-            createOrUpdateVocabulary(vocabularyRepository, "Wo", "Where", "Où", "easy");
-            createOrUpdateVocabulary(vocabularyRepository, "glücklich", "happy", "Heureux", "easy");
-            createOrUpdateVocabulary(vocabularyRepository, "Ich", "I", "Je", "easy");
-            createOrUpdateVocabulary(vocabularyRepository, "bin", "am", "suis", "easy");
-            createOrUpdateVocabulary(vocabularyRepository, "alt", "old", "Vieux", "easy");
-            createOrUpdateVocabulary(vocabularyRepository, "Haus", "House", "Maison", "easy");
-            createOrUpdateVocabulary(vocabularyRepository, "Sonne", "Sun", "Soleil", "easy");
-            createOrUpdateVocabulary(vocabularyRepository, "Essen", "Food", "Nourriture", "easy");
-            createOrUpdateVocabulary(vocabularyRepository, "Tisch", "Table", "Table", "easy");
-            createOrUpdateVocabulary(vocabularyRepository, "Stuhl", "Chair", "Chaise", "easy");
+            createOrUpdateVocabulary(vocabularyRepository, "Banane", "Banana", "Banane", "easy", false);
+            createOrUpdateVocabulary(vocabularyRepository, "Urlaub", "Holiday", "Vacances", "easy", false);
+            createOrUpdateVocabulary(vocabularyRepository, "Mittagessen", "Lunch", "Déjeuner", "easy", false);
+            createOrUpdateVocabulary(vocabularyRepository, "Frühstück", "Breakfast", "Petit Déjeuner", "easy", false);
+            createOrUpdateVocabulary(vocabularyRepository, "Sommer", "Summer", "Été", "easy", false);
+            createOrUpdateVocabulary(vocabularyRepository, "Boot", "Boat", "Bateau", "easy", false);
+            createOrUpdateVocabulary(vocabularyRepository, "Wasser", "Water", "Eau", "easy", false);
+            createOrUpdateVocabulary(vocabularyRepository, "heiß", "hot", "Chaud", "easy", false);
+            createOrUpdateVocabulary(vocabularyRepository, "ist", "is", "est", "easy", false);
+            createOrUpdateVocabulary(vocabularyRepository, "Der/Die/Das", "The", "Le/La/Les", "easy", false);
+            createOrUpdateVocabulary(vocabularyRepository, "Wo", "Where", "Où", "easy", false);
+            createOrUpdateVocabulary(vocabularyRepository, "glücklich", "happy", "Heureux", "easy", false);
+            createOrUpdateVocabulary(vocabularyRepository, "Ich", "I", "Je", "easy", false);
+            createOrUpdateVocabulary(vocabularyRepository, "bin", "am", "suis", "easy", false);
+            createOrUpdateVocabulary(vocabularyRepository, "alt", "old", "Vieux", "easy", false);
+            createOrUpdateVocabulary(vocabularyRepository, "Haus", "House", "Maison", "easy", false);
+            createOrUpdateVocabulary(vocabularyRepository, "Sonne", "Sun", "Soleil", "easy", false);
+            createOrUpdateVocabulary(vocabularyRepository, "Essen", "Food", "Nourriture", "easy", false);
+            createOrUpdateVocabulary(vocabularyRepository, "Tisch", "Table", "Table", "easy", false);
+            createOrUpdateVocabulary(vocabularyRepository, "Stuhl", "Chair", "Chaise", "easy", false);
 
             createOrUpdateVocabulary(vocabularyRepository, "Ich lerne Java", "I am learning Java", "J'apprends Java",
-                    "easy");
+                    "easy", true);
             createOrUpdateVocabulary(vocabularyRepository, "Sie trinkt jeden Morgen Kaffee",
-                    "She drinks coffee every morning", "Elle boit du café tous les matins", "easy");
+                    "She drinks coffee every morning", "Elle boit du café tous les matins", "easy", true);
             createOrUpdateVocabulary(vocabularyRepository, "Wir entwickeln eine Webanwendung",
-                    "We are developing a web application", "Nous développons une application web", "medium");
+                    "We are developing a web application", "Nous développons une application web", "medium", true);
             createOrUpdateVocabulary(vocabularyRepository, "Die Anwendung konnte nicht gestartet werden",
-                    "The application failed to start", "L'application n'a pas pu démarrer", "medium");
+                    "The application failed to start", "L'application n'a pas pu démarrer", "medium", true);
             createOrUpdateVocabulary(vocabularyRepository, "Er hat vergessen, die Datei zu speichern",
-                    "He forgot to save the file", "Il a oublié d'enregistrer le fichier", "easy");
+                    "He forgot to save the file", "Il a oublié d'enregistrer le fichier", "easy", true);
             createOrUpdateVocabulary(vocabularyRepository, "Spring Boot vereinfacht die Backend-Entwicklung",
                     "Spring Boot simplifies backend development", "Spring Boot simplifie le développement backend",
-                    "medium");
+                    "medium", true);
 
             // Kurse
             if (!courseRepository.existsByCourseName("Anfängerkurs")) {
@@ -95,19 +95,38 @@ public class DataInitializer {
     }
 
     private void createOrUpdateVocabulary(VocabularyRepository repository, String german, String english, String french,
-            String difficulty) {
+            String difficulty, boolean isPhrase) {
         Optional<Vocabulary> existing = repository.findByEnglishWord(english);
         if (existing.isPresent()) {
             Vocabulary v = existing.get();
+            boolean changed = false;
+
             if (v.getFrenchWord() == null || !v.getFrenchWord().equals(french)) {
                 v.setFrenchWord(french);
-                // Ensure other fields are up to date too if needed
+                changed = true;
+            }
+            if (!v.isPhrase() == isPhrase) {
+                v.setPhrase(isPhrase);
+                changed = true;
+            }
+
+            // Ensure other fields are up to date too if needed
+            if (v.getGermanWord() == null || !v.getGermanWord().equals(german)) {
                 v.setGermanWord(german);
+                changed = true;
+            }
+            if (v.getDifficulty() == null || !v.getDifficulty().equals(difficulty)) {
                 v.setDifficulty(difficulty);
+                changed = true;
+            }
+
+            if (changed) {
                 repository.save(v);
             }
         } else {
-            repository.save(new Vocabulary(german, english, french, difficulty));
+            Vocabulary v = new Vocabulary(german, english, french, difficulty);
+            v.setPhrase(isPhrase);
+            repository.save(v);
         }
     }
 }

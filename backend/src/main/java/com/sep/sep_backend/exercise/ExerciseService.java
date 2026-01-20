@@ -62,7 +62,9 @@ public class ExerciseService {
         List<String> falseAnswers = new ArrayList<>();
         for (Vocabulary v : list) {
             if ("French".equalsIgnoreCase(language)) {
-                falseAnswers.add(v.getFrenchWord());
+                String french = v.getFrenchWord();
+                // Fallback to English if French word is missing, to avoid nulls
+                falseAnswers.add(french != null ? french : v.getEnglishWord());
             } else {
                 falseAnswers.add(v.getEnglishWord());
             }
@@ -72,7 +74,8 @@ public class ExerciseService {
         dto.setVocabularyId(voc.getVocabularyId());
 
         if ("French".equalsIgnoreCase(language)) {
-            dto.setAnswer(voc.getFrenchWord());
+            String ans = voc.getFrenchWord();
+            dto.setAnswer(ans != null ? ans : voc.getEnglishWord());
         } else {
             dto.setAnswer(voc.getEnglishWord());
         }
