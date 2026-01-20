@@ -7,10 +7,13 @@ import org.springframework.web.bind.annotation.*;
 
 // was macht der controller?
 // Controller, der vom Client (Postman/Frontend) die Daten nimmt und den Service aufruft
-
 // damit habe ich einen Endpoint --> POST http://localhost:8080/api/auth/register
-
 // sagt zu Spring --> Das ist eine REST-API-Klasse
+
+/**
+ * REST-Controller für Authentifizierung (Registrierung, Login, Logout)
+ * sowie Verfügbarkeitsprüfung von Benutzernamen.
+ */
 @RestController
 @CrossOrigin(origins = "http://localhost:4200")
 // basis-URL für diese Klasse --> /api/auth
