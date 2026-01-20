@@ -21,7 +21,8 @@ public class MultipleChoiceController {
 
     private final VocabularyService vocabularyService;
 
-    public MultipleChoiceController(MultipleChoiceService multipleChoiceService, ExerciseService exerciseService, VocabularyService vocabularyService) {
+    public MultipleChoiceController(MultipleChoiceService multipleChoiceService, ExerciseService exerciseService,
+            VocabularyService vocabularyService) {
         this.multipleChoiceService = multipleChoiceService;
         this.vocabularyService = vocabularyService;
     }
@@ -41,8 +42,9 @@ public class MultipleChoiceController {
     }
 
     @GetMapping("/vocabularies")
-    public List<VocabularyDTO> loadVocabularies(String correctAnswer, String difficulty, boolean isPhrase) {
-        List<Vocabulary> vocs = vocabularyService.loadVocabularies(correctAnswer, difficulty, isPhrase);
+    public List<VocabularyDTO> loadVocabularies(@RequestParam String correctAnswer, @RequestParam String difficulty,
+            @RequestParam(defaultValue = "English") String language, @RequestParam boolean isPhrase) {
+        List<Vocabulary> vocs = multipleChoiceService.loadVocabularies(correctAnswer, difficulty, language, isPhrase);
         List<VocabularyDTO> dtoList = vocs.stream()
                 .map(VocabularyDTO::new)
                 .toList();
@@ -50,9 +52,9 @@ public class MultipleChoiceController {
     }
 
     @GetMapping("/randomVocabulary")
-    public VocabularyDTO getRandomVocabulary(@RequestParam String difficulty,@RequestParam boolean isPhrase) {
+    public VocabularyDTO getRandomVocabulary(@RequestParam String difficulty, @RequestParam boolean isPhrase) {
         Vocabulary voc = vocabularyService.loadRandomVocabulary(difficulty, isPhrase);
-        if(voc==null) {
+        if (voc == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
         VocabularyDTO vocDTO = new VocabularyDTO(voc);

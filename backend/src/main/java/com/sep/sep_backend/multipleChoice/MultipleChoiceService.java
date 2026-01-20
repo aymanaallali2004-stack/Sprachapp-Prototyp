@@ -24,9 +24,10 @@ public class MultipleChoiceService {
         return vocabularyRepository.findRandomByDifficultyAndIsPhrase(difficulty, false);
     }
 
-    public List<Vocabulary> loadVocabularies(String correctAnswer, String difficulty, String language) {
+    public List<Vocabulary> loadVocabularies(String correctAnswer, String difficulty, String language,
+            boolean isPhrase) {
 
-        List<Vocabulary> theVocs = vocabularyRepository.findVocabularyByDifficulty(difficulty);
+        List<Vocabulary> theVocs = vocabularyRepository.findAllVocabularyByDifficultyAndIsPhrase(difficulty, isPhrase);
         List<Vocabulary> falseVocs = new ArrayList<>();
 
         for (Vocabulary voc : theVocs) {
