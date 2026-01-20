@@ -41,6 +41,8 @@ export class AuthService {
 
           const beginnerCourseService = this.injector.get(BeginnerCourseService);
           beginnerCourseService.loadTasks();
+
+          window.dispatchEvent(new Event('profile-image-updated'));
         })
       );
   }
