@@ -12,21 +12,6 @@ import { ProfileDto } from './profile.dto';
 import { ProfileService } from './profile.service';
 import {FormsModule} from '@angular/forms';
 
-
-// interface erkaert wie JSON von backend aussieht, gleiche Felder wie ProfileDto
-export interface Profile {
-  id: number; // Add ID field
-  firstName: string;
-  lastName: string;
-  username: string;
-  bio: string;
-  level: number;
-  currentXp: number;
-  levelXp: number;
-  totalXp: number;
-  learnedWords: number;
-}
-
 @Component({
   // component name
   selector: 'app-profile',
@@ -108,8 +93,8 @@ export class Profile implements OnInit, OnDestroy {
     });
   }
   loadProfile(): void {
-    this.http.get<Profile>(this.apiUrl).subscribe({
-      next: (data: Profile) => {
+    this.http.get<ProfileDto>(this.apiUrl).subscribe({
+      next: (data: ProfileDto) => {
         this.profile = data;
         this.loadLearnedWords();
       },
