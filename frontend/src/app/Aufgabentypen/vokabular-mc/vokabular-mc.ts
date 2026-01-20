@@ -46,27 +46,30 @@ export class VokabularMc implements OnInit {
   //Hier werden die Fragen und Antwortoptionen initialisiert. Außerdem wird hier geprüft, ob es ein aktuellen gespeicherten Zustand vom Nutzer existiert.
   ngOnInit() {
     this.currentLanguage = localStorage.getItem('selectedLanguage') || 'English';
-    const savedState = localStorage.getItem(this.getStorageKey())
+    const savedState = localStorage.getItem(this.getStorageKey());
     if (savedState) {
-      const data = JSON.parse(savedState);
+      try {
+        const data = JSON.parse(savedState);
 
-      if (data.quizFinished) {
-        localStorage.removeItem('quiz_state');
-        this.loadRandomWord('easy');
-        return;
+        if (data && data.questions && data.questions.length > 0) {
+          this.questions = data.questions;
+          this.answers = data.answers;
+          this.actualQuestionIndex = data.actualQuestionIndex || 0;
+          this.isCorrect = data.isCorrect || [];
+          this.isFalse = data.isFalse || [];
+          this.clicked = data.clicked || [];
+          this.result = data.result || [];
+
+          this.updateCheckDTO();
+        } else {
+          this.loadRandomWord('easy', false);
+        }
+      } catch (e) {
+        console.error("Fehler beim Laden des State:", e);
+        this.loadRandomWord('easy', false);
       }
-      // Fortschritt wiederherstellen
-      this.questions = data.questions;
-      this.answers = data.answers;
-      this.actualQuestionIndex = data.actualQuestionIndex;
-      this.isCorrect = data.isCorrect;
-      this.isFalse = data.isFalse;
-      this.clicked = data.clicked;
-      this.result = data.result;
-      this.updateCheckDTO();
-    }
-    else {
-      this.loadRandomWord('easy');
+    } else {
+      this.loadRandomWord('easy', false);
     }
   }
 
@@ -103,18 +106,19 @@ export class VokabularMc implements OnInit {
    * Das wird mithilfe eines ForkJoins realisiert, weil es sonst zu asynchronen Datenzuständen kommt. Anschließend werden die Daten auf den Arrays kopiert.
    * Anmerkung: Um Duplikate zu vermeiden, lade ich extra mehr Vokabeln aus der Datenbank und filtere sie dann anschließend auf Unikate,
    * damit Vokabeln nicht doppelt abgefragt werden.
+   * @param isPhrase
    */
-  loadRandomWord(difficulty: string) {
+  loadRandomWord(difficulty: string, isPhrase: boolean) {
     const requests = [];
 
     const lang = this.currentLanguage;
 
     // Wir erstellen 15 "Aufträge"
     for (let i = 0; i < 15; i++) {
-      const request = this.vokabService.loadRandomVocabulary(difficulty).pipe(
+      const request = this.vokabService.loadRandomVocabulary(difficulty, false).pipe(
         switchMap(vocab => {
           const word = lang === 'French' ? vocab.frenchWord : vocab.englishWord;
-          return this.vokabService.loadVocabularies(word, difficulty, lang).pipe(
+          return this.vokabService.loadVocabularies(word, difficulty, false, lang).pipe(
             map(answers => ({ vocab, answers }))
           );
         })
@@ -139,9 +143,21 @@ export class VokabularMc implements OnInit {
         // Array mit Unikaten befüllen.
         uniqueResults.forEach((res, index) => {
           if (index < 10) { // Nur die ersten 10 nehmen
-            this.questions[index] = res.vocab;
-            this.answers[index] = res.answers;
-            this.clicked[index] = [];
+            // Filter instructions to remove options that do not have a translation for the current language
+            const lang = this.currentLanguage;
+            res.answers = res.answers.filter((a: VocabularyDTO) => {
+              const word = lang === 'French' ? a.frenchWord : a.englishWord;
+              return word && word.trim() !== '';
+            });
+
+            // Also check if the main word itself is valid
+            const mainWord = lang === 'French' ? res.vocab.frenchWord : res.vocab.englishWord;
+            if (mainWord && mainWord.trim() !== '' && res.answers.length > 0) {
+              this.questions.push(res.vocab);
+              this.answers.push(res.answers);
+              this.clicked.push([]);
+              // Note: reusing push instead of index assignment to keep arrays synced and dense
+            }
           }
         });
         this.updateCheckDTO();
@@ -153,10 +169,17 @@ export class VokabularMc implements OnInit {
 
   // Diese Methode baut das CheckDTO immer passend zur aktuellen Frage zusammen.
   updateCheckDTO() {
+    // 1. Sicherstellen, dass die Arrays überhaupt existieren
+    if (!this.questions || !this.answers) {
+      console.warn("UpdateCheckDTO: Arrays sind noch nicht initialisiert.");
+      return;
+    }
+
     const vocab = this.questions[this.actualQuestionIndex];
     const options = this.answers[this.actualQuestionIndex];
     const lang = this.currentLanguage;
 
+    // 2. Prüfen, ob an diesem Index wirklich Daten liegen
     if (vocab && options) {
       const correctWord = lang === 'French' ? vocab.frenchWord : vocab.englishWord;
       const optionsWords = options.map(v => lang === 'French' ? v.frenchWord : v.englishWord);
@@ -165,14 +188,15 @@ export class VokabularMc implements OnInit {
 
         userId: this.authService.getUserId(),
         vocabularyId: vocab.vocabularyId,
-
         correctAnswer: correctWord,
         index: this.actualQuestionIndex,
         clicked: this.clicked, // Übergibt das gesamte Array-System
         options: optionsWords,
         language: lang
       };
-      this.answerChecked = false; // Reset für neue Frage
+      this.answerChecked = false;
+    } else {
+      console.error("UpdateCheckDTO: Kein Vocab oder Options am Index", this.actualQuestionIndex);
     }
     console.log("Hier gucken:" + JSON.stringify(this.CheckDTO))
   }
@@ -272,7 +296,7 @@ export class VokabularMc implements OnInit {
 
     console.log("Das Quiz wurde neu gestartet.");
 
-    this.loadRandomWord("easy");
+    this.loadRandomWord("easy", false);
   }
 }
 

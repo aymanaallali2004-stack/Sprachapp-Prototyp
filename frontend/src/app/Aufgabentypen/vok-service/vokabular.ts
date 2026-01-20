@@ -33,13 +33,14 @@ export class VokabularService {
 
   //Nimmt ein String entgegen der eine richtige Antwort sein soll und den Schwierigkeitsgrad,
   // um in der Datenbank dann Antwortmöglichkeiten mit der richtigen Antwort zu laden.
-  loadVocabularies(correctAnswer: string, difficulty: string, language: string = 'English'): Observable<VocabularyDTO[]> {
+  loadVocabularies(correctAnswer: string, difficulty: string, isPhrase: boolean, language: string = 'English'): Observable<VocabularyDTO[]> {
     return this.http.get<VocabularyDTO[]>(
       'http://localhost:8080/api/multiple-choice/exercises/vocabularies',
       {
         params: {
           correctAnswer: correctAnswer,
           difficulty: difficulty,
+          isPhrase: isPhrase,
           language: language
         }
       }
@@ -48,11 +49,12 @@ export class VokabularService {
 
   //Nimmt ein String entgegen, um eine Vokabel mit einem bestimmtem Schwierigkeitsgrad zu laden und gibt ein Observable
   //von VocabularyDTO zurück.
-  loadRandomVocabulary(difficulty: string): Observable<VocabularyDTO> {
+  loadRandomVocabulary(difficulty: string, isPhrase: boolean): Observable<VocabularyDTO> {
     return this.http.get<VocabularyDTO>('http://localhost:8080/api/multiple-choice/exercises/randomVocabulary',
       {
         params: {
-          difficulty: difficulty
+          difficulty: difficulty,
+          isPhrase: isPhrase
         }
       });
   }

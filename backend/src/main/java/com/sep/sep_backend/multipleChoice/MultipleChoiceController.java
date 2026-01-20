@@ -1,10 +1,14 @@
 package com.sep.sep_backend.multipleChoice;
 
 import com.sep.sep_backend.vocabulary.Vocabulary;
+import com.sep.sep_backend.exercise.ExerciseService;
 import com.sep.sep_backend.vocabulary.VocabularyDTO;
+import com.sep.sep_backend.vocabulary.VocabularyService;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -15,8 +19,11 @@ public class MultipleChoiceController {
 
     private final MultipleChoiceService multipleChoiceService;
 
-    public MultipleChoiceController(MultipleChoiceService multipleChoiceService) {
+    private final VocabularyService vocabularyService;
+
+    public MultipleChoiceController(MultipleChoiceService multipleChoiceService, ExerciseService exerciseService, VocabularyService vocabularyService) {
         this.multipleChoiceService = multipleChoiceService;
+        this.vocabularyService = vocabularyService;
     }
 
     @PostMapping("/check")
@@ -34,9 +41,8 @@ public class MultipleChoiceController {
     }
 
     @GetMapping("/vocabularies")
-    public List<VocabularyDTO> loadVocabularies(@RequestParam String correctAnswer, @RequestParam String difficulty,
-            @RequestParam(defaultValue = "English") String language) {
-        List<Vocabulary> vocs = multipleChoiceService.loadVocabularies(correctAnswer, difficulty, language);
+    public List<VocabularyDTO> loadVocabularies(String correctAnswer, String difficulty, boolean isPhrase) {
+        List<Vocabulary> vocs = vocabularyService.loadVocabularies(correctAnswer, difficulty, isPhrase);
         List<VocabularyDTO> dtoList = vocs.stream()
                 .map(VocabularyDTO::new)
                 .toList();
@@ -44,9 +50,9 @@ public class MultipleChoiceController {
     }
 
     @GetMapping("/randomVocabulary")
-    public VocabularyDTO getRandomVocabulary(@RequestParam String difficulty) {
-        Vocabulary voc = multipleChoiceService.loadRandomVocabulary(difficulty);
-        if (voc == null) {
+    public VocabularyDTO getRandomVocabulary(@RequestParam String difficulty,@RequestParam boolean isPhrase) {
+        Vocabulary voc = vocabularyService.loadRandomVocabulary(difficulty, isPhrase);
+        if(voc==null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
         VocabularyDTO vocDTO = new VocabularyDTO(voc);

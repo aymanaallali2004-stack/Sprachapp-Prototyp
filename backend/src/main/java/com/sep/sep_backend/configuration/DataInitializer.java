@@ -9,6 +9,7 @@ import com.sep.sep_backend.course.Course;
 import com.sep.sep_backend.course.CourseRepository;
 import com.sep.sep_backend.courseVocabulary.CourseVocabulary;
 import com.sep.sep_backend.courseVocabulary.CourseVocabularyRepository;
+import org.springframework.core.annotation.Order;
 
 import java.util.List;
 import java.util.Optional;
@@ -16,6 +17,7 @@ import java.util.Optional;
 @Configuration
 public class DataInitializer {
     @Bean
+    @Order(1)
     CommandLineRunner init(VocabularyRepository vocabularyRepository, CourseRepository courseRepository,
             CourseVocabularyRepository courseVocabularyRepository) {
         return args -> {

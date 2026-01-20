@@ -10,6 +10,7 @@ public interface VisitedCourseRepository extends JpaRepository<VisitedCourse, Lo
     List<VisitedCourse> findByUser(User user);
 
     Optional<VisitedCourse> findByUserAndCourse(User user, Course course);
+    Optional<VisitedCourse> findByUser_IdAndCourse_CourseId(Long userId, Long courseCourseId);
 
     boolean existsByUserAndCourse(User user, Course course);
 

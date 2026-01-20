@@ -19,6 +19,7 @@ export class Navbar implements OnInit, OnDestroy {
 
   // Boolean, der steuert, ob das Menü angezeigt wird
   isMenuOpen = false;
+  isMobileDropdownOpen = false;
 
   // Default Bild (Fallback)
   private readonly defaultProfileImageUrl =
@@ -108,6 +109,10 @@ export class Navbar implements OnInit, OnDestroy {
     this.isMenuOpen = !this.isMenuOpen;
   }
 
+  toggleDropdown(){
+    this.isMobileDropdownOpen = !this.isMobileDropdownOpen;
+  }
+
   // Logout ruft jetzt den AuthService auf
   logout() {
     console.log('logout clicked');
@@ -123,6 +128,7 @@ export class Navbar implements OnInit, OnDestroy {
     const inside = target.closest('app-navbar');
     if (!inside) {
       this.isMenuOpen = false;
+      this.isMobileDropdownOpen = false;
     }
   }
 }

@@ -1,11 +1,12 @@
 // Importiert grundlegende Angular-Funktionen
-import { Component } from '@angular/core';
+import {Component, inject} from '@angular/core';
 // Router wird für Navigation benötigt
 // RouterModule ermöglicht routerLink, routerLinkActive usw.
 import { Router, RouterModule } from '@angular/router';
 // CommonModule enthält Direktiven wie *ngIf, *ngFor usw.
-import { CommonModule } from '@angular/common'; // Import CommonModule
 import { AuthService } from '../auth/auth.service';
+import { CommonModule } from '@angular/common';
+import {BeginnerCourseService} from '../beginnerCourse/beginner-course.service';
 
 @Component({
   standalone: true,
@@ -20,6 +21,8 @@ export class Lektionsauswahl {
   constructor(private router: Router, private authService: AuthService) {
     this.selectedLanguage = localStorage.getItem('selectedLanguage') || 'English';
   }
+  private host = inject(BeginnerCourseService);
+
   navigateTo(route: string, language: string = 'English') {
     localStorage.setItem('selectedLanguage', language);
 
@@ -32,5 +35,13 @@ export class Lektionsauswahl {
     }
 
     this.router.navigate([route]);
+  }
+
+  calculateProgressForBeginner() {
+    return this.host.calculateProgress();
+  }
+
+  calculateMax() {
+    return this.host.calculateMax();
   }
 }

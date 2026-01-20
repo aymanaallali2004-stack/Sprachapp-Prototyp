@@ -13,8 +13,6 @@ public interface VocabularyRepository extends JpaRepository<Vocabulary, Long> {
 
     boolean existsByEnglishWord(String englishWord);
 
-    Optional<Vocabulary> findByEnglishWord(String englishWord);
-
     // Nimmt einen String entgegen, um eine Vokabel zu finden, nach ihrer
     // Schwierigkeit.
     List<Vocabulary> findVocabularyByDifficulty(String difficulty);
@@ -23,7 +21,14 @@ public interface VocabularyRepository extends JpaRepository<Vocabulary, Long> {
     int countByDifficulty(String difficulty);
 
     // Hole eine zufällige Vokabel
-    @Query(value = "SELECT * FROM vocabulary WHERE difficulty = :difficulty ORDER BY RANDOM() LIMIT 1", nativeQuery = true)
-    Vocabulary findRandomByDifficulty(@Param("difficulty") String difficulty);
+    @Query(value = "SELECT * FROM vocabulary WHERE difficulty = :difficulty AND is_phrase =:isPhrase ORDER BY RANDOM() LIMIT 1", nativeQuery = true)
+    Vocabulary findRandomByDifficultyAndIsPhrase(@Param("difficulty") String difficulty,
+            @Param("isPhrase") boolean isPhrase);
 
+    // Findet Vokabel, anhand des englischen Strings.
+    Optional<Vocabulary> findByEnglishWord(String word);
+
+    // Findet Vokabeln anhand ihrer Schwierigkeit und anhand der tatsache, bo sie
+    // ein Satz sind oder nur ein Wort.
+    List<Vocabulary> findAllVocabularyByDifficultyAndIsPhrase(String diff, boolean siPhrase);
 }

@@ -136,7 +136,7 @@
           <div class="flex justify-end gap-4 mt-6">
             <button type="button" (click)="onSaveChanges()"
               class="flex min-w-[84px] items-center justify-center rounded-lg h-10 px-4 bg-blue-500 text-white text-sm font-bold">
-              <span class="truncate">Save Changes</span>
+              <span class="truncate">Änderungen speichern</span>
             </button>
           </div>
 
@@ -253,18 +253,21 @@
         <!-- Vokabel einsehen Karte -->
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 mt-6">
           <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-6">
-            Vocabulary count: {{ profile?.learnedWords || 0 }}
+            Anzahl gelernter Vokabeln: {{ profile?.learnedWords || 0 }}
           </h2>
           <!-- Vokabel einsehen button ohne Fkt -->
           <div class="flex justify-center mt-6">
             <div class="w-full max-w-4xl px-6">
               <button type="button" class="w-full flex min-w-[84px] items-center justify-center rounded-lg h-10 px-4
                 bg-blue-500 text-white text-sm font-bold
-                dark:bg-blue-500" aria-label="View vocabulary<" routerLink="/learnedWords">
-                <span class="truncate">View vocabulary</span>
-              </button>
+                dark:bg-blue-500"
+                  aria-label="View vocabulary<"
+                  routerLink="/learnedWords"
+                >
+                  <span class="truncate">Vokabeln einsehen</span>
+                </button>
+              </div>
             </div>
-          </div>
         </div>
         <!-- xp level -->
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 mt-6">
@@ -299,7 +302,7 @@
              flex items-center justify-center gap-3 shadow-md focus-visible:ring-4 focus-visible:ring-red-300 dark:focus-visible:ring-red-700"
             aria-label="Logout">
             <span class="material-symbols-outlined text-base">logout</span>
-            <span>Logout</span>
+            <span>Ausloggen</span>
           </button>
         </div>
       </div>

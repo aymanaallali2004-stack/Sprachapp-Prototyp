@@ -21,7 +21,7 @@ public class MultipleChoiceService {
     }
 
     public Vocabulary loadRandomVocabulary(String difficulty) {
-        return vocabularyRepository.findRandomByDifficulty(difficulty);
+        return vocabularyRepository.findRandomByDifficultyAndIsPhrase(difficulty, false);
     }
 
     public List<Vocabulary> loadVocabularies(String correctAnswer, String difficulty, String language) {

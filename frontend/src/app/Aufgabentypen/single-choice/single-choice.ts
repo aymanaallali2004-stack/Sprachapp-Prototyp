@@ -1,6 +1,10 @@
-import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import {Component, Input, Output, EventEmitter, inject,} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import {ExerciseService} from '../exercise-service';
+import {AuthService} from '../../auth/auth.service';
+import {BeginnerCourseService} from '../../beginnerCourse/beginner-course.service';
+import {CheckSingleChoiceDTO} from '../../interfaces/CheckSingleChoiceDTO';
 
 @Component({
   selector: 'app-single-choice',
@@ -19,42 +23,89 @@ import { FormsModule } from '@angular/forms';
 
 export class SingleChoice{
 
+  private exerciseService= inject(ExerciseService);
+  private  authService = inject(AuthService);
+  private aufgabenService = inject(BeginnerCourseService);
+
+
+  userId = this.authService.getUserId();
+
   @Output() correct = new EventEmitter<void>(); // Emitted Signal wenn Antwort richtig sein sollte
 
   task!: string;
   correctAnswer!: string;
-  falseAnswer: string[] = [];
-
   allSolutions: string[] = [];
   selectedAnswer: string | null = null;
-  filledbars: number = Math.floor(Math.random() * 5) + 1; // developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Math/random
+  filledBars: number = Math.floor(Math.random() * 5) + 1; // developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Math/random
 
 
   snackbarVisible = false;
 
   @Input()
-  set data(d: any) { // Alle Daten werden vom Backend/Aufgabenservice in die Daten die die Single Choice Komponente benutzen kann umgewandelt
+  set data(d: any) {
+    if (!d || d === " ") return;
+
     this.task = d.question;
     this.correctAnswer = d.answer;
-    this.falseAnswer = d.falseAnswers;
+    this.allSolutions = d.allSolutions;
 
-    this.filledbars = Math.floor(Math.random() * 5) + 1; // developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Math/random
+    const currentIndex = this.aufgabenService.index();
+    const savedAnswers = this.aufgabenService.clicked();
+    const savedValue = savedAnswers[currentIndex];
 
-    this.selectedAnswer = null;
-    this.allSolutions = [
-      this.correctAnswer,
-      ...this.falseAnswer
-    ].sort(() => Math.random() - 0.5);
+    if (typeof savedValue === 'string' && savedValue.trim() !== '') {
+      this.selectedAnswer = savedValue;
+    } else {
+      this.selectedAnswer = null;
+    }
+  }
+
+  saveProgress() {
+    const currentIndex = this.aufgabenService.index();
+    const currentClicked = [...this.aufgabenService.clicked()];
+
+    while (currentClicked.length <= currentIndex) {
+      currentClicked.push('');
+    }
+
+    currentClicked[currentIndex] = this.selectedAnswer ?? '';
+    this.aufgabenService.clicked.set(currentClicked);
+    this.aufgabenService.saveGameState();
   }
 
   checkSolution() {
-    if (this.selectedAnswer === this.correctAnswer) {
-      this.correct.emit();
-    } else {
-      this.snackbarVisible = true;
-      setTimeout(() => {
-        this.snackbarVisible = false;
-      }, 2000); // disappear after 2 sec
-    }
+    const task = this.aufgabenService.currentTask();
+    const currentIndex = this.aufgabenService.index();
+
+    if (!this.selectedAnswer || !task || !this.userId) return;
+    this.saveProgress();
+
+    // SÄUBERUNG: Wir stellen sicher, dass JEDES Element im clicked-Array ein String ist
+    const cleanedClicked = this.aufgabenService.clicked().map(item => {
+      if (typeof item === 'string') return item;
+      return "";
+    });
+
+    const answerDTO: CheckSingleChoiceDTO = {
+      userId: Number(this.userId),
+      vocabularyId: Number(task.vocabularyId),
+      exerciseId: Number(task.exerciseId),
+      selectedAnswer: String(this.selectedAnswer),
+      index: currentIndex,
+      clicked: cleanedClicked // Hier das gesäuberte Array nutzen
+    };
+
+    this.exerciseService.checkSingleChoiceAnswer(answerDTO).subscribe({
+      next: (response: any) => {
+        if (response?.check === true) {
+          this.aufgabenService.updateIsCorrectArray();
+          this.correct.emit();
+        } else {
+          this.snackbarVisible = true;
+          setTimeout(() => this.snackbarVisible = false, 2000);
+        }
+      },
+      error: (err) => console.error('Fehler bei der Prüfung:' + JSON.stringify(answerDTO), err)
+    });
   }
 }

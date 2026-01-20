@@ -20,9 +20,9 @@ public class Vocabulary {
     private String englishWord;
     private String frenchWord;
     private String difficulty;
+    private boolean isPhrase;
 
-    public Vocabulary() {
-    }
+    public Vocabulary() {}
 
     public Vocabulary(String germanWord, String englishWord, String frenchWord, String difficulty) {
 

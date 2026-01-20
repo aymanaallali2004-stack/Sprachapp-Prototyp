@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { ProgressService } from '../progress/progress.service';
@@ -7,8 +7,9 @@ import { ProgressDto } from '../progress/progress.dto';
 import { ProfileDto } from '../profile/profile.dto';
 import { StreakComponent } from '../streak/streak';
 import { StreakService } from '../streak/streak.service';
-import {VocabularyDTO} from '../interfaces/VocabularyDTO';
+import { VocabularyDTO } from '../interfaces/VocabularyDTO';
 import { AchievementsComponent } from '../achievements/achievements';
+import { BeginnerCourseService } from '../beginnerCourse/beginner-course.service';
 
 @Component({
   selector: 'app-home-page',
@@ -24,7 +25,7 @@ export class HomePage implements OnInit {
   profile?: ProfileDto;
   errorMsg: string = '';
 
-  learnedVocabulary: VocabularyDTO [] | null = null;
+  learnedVocabulary: VocabularyDTO[] | null = null;
 
 
   showStreakWarning = false;
@@ -35,8 +36,10 @@ export class HomePage implements OnInit {
     private progressService: ProgressService,
     private profileService: ProfileService,
     private streakService: StreakService,
-    private router: Router
+    private router: Router,
   ) { }
+
+  private host = inject(BeginnerCourseService);
 
   ngOnInit(): void {
     if (!this.userId || isNaN(this.userId)) {
@@ -51,17 +54,14 @@ export class HomePage implements OnInit {
     this.getLearnedWords();
   }
 
-  showSnackbar(message: string) {
-    this.snackbarMessage = message;
-    this.snackbarVisible = true;
-
-    setTimeout(() => {
-      this.snackbarVisible = false;
-    }, 5000); // disappear after 3 sec
+  continueLearning() {
+    this.router.navigate(['/lektionsauswahl']);
+    return;
   }
 
-  continueLearning() {
-    this.showSnackbar("Es geht später weiter, diese Implementierung fehlt noch :)");
+  navigateToLanguage(language: string) {
+    localStorage.setItem('selectedLanguage', language);
+    this.router.navigate(['/lektionsauswahl']);
   }
 
   // Diese Methode lädt die Anzahl an gelernten Vokabeln, in dem es den progressService aufruft.
@@ -78,12 +78,24 @@ export class HomePage implements OnInit {
     });
   }
 
-  //Methode holt sich die Vokabeln, über den progressService vom Backend und lädt sie in das Vokabel Array rein
+  //Methode holt sich die Vokabeln für beide Sprachen und merged sie
   getLearnedWords() {
-    this.progressService.getLearnedWords(this.userId).subscribe(data => {
-      // Die geladenen Vokabeln werden auf 10 Elemente geschnitten, damit der User nicht im schlimmsten Fall von 100
-      // Vokabeln überschwemmt wird, die er gelernt hat.
-      this.learnedVocabulary = data.slice(0, 10)})
+    // Wir holen explizit Englisch und Französisch
+    const english$ = this.progressService.getLearnedWords(this.userId, 'English');
+    const french$ = this.progressService.getLearnedWords(this.userId, 'French');
+
+    // forkJoin wartet, bis beide Observables fertig sind
+    import('rxjs').then(({ forkJoin }) => {
+      forkJoin([english$, french$]).subscribe({
+        next: ([englishWords, frenchWords]) => {
+          // Arrays zusammenfügen
+          const allWords = [...englishWords, ...frenchWords];
+          // Optional: Mischen oder Sortieren? Hier nehmen wir einfach die ersten 10
+          this.learnedVocabulary = allWords.slice(0, 10);
+        },
+        error: (err) => console.error('Fehler beim Laden der Vokabeln', err)
+      });
+    });
   }
 
   loadData(): void {
@@ -119,5 +131,13 @@ export class HomePage implements OnInit {
       next: (pr) => this.profile = pr,
       error: (err) => console.error('Error loading profile', err)
     });
+  }
+
+  calculateProgressForBeginnerCourse() {
+    return this.host.calculateProgress();
+  }
+
+  calculateMaxForBeginnerCourse() {
+    return this.host.calculateMax();
   }
 }
