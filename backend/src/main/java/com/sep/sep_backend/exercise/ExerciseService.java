@@ -47,7 +47,12 @@ public class ExerciseService {
         this.vocabularyService = vocabularyService;
     }
 
-    // Diese Methode nimmt einen String und einen Course entgegen, um dafür eine SingleChoiceExercise zu erstellen.
+    /**
+     * Erstellt anhand eines String(Vokabel) und des Kurses eine SingleChoiceDTO,
+     * war nötig um den Initializer übersichtlich zu halten.
+     * @param englishWord String
+     * @param course Course
+     */
     @Transactional
     public void createSingleChoiceExercise(String englishWord, Course course) {
         Vocabulary voc = vocabularyRepository.findByEnglishWord(englishWord);
@@ -83,7 +88,11 @@ public class ExerciseService {
         }
     }
 
-    // Hier werden die eigentlichen SingleChoiceDTOs geladen.
+    /**
+     * In dieser Methode werden die Exercises, die vom Typ SingleChoice sind auf die DTO gemappt,
+     * damit man sie an das Frontend senden kann.
+     * @return List<SingleChoiceDTO>
+     */
     public List<SingleChoiceDTO> loadOnlySingleChoiceExercises() {
         Course anfaenger = courseRepository.findByCourseName("Anfängerkurs");
         // 1. Hole alle Exercises vom Typ 'SingleChoice' und die, die mit Anfängerkurs verbunden sind.
@@ -93,7 +102,12 @@ public class ExerciseService {
                 .toList();
     }
 
-    //Methode wird benutzt, um ein korrektes DTO für das Frontend zu bauen.
+    /**
+     * Da aus der Datenbank nur die Exercises geladen werden können und nicht die ExerciseContents,
+     * mappt diese Methode die Exercises vom Typ SingleChoice auf die SingleChoiceDTO um.
+     * @param exercise Exercise
+     * @return SingleChoiceDto
+     */
     public SingleChoiceDTO toSingleChoiceDTO(Exercise exercise) {
 
         SingleChoiceDTO content =
@@ -112,9 +126,11 @@ public class ExerciseService {
         return dto;
     }
 
-    // Diese Methode ist dafür da, um die angekreuzte Option aus dem Backend zu überprüfen.
-    // Sie nimmt eine SingleChoiceDTO entgegen.
-    // Und gibt ein boolean zurück.
+    /**
+     * Diese Methode überprüft die Eingabe des Nutzers aus dem Frontend für die SingleChoiceDTOs.
+     * @param dto CheckSingleChoiceDTO
+     * @return boolean
+     */
     public boolean checkSingleChoiceAnswer(CheckSingleChoiceDTO dto) {
         if (dto.getClicked() == null || dto.getClicked().size() <= dto.getIndex()) {
             return false;

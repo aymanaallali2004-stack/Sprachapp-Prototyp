@@ -22,6 +22,12 @@ public class ExerciseInitializer {
         this.exerciseService = exerciseService;
     }
 
+    /**
+     * Erstellt mithilfe von unseren Vokabeln Übungen, die an Kurse gebunden sind.
+     * @param courseRepository CourseRepository
+     * @param exerciseRepository ExerciseRepository
+     *
+     */
     @Bean
     @Order(3)
     @Transactional

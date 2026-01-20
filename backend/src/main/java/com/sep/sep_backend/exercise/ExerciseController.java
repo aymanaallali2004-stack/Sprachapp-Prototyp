@@ -10,6 +10,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * Ein Controller, der die API-Aufrufe für die Überprüfung der SingleChoice-Aufgaben übernimmt und diese auch an das Frontend lädt.
+ */
 @CrossOrigin(origins = "https://localhost:4200")
 @RestController
 @RequestMapping("/api/exercises")
@@ -24,12 +27,21 @@ public class ExerciseController {
         this.visitedCourseService = visitedCourseService;
     }
 
+    /**
+     * Gibt eine Liste von SingleChoice Aufgaben zurück.
+     * @return List<SingleChoiceDTO>
+     */
     // Ruft den Service für das Laden von SingleChoice Aufgaben auf.
     @GetMapping("/beginnerCourse")
     public List<SingleChoiceDTO> loadOnlySingleChoiceExercises() {
         return exerciseService.loadOnlySingleChoiceExercises();
     }
 
+    /**
+     * Nimmt eine DTO die Informationen über die SingleChoice Aufgabe enthält, die sie für das Überprüfen braucht.
+     * @param singleChoiceAnswerDTO CheckSingleChoiceDTO
+     * @return ResponseEntity<CheckAnswerResponseDTO>
+     */
     // Nimmt ein RequestBody entgegen, indem Daten enthalten sind für die Überprüfung einer Antwortmöglichkeit.
     @PostMapping("/singleChoice/check")
     public ResponseEntity<CheckAnswerResponseDTO> checkSingleChoice(@RequestBody CheckSingleChoiceDTO singleChoiceAnswerDTO) {
@@ -40,6 +52,13 @@ public class ExerciseController {
         return ResponseEntity.ok(new CheckAnswerResponseDTO(check));
     }
 
+    /**
+     * Dieser Aufruf setzt einen Kurs auf completed.
+     * @param userID Long
+     * @param courseID Long
+     * @param request request
+     * @return ResponseEntity<Void>
+     */
     @PatchMapping("/{userID}/{courseID}/completed")
     public ResponseEntity<Void> setCompleted(
             @PathVariable Long userID,
@@ -50,5 +69,9 @@ public class ExerciseController {
         return ResponseEntity.noContent().build();
     }
 
+    /**
+     *
+     * @param completed
+     */
     public record CompletedRequest(boolean completed) {}
 }

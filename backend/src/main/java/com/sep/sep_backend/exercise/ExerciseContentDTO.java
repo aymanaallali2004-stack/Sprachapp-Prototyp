@@ -8,9 +8,11 @@ import com.sep.sep_backend.exercise.exerciseTypes.SingleChoiceDTO;
 import lombok.Getter;
 import lombok.Setter;
 
-// Diese Annotation ist dafür da,
-// dass später im JSONB-Objekt in der Datenbank die Datenbank weiß,
-// um welche Klasse es sich handelt.
+/**
+ * Diese Annotation ist dafür da,
+ * dass später im JSONB-Objekt in der Datenbank die Datenbank weiß,
+ * um welche Klasse es sich handelt.
+ */
 @JsonTypeInfo(use= JsonTypeInfo.Id.NAME,
               include = JsonTypeInfo.As.PROPERTY,
               property = "type")
@@ -24,7 +26,11 @@ import lombok.Setter;
 @Setter
 public abstract class ExerciseContentDTO {
 
-    // Methode ist dafür da, um den Typen eines ExerciseContent Objektes zu identifizieren.
+    /**
+     * Diese Methode ermittelt den Typen eines einzelnen Java-Objekts,
+     * in unserem Fall sind es die verschiedenen Aufgabentypen.
+     * @return String
+     */
     @JsonIgnore
     public abstract String getType();
 
