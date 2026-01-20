@@ -66,6 +66,7 @@ export class AuthService {
 
     this.clearAuth();
     this.router.navigate(['/auth/login']);
+    window.dispatchEvent(new Event('profile-image-updated'));
   }
 
   clearAuth(): void {

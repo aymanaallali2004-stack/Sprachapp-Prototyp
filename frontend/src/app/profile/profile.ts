@@ -11,6 +11,7 @@ import {concat, throwError} from 'rxjs';
 import { ProfileDto } from './profile.dto';
 import { ProfileService } from './profile.service';
 import {FormsModule} from '@angular/forms';
+import {AuthService} from '../auth/auth.service';
 
 @Component({
   // component name
@@ -32,7 +33,7 @@ export class Profile implements OnInit, OnDestroy {
   private profileService = inject(ProfileService);
   // URL von Spring-Boot-Backend um backend aufzurufen
   private apiUrl = 'http://localhost:8080/api/profile';
-
+  private authService  = inject(AuthService);
   constructor(private progressService: ProgressService) {
   }
 
@@ -352,5 +353,11 @@ export class Profile implements OnInit, OnDestroy {
         this.showSnackbar('Fehler beim Hinzufügen von XP.');
       }
     });
+  }
+
+  logout() {
+    console.log("Nutzer loggt sich aus.");
+    this.authService.logout();
+    this.setProfileImageUrl(undefined);
   }
 }
