@@ -31,12 +31,15 @@ public class ProfileController {
 
     private final UserService userService;
     private final ProfileImageService profileImageService;
+
+    private final ProfileService profileService;
     private final LevelSystemService levelSystemService;
 
-    public ProfileController(UserService userService, ProfileImageService profileImageService,
-            LevelSystemService levelSystemService) {
+    public ProfileController(UserService userService, ProfileImageService profileImageService, ProfileService profileService,
+                             LevelSystemService levelSystemService) {
         this.userService = userService;
         this.profileImageService = profileImageService;
+        this.profileService = profileService;
         this.levelSystemService = levelSystemService;
     }
 
@@ -88,10 +91,6 @@ public class ProfileController {
                 learnedWords // learned words (clamped)
         );
 
-    }
-
-    private static String nullToEmpty(String s) {
-        return s == null ? "" : s;
     }
 
     private static int clamp(int value, int min, int max) {
@@ -177,4 +176,44 @@ public class ProfileController {
         // Speichern
         userService.save(user);
     }
+
+    @PostMapping("/firstname")
+    public void changeFirstname(HttpServletRequest request, @RequestBody String firstname) {
+        Long userID = (Long) request.getAttribute("authUserId");
+        if(userID == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Nicht eingeloggt!");
+        }
+        else profileService.changeFirstname(userID, firstname);
+    }
+
+    @PostMapping("/lastname")
+    public void changeLastname(HttpServletRequest request,@RequestBody String lastname) {
+        Long userID = (Long) request.getAttribute("authUserId");
+        if(userID == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Nicht eingeloggt!");
+        }
+        else profileService.changeLastname(userID, lastname);
+    }
+
+
+    @PostMapping("/username")
+    public void changeUsername(HttpServletRequest request,@RequestBody String username) {
+        Long userID = (Long) request.getAttribute("authUserId");
+        try {
+            profileService.changeUsername(userID, username);
+        } catch (IllegalArgumentException e) {
+            // Macht aus dem Fehler einen "400 Bad Request" mit deiner Nachricht
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
+        }}
+
+    @PostMapping("/bio")
+    public void changeBio(HttpServletRequest request,@RequestBody String bio) {
+        Long userID = (Long) request.getAttribute("authUserId");
+        if(userID == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Nicht eingeloggt!");
+        }
+        else profileService.changeBio(userID, bio);
+    }
+
+
 }
