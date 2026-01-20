@@ -25,7 +25,12 @@ public class AuthController {
         this.tokenService = tokenService;
     }
 
-    // Registrierung
+    /**
+     * Registriert einen neuen Benutzer.
+     *
+     * @param @RegisterRequest request Registrierungsdaten (z.B. Benutzername, Passwort)
+     * @return Erstellter Benutzer (201) oder Fehlermeldung (400)
+     */
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody RegisterRequest request) {
         try {
@@ -37,7 +42,12 @@ public class AuthController {
         }
     }
 
-    // Username-Verfügbarkeit (für dein Live-Check im Frontend)
+    /**
+     * Prüft, ob ein Benutzername bereits vergeben ist.
+     *
+     * @param username Der zu prüfende Benutzername
+     * @return "taken" (409), "available" (200) oder Fehler (400)
+     */
     @GetMapping("/check-username")
     public ResponseEntity<String> checkUsername(@RequestParam String username) {
         if (username == null || username.isBlank()) {
@@ -49,7 +59,12 @@ public class AuthController {
                 : ResponseEntity.ok("available");
     }
 
-    // für Login
+    /**
+     * Authentifiziert einen Benutzer und erzeugt ein Auth-Token.
+     *
+     * @param request Login-Daten
+     * @return AuthResponse mit Token (200) oder Fehlermeldung (401)
+     */
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest request) {
         try {
@@ -69,6 +84,12 @@ public class AuthController {
         }
     }
 
+    /**
+     * Invalidiert ein Token (Logout).
+     *
+     * @param token Token aus dem Header "X-Auth-Token"
+     * @return 204 No Content
+     */
     // Logout: Token invalidieren (optional, aber schön für "Abmelden"-Button)
     @PostMapping("/logout")
     public ResponseEntity<Void> logout(
