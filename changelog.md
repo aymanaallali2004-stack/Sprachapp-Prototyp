@@ -3,6 +3,8 @@
 ### Neue Features:
 * Addition vollständiger Lektionen
     * Addition eines Aufgabenservices & -hosts, der bei aufruf einer Lektion alle Aufgaben inklusive einer Progress Bar, sowie Vor- und Zurück Buttons darstellt
+    * _Anfängerkurs_: Hier werden nur Single Choice Fragen gestellt
+    * _Fortgeschrittener Kurs_: Hier müssen alle Aufgabentypen bearbeitet werden
 * Addition von XP & Leveln
     * Beim beantworten von Fragen, sowie bei Abschluss einer Lektion erhält der Nutzer Experience Points, mit denen er Level aufsteigen kann - einsehbar im Profil
 * Addition einer Rangliste
@@ -25,6 +27,8 @@
     * Während vorher die Website ein Mix aus deutsch und englisch war, so ist sie jetzt komplett auf deutsch übersetzt
 * Navbar ist vollständig Responsive
     * Sollte die breite des Bildschirms zu klein sein um die Navbar anzeigen zu können, so erscheint fortan ein ">" Symbol neben dem   Lingua Icon, welcher beim anklicken ein Dropdown Menu aller Funktionen öffnet
+* Accountinformationen können vollständig auf der Profilseite angepasst werden  
+    * Falls ein Nutzername z.B. vergeben sein sollte wird dies dem Nutzer direkt angezeigt
     
 # Version 1.0.15
 
