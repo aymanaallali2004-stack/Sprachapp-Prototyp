@@ -31,7 +31,6 @@ public class ExerciseController {
     }
 
     // Lädt alle Aufgabentypen für den Fortgeschrittenenkurs
-    // Lädt alle Aufgabentypen für den Fortgeschrittenenkurs
     @GetMapping("/advancedCourse")
     public List<ExerciseContentDTO> loadAdvancedCourseExercises() {
         return exerciseService.loadAdvancedCourseExercises();

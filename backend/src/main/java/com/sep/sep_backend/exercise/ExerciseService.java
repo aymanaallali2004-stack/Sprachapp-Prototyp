@@ -99,8 +99,6 @@ public class ExerciseService {
     }
 
     // Lädt alle Aufgabentypen für den Fortgeschrittenenkurs
-    // Lädt alle Aufgabentypen für den Fortgeschrittenenkurs
-    // Lädt alle Aufgabentypen für den Fortgeschrittenenkurs
     public List<ExerciseContentDTO> loadAdvancedCourseExercises() {
         Course fortgeschritten = courseRepository.findByCourseName("Fortgeschrittenenkurs");
         List<Exercise> exercises = exerciseRepository.findByCourse(fortgeschritten);
