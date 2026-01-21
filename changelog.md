@@ -29,6 +29,10 @@
     * Sollte die breite des Bildschirms zu klein sein um die Navbar anzeigen zu können, so erscheint fortan ein ">" Symbol neben dem   Lingua Icon, welcher beim anklicken ein Dropdown Menu aller Funktionen öffnet
 * Accountinformationen können vollständig auf der Profilseite angepasst werden  
     * Falls ein Nutzername z.B. vergeben sein sollte wird dies dem Nutzer direkt angezeigt
+
+### Minor Fixes
+* Logout Button auf der Profilseite funktioniert
+* Navbar an vonrhandene Features angepasst 
     
 # Version 1.0.15
 
