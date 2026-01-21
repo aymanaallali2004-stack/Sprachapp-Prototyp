@@ -8,11 +8,16 @@ import lombok.Setter;
 @Setter
 public class FreitextDTO extends ExerciseContentDTO {
 
+    private Long exerciseId;
+
+    private Long vocabularyId;
+
     private String question;
 
     private String answer;
 
     private String hint;
+
     @Override
     public String getType() {
         return "Freitext";

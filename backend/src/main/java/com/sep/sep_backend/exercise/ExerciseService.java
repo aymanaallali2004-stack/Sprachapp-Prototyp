@@ -4,6 +4,9 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sep.sep_backend.course.Course;
 import com.sep.sep_backend.course.CourseRepository;
 import com.sep.sep_backend.exercise.exerciseTypes.CheckSingleChoiceDTO;
+import com.sep.sep_backend.exercise.exerciseTypes.FreitextDTO;
+import com.sep.sep_backend.exercise.exerciseTypes.MultipleChoiceDTO;
+import com.sep.sep_backend.exercise.exerciseTypes.SatzbauDTO;
 import com.sep.sep_backend.exercise.exerciseTypes.SingleChoiceDTO;
 import com.sep.sep_backend.vocabulary.Vocabulary;
 import com.sep.sep_backend.vocabulary.VocabularyService;
@@ -37,8 +40,7 @@ public class ExerciseService {
                            ExerciseRepository exerciseRepository,
                            VocabularyRepository vocabularyRepository,
                            CourseRepository courseRepository,
-                           VocabularyService vocabularyService
-                           ) {
+                           VocabularyService vocabularyService) {
 
         this.userVocabularyService = userVocabularyService;
         this.exerciseRepository = exerciseRepository;
@@ -60,7 +62,8 @@ public class ExerciseService {
             System.out.println("WARNUNG: Vokabel " + englishWord + " fehlt!");
             return;
         }
-        List<Vocabulary> list = vocabularyService.loadVocabularyForSingleChoice(voc.getEnglishWord(), voc.getDifficulty(), false);
+        List<Vocabulary> list = vocabularyService.loadVocabularyForSingleChoice(voc.getEnglishWord(),
+                voc.getDifficulty(), false);
 
         List<String> falseAnswers = new ArrayList<>();
         for (Vocabulary v : list) {
@@ -102,6 +105,29 @@ public class ExerciseService {
                 .toList();
     }
 
+    // Lädt alle Aufgabentypen für den Fortgeschrittenenkurs
+    public List<ExerciseContentDTO> loadAdvancedCourseExercises() {
+        Course fortgeschritten = courseRepository.findByCourseName("Fortgeschrittenenkurs");
+        List<Exercise> exercises = exerciseRepository.findByCourse(fortgeschritten);
+
+        return exercises.stream()
+                .map(exercise -> {
+                    ExerciseContentDTO content = exercise.getExerciseContentDTO();
+
+                    // Setze die ExerciseID für alle DTOs
+                    if (content instanceof SingleChoiceDTO dto) {
+                        dto.setExerciseId(exercise.getExerciseID());
+                    } else if (content instanceof FreitextDTO dto) {
+                        dto.setExerciseId(exercise.getExerciseID());
+                    } else if (content instanceof SatzbauDTO dto) {
+                        dto.setExerciseId(exercise.getExerciseID());
+                    }
+
+                    return content;
+                })
+                .toList();
+    }
+
     /**
      * Da aus der Datenbank nur die Exercises geladen werden können und nicht die ExerciseContents,
      * mappt diese Methode die Exercises vom Typ SingleChoice auf die SingleChoiceDTO um.
@@ -110,11 +136,9 @@ public class ExerciseService {
      */
     public SingleChoiceDTO toSingleChoiceDTO(Exercise exercise) {
 
-        SingleChoiceDTO content =
-                objectMapper.convertValue(
-                        exercise.getExerciseContentDTO(),
-                        SingleChoiceDTO.class
-                );
+        SingleChoiceDTO content = objectMapper.convertValue(
+                exercise.getExerciseContentDTO(),
+                SingleChoiceDTO.class);
 
         SingleChoiceDTO dto = new SingleChoiceDTO();
         dto.setExerciseId(exercise.getExerciseID());
@@ -148,13 +172,113 @@ public class ExerciseService {
 
         SingleChoiceDTO content = objectMapper.convertValue(
                 exercise.getExerciseContentDTO(),
-                SingleChoiceDTO.class
-        );
+                SingleChoiceDTO.class);
 
         if (content.getAnswer().equals(selectedAnswer)) {
             this.userVocabularyService.markVocabularyAsLearned(dto.getUserId(), dto.getVocabularyId());
             return true;
         }
         return false;
+    }
+
+    // Erstellt eine Freitext-Übung für ein englisches Wort mit einem Hinweis.
+    @Transactional
+    public void createFreitextExercise(String englishWord, String hint, Course course) {
+        Vocabulary voc = vocabularyRepository.findByEnglishWord(englishWord);
+        if (voc == null) {
+            System.out.println("WARNUNG: Vokabel " + englishWord + " fehlt!");
+            return;
+        }
+
+        FreitextDTO dto = new FreitextDTO();
+        dto.setVocabularyId(voc.getVocabularyId());
+        dto.setQuestion(voc.getGermanWord());
+        dto.setAnswer(voc.getEnglishWord());
+        dto.setHint(hint);
+
+        Exercise exercise = new Exercise();
+        exercise.setExerciseContentDTO(dto);
+        if (course == null) {
+            throw new IllegalArgumentException("Kurs darf nicht null sein!");
+        }
+        exercise.setCourse(course);
+
+        try {
+            exerciseRepository.saveAndFlush(exercise);
+            System.out.println("Freitext-Übung erfolgreich gespeichert: " + englishWord);
+        } catch (Exception e) {
+            System.err.println("Fehler beim Speichern von Freitext " + englishWord + ": " + e.getMessage());
+        }
+    }
+
+    // Erstellt eine Satzbau-Übung mit einem deutschen und englischen Satz.
+    @Transactional
+    public void createSatzbauExercise(String germanSentence, String englishSentence, Course course) {
+        SatzbauDTO dto = new SatzbauDTO();
+        dto.setQuestion(germanSentence);
+        dto.setAnswer(englishSentence);
+
+        Exercise exercise = new Exercise();
+        exercise.setExerciseContentDTO(dto);
+        if (course == null) {
+            throw new IllegalArgumentException("Kurs darf nicht null sein!");
+        }
+        exercise.setCourse(course);
+
+        try {
+            exerciseRepository.saveAndFlush(exercise);
+            System.out.println("Satzbau-Übung erfolgreich gespeichert: " + germanSentence);
+        } catch (Exception e) {
+            System.err.println("Fehler beim Speichern von Satzbau " + germanSentence + ": " + e.getMessage());
+        }
+    }
+
+    // Erstellt eine Multiple-Choice-Übung für ein englisches Wort.
+    @Transactional
+    public void createMultipleChoiceExercise(String englishWord, boolean askIfCorrect, Course course) {
+        Vocabulary voc = vocabularyRepository.findByEnglishWord(englishWord);
+        if (voc == null) {
+            System.out.println("WARNUNG: Vokabel " + englishWord + " fehlt!");
+            return;
+        }
+
+        // Lade ähnliche Vokabeln für falsche Antworten
+        List<Vocabulary> similarVocs = vocabularyService.loadVocabularyForSingleChoice(voc.getEnglishWord(),
+                voc.getDifficulty(), false);
+
+        List<String> correctAnswers = new ArrayList<>();
+        correctAnswers.add(voc.getGermanWord());
+
+        List<String> falseAnswers = new ArrayList<>();
+        for (Vocabulary v : similarVocs) {
+            if (falseAnswers.size() < 3) {
+                falseAnswers.add(v.getGermanWord());
+            }
+        }
+
+        MultipleChoiceDTO dto = new MultipleChoiceDTO();
+        dto.setQuestion(askIfCorrect ? "Wähle die richtigen Übersetzungen für \"" + voc.getEnglishWord() + "\":"
+                : "Wähle die falschen Übersetzungen für \"" + voc.getEnglishWord() + "\":");
+        dto.setAnswer(voc.getGermanWord());
+
+        // Multiple Choice hat answers und falseAnswers Arrays
+        List<String> allOptions = new ArrayList<>();
+        allOptions.addAll(correctAnswers);
+        allOptions.addAll(falseAnswers);
+        dto.setOptions(allOptions);
+
+        Exercise exercise = new Exercise();
+        exercise.setExerciseContentDTO(dto);
+        if (course == null) {
+            throw new IllegalArgumentException("Kurs darf nicht null sein!");
+        }
+        exercise.setCourse(course);
+
+        try {
+            exerciseRepository.saveAndFlush(exercise);
+            System.out.println("MultipleChoice-Übung erfolgreich gespeichert: " + englishWord);
+        } catch (Exception e) {
+            System.err.println("Fehler beim Speichern von MultipleChoice " + englishWord + ": " + e.getMessage());
+        }
     }
 }

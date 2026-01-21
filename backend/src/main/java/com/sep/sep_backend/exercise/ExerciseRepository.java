@@ -8,12 +8,17 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 
 public interface ExerciseRepository extends JpaRepository<Exercise, Long> {
+
     /**
      * Gibt eine Liste von Aufgaben zurück anhand des Aufgabentypen und des Kurses.
      * @param type String
      * @param course Course
      * @return List<Exercise>
      */
+    ExerciseContentDTO findByType(String type);
+
+    boolean existsByExerciseContentDTO(ExerciseContentDTO exerciseContentDTO);
+
     // Findet Exercise anhand des Kurses und des Typen.
     List<Exercise> findByTypeAndCourse(String type, Course course);
 
@@ -29,10 +34,6 @@ public interface ExerciseRepository extends JpaRepository<Exercise, Long> {
             """)
     boolean existsByCourseId(@Param("courseID") Long courseID);
 
-    /**
-     *
-     * @param course Course
-     * @return String
-     */
-    String course(Course course);
+    // Findet alle Exercise anhand des Kurses.
+    List<Exercise> findByCourse(Course course);
 }
