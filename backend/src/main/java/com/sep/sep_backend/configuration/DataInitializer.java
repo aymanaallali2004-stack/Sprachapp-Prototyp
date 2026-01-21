@@ -9,6 +9,11 @@ import org.springframework.core.annotation.Order;
 
 @Configuration
 public class DataInitializer {
+    /**
+     * Erstellt Vokabeln für unsere Vokabel-Tabelle.
+     * @param vocabularyRepository VocabularyRepository
+     *
+     */
     @Bean
     @Order(1)
     CommandLineRunner dataInit(VocabularyRepository vocabularyRepository) {
