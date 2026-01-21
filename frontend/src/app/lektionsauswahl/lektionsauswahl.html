@@ -100,7 +100,7 @@
           </div>
 
           <!-- Fortgeschritten Karte -->
-          <div *ngIf="(this.allDifficultiesUnchecked() || anfaenger_checked) && (this.allTasktypesUnchecked() || singleChoice_checked)"
+          <div *ngIf="(this.allDifficultiesUnchecked() || fortgeschritten_checked) && (this.allTasktypesUnchecked() || singleChoice_checked || satzbau_checked)"
                class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition" (click)="navigateTo('/advanced-course')">
             <div
               class="aspect-video bg-cover bg-center"
@@ -119,7 +119,8 @@
           </div>
 
           <!-- Experten Karte -->
-          <div class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
+          <div *ngIf="(this.allDifficultiesUnchecked() || experte_checked) && (this.allTasktypesUnchecked() || singleChoice_checked || satzbau_checked || freitext_checked || multipleChoice_checked)"
+                class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
             <div
               class="aspect-video bg-cover bg-center"
               style='background-image:url("https://c.pxhere.com/photos/80/2b/balloon_dialogue_discussion_communicate_message_communication_post-863328.jpg!d")'>
@@ -145,7 +146,8 @@
       <!-- SECOND GRID -->
       <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
 
-        <div class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
+        <div *ngIf="(this.allDifficultiesUnchecked() || testkurse_checked) && (this.allTasktypesUnchecked() || singleChoice_checked)"
+        class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
           <div
             class="aspect-video bg-cover bg-center"
             style='background-image:url("https://lh3.googleusercontent.com/aida-public/AB6AXuA34TybTgHpH3LaXtEJd-KMg1xYd6gzOuNuixSM1L11AfxfXDqyGUMfX4vtjpuUO3XrU5UwEVBSJySvI_Q3NvThV89J5g8GdvbLQQOKs8-NjfSoCZVH-uyGWyddLfbDeSpy_JklpnMrbQWHPOUNPtmnYdsTBtMj6u6aFVtsUHSFQ_SyZVNyBmr6K6upipF6tq6IwCm1bQXx4fALwdUWSLl13z4m0hZOusuLdj3SQKvo3AJeZ7DVtX-Du9B-zGW37ns8LjIyB-Cg6Pc")'>
@@ -154,11 +156,12 @@
           <div class="p-4 flex flex-col h-full">
             <p class="text-sm font-bold text-primary">Single Choice</p>
             <p class="text-lg font-bold mt-1">Single Choice</p>
-            <p class="text-sm text-gray-500 mt-1">Test</p>
+            <p class="text-sm text-gray-500 mt-1">Testkurs</p>
           </div>
         </div>
 
-        <div class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
+        <div *ngIf="(this.allDifficultiesUnchecked() || testkurse_checked) && (this.allTasktypesUnchecked() || multipleChoice_checked)"
+          class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
           <div
             class="aspect-video bg-cover bg-center"
             style='background-image:url("https://lh3.googleusercontent.com/aida-public/AB6AXuA34TybTgHpH3LaXtEJd-KMg1xYd6gzOuNuixSM1L11AfxfXDqyGUMfX4vtjpuUO3XrU5UwEVBSJySvI_Q3NvThV89J5g8GdvbLQQOKs8-NjfSoCZVH-uyGWyddLfbDeSpy_JklpnMrbQWHPOUNPtmnYdsTBtMj6u6aFVtsUHSFQ_SyZVNyBmr6K6upipF6tq6IwCm1bQXx4fALwdUWSLl13z4m0hZOusuLdj3SQKvo3AJeZ7DVtX-Du9B-zGW37ns8LjIyB-Cg6Pc")'>
@@ -167,11 +170,12 @@
           <div class="p-4 flex flex-col h-full">
             <p class="text-sm font-bold text-primary">Multiple Choice</p>
             <p class="text-lg font-bold mt-1">Multiple Choice</p>
-            <p class="text-sm text-gray-500 mt-1">Test</p>
+            <p class="text-sm text-gray-500 mt-1">Testkurs</p>
           </div>
         </div>
 
-        <div class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
+        <div *ngIf="(this.allDifficultiesUnchecked() || testkurse_checked) && (this.allTasktypesUnchecked() || freitext_checked)"
+          class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
           <div
             class="aspect-video bg-cover bg-center"
             style='background-image:url("https://lh3.googleusercontent.com/aida-public/AB6AXuA34TybTgHpH3LaXtEJd-KMg1xYd6gzOuNuixSM1L11AfxfXDqyGUMfX4vtjpuUO3XrU5UwEVBSJySvI_Q3NvThV89J5g8GdvbLQQOKs8-NjfSoCZVH-uyGWyddLfbDeSpy_JklpnMrbQWHPOUNPtmnYdsTBtMj6u6aFVtsUHSFQ_SyZVNyBmr6K6upipF6tq6IwCm1bQXx4fALwdUWSLl13z4m0hZOusuLdj3SQKvo3AJeZ7DVtX-Du9B-zGW37ns8LjIyB-Cg6Pc")'>
@@ -180,11 +184,12 @@
           <div class="p-4 flex flex-col h-full">
             <p class="text-sm font-bold text-primary">Freitext</p>
             <p class="text-lg font-bold mt-1">Freitext</p>
-            <p class="text-sm text-gray-500 mt-1">Test</p>
+            <p class="text-sm text-gray-500 mt-1">Testkurs</p>
           </div>
         </div>
 
-        <div class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
+        <div *ngIf="(this.allDifficultiesUnchecked() || testkurse_checked) && (this.allTasktypesUnchecked() || satzbau_checked)"
+          class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
           <div
             class="aspect-video bg-cover bg-center"
             style='background-image:url("https://lh3.googleusercontent.com/aida-public/AB6AXuA34TybTgHpH3LaXtEJd-KMg1xYd6gzOuNuixSM1L11AfxfXDqyGUMfX4vtjpuUO3XrU5UwEVBSJySvI_Q3NvThV89J5g8GdvbLQQOKs8-NjfSoCZVH-uyGWyddLfbDeSpy_JklpnMrbQWHPOUNPtmnYdsTBtMj6u6aFVtsUHSFQ_SyZVNyBmr6K6upipF6tq6IwCm1bQXx4fALwdUWSLl13z4m0hZOusuLdj3SQKvo3AJeZ7DVtX-Du9B-zGW37ns8LjIyB-Cg6Pc")'>
@@ -193,13 +198,12 @@
           <div class="p-4 flex flex-col h-full">
             <p class="text-sm font-bold text-primary">Satzbau</p>
             <p class="text-lg font-bold mt-1">Satzbau</p>
-            <p class="text-sm text-gray-500 mt-1">Test</p>
+            <p class="text-sm text-gray-500 mt-1">Testkurs</p>
           </div>
         </div>
 
 
       </div>
-
     </div>
   </div>
 </div>
