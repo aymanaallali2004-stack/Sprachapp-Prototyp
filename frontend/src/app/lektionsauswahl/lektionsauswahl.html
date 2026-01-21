@@ -1,86 +1,189 @@
-<!-- Legt maximale & minimale Breite der Elemente fest -->
-<div class="max-w-4xl mx-auto bg-white-200 dark:bg-gray-600 font-display min-h-screen p-6 pt-6">
+<div class="bg-gray-200 dark:bg-gray-600 font-display min-h-screen p-6">
 
-  <!-- Klasse der Englisch Buttons mit Überschrift -->
-  <h1 class="text-3xl font-bold mb-3 text-left ">English</h1>
+  <!-- Leiste nebeneinander -->
+  <div class="flex gap-8">
 
-  <!-- Anfänger Button in Grün, "w-full" beschreibt die Breite, "p-10" den Abstand zum unteren Element, gilt für alle folgenden Elemente ebenso-->
-  <div class="w-full bg-green-500 dark:bg-green-700 p-10 rounded-2xl shadow cursor-pointer hover:scale-[1.05] transition duration-800"
-       (click)="navigateTo('/aufgaben')">
-    <div class="flex justify-between items-center w-full text-green">
-      <span class="text-lg font-semibold">Anfänger</span>
+    <!-- Auswahl Multiple Choice -->
+    <aside class="w-64">
+      <div class="rounded-xl bg-white dark:bg-background-dark/60 p-6 shadow-sm">
+        <h4 class="font-semibold mb-2">Schwierigkeit</h4>
 
-      <span class="text-sm text-black-600"> {{calculateProgressForBeginner()}} %</span>
-    </div>
-    <!-- Progress Bar -->
-    <!-- TODO: Backend implementieren -->
-    <div class="w-full bg-black rounded-full h-2">
-      <div class="bg-gray-300 h-2 rounded-full" [style.width.%]="calculateProgressForBeginner()"></div>
+        <div class="space-y-3">
+          <label class="flex items-center gap-2">
+            <input type="checkbox" class="rounded text-primary focus:ring-primary/50" />
+            <span class="text-sm">Anfänger</span>
+          </label>
+
+          <label class="flex items-center gap-2">
+            <input type="checkbox" class="rounded text-primary focus:ring-primary/50" />
+            <span class="text-sm">Fortgeschritten</span>
+          </label>
+
+          <label class="flex items-center gap-2">
+            <input type="checkbox" class="rounded text-primary focus:ring-primary/50" />
+            <span class="text-sm">Experte</span>
+          </label>
+
+          <label class="flex items-center gap-2">
+            <input type="checkbox" class="rounded text-primary focus:ring-primary/50" />
+            <span class="text-sm">Testkurse</span>
+          </label>
+        </div>
+
+        <!-- Auswahl an Aufgabentypen -->
+
+        <div class = "mb-2"></div>
+        <div class="border-b border-black/20 mb-2"></div>
+
+      <h4 class="font-semibold mb-2">Beinhaltet</h4>
+
+      <div class="space-y-3">
+        <label class="flex items-center gap-2">
+          <input type="checkbox" class="rounded text-primary focus:ring-primary/50" />
+          <span class="text-sm">Single Choice</span>
+        </label>
+
+        <label class="flex items-center gap-2">
+          <input type="checkbox" class="rounded text-primary focus:ring-primary/50" />
+          <span class="text-sm">Multiple Choice</span>
+        </label>
+
+        <label class="flex items-center gap-2">
+          <input type="checkbox" class="rounded text-primary focus:ring-primary/50" />
+          <span class="text-sm">Satzbau</span>
+        </label>
+
+        <label class="flex items-center gap-2">
+          <input type="checkbox" class="rounded text-primary focus:ring-primary/50" />
+          <span class="text-sm">Freitext</span>
+        </label>
+      </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="flex-1">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+        <h1 class="text-3xl font-black tracking-tight">
+          Entdecke unsere Kurse!
+        </h1>
+
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-medium">Sortieren nach:</span>
+          <select class="rounded-lg bg-white dark:bg-background-dark/60 shadow-sm focus:ring-2 focus:ring-primary text-sm">
+            <option>Beliebtheit</option>
+            <option>Schwierigkeitsgrad</option>
+            <option>Neuste</option>
+          </select>
+        </div>
+      </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+
+          <!-- Course Card -->
+          <div class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
+            <div
+              class="aspect-video bg-cover bg-center"
+              style='background-image:url("https://c.pxhere.com/photos/0a/24/test_testing_bubble_form_test_form_exam_exam_form_bubble_sheet_pencil-685238.jpg!d")'>
+            </div>
+
+            <div class="p-4 flex flex-col h-full">
+              <p class="text-sm font-bold text-primary">Single Choice</p>
+              <p class="text-lg font-bold mt-1">Einführung in das Vokabel Training</p>
+              <p class="text-sm text-gray-500 mt-1">Anfänger</p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
+            <div
+              class="aspect-video bg-cover bg-center"
+              style='background-image:url("https://c.pxhere.com/photos/cb/65/highlighter_coloring_fluorescent_marking_the_phrase_study_notes-668063.jpg!d")'>
+            </div>
+
+            <div class="p-4 flex flex-col h-full">
+              <p class="text-sm font-bold text-primary">Single Choice, Satzbau</p>
+              <p class="text-lg font-bold mt-1">Weitergehende Vokabeln & erste Sätze </p>
+              <p class="text-sm text-gray-500 mt-1">Anfänger</p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
+            <div
+              class="aspect-video bg-cover bg-center"
+              style='background-image:url("https://c.pxhere.com/photos/80/2b/balloon_dialogue_discussion_communicate_message_communication_post-863328.jpg!d")'>
+            </div>
+
+            <div class="p-4 flex flex-col h-full">
+              <p class="text-sm font-bold text-primary">Single Choice + 3 weitere </p>
+              <p class="text-lg font-bold mt-1">Alltagstaugliche Vokabeln & Sätze</p>
+              <p class="text-sm text-gray-500 mt-1">Experte</p>
+            </div>
+          </div>
+        </div>
+
+      <!-- Testklassen -->
+
+      <!-- Divider -->
+      <div class="mt-10 border-b border-black/60 w-full"></div>
+
+      <!-- SECOND GRID -->
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+
+        <div class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
+          <div
+            class="aspect-video bg-cover bg-center"
+            style='background-image:url("https://lh3.googleusercontent.com/aida-public/AB6AXuA34TybTgHpH3LaXtEJd-KMg1xYd6gzOuNuixSM1L11AfxfXDqyGUMfX4vtjpuUO3XrU5UwEVBSJySvI_Q3NvThV89J5g8GdvbLQQOKs8-NjfSoCZVH-uyGWyddLfbDeSpy_JklpnMrbQWHPOUNPtmnYdsTBtMj6u6aFVtsUHSFQ_SyZVNyBmr6K6upipF6tq6IwCm1bQXx4fALwdUWSLl13z4m0hZOusuLdj3SQKvo3AJeZ7DVtX-Du9B-zGW37ns8LjIyB-Cg6Pc")'>
+          </div>
+
+          <div class="p-4 flex flex-col h-full">
+            <p class="text-sm font-bold text-primary">Single Choice</p>
+            <p class="text-lg font-bold mt-1">Single Choice</p>
+            <p class="text-sm text-gray-500 mt-1">Test</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
+          <div
+            class="aspect-video bg-cover bg-center"
+            style='background-image:url("https://lh3.googleusercontent.com/aida-public/AB6AXuA34TybTgHpH3LaXtEJd-KMg1xYd6gzOuNuixSM1L11AfxfXDqyGUMfX4vtjpuUO3XrU5UwEVBSJySvI_Q3NvThV89J5g8GdvbLQQOKs8-NjfSoCZVH-uyGWyddLfbDeSpy_JklpnMrbQWHPOUNPtmnYdsTBtMj6u6aFVtsUHSFQ_SyZVNyBmr6K6upipF6tq6IwCm1bQXx4fALwdUWSLl13z4m0hZOusuLdj3SQKvo3AJeZ7DVtX-Du9B-zGW37ns8LjIyB-Cg6Pc")'>
+          </div>
+
+          <div class="p-4 flex flex-col h-full">
+            <p class="text-sm font-bold text-primary">Multiple Choice</p>
+            <p class="text-lg font-bold mt-1">Multiple Choice</p>
+            <p class="text-sm text-gray-500 mt-1">Test</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
+          <div
+            class="aspect-video bg-cover bg-center"
+            style='background-image:url("https://lh3.googleusercontent.com/aida-public/AB6AXuA34TybTgHpH3LaXtEJd-KMg1xYd6gzOuNuixSM1L11AfxfXDqyGUMfX4vtjpuUO3XrU5UwEVBSJySvI_Q3NvThV89J5g8GdvbLQQOKs8-NjfSoCZVH-uyGWyddLfbDeSpy_JklpnMrbQWHPOUNPtmnYdsTBtMj6u6aFVtsUHSFQ_SyZVNyBmr6K6upipF6tq6IwCm1bQXx4fALwdUWSLl13z4m0hZOusuLdj3SQKvo3AJeZ7DVtX-Du9B-zGW37ns8LjIyB-Cg6Pc")'>
+          </div>
+
+          <div class="p-4 flex flex-col h-full">
+            <p class="text-sm font-bold text-primary">Freitext</p>
+            <p class="text-lg font-bold mt-1">Freitext</p>
+            <p class="text-sm text-gray-500 mt-1">Test</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
+          <div
+            class="aspect-video bg-cover bg-center"
+            style='background-image:url("https://lh3.googleusercontent.com/aida-public/AB6AXuA34TybTgHpH3LaXtEJd-KMg1xYd6gzOuNuixSM1L11AfxfXDqyGUMfX4vtjpuUO3XrU5UwEVBSJySvI_Q3NvThV89J5g8GdvbLQQOKs8-NjfSoCZVH-uyGWyddLfbDeSpy_JklpnMrbQWHPOUNPtmnYdsTBtMj6u6aFVtsUHSFQ_SyZVNyBmr6K6upipF6tq6IwCm1bQXx4fALwdUWSLl13z4m0hZOusuLdj3SQKvo3AJeZ7DVtX-Du9B-zGW37ns8LjIyB-Cg6Pc")'>
+          </div>
+
+          <div class="p-4 flex flex-col h-full">
+            <p class="text-sm font-bold text-primary">Satzbau</p>
+            <p class="text-lg font-bold mt-1">Satzbau</p>
+            <p class="text-sm text-gray-500 mt-1">Test</p>
+          </div>
+        </div>
+
+
+      </div>
+
     </div>
   </div>
-
-  <div class="p-1"></div>
-
-  <!-- Fortgeschritten Button, beim Hovern wird der Button größer und der Cursor wird zum pointer-->
-  <div class="w-full bg-yellow-500 dark:bg-green-700 p-10 rounded-2xl shadow cursor-pointer hover:scale-[1.05] transition duration-800"
-       (click)="navigateTo('/')">
-    <div class="flex justify-between items-center mb-2 text-green">
-      <span class="text-lg font-semibold">Fortgeschritten</span>
-      <!-- TODO: Backend implementieren -->
-      <span class="text-sm text-black-600">51/93</span>
-    </div>
-
-    <!-- Progress Bar -->
-    <!-- TODO: Backend implementieren -->
-    <div class="w-full bg-black rounded-full h-2">
-      <div class="bg-gray-300 h-2 rounded-full" style="width: 60%;"></div>
-    </div>
-  </div>
-
-  <div class="p-1"></div>
-
-  <div class="w-full bg-red-500 dark:bg-green-700 p-10 rounded-2xl shadow cursor-pointer hover:scale-[1.05] transition duration-800"
-       (click)="navigateTo('/')">
-    <div class="flex justify-between items-center mb-2 text-green">
-      <span class="text-lg font-semibold">Experte</span>
-      <!-- TODO: Backend implementieren -->
-      <span class="text-sm text-black-600">41/42</span>
-    </div>
-
-    <!-- Progress Bar -->
-    <!-- TODO: Backend implementieren -->
-    <div class="w-full bg-black rounded-full h-2">
-      <div class="bg-gray-300 h-2 rounded-full" style="width: 98%;"></div>
-    </div>
-  </div>
-
-  <div class="p-2"></div>
-
-  <h1 class="text-3xl font-bold mb-3 text-left ">Einzelne Aufgabentypen</h1>
-
-  <div class="w-full bg-gray-400 p-10 rounded-2xl cursor-pointer hover:opacity-85 hover:scale-[1.05] transition duration-800"
-       (click)="navigateTo('/aufgaben')">
-    <div class="flex justify-between items-center mb-2 text-black">
-      <span class="text-lg font-semibold">Single Choice</span>
-    </div>
-  </div>
-
-  <div class="p-1"></div>
-
-  <div class="w-full bg-gray-400 p-10 rounded-2xl cursor-pointer hover:opacity-85 hover:scale-[1.05] transition duration-800"
-       (click)="navigateTo('/multipleChoice')">
-    <div class="flex justify-between items-center mb-2 text-black">
-      <span class="text-lg font-semibold">Multiple Choice</span>
-    </div>
-  </div>
-
-  <div class="p-1"></div>
-
-  <div class="w-full bg-gray-400 p-10 rounded-2xl cursor-pointer hover:opacity-85 hover:scale-[1.05] transition duration-800"
-       (click)="navigateTo('/satzbau')">
-    <div class="flex justify-between items-center mb-2 text-black">
-      <span class="text-lg font-semibold">Satzbau</span>
-    </div>
-  </div>
-
 </div>
