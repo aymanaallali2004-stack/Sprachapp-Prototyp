@@ -9,20 +9,6 @@ export class AufgabenService {
     kursId: 'EN_anfaenger',
     tasks: [
       {
-        eType: 'MC',
-        task: 'Welche Bedeutungen hat "Light"?',
-        askIfCorrect: 'false',
-        answers: ['Spiel', 'Sanft', 'Nacht'],
-        falseAnswers: ['Licht', 'Leicht']
-      },
-      {
-        eType: 'MC',
-        task: 'Was heißt "Match" nochmal alles auf Deutsch?',
-        askIfCorrect: 'true',
-        answers: ['Streichholz', 'Spiel', 'Gegner'],
-        falseAnswers: ['Sieg', 'Verloren', 'Herz']
-      },
-      {
         eType: 'Freitext',
         question: 'Money',
         answer: 'Geld',
@@ -62,26 +48,26 @@ export class AufgabenService {
   completed = signal(false);
   maxIndex = 0;
 
-    // Nächste Aufgabe an Host schicken, solange noch Daten vorhanden sind, sonst wird zurückgesetzt
-    next() {
-      const nextIndex = this.index() + 1;
+  // Nächste Aufgabe an Host schicken, solange noch Daten vorhanden sind, sonst wird zurückgesetzt
+  next() {
+    const nextIndex = this.index() + 1;
 
-      if (nextIndex < this.taskCount) {
-        if(nextIndex > this.maxIndex){this.maxIndex = nextIndex}
-        this.index.set(nextIndex);
-        this.currentTask.set(this.daten.tasks[nextIndex]);
-      }
-      else {
-        this.completed.set(true);
-        this.index.set(this.index() +1);
-
-        setTimeout(() => {
-          this.router.navigate(['/lektionsauswahl']);
-          this.completed.set(false);
-          this.reset();
-        }, 4000);
-      }
+    if (nextIndex < this.taskCount) {
+      if(nextIndex > this.maxIndex){this.maxIndex = nextIndex}
+      this.index.set(nextIndex);
+      this.currentTask.set(this.daten.tasks[nextIndex]);
     }
+    else {
+      this.completed.set(true);
+      this.index.set(this.index() +1);
+
+      setTimeout(() => {
+        this.router.navigate(['/lektionsauswahl']);
+        this.completed.set(false);
+        this.reset();
+      }, 4000);
+    }
+  }
 
   // Für den "zurück" Button
   back() {
@@ -97,6 +83,5 @@ export class AufgabenService {
   reset(){
     this.index.set(0);
     this.currentTask.set(this.daten.tasks[0]);
-    this.maxIndex = 0;
   }
 }
