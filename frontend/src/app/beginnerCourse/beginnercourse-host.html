@@ -35,10 +35,8 @@
 
   </ng-container>
 
-  <!-- Vorwärts & Backwards Button die nur angezeigt werden wenn benutzt werden kann DESKTOP -->
-  <div class ="invisible md:visible items-flex-center">
-    <button
-      *ngIf="(this.service.index() > 0)" type="button" class="fixed bottom-6 left-2 translate-x-1/2 gap-2 bg-primary font-slim px-20 py-3 rounded-lg text-white shadow-md hover:scale-[1.09] transition duration-200" (click)="onBackwards()"> Zurück
+
+
   <!-- Vorwärts & Backwards Button die nur angezeigt werden wenn benutzt werden kann -->
   <div class="items-flex-center">
     <button *ngIf="(this.service.index() > 0)" type="button"
