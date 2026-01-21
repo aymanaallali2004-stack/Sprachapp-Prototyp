@@ -8,6 +8,9 @@ import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
+/**
+ * Eine Klasse, in der wir unsere Übungen mappen können, die sich vom Typen her unterscheiden können.
+ */
 @Entity
 @Getter
 @Setter

@@ -27,7 +27,7 @@ catch {
 
 echo "3. Fetching Progress..."
 try {
-    $prog = Invoke-RestMethod -Uri "$base/progress/$id" -Method Get -Headers @{"X-Auth-Token" = $token }
+    $max = Invoke-RestMethod -Uri "$base/progress/$id" -Method Get -Headers @{"X-Auth-Token" = $token }
     echo "   -> Progress Data Received"
 }
 catch {

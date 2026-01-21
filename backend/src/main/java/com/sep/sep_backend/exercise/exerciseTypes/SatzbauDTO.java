@@ -8,11 +8,12 @@ import lombok.Setter;
 @Setter
 public class SatzbauDTO extends ExerciseContentDTO {
 
+    private Long exerciseId;
+
     private String question;
 
     private String answer;
 
-    private String falseAnswer;
     @Override
     public String getType() {
         return "Satzbau";
