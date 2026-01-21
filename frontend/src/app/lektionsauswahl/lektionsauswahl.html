@@ -10,22 +10,22 @@
 
         <div class="space-y-3">
           <label class="flex items-center gap-2">
-            <input type="checkbox" class="rounded text-primary focus:ring-primary/50" />
+            <input type="checkbox" class="rounded text-primary focus:ring-primary/50" [(ngModel)]="anfaenger_checked" />
             <span class="text-sm">Anfänger</span>
           </label>
 
           <label class="flex items-center gap-2">
-            <input type="checkbox" class="rounded text-primary focus:ring-primary/50" />
+            <input type="checkbox" class="rounded text-primary focus:ring-primary/50" [(ngModel)]="fortgeschritten_checked"  />
             <span class="text-sm">Fortgeschritten</span>
           </label>
 
           <label class="flex items-center gap-2">
-            <input type="checkbox" class="rounded text-primary focus:ring-primary/50" />
+            <input type="checkbox" class="rounded text-primary focus:ring-primary/50" [(ngModel)]="experte_checked" />
             <span class="text-sm">Experte</span>
           </label>
 
           <label class="flex items-center gap-2">
-            <input type="checkbox" class="rounded text-primary focus:ring-primary/50" />
+            <input type="checkbox" class="rounded text-primary focus:ring-primary/50" [(ngModel)]="testkurse_checked"  />
             <span class="text-sm">Testkurse</span>
           </label>
         </div>
@@ -39,22 +39,22 @@
 
       <div class="space-y-3">
         <label class="flex items-center gap-2">
-          <input type="checkbox" class="rounded text-primary focus:ring-primary/50" />
+          <input type="checkbox" class="rounded text-primary focus:ring-primary/50" [(ngModel)]="singleChoice_checked"/>
           <span class="text-sm">Single Choice</span>
         </label>
 
         <label class="flex items-center gap-2">
-          <input type="checkbox" class="rounded text-primary focus:ring-primary/50" />
+          <input type="checkbox" class="rounded text-primary focus:ring-primary/50" [(ngModel)]="multipleChoice_checked"/>
           <span class="text-sm">Multiple Choice</span>
         </label>
 
         <label class="flex items-center gap-2">
-          <input type="checkbox" class="rounded text-primary focus:ring-primary/50" />
+          <input type="checkbox" class="rounded text-primary focus:ring-primary/50" [(ngModel)]="satzbau_checked"/>
           <span class="text-sm">Satzbau</span>
         </label>
 
         <label class="flex items-center gap-2">
-          <input type="checkbox" class="rounded text-primary focus:ring-primary/50" />
+          <input type="checkbox" class="rounded text-primary focus:ring-primary/50" [(ngModel)]="freitext_checked"/>
           <span class="text-sm">Freitext</span>
         </label>
       </div>
@@ -80,8 +80,9 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
 
-          <!-- Course Card -->
-          <div class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
+          <!-- Anfänger karte -->
+          <div *ngIf="(this.allDifficultiesUnchecked() || anfaenger_checked) && (this.allTasktypesUnchecked() || singleChoice_checked)"
+               class = "rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1" (click)="navigateTo('/aufgaben')">
             <div
               class="aspect-video bg-cover bg-center"
               style='background-image:url("https://c.pxhere.com/photos/0a/24/test_testing_bubble_form_test_form_exam_exam_form_bubble_sheet_pencil-685238.jpg!d")'>
@@ -91,10 +92,16 @@
               <p class="text-sm font-bold text-primary">Single Choice</p>
               <p class="text-lg font-bold mt-1">Einführung in das Vokabel Training</p>
               <p class="text-sm text-gray-500 mt-1">Anfänger</p>
-            </div>
+
+                <div class="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                  <div class="bg-primary h-2 rounded-full" [style.width.%]="calculateProgressForBeginner()"></div>
+                </div>
+              </div>
           </div>
 
-          <div class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
+          <!-- Fortgeschritten Karte -->
+          <div *ngIf="(this.allDifficultiesUnchecked() || anfaenger_checked) && (this.allTasktypesUnchecked() || singleChoice_checked)"
+               class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition" (click)="navigateTo('/advanced-course')">
             <div
               class="aspect-video bg-cover bg-center"
               style='background-image:url("https://c.pxhere.com/photos/cb/65/highlighter_coloring_fluorescent_marking_the_phrase_study_notes-668063.jpg!d")'>
@@ -103,10 +110,15 @@
             <div class="p-4 flex flex-col h-full">
               <p class="text-sm font-bold text-primary">Single Choice, Satzbau</p>
               <p class="text-lg font-bold mt-1">Weitergehende Vokabeln & erste Sätze </p>
-              <p class="text-sm text-gray-500 mt-1">Anfänger</p>
+              <p class="text-sm text-gray-500 mt-1">Fortgeschritten</p>
+
+              <div class="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                <div class="bg-primary h-2 rounded-full" [style.width.%]="calculateProgressForBeginner()"></div>
+              </div>
             </div>
           </div>
 
+          <!-- Experten Karte -->
           <div class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
             <div
               class="aspect-video bg-cover bg-center"
@@ -117,6 +129,10 @@
               <p class="text-sm font-bold text-primary">Single Choice + 3 weitere </p>
               <p class="text-lg font-bold mt-1">Alltagstaugliche Vokabeln & Sätze</p>
               <p class="text-sm text-gray-500 mt-1">Experte</p>
+
+              <div class="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                <div class="bg-primary h-2 rounded-full" [style.width.%]="calculateProgressForBeginner()"></div>
+              </div>
             </div>
           </div>
         </div>

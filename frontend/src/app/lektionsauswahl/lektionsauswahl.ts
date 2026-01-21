@@ -7,13 +7,14 @@ import { RouterModule } from '@angular/router';
 // CommonModule enthält Direktiven wie *ngIf, *ngFor usw.
 import { CommonModule } from '@angular/common';
 import {BeginnerCourseService} from '../beginnerCourse/beginner-course.service';
+import {FormsModule} from '@angular/forms';
 
 @Component({
   standalone: true,
   selector: 'app-lektionsauswahl',
   templateUrl: './lektionsauswahl.html',
   styleUrls: ['./lektionsauswahl.css'],
-  imports: [CommonModule, RouterModule]
+  imports: [CommonModule, RouterModule, FormsModule]
 })
 export class Lektionsauswahl {
   constructor(private router: Router) {}
@@ -30,5 +31,23 @@ export class Lektionsauswahl {
 
   calculateMax() {
     return this.host.calculateMax();
+  }
+
+  anfaenger_checked = false;
+  fortgeschritten_checked = false;
+  experte_checked = false;
+  testkurse_checked = false;
+
+  singleChoice_checked = false;
+  multipleChoice_checked = false;
+  satzbau_checked = false;
+  freitext_checked = false;
+
+  allDifficultiesUnchecked(){
+    return !this.anfaenger_checked && !this.fortgeschritten_checked && !this.experte_checked && !this.testkurse_checked;
+  }
+
+  allTasktypesUnchecked(){
+    return !this.singleChoice_checked && !this.multipleChoice_checked && !this.satzbau_checked && !this.freitext_checked;
   }
 }
