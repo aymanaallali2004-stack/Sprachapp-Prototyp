@@ -9,16 +9,28 @@ export class AufgabenService {
     tasks: [
       { eType: 'Freitext', question: 'Money', answer: 'Geld', hint: 'G-l-' },
       { eType: 'Freitext', question: 'Widerrufen', answer: 'Revoke', hint: 'Re--ke' },
-      { eType: 'Freitext', question: 'Spaß', answer: 'Fun', hint: 'F-n' }
+      { eType: 'Freitext', question: 'Spaß', answer: 'Fun', hint: 'F-n' },
+      { eType: 'Freitext', question: 'Haus', answer: 'House', hint: 'Ho-se' },
+      { eType: 'Freitext', question: 'Auto', answer: 'Car', hint: 'C-r' },
+      { eType: 'Freitext', question: 'Freund', answer: 'Friend', hint: 'Fr--nd' },
+      { eType: 'Freitext', question: 'Lernen', answer: 'Learn', hint: 'Le--n' },
+      { eType: 'Freitext', question: 'Buch', answer: 'Book', hint: 'B--k' },
+      { eType: 'Freitext', question: 'Arbeiten', answer: 'Work', hint: 'Wo--' },
+      { eType: 'Freitext', question: 'Zeit', answer: 'Time', hint: 'Ti--' },
+      { eType: 'Freitext', question: 'Essen', answer: 'Food', hint: 'Fo--' },
+      { eType: 'Freitext', question: 'Trinken', answer: 'Drink', hint: 'Dr--k' }
     ]
   };
 
   private mc_daten = {
     kursId: 'mc_Kurs',
     tasks: [
-      { eType: 'MC', askIfCorrect: 'false', task: 'Magst du auch Programmieren?', answers: ['true', 'false'], falseAnswers: ['eventually', 'factually'] },
-      { eType: 'MC', askIfCorrect: 'true', task: 'Do you like the sun?', answers: ['I do', 'Not really'], falseAnswers: ['Ice Cream', 'Blue'] },
-      { eType: 'MC', askIfCorrect: 'true', task: 'Was heißt "Match"?', answers: ['Streichholz', 'Spiel'], falseAnswers: ['Krankenwagen', 'Blue'] }
+      { eType: 'MC', askIfCorrect: 'true', task: 'Was heißt "Match"?', answers: ['Streichholz', 'Spiel', 'Gegner'], falseAnswers: ['Krankenwagen', 'Blau', 'Hören', 'Dabei', 'Durchschnitt'] },
+      { eType: 'MC', askIfCorrect: 'false', task: 'Welche Übersetzungen für "House" sind falsch?', answers: ['Maus', 'Auto'], falseAnswers: ['Haus', 'Gebäude'] },
+      { eType: 'MC', askIfCorrect: 'true', task: 'Was heißt "Car"?', answers: ['Auto', 'Wagen'], falseAnswers: ['Baum', 'Buch'] },
+      { eType: 'MC', askIfCorrect: 'false', task: 'Welche Übersetzungen für "Book" sind falsch?', answers: ['Stuhl', 'Tisch'], falseAnswers: ['Buch', 'Heft'] },
+      { eType: 'MC', askIfCorrect: 'true', task: 'Was heißt "Friend"?', answers: ['Freund', 'Kumpel'], falseAnswers: ['Feind', 'Lehrer'] },
+      { eType: 'MC', askIfCorrect: 'false', task: 'Welche Übersetzungen für "Dog" sind falsch?', answers: ['Katze', 'Vogel'], falseAnswers: ['Hund', 'Hündchen'] }
     ]
   };
 
