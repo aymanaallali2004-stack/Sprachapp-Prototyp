@@ -61,16 +61,7 @@ public class UserService {
         // Für jeden User/Nutzer bei der Registrierung wird er automatisch mit der
         // UserVocabularyEntity verbunden
         // und erhält Zugriff auf seine eigenen Vokabeln.
-        List<Vocabulary> Vocabularies = vocabularyRepository.findVocabularyByDifficulty("easy");
-
-        for (Vocabulary vocs : Vocabularies) {
-            UserVocabulary userVocabulary = new UserVocabulary();
-            userVocabulary.setUser(savedUser);
-            userVocabulary.setVocabulary(vocs);
-            userVocabulary.setLearned(false);
-            userVocabularyRepository.save(userVocabulary);
-        }
-
+        this.createUserVocabularyEntry(user);
 
         List<Course> Courses = courseRepository.findAll();
         for (Course course : Courses) {
@@ -128,12 +119,16 @@ public class UserService {
      */
     public void createUserVocabularyEntry(User user) {
         List<Vocabulary> vocabularies = vocabularyRepository.findAll();
-        UserVocabulary userVocabulary = new UserVocabulary();
         for(Vocabulary vocabulary: vocabularies) {
+            UserVocabulary userVocabulary = new UserVocabulary();
             userVocabulary.setUser(user);
-            userVocabulary.setUserVocabularyId(vocabulary.getVocabularyId());
+            userVocabulary.setVocabulary(vocabulary);
             userVocabulary.setLearned(false);
+            userVocabularyRepository.save(userVocabulary);
         }
-        userVocabularyRepository.save(userVocabulary);
+    }
+
+    public void createVisitedCourseEntry(User user) {
+
     }
 }

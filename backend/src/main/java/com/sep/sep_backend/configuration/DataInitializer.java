@@ -187,8 +187,10 @@ public class DataInitializer {
             user.setPasswordHash("aaaaaaaa");
             user.setLevel(4);
             user.setCurrentXp(10);
-            if(!userRepository.existsByUsername(user.getUsername())) {
-                userRepository.save(user);
+            User existingUser = userRepository.findByUsername(user.getUsername()).orElse(null);
+            if (existingUser == null) {
+                existingUser = userRepository.save(user);
+                userService.createUserVocabularyEntry(existingUser);
             }
             User user1 = new User();
             user1.setFirstName("Olaf");
@@ -197,8 +199,10 @@ public class DataInitializer {
             user1.setPasswordHash("aaaaaaaa");
             user1.setLevel(8);
             user1.setCurrentXp(14);
-            if(!userRepository.existsByUsername(user1.getUsername())) {
-                userRepository.save(user1);
+            User existingUser1 = userRepository.findByUsername(user1.getUsername()).orElse(null);
+            if (existingUser1 == null) {
+                existingUser1 = userRepository.save(user1);
+                userService.createUserVocabularyEntry(existingUser1);
             }
             User user2 = new User();
             user2.setFirstName("Friedrich");
@@ -207,8 +211,10 @@ public class DataInitializer {
             user2.setPasswordHash("aaaaaaaa");
             user2.setLevel(15);
             user2.setCurrentXp(15);
-            if(!userRepository.existsByUsername(user2.getUsername())) {
-                userRepository.save(user2);
+            User existingUser2 = userRepository.findByUsername(user2.getUsername()).orElse(null);
+            if (existingUser2 == null) {
+                existingUser2 = userRepository.save(user2);
+                userService.createUserVocabularyEntry(existingUser2);
             }
             User user3 = new User();
             user3.setFirstName("Deut");
@@ -217,13 +223,11 @@ public class DataInitializer {
             user3.setPasswordHash("aaaaaaaa");
             user3.setLevel(100);
             user3.setCurrentXp(80);
-            if(!userRepository.existsByUsername(user3.getUsername())) {
-                userRepository.save(user3);
+            User existingUser3 = userRepository.findByUsername(user3.getUsername()).orElse(null);
+            if (existingUser3 == null) {
+                existingUser3 = userRepository.save(user3);
+                userService.createUserVocabularyEntry(existingUser3);
             }
-            userService.createUserVocabularyEntry(user);
-            userService.createUserVocabularyEntry(user1);
-            userService.createUserVocabularyEntry(user2);
-            userService.createUserVocabularyEntry(user3);
         };
     }
 }
