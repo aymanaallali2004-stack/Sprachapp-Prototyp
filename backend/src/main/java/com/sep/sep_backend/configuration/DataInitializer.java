@@ -228,6 +228,19 @@ public class DataInitializer {
                 userService.createUserVocabularyEntry(existingUser3);
                 userService.createVisitedCourseEntry(existingUser3);
             }
+            User user4 = new User();
+            user4.setFirstName("Test");
+            user4.setLastName("Für");
+            user4.setUsername("Todo");
+            user4.setPasswordHash("aaaaaaaa");
+            user4.setLevel(100);
+            user4.setCurrentXp(80);
+            User existingUser5 = userRepository.findByUsername(user4.getUsername()).orElse(null);
+            if (existingUser5 == null) {
+                existingUser5 = userRepository.save(user4);
+                userService.createUserVocabularyEntry(existingUser5);
+                userService.createVisitedCourseEntry(existingUser5);
+            }
         };
     }
 }
