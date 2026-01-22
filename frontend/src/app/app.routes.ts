@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
 import { Register } from './register/register';
 import { HomePage } from './home-page/home-page';
-import { VokabularMc } from './Aufgabentypen/vokabular-mc/vokabular-mc';
 import { DialogLearning } from './Aufgabentypen/dialog-learning/dialog-learning';
 import { Profile } from './profile/profile';
 import { authGuard } from './auth/auth.guard';
@@ -21,8 +20,6 @@ export const routes: Routes = [
   { path: 'auth/login', component: Login },
   // Startseite (geschützt)
   { path: 'homepage', component: HomePage},
-  // Multiple-Choice-Link (geschützt)
-  { path: 'multipleChoice' , component: VokabularMc},
   // Dialog-Lernen (geschützt)
   { path: 'dialogLearning', component: DialogLearning, canActivate: [authGuard] },
   // Profil (geschützt)
