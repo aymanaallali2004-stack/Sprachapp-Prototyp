@@ -25,7 +25,7 @@ public interface VocabularyRepository extends JpaRepository<Vocabulary,Long> {
     List<Vocabulary> findVocabularyByDifficulty(String difficulty);
 
     /**
-     * Diese Methode gitb eine zufällige Vokabel zurück, diese Vokabel wird danach gefiltert,
+     * Diese Methode gibt eine zufällige Vokabel zurück, diese Vokabel wird danach gefiltert,
      * ob es ein Satz ist oder nicht und, welchen Schwierigkeitsgrad es hat.
      * @param difficulty String
      * @param isPhrase boolean
