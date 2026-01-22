@@ -3,32 +3,51 @@ package com.sep.sep_backend.user;
 import jakarta.persistence.*;
 import java.time.Instant;
 
-// Entität für Login-Token, wird in der Datenbank gespeichert (PostgreSQL)
+/**
+ * JPA-Entität für Authentifizierungs-Tokens.
+ * Wird in der Datenbank gespeichert und einem Benutzer zugeordnet.
+ */
 @Entity
 @Table(name = "auth_tokens")
 public class AuthToken {
 
-    // der eigentliche Token-String (z.B. UUID)
+    /**
+     * Der eigentliche Token-Wert (z.B. UUID) als Primärschlüssel.
+     */
     @Id
     @Column(name = "token_value", length = 100)
     private String value;
 
-    // zu welchem Benutzer gehört dieses Token?
+    /**
+     * Benutzer, zu dem dieses Token gehört.
+     */
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
     private User user;
 
-    // bis wann ist das Token gültig
+    /**
+     * Zeitpunkt, bis wann das Token gültig ist.
+     */
     @Column(nullable = false)
     private Instant expiresAt;
 
-    // einfache Rollen-Info als Text, z.B. "USER"
+    /**
+     * Rolleninformation als Text (z.B. "USER").
+     */
     @Column(nullable = false)
     private String roles;
 
     public AuthToken() {
     }
 
+    /**
+     * Erstellt ein neues AuthToken.
+     *
+     * @param value     Token-Wert
+     * @param user      Zugehöriger Benutzer
+     * @param expiresAt Ablaufzeitpunkt des Tokens
+     * @param roles     Rollen als String (z.B. "USER")
+     */
     public AuthToken(String value, User user, Instant expiresAt, String roles) {
         this.value = value;
         this.user = user;

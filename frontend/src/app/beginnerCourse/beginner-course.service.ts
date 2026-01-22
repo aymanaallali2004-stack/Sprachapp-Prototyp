@@ -1,9 +1,9 @@
-import {inject, Injectable, signal} from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import {computed} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
-import {Observable} from 'rxjs';
-import {AuthService} from '../auth/auth.service';
+import { computed } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { AuthService } from '../auth/auth.service';
 
 @Injectable({ providedIn: 'root' })
 export class BeginnerCourseService {
@@ -16,7 +16,7 @@ export class BeginnerCourseService {
   index = signal(0);
   completed = signal(false);
   clicked = signal<any[]>([]);
-  isCorrect = signal<boolean []>([]);
+  isCorrect = signal<boolean[]>([]);
 
   maxIndex = 0;
 
@@ -26,7 +26,7 @@ export class BeginnerCourseService {
     return currentTasks.length > 0 ? currentTasks[this.index()] : " ";
   });
 
-  constructor(private http: HttpClient, private router: Router) {}
+  constructor(private http: HttpClient, private router: Router) { }
 
   // Stellt den Fortschritt eines Nutzers wieder her.
   private restoreGameState() {
@@ -80,6 +80,8 @@ export class BeginnerCourseService {
           this.saveGameState(); // Sofort speichern, damit die Sortierung fix bleibt
         }
       });
+    } else {
+      this.loadBackendProgress(); // Auch wenn lokal geladen, checken wir das Backend
     }
   }
 
@@ -107,9 +109,10 @@ export class BeginnerCourseService {
     const courseID = 1;
     const userID = this.authService.getUserId();
     if (nextIndex < this.tasks().length) {
-      if(nextIndex>this.maxIndex) {this.maxIndex=nextIndex}
+      if (nextIndex > this.maxIndex) { this.maxIndex = nextIndex }
 
       this.index.set(nextIndex);
+      this.updateBackendProgress(nextIndex); // Speichern im Backend
       this.clicked.update(aktuellesArray => {
         const neuesArray = [...aktuellesArray];
         neuesArray[nextIndex] = " ";
@@ -117,24 +120,24 @@ export class BeginnerCourseService {
       });
     }
     else {
-        this.completed.set(true);
+      this.completed.set(true);
 
-        this.setCompleted(userID, courseID, true).subscribe({
-          next: () => console.log("Lektion abgeschlossen -> completed=true gespeichert"),
-          error: (err) => console.error("Fehler beim speichern von completed", err)
-        });
+      this.setCompleted(userID, courseID, true).subscribe({
+        next: () => console.log("Lektion abgeschlossen -> completed=true gespeichert"),
+        error: (err) => console.error("Fehler beim speichern von completed", err)
+      });
 
-        setTimeout(() => {
-          this.router.navigate(['/lektionsauswahl']);
-          this.reset();
-        }, 4000);
+      setTimeout(() => {
+        this.router.navigate(['/lektionsauswahl']);
+        this.reset();
+      }, 4000);
     }
     this.saveGameState();
   }
 
   back() {
     if (this.index() > 0) {
-      this.index.set(this.index()-1);
+      this.index.set(this.index() - 1);
     }
     this.saveGameState();
   }
@@ -156,24 +159,59 @@ export class BeginnerCourseService {
     );
   }
 
+  // Speichert den Fortschritt (Index) im Backend
+  private updateBackendProgress(index: number) {
+    const userID = this.authService.getUserId();
+    const courseID = 1; // Beginner Course ID
+
+    if (userID) {
+      this.http.patch(`http://localhost:8080/api/exercises/${userID}/${courseID}/progress`, { index })
+        .subscribe({
+          error: (err) => console.error('Fehler beim Speichern des Fortschritts:', err)
+        });
+    }
+  }
+
+  // Lädt den Fortschritt aus dem Backend
+  private loadBackendProgress() {
+    const userID = this.authService.getUserId();
+    const courseID = 1; // Beginner Course ID
+
+    if (userID) {
+      this.http.get<number>(`http://localhost:8080/api/exercises/${userID}/${courseID}/progress`)
+        .subscribe({
+          next: (index) => {
+            if (index > this.index()) {
+              this.index.set(index);
+              if (index > this.maxIndex) {
+                this.maxIndex = index;
+              }
+              this.saveGameState();
+            }
+          },
+          error: (err) => console.error('Fehler beim Laden des Fortschritts:', err)
+        });
+    }
+  }
+
   // Berechnet den Fortschritt von den geladenen Aufgaben.
-  calculateProgress(): number{
+  calculateProgress(): number {
     const progress = Math.floor((this.index()) / this.tasks().length * 100);
-    if(!progress) {
+    if (!progress) {
       return 0;
     }
     else
-    return progress;
+      return progress;
   }
 
   //Berechnet das Maximum anhand der geladenen Daten.
   calculateMax(): number {
     const max = Math.floor((this.maxIndex) / this.tasks().length * 100);
-    if(!max) {
+    if (!max) {
       return 0;
     }
     else
-    return max;
+      return max;
   }
 
   // Updatet das isCorrect-Array, dass für das weiter clicken in dem Kurs ist.
@@ -185,15 +223,15 @@ export class BeginnerCourseService {
   }
 
   logout() {
-  this.resetCompletely();
-  localStorage.clear();
+    this.resetCompletely();
+    localStorage.clear();
   }
   resetCompletely() {
-  this.tasks.set([]);
-  this.index.set(0);
-  this.maxIndex = 0;
-  this.completed.set(false);
-  this.clicked.set([]);
-  this.isCorrect.set([]);
+    this.tasks.set([]);
+    this.index.set(0);
+    this.maxIndex = 0;
+    this.completed.set(false);
+    this.clicked.set([]);
+    this.isCorrect.set([]);
   }
 }

@@ -7,6 +7,12 @@ import java.time.Instant;
 import java.util.Optional;
 import java.util.UUID;
 
+/**
+ * Service für das Erzeugen, Prüfen und Invalidieren von Auth-Tokens.
+ *
+ * <p>Tokens werden in der Datenbank (über AuthTokenRepository) gespeichert
+ * und haben eine feste Gültigkeitsdauer.</p>
+ */
 @Service
 public class TokenService {
 
@@ -15,11 +21,21 @@ public class TokenService {
     // Token-Gültigkeit: 30 Minuten (kannst du bei Bedarf anpassen)
     private final Duration tokenLifetime = Duration.ofMinutes(30);
 
+    /**
+     * Erstellt den Service mit dem benötigten Repository.
+     *
+     * @param authTokenRepository Repository zum Speichern/Löschen von Tokens
+     */
     public TokenService(AuthTokenRepository authTokenRepository) {
         this.authTokenRepository = authTokenRepository;
     }
 
-    // neues Token für einen Benutzer erzeugen und in der DB speichern
+    /**
+     * Erzeugt ein neues Token für einen Benutzer und speichert es in der Datenbank.
+     *
+     * @param user Benutzer, für den das Token erstellt wird
+     * @return Das gespeicherte AuthToken
+     */
     public AuthToken createTokenForUser(User user) {
         String value = UUID.randomUUID().toString();
         Instant expiresAt = Instant.now().plus(tokenLifetime);
@@ -34,7 +50,14 @@ public class TokenService {
         return authTokenRepository.save(token);
     }
 
-    // Token prüfen (existiert? abgelaufen?)
+    /**
+     * Prüft ein Token: existiert es und ist es noch gültig?
+     *
+     * <p>Wenn das Token abgelaufen ist, wird es aus der Datenbank gelöscht.</p>
+     *
+     * @param value Token-Wert (z.B. aus dem Header)
+     * @return Optional mit gültigem Token, oder Optional.empty() wenn ungültig/abgelaufen
+     */
     public Optional<AuthToken> verify(String value) {
         if (value == null || value.isBlank()) {
             return Optional.empty();
@@ -56,7 +79,11 @@ public class TokenService {
         return Optional.of(token);
     }
 
-    // Token ungültig machen (z.B. beim Logout)
+    /**
+     * Macht ein Token ungültig (z.B. beim Logout), indem es gelöscht wird.
+     *
+     * @param value Token-Wert
+     */
     public void invalidate(String value) {
         if (value == null || value.isBlank()) {
             return;

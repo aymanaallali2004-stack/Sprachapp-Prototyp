@@ -5,6 +5,7 @@ import com.sep.sep_backend.course.Course;
 import com.sep.sep_backend.vocabulary.Vocabulary;
 import jakarta.persistence.*;
 
+
 @Entity
 public class CourseVocabulary {
     @Id

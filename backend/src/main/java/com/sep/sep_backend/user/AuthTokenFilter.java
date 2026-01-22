@@ -11,16 +11,35 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 
-// Filter, der bei geschützten Endpoints das Token prüft
+/**
+ * Filter zur Token-Prüfung für geschützte API-Endpunkte.
+ *
+ * <p>Liest das Token aus dem Header "X-Auth-Token" und validiert es über den TokenService.
+ * Öffentliche Pfade (z.B. /api/auth/**) werden nicht gefiltert.</p>
+ */
 @Component
 public class AuthTokenFilter extends OncePerRequestFilter {
 
     private final TokenService tokenService;
 
+    /**
+     * Erstellt den Filter mit dem benötigten TokenService.
+     *
+     * @param tokenService Service zum Prüfen/Validieren von Tokens
+     */
     public AuthTokenFilter(TokenService tokenService) {
         this.tokenService = tokenService;
     }
 
+    /**
+     * Entscheidet, ob für die aktuelle Anfrage KEIN Filter ausgeführt werden soll.
+     *
+     * <p>OPTIONS (CORS Preflight) wird immer durchgelassen.
+     * Außerdem bleiben /api/auth/** sowie alles außerhalb von /api/** öffentlich.</p>
+     *
+     * @param request HTTP Request
+     * @return true, wenn nicht gefiltert werden soll
+     */
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
         String path = request.getRequestURI();
@@ -39,6 +58,18 @@ public class AuthTokenFilter extends OncePerRequestFilter {
         return !path.startsWith("/api/");
     }
 
+    /**
+     * Führt die Token-Prüfung durch und blockt bei ungültigem/fehlendem Token mit 401.
+     *
+     * <p>Bei gültigem Token wird die User-ID als Request-Attribut "authUserId" abgelegt,
+     * damit Controller diese Information später nutzen können.</p>
+     *
+     * @param request HTTP Request
+     * @param response HTTP Response
+     * @param filterChain Filter-Kette
+     * @throws ServletException Servlet-Fehler
+     * @throws IOException I/O-Fehler
+     */
     @Override
     protected void doFilterInternal(
             HttpServletRequest request,
@@ -73,9 +104,11 @@ public class AuthTokenFilter extends OncePerRequestFilter {
     }
 
     /**
-     * Fügt CORS Header hinzu, damit der Browser Antworten (auch Fehler) akzeptiert.
+     * Fügt (wenn nötig) CORS-Header zur Response hinzu, damit der Browser die Antwort akzeptiert
+     * (auch bei Fehlern wie 401).
      *
-     * <p>Wir erlauben hier lokal Angular auf http://localhost:4200.</p>
+     * @param request HTTP Request (liefert z.B. Origin-Header)
+     * @param response HTTP Response (Header werden gesetzt)
      */
     private void addCorsHeadersIfNeeded(HttpServletRequest request, HttpServletResponse response) {
         String origin = request.getHeader("Origin");
