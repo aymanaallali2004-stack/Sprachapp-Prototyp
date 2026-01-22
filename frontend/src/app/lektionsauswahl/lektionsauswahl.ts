@@ -1,11 +1,13 @@
-import { Component, inject, OnInit } from '@angular/core';
+// Importiert grundlegende Angular-Funktionen
+import {Component, inject, OnInit} from '@angular/core';
 // Router wird für Navigation benötigt
 import { Router } from '@angular/router';
 // RouterModule ermöglicht routerLink, routerLinkActive usw.
 import { RouterModule } from '@angular/router';
 // CommonModule enthält Direktiven wie *ngIf, *ngFor usw.
 import { CommonModule } from '@angular/common';
-import { BeginnerCourseService } from '../beginnerCourse/beginner-course.service';
+import {BeginnerCourseService} from '../beginnerCourse/beginner-course.service';
+import {FormsModule} from '@angular/forms';
 import { AdvancedCourseService } from '../advancedCourse/advanced-course.service';
 
 @Component({
@@ -13,8 +15,9 @@ import { AdvancedCourseService } from '../advancedCourse/advanced-course.service
   selector: 'app-lektionsauswahl',
   templateUrl: './lektionsauswahl.html',
   styleUrls: ['./lektionsauswahl.css'],
-  imports: [CommonModule, RouterModule]
+  imports: [CommonModule, RouterModule, FormsModule]
 })
+
 export class Lektionsauswahl implements OnInit {
   constructor(private router: Router) { }
 
@@ -46,5 +49,23 @@ export class Lektionsauswahl implements OnInit {
 
   calculateMaxForAdvanced() {
     return this.advancedHost.calculateMax();
+  }
+
+  anfaenger_checked = false;
+  fortgeschritten_checked = false;
+  experte_checked = false;
+  testkurse_checked = false;
+
+  singleChoice_checked = false;
+  multipleChoice_checked = false;
+  satzbau_checked = false;
+  freitext_checked = false;
+
+  allDifficultiesUnchecked(){
+    return !this.anfaenger_checked && !this.fortgeschritten_checked && !this.experte_checked && !this.testkurse_checked;
+  }
+
+  allTasktypesUnchecked(){
+    return !this.singleChoice_checked && !this.multipleChoice_checked && !this.satzbau_checked && !this.freitext_checked;
   }
 }
