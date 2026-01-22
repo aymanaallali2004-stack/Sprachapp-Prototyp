@@ -61,7 +61,7 @@
       </div>
     </aside>
 
-    <!-- MAIN CONTENT -->
+    <!-- Lektionen -->
     <div class="flex-1">
       <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
         <h1 class="text-3xl font-black tracking-tight">
@@ -129,19 +129,19 @@
           </div>
         </div>
 
-      <!-- Testklassen -->
-
       <!-- Divider -->
       <div class="mt-10 border-b border-black/60 w-full"></div>
 
-      <!-- SECOND GRID -->
+      <!-- Testklassen -->
       <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
 
+        <!-- Single Choice Testklasse -->
+        <a [routerLink]="['/beginner-course']">
         <div *ngIf="(this.allDifficultiesUnchecked() || testkurse_checked) && (this.allTasktypesUnchecked() || singleChoice_checked)"
         class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
           <div
             class="aspect-video bg-cover bg-center"
-            style='background-image:url("https://lh3.googleusercontent.com/aida-public/AB6AXuA34TybTgHpH3LaXtEJd-KMg1xYd6gzOuNuixSM1L11AfxfXDqyGUMfX4vtjpuUO3XrU5UwEVBSJySvI_Q3NvThV89J5g8GdvbLQQOKs8-NjfSoCZVH-uyGWyddLfbDeSpy_JklpnMrbQWHPOUNPtmnYdsTBtMj6u6aFVtsUHSFQ_SyZVNyBmr6K6upipF6tq6IwCm1bQXx4fALwdUWSLl13z4m0hZOusuLdj3SQKvo3AJeZ7DVtX-Du9B-zGW37ns8LjIyB-Cg6Pc")'>
+            style='background-image:url("https://c.pxhere.com/photos/51/5d/duden_magazine_bag_read_pen_newspaper-1364283.jpg!d")'>
           </div>
 
           <div class="p-4 flex flex-col h-full">
@@ -150,12 +150,18 @@
             <p class="text-sm text-gray-500 mt-1">Testkurs</p>
           </div>
         </div>
+        </a>
 
+        <!-- Multiple Choice Testklasse -->
+        <a
+          [routerLink]="['/einzelaufgaben']"
+          [queryParams]="{ aufgabentyp: 'MC' }"
+        >
         <div *ngIf="(this.allDifficultiesUnchecked() || testkurse_checked) && (this.allTasktypesUnchecked() || multipleChoice_checked)"
           class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
           <div
             class="aspect-video bg-cover bg-center"
-            style='background-image:url("https://lh3.googleusercontent.com/aida-public/AB6AXuA34TybTgHpH3LaXtEJd-KMg1xYd6gzOuNuixSM1L11AfxfXDqyGUMfX4vtjpuUO3XrU5UwEVBSJySvI_Q3NvThV89J5g8GdvbLQQOKs8-NjfSoCZVH-uyGWyddLfbDeSpy_JklpnMrbQWHPOUNPtmnYdsTBtMj6u6aFVtsUHSFQ_SyZVNyBmr6K6upipF6tq6IwCm1bQXx4fALwdUWSLl13z4m0hZOusuLdj3SQKvo3AJeZ7DVtX-Du9B-zGW37ns8LjIyB-Cg6Pc")'>
+            style='background-image:url("https://c.pxhere.com/photos/cb/7c/stack_letters_letter_handwriting_family_letters_written_pen_ink-1093448.jpg!d")'>
           </div>
 
           <div class="p-4 flex flex-col h-full">
@@ -164,7 +170,9 @@
             <p class="text-sm text-gray-500 mt-1">Testkurs</p>
           </div>
         </div>
+        </a>
 
+        <!-- Freitext Testklasse -->
         <a
           [routerLink]="['/einzelaufgaben']"
           [queryParams]="{ aufgabentyp: 'Freitext' }"
@@ -173,7 +181,7 @@
           class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
           <div
             class="aspect-video bg-cover bg-center"
-            style='background-image:url("https://lh3.googleusercontent.com/aida-public/AB6AXuA34TybTgHpH3LaXtEJd-KMg1xYd6gzOuNuixSM1L11AfxfXDqyGUMfX4vtjpuUO3XrU5UwEVBSJySvI_Q3NvThV89J5g8GdvbLQQOKs8-NjfSoCZVH-uyGWyddLfbDeSpy_JklpnMrbQWHPOUNPtmnYdsTBtMj6u6aFVtsUHSFQ_SyZVNyBmr6K6upipF6tq6IwCm1bQXx4fALwdUWSLl13z4m0hZOusuLdj3SQKvo3AJeZ7DVtX-Du9B-zGW37ns8LjIyB-Cg6Pc")'>
+            style='background-image:url("https://c.pxhere.com/photos/fa/e5/blank_book_business_concept_creative_creativity_design_diary-914529.jpg!d")'>
           </div>
 
           <div class="p-4 flex flex-col h-full">
@@ -184,11 +192,13 @@
         </div>
         </a>
 
+        <!-- Satzbau Testklasse -->
+        <a [routerLink]="['/beginner-course']">
         <div *ngIf="(this.allDifficultiesUnchecked() || testkurse_checked) && (this.allTasktypesUnchecked() || satzbau_checked)"
           class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
           <div
             class="aspect-video bg-cover bg-center"
-            style='background-image:url("https://lh3.googleusercontent.com/aida-public/AB6AXuA34TybTgHpH3LaXtEJd-KMg1xYd6gzOuNuixSM1L11AfxfXDqyGUMfX4vtjpuUO3XrU5UwEVBSJySvI_Q3NvThV89J5g8GdvbLQQOKs8-NjfSoCZVH-uyGWyddLfbDeSpy_JklpnMrbQWHPOUNPtmnYdsTBtMj6u6aFVtsUHSFQ_SyZVNyBmr6K6upipF6tq6IwCm1bQXx4fALwdUWSLl13z4m0hZOusuLdj3SQKvo3AJeZ7DVtX-Du9B-zGW37ns8LjIyB-Cg6Pc")'>
+            style='background-image:url("https://c.pxhere.com/photos/65/d3/paper_ream_stack_tiered_white_note_writing_composition-1002313.jpg!d")'>
           </div>
 
           <div class="p-4 flex flex-col h-full">
@@ -197,8 +207,7 @@
             <p class="text-sm text-gray-500 mt-1">Testkurs</p>
           </div>
         </div>
-
-
+        </a>
       </div>
     </div>
   </div>

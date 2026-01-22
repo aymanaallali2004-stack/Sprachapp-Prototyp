@@ -4,7 +4,6 @@ import { Router } from '@angular/router';
 @Injectable({ providedIn: 'root' })
 export class AufgabenService {
 
-  // TODO: Später mit Backend Daten ersetzen
   private freitext_daten = {
     kursId: 'Freitext_Kurs',
     tasks: [

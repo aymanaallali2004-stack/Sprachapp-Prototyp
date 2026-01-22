@@ -10,7 +10,7 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './freitext.css'
 })
 export class Freitext {
-  @Output() correct = new EventEmitter<void>(); // Emitted Signal wenn Antwort richtig sein sollte
+  @Output() correct = new EventEmitter<void>(); // Emitted Signal, wenn Antwort richtig sein sollte
 
   toTranslate = '';
   solution = '';
@@ -31,6 +31,7 @@ export class Freitext {
 
   checkSolution() {
     if (this.givenSolution == this.solution) {
+      this.givenSolution = '';
       this.correct.emit();
     } else {
       this.tries++;

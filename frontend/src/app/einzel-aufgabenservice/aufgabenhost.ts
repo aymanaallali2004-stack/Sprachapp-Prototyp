@@ -1,8 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AufgabenService } from './aufgabenservice';
-import { SingleChoice } from '../Aufgabentypen/single-choice/single-choice';
-import { Satzbau } from '../Aufgabentypen/satzbau/satzbau';
 import { Freitext } from '../Aufgabentypen/freitext/freitext';
 import { MultipleChoice } from '../Aufgabentypen/multiple-choice/multiple-choice';
 
