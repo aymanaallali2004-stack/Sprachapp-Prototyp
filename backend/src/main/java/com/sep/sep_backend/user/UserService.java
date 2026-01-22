@@ -61,16 +61,8 @@ public class UserService {
         // Für jeden User/Nutzer bei der Registrierung wird er automatisch mit der
         // UserVocabularyEntity verbunden
         // und erhält Zugriff auf seine eigenen Vokabeln.
-        this.createUserVocabularyEntry(user);
-
-        List<Course> Courses = courseRepository.findAll();
-        for (Course course : Courses) {
-            VisitedCourse visitedCourse = new VisitedCourse();
-            visitedCourse.setCourse(course);
-            visitedCourse.setUser(savedUser);
-            visitedCourse.setCompleted(false);
-            visitedCourseRepository.save(visitedCourse);
-        }
+        this.createUserVocabularyEntry(savedUser);
+        this.createVisitedCourseEntry(savedUser);
 
         // 4. Speichern
         return savedUser;
@@ -114,7 +106,6 @@ public class UserService {
     /**
      * Diese Methode erstellt einen userVocabulary-Eintrag.
      * Also sie setzt jede Vokabel initial auf nicht gelernt.
-     * Diese Methode ist explizit für die Generierung von Dummy-Daten gedacht.
      * @param user user --erstellter User
      */
     public void createUserVocabularyEntry(User user) {
@@ -128,7 +119,19 @@ public class UserService {
         }
     }
 
+    /**
+     * Diese Methode erstellt einen VisitedCourse-Eintrag.
+     * Also sie setzt jeden Kurs initial auf nicht abgeschlossen.
+     * @param user user --erstellter User
+     */
     public void createVisitedCourseEntry(User user) {
-
+        List<Course> courses = courseRepository.findAll();
+        for(Course course: courses) {
+            VisitedCourse visitedCourse = new VisitedCourse();
+            visitedCourse.setUser(user);
+            visitedCourse.setCourse(course);
+            visitedCourse.setCompleted(false);
+            visitedCourseRepository.save(visitedCourse);
+        }
     }
 }

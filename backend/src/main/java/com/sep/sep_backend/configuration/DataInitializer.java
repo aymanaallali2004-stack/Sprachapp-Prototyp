@@ -3,8 +3,6 @@ package com.sep.sep_backend.configuration;
 import com.sep.sep_backend.user.User;
 import com.sep.sep_backend.user.UserRepository;
 import com.sep.sep_backend.user.UserService;
-import com.sep.sep_backend.userVocabulary.UserVocabulary;
-import com.sep.sep_backend.userVocabulary.UserVocabularyRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -12,8 +10,6 @@ import com.sep.sep_backend.vocabulary.Vocabulary;
 import com.sep.sep_backend.vocabulary.VocabularyRepository;
 import org.springframework.core.annotation.Order;
 
-import java.util.ArrayList;
-import java.util.List;
 
 @Configuration
 public class DataInitializer {
@@ -191,6 +187,7 @@ public class DataInitializer {
             if (existingUser == null) {
                 existingUser = userRepository.save(user);
                 userService.createUserVocabularyEntry(existingUser);
+                userService.createVisitedCourseEntry(existingUser);
             }
             User user1 = new User();
             user1.setFirstName("Olaf");
@@ -203,6 +200,7 @@ public class DataInitializer {
             if (existingUser1 == null) {
                 existingUser1 = userRepository.save(user1);
                 userService.createUserVocabularyEntry(existingUser1);
+                userService.createVisitedCourseEntry(existingUser1);
             }
             User user2 = new User();
             user2.setFirstName("Friedrich");
@@ -215,6 +213,7 @@ public class DataInitializer {
             if (existingUser2 == null) {
                 existingUser2 = userRepository.save(user2);
                 userService.createUserVocabularyEntry(existingUser2);
+                userService.createVisitedCourseEntry(existingUser2);
             }
             User user3 = new User();
             user3.setFirstName("Deut");
@@ -227,6 +226,7 @@ public class DataInitializer {
             if (existingUser3 == null) {
                 existingUser3 = userRepository.save(user3);
                 userService.createUserVocabularyEntry(existingUser3);
+                userService.createVisitedCourseEntry(existingUser3);
             }
         };
     }
