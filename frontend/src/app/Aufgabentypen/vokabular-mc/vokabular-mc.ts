@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { VokabularService } from '../vok-service/vokabular';
-import { RouterLink } from '@angular/router';
+import { RouterLink, ActivatedRoute } from '@angular/router';
 import { VocabularyDTO } from '../../interfaces/VocabularyDTO';
 import { forkJoin } from 'rxjs';
 import { switchMap, map } from 'rxjs';
@@ -40,12 +40,19 @@ export class VokabularMc implements OnInit {
 
   //Aufruf von der Service-Komponente
   constructor(private vokabService: VokabularService,
-    private authService: AuthService) {
+    private authService: AuthService, private route: ActivatedRoute) {
   }
 
   //Hier werden die Fragen und Antwortoptionen initialisiert. Außerdem wird hier geprüft, ob es ein aktuellen gespeicherten Zustand vom Nutzer existiert.
   ngOnInit() {
-    this.currentLanguage = localStorage.getItem('selectedLanguage') || 'English';
+    const routeLang = this.route.snapshot.data['language'];
+    if (routeLang) {
+      this.currentLanguage = routeLang;
+      localStorage.setItem('selectedLanguage', routeLang);
+    } else {
+      this.currentLanguage = localStorage.getItem('selectedLanguage') || 'English';
+    }
+
     const savedState = localStorage.getItem(this.getStorageKey());
     if (savedState) {
       try {

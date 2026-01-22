@@ -68,13 +68,11 @@
     duration-800" (click)="navigateTo('/aufgaben', 'French')">
       <div class="flex justify-between items-center mb-2 text-green">
         <span class="text-lg font-semibold">Débutant</span>
-        <!-- TODO: Backend implementieren -->
-        <span class="text-sm text-black-600">0/110</span>
+        <span class="text-sm text-black-600"> {{calculateProgressForBeginner()}} %</span>
       </div>
       <!-- Progress Bar -->
-      <!-- TODO: Backend implementieren -->
       <div class="w-full bg-black rounded-full h-2">
-        <div class="bg-gray-300 h-2 rounded-full" style="width: 0%;"></div>
+        <div class="bg-gray-300 h-2 rounded-full" [style.width.%]="calculateProgressForBeginner()"></div>
       </div>
     </div>
 

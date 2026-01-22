@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { HttpClient, HttpErrorResponse, HttpResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { ProgressService } from '../progress/progress.service';
-import { RouterLink } from '@angular/router';
+import { RouterLink, Router } from '@angular/router';
 import { AchievementsComponent } from '../achievements/achievements';
 
 import { ProfileService } from './profile.service';
@@ -60,7 +60,7 @@ export class Profile implements OnInit, OnDestroy {
 
   switchError?: string;
 
-  constructor(private progressService: ProgressService) {
+  constructor(private progressService: ProgressService, private router: Router) {
   }
 
   // Snackbar (Template erwartet diese Felder)
@@ -479,14 +479,23 @@ export class Profile implements OnInit, OnDestroy {
   setLanguage(lang: string) {
     localStorage.setItem('selectedLanguage', lang);
     this.showSnackbar(`Sprache gewechselt zu: ${lang}`);
-    // Optional: Refresh page or navigate if needed
+
+    if (lang === 'French') {
+      this.router.navigate(['/fr-lektionsauswahl']);
+    } else {
+      this.router.navigate(['/lektionsauswahl']);
+    }
   }
   activateCourse(course: VisitedCourseDto) {
     const lang = this.getLanguageFromCourseName(course.courseName);
     localStorage.setItem('selectedLanguage', lang);
     this.showSnackbar(`Sprache gewechselt zu: ${lang}`);
-    // Optional: Navigate directly to lektionsauswahl
-    // this.router.navigate(['/lektionsauswahl']);
+
+    if (lang === 'French') {
+      this.router.navigate(['/fr-lektionsauswahl']);
+    } else {
+      this.router.navigate(['/lektionsauswahl']);
+    }
   }
 
   private getLanguageFromCourseName(name: string): string {

@@ -10,7 +10,7 @@ import { Lektionsauswahl } from './lektionsauswahl/lektionsauswahl';
 import { LearnedWords } from './home-page/learnedWords/learnedWords';
 import { SingleChoice } from './Aufgabentypen/single-choice/single-choice';
 import { Leaderboard } from './leaderboard/leaderboard';
-import {Satzbau} from './Aufgabentypen/satzbau/satzbau';
+import { Satzbau } from './Aufgabentypen/satzbau/satzbau';
 
 export const routes: Routes = [
   // Startseite → Redirect zu /auth/register
@@ -20,23 +20,28 @@ export const routes: Routes = [
   // eigene Route für Login (link)
   { path: 'auth/login', component: Login },
   // Startseite (geschützt)
-  { path: 'homepage', component: HomePage},
+  { path: 'homepage', component: HomePage },
   // Multiple-Choice-Link (geschützt)
-  { path: 'multipleChoice' , component: VokabularMc},
+  { path: 'multipleChoice', component: VokabularMc, data: { language: 'English' } },
+  { path: 'fr-multipleChoice', component: VokabularMc, data: { language: 'French' } },
   // Dialog-Lernen (geschützt)
   { path: 'dialogLearning', component: DialogLearning, canActivate: [authGuard] },
   // Profil (geschützt)
   { path: 'profile', component: Profile, canActivate: [authGuard] },  // /profile zeigt Profilseite
   // Für das Einsehen von Vokabeln
-  {path: 'learnedWords', component: LearnedWords},
+  { path: 'learnedWords', component: LearnedWords },
   // Für die Lektionsauswahl
-  { path: 'lektionsauswahl', component: Lektionsauswahl, canActivate: [authGuard]},
+  { path: 'lektionsauswahl', component: Lektionsauswahl, canActivate: [authGuard], data: { language: 'English' } },
+  { path: 'fr-lektionsauswahl', component: Lektionsauswahl, canActivate: [authGuard], data: { language: 'French' } },
   //Satzbau (geschützt)
-  { path: 'satzbau' , component: Satzbau, canActivate: [authGuard]},
+  { path: 'satzbau', component: Satzbau, canActivate: [authGuard], data: { language: 'English' } },
+  { path: 'fr-satzbau', component: Satzbau, canActivate: [authGuard], data: { language: 'French' } },
   //Single Choice
-  { path: 'single-choice', component: SingleChoice, canActivate: [authGuard]},
+  { path: 'single-choice', component: SingleChoice, canActivate: [authGuard], data: { language: 'English' } },
+  { path: 'fr-single-choice', component: SingleChoice, canActivate: [authGuard], data: { language: 'French' } },
   // Aufgaben werden geladen
-  { path: 'aufgaben', loadComponent: () => import('./beginnerCourse/beginnercourse-host').then(m => m.BeginnerCourseHost), canActivate: [authGuard]},
+  { path: 'aufgaben', loadComponent: () => import('./beginnerCourse/beginnercourse-host').then(m => m.BeginnerCourseHost), canActivate: [authGuard], data: { language: 'English' } },
+  { path: 'fr-aufgaben', loadComponent: () => import('./beginnerCourse/beginnercourse-host').then(m => m.BeginnerCourseHost), canActivate: [authGuard], data: { language: 'French' } },
   // Rangliste (geschützt)
   { path: 'leaderboard', component: Leaderboard, canActivate: [authGuard] },
 
