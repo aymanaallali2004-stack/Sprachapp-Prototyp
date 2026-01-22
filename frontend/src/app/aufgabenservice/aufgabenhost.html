@@ -20,28 +20,17 @@
   <ng-container [ngSwitch]="service.currentTask().eType">
 
     <!-- Signal kommt vom Komponente, wird an Aufgabeservice weitergleitet -->
-    <app-single-choice
-      *ngSwitchCase="'SC'"
-      [data]="service.currentTask()"
-      (correct)="onCorrect()">
-    </app-single-choice>
-
-    <!-- TODO: Satzbau einfügen -->
-    <app-satzbau
-      *ngSwitchCase="'Satzbau'"
-      [data]="service.currentTask()"
-      (correct)="onCorrect()">
-    </app-satzbau>
-
     <app-freitext
       *ngSwitchCase="'Freitext'"
       [data]="service.currentTask()"
       (correct)="onCorrect()">
     </app-freitext>
 
-    <!-- TODO: Multiple Choice einfügen -->
-
-    <!-- TODO: Dialog einfügen einfügen -->
+    <app-multiple-choice
+      *ngSwitchCase="'MC'"
+      [data]="service.currentTask()"
+      (correct)="onCorrect()">
+    </app-multiple-choice>
 
   </ng-container>
 

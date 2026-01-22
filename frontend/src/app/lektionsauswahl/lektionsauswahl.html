@@ -73,7 +73,7 @@
 
           <!-- Anfänger karte -->
           <div *ngIf="(this.allDifficultiesUnchecked() || anfaenger_checked) && (this.allTasktypesUnchecked() || singleChoice_checked)"
-               class = "rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1" (click)="navigateTo('/aufgaben')">
+               class = "rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1" (click)="navigateTo('/beginner-course')">
             <div
               class="aspect-video bg-cover bg-center"
               style='background-image:url("https://c.pxhere.com/photos/0a/24/test_testing_bubble_form_test_form_exam_exam_form_bubble_sheet_pencil-685238.jpg!d")'>
@@ -123,7 +123,7 @@
               <p class="text-sm text-gray-500 mt-1">Experte</p>
 
               <div class="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                <div class="bg-primary h-2 rounded-full" [style.width.%]="calculateProgressForBeginner()"></div>
+                <div class="bg-primary h-2 rounded-full" [style.width.%]="0"></div>
               </div>
             </div>
           </div>
@@ -165,6 +165,10 @@
           </div>
         </div>
 
+        <a
+          [routerLink]="['/einzelaufgaben']"
+          [queryParams]="{ aufgabentyp: 'Freitext' }"
+        >
         <div *ngIf="(this.allDifficultiesUnchecked() || testkurse_checked) && (this.allTasktypesUnchecked() || freitext_checked)"
           class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
           <div
@@ -178,6 +182,7 @@
             <p class="text-sm text-gray-500 mt-1">Testkurs</p>
           </div>
         </div>
+        </a>
 
         <div *ngIf="(this.allDifficultiesUnchecked() || testkurse_checked) && (this.allTasktypesUnchecked() || satzbau_checked)"
           class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">

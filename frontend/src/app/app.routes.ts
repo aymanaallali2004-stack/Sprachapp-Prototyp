@@ -33,14 +33,12 @@ export const routes: Routes = [
   { path: 'lektionsauswahl', component: Lektionsauswahl, canActivate: [authGuard] },
   //Satzbau (geschützt)
   { path: 'satzbau', component: Satzbau, canActivate: [authGuard] },
-  //Single Choice
-  { path: 'single-choice', component: SingleChoice, canActivate: [authGuard] },
   // Aufgaben werden geladen
   { path: 'beginner-course', loadComponent: () => import('./beginnerCourse/beginnercourse-host').then(m => m.BeginnerCourseHost), canActivate: [authGuard] },
   // Advanced Course Aufgaben
   { path: 'advanced-course', loadComponent: () => import('./advancedCourse/advanced-course-host').then(m => m.AdvancedCourseHost), canActivate: [authGuard] },
-  { path: 'aufgaben', loadComponent: () => import('./beginnerCourse/beginnercourse-host').then(m => m.BeginnerCourseHost), canActivate: [authGuard]},
-  { path: 'single-choice', loadComponent: () => import('./beginnerCourse/beginnercourse-host').then(m => m.BeginnerCourseHost), canActivate: [authGuard]},
+  // Einzelaufgaben werden geladen
+  { path: 'einzelaufgaben', loadComponent: () => import('./aufgabenservice/aufgabenhost').then(m => m.AufgabenHostComponent), canActivate: [authGuard]},
   // Rangliste (geschützt)
   { path: 'leaderboard', component: Leaderboard, canActivate: [authGuard] },
 
