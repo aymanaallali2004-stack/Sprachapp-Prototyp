@@ -1,11 +1,19 @@
 package com.sep.sep_backend.configuration;
 
+import com.sep.sep_backend.user.User;
+import com.sep.sep_backend.user.UserRepository;
+import com.sep.sep_backend.user.UserService;
+import com.sep.sep_backend.userVocabulary.UserVocabulary;
+import com.sep.sep_backend.userVocabulary.UserVocabularyRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import com.sep.sep_backend.vocabulary.Vocabulary;
 import com.sep.sep_backend.vocabulary.VocabularyRepository;
 import org.springframework.core.annotation.Order;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Configuration
 public class DataInitializer {
@@ -16,7 +24,9 @@ public class DataInitializer {
      */
     @Bean
     @Order(1)
-    CommandLineRunner dataInit(VocabularyRepository vocabularyRepository) {
+    CommandLineRunner dataInit(VocabularyRepository vocabularyRepository,
+                               UserRepository userRepository,
+                               UserService userService) {
         return args -> {
 
             if (!vocabularyRepository.existsByEnglishWord("Banana")) {
@@ -169,6 +179,51 @@ public class DataInitializer {
             if (!vocabularyRepository.existsByEnglishWord("Knowledge")) {
                 vocabularyRepository.saveAndFlush(new Vocabulary("Wissen", "Knowledge", "medium", false));
             }
+
+            User user = new User();
+            user.setFirstName("Hamid");
+            user.setLastName("Bouzaka");
+            user.setUsername("Siuu");
+            user.setPasswordHash("aaaaaaaa");
+            user.setLevel(4);
+            user.setCurrentXp(10);
+            if(!userRepository.existsByUsername(user.getUsername())) {
+                userRepository.save(user);
+            }
+            User user1 = new User();
+            user1.setFirstName("Olaf");
+            user1.setLastName("Beans");
+            user1.setUsername("Messi");
+            user1.setPasswordHash("aaaaaaaa");
+            user1.setLevel(8);
+            user1.setCurrentXp(14);
+            if(!userRepository.existsByUsername(user1.getUsername())) {
+                userRepository.save(user1);
+            }
+            User user2 = new User();
+            user2.setFirstName("Friedrich");
+            user2.setLastName("Schmerz");
+            user2.setUsername("Ronaldo");
+            user2.setPasswordHash("aaaaaaaa");
+            user2.setLevel(15);
+            user2.setCurrentXp(15);
+            if(!userRepository.existsByUsername(user2.getUsername())) {
+                userRepository.save(user2);
+            }
+            User user3 = new User();
+            user3.setFirstName("Deut");
+            user3.setLastName("sch");
+            user3.setUsername("SEP");
+            user3.setPasswordHash("aaaaaaaa");
+            user3.setLevel(100);
+            user3.setCurrentXp(80);
+            if(!userRepository.existsByUsername(user3.getUsername())) {
+                userRepository.save(user3);
+            }
+            userService.createUserVocabularyEntry(user);
+            userService.createUserVocabularyEntry(user1);
+            userService.createUserVocabularyEntry(user2);
+            userService.createUserVocabularyEntry(user3);
         };
     }
 }

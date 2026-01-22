@@ -119,4 +119,21 @@ public class UserService {
                         user.getCurrentXp()))
                 .collect(Collectors.toList());
     }
+
+    /**
+     * Diese Methode erstellt einen userVocabulary-Eintrag.
+     * Also sie setzt jede Vokabel initial auf nicht gelernt.
+     * Diese Methode ist explizit für die Generierung von Dummy-Daten gedacht.
+     * @param user user --erstellter User
+     */
+    public void createUserVocabularyEntry(User user) {
+        List<Vocabulary> vocabularies = vocabularyRepository.findAll();
+        UserVocabulary userVocabulary = new UserVocabulary();
+        for(Vocabulary vocabulary: vocabularies) {
+            userVocabulary.setUser(user);
+            userVocabulary.setUserVocabularyId(vocabulary.getVocabularyId());
+            userVocabulary.setLearned(false);
+        }
+        userVocabularyRepository.save(userVocabulary);
+    }
 }
