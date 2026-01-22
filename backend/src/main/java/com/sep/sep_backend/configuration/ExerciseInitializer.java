@@ -12,6 +12,9 @@ import org.springframework.context.annotation.DependsOn;
 import org.springframework.core.annotation.Order;
 import com.sep.sep_backend.course.CourseRepository;
 import com.sep.sep_backend.course.Course;
+import com.sep.sep_backend.vocabulary.VocabularyRepository;
+import com.sep.sep_backend.vocabulary.Vocabulary;
+import java.util.List;
 
 @Configuration
 public class ExerciseInitializer {
@@ -22,10 +25,17 @@ public class ExerciseInitializer {
         this.exerciseService = exerciseService;
     }
 
+    /**
+     * Erstellt mithilfe von unseren Vokabeln Übungen, die an Kurse gebunden sind.
+     * @param courseRepository CourseRepository
+     * @param exerciseRepository ExerciseRepository
+     *
+     */
     @Bean
     @Order(3)
     @Transactional
-    CommandLineRunner exerciseInit(CourseRepository courseRepository, ExerciseRepository exerciseRepository) {
+    CommandLineRunner exerciseInit(CourseRepository courseRepository, ExerciseRepository exerciseRepository,
+            VocabularyRepository vocabularyRepository) {
 
         return args -> {
             // Hier werden die Kurse nochmal geladen, damit der Initialisierer weiß, um

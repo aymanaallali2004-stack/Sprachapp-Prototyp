@@ -28,6 +28,8 @@ public class VisitedCourse {
 
     private boolean completed;
 
+    private int currentIndex = 0;
+
     public VisitedCourse() {
     }
 }

@@ -83,6 +83,8 @@ export class BeginnerCourseService {
           this.saveGameState(); // Sofort speichern, damit die Sortierung fix bleibt
         }
       });
+    } else {
+      this.loadBackendProgress(); // Auch wenn lokal geladen, checken wir das Backend
     }
   }
 
@@ -114,6 +116,7 @@ export class BeginnerCourseService {
       if (nextIndex > this.maxIndex) { this.maxIndex = nextIndex }
 
       this.index.set(nextIndex);
+      this.updateBackendProgress(nextIndex); // Speichern im Backend
       this.clicked.update(aktuellesArray => {
         const neuesArray = [...aktuellesArray];
         neuesArray[nextIndex] = " ";
@@ -158,6 +161,41 @@ export class BeginnerCourseService {
       `http://localhost:8080/api/exercises/${userID}/${courseID}/completed`,
       { completed }
     );
+  }
+
+  // Speichert den Fortschritt (Index) im Backend
+  private updateBackendProgress(index: number) {
+    const userID = this.authService.getUserId();
+    const courseID = 1; // Beginner Course ID
+
+    if (userID) {
+      this.http.patch(`http://localhost:8080/api/exercises/${userID}/${courseID}/progress`, { index })
+        .subscribe({
+          error: (err) => console.error('Fehler beim Speichern des Fortschritts:', err)
+        });
+    }
+  }
+
+  // Lädt den Fortschritt aus dem Backend
+  private loadBackendProgress() {
+    const userID = this.authService.getUserId();
+    const courseID = 1; // Beginner Course ID
+
+    if (userID) {
+      this.http.get<number>(`http://localhost:8080/api/exercises/${userID}/${courseID}/progress`)
+        .subscribe({
+          next: (index) => {
+            if (index > this.index()) {
+              this.index.set(index);
+              if (index > this.maxIndex) {
+                this.maxIndex = index;
+              }
+              this.saveGameState();
+            }
+          },
+          error: (err) => console.error('Fehler beim Laden des Fortschritts:', err)
+        });
+    }
   }
 
   // Berechnet den Fortschritt von den geladenen Aufgaben.

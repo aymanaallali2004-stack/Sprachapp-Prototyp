@@ -6,9 +6,11 @@ import { FormsModule } from '@angular/forms';
 import { ProgressService } from '../progress/progress.service';
 import { RouterLink, Router } from '@angular/router';
 import { AchievementsComponent } from '../achievements/achievements';
-
+import {catchError} from 'rxjs/operators';
+import {concat, throwError} from 'rxjs';
 import { ProfileService } from './profile.service';
 import { ProfileDto, VisitedCourseDto, CourseDto, SwitchCourseRequest, AddCourseRequest } from './profile.dto';
+import {FormsModule} from '@angular/forms';
 
 
 // interface erkaert wie JSON von backend aussieht, gleiche Felder wie ProfileDto
@@ -148,8 +150,7 @@ export class Profile implements OnInit, OnDestroy {
     // Cache-Bust, damit nach Refresh nicht kurz ein altes Bild aus Cache kommt
     const cb = Date.now();
 
-    this.http
-      .get(`${this.apiUrl}/image?cb=${cb}`, { responseType: 'blob', observe: 'response' })
+    this.profileService.getProfileImage(cb)
       .subscribe({
         next: (res: HttpResponse<Blob>) => {
           if (!res.body) {
@@ -239,7 +240,7 @@ export class Profile implements OnInit, OnDestroy {
     const formData = new FormData();
     formData.append('file', this.selectedProfileImageFile);
 
-    this.http.post(`${this.apiUrl}/image`, formData).subscribe({
+    this.profileService.uploadProfileImage(formData).subscribe({
       next: () => {
         this.profileImageSuccess = 'Profilbild wurde gespeichert.';
         this.showSnackbar('Profilbild gespeichert.');
@@ -275,7 +276,7 @@ export class Profile implements OnInit, OnDestroy {
     this.profileImageError = undefined;
     this.profileImageSuccess = undefined;
 
-    this.http.delete(`${this.apiUrl}/image`).subscribe({
+    this.profileService.deleteProfileImage().subscribe({
       next: () => {
         this.profileImageSuccess = 'Profilbild wurde entfernt.';
         this.showSnackbar('Profilbild entfernt.');
@@ -467,9 +468,31 @@ export class Profile implements OnInit, OnDestroy {
     return (this.profile.currentXp / this.profile.levelXp) * 100;
   }
 
+  // Die Methode ruft einen Service auf, der Änderungen entgegennimmt und sie weiter an das Backend leitet.
   onSaveChanges() {
-    console.log('Save profile');
-    this.showSnackbar('Änderungen gespeichert.');
+    if (!this.profile) return;
+
+    // Wir definieren die Jobs einzeln, um beim Usernamen eine Sonderbehandlung einzubauen
+    const jobs = [
+      this.profileService.changeFirstname(this.profile.firstName),
+      this.profileService.changeLastname(this.profile.lastName),
+      this.profileService.changeUsername(this.profile.username).pipe(
+        catchError(err => {
+          this.showSnackbar('Der Nutzername ist bereits vergeben oder ungültig.');
+          return throwError(() => err);
+        })
+      ),
+      this.profileService.changeBio(this.profile.bio)
+    ];
+
+    concat(...jobs).subscribe({
+      error: (err) => {
+        console.error('Allgemeiner Speicherfehler:', err);
+      },
+      complete: () => {
+        this.showSnackbar('Alle Änderungen erfolgreich gespeichert!');
+      }
+    });
   }
 
   isCourseActive(courseId: number): boolean {
@@ -509,10 +532,13 @@ export class Profile implements OnInit, OnDestroy {
   onTestXp() {
     this.profileService.addTestXp().subscribe({
       next: () => {
-        this.showSnackbar('5 XP added!');
+        this.showSnackbar('5 XP hinzugefügt!');
         this.loadProfile();
       },
-      error: (err) => console.error('Failed to add XP', err)
+      error: (err: any) => {
+        console.error('Error adding XP:', err);
+        this.showSnackbar('Fehler beim Hinzufügen von XP.');
+      }
     });
   }
 }

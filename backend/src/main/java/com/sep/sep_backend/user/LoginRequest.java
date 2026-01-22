@@ -1,5 +1,9 @@
 package com.sep.sep_backend.user;
 
+/**
+ * Request-DTO für den Login.
+ * Enthält Benutzername und Passwort (vom Client).
+ */
 public class LoginRequest {
 
     private String username;
