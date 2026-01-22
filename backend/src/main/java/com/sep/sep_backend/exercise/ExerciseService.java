@@ -105,7 +105,10 @@ public class ExerciseService {
                 .toList();
     }
 
-    // Lädt alle Aufgabentypen für den Fortgeschrittenenkurs
+    /**
+     * Diese Methode lädt alle Aufgaben, die dem Typen Fortgeschrittenenkurs angehören.
+     * @return List<ExerciseContentDTO>
+     */
     public List<ExerciseContentDTO> loadAdvancedCourseExercises() {
         Course fortgeschritten = courseRepository.findByCourseName("Fortgeschrittenenkurs");
         List<Exercise> exercises = exerciseRepository.findByCourse(fortgeschritten);
@@ -181,7 +184,13 @@ public class ExerciseService {
         return false;
     }
 
-    // Erstellt eine Freitext-Übung für ein englisches Wort mit einem Hinweis.
+    /**
+     * Diese Methode nimmt einen String für das Wort und einen anderen String für den Hinweis,
+     * sowie ein Kurs-Objekt, um eine Freitext-Aufgabe zu erstellen.
+     * @param englishWord String
+     * @param hint String
+     * @param course Course
+     */
     @Transactional
     public void createFreitextExercise(String englishWord, String hint, Course course) {
         Vocabulary voc = vocabularyRepository.findByEnglishWord(englishWord);
@@ -211,7 +220,14 @@ public class ExerciseService {
         }
     }
 
-    // Erstellt eine Satzbau-Übung mit einem deutschen und englischen Satz.
+    /**
+     * Diese Methode nimmt einen String für den deutschen Satz und einen String für den englischen Satz
+     * und ein Objekt vom Typ Course,
+     * um eine Satzbau-Aufgabe zu erstellen.
+     * @param germanSentence String
+     * @param englishSentence String
+     * @param course Course
+     */
     @Transactional
     public void createSatzbauExercise(String germanSentence, String englishSentence, Course course) {
         SatzbauDTO dto = new SatzbauDTO();
@@ -233,7 +249,12 @@ public class ExerciseService {
         }
     }
 
-    // Erstellt eine Multiple-Choice-Übung für ein englisches Wort.
+    /**
+     * Diese Methode erstellt eine MultipleChoice-Aufgabe, anhand des englischen Wortes und dem Kurs.
+     * @param englishWord String
+     * @param askIfCorrect boolean
+     * @param course Course
+     */
     @Transactional
     public void createMultipleChoiceExercise(String englishWord, boolean askIfCorrect, Course course) {
         Vocabulary voc = vocabularyRepository.findByEnglishWord(englishWord);
