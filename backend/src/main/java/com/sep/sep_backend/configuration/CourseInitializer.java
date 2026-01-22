@@ -16,6 +16,14 @@ import java.util.Optional;
 
 @Configuration
 public class CourseInitializer {
+    /**
+     * Erstellt Kurse und eine Join-Tabelle für Kurs-Vokabeln.
+     *
+     * @param courseRepository CourseRepository
+     * @param courseVocabularyRepository CourseVocabularyRepository
+     * @param vocabularyRepository VocabularyRepository
+     *
+     */
     @Bean
     @Order(2)
     CommandLineRunner courseInit(CourseRepository courseRepository,

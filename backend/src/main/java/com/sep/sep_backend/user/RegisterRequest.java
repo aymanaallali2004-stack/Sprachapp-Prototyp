@@ -1,5 +1,9 @@
 package com.sep.sep_backend.user;
 
+/**
+ * Request-DTO für die Registrierung.
+ * Enthält Stammdaten sowie Login-Daten (Benutzername/Passwort).
+ */
 public class RegisterRequest {
     private String firstName;
     private String lastName;

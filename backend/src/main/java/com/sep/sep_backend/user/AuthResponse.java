@@ -2,7 +2,10 @@ package com.sep.sep_backend.user;
 
 import java.time.Instant;
 
-// Antwort-DTO für Login: Token + ein paar User-Daten
+/**
+ * Antwort-DTO für den Login.
+ * Enthält das Auth-Token sowie grundlegende Benutzerdaten.
+ */
 public class AuthResponse {
 
     private String token;
@@ -15,6 +18,11 @@ public class AuthResponse {
     public AuthResponse() {
     }
 
+    /**
+     * Erstellt eine AuthResponse aus einem AuthToken.
+     *
+     * @param token Das AuthToken, aus dem alle Werte übernommen werden
+     */
     public AuthResponse(AuthToken token) {
         this.token = token.getValue();
         this.expiresAt = token.getExpiresAt();

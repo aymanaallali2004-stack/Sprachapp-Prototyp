@@ -10,6 +10,7 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './satzbau.css'
 })
 export class Satzbau {
+  @Input() service: any;
   @Output() correct = new EventEmitter<void>(); // Emitted Signal wenn Antwort richtig sein sollte
 
   toTranslate = '';

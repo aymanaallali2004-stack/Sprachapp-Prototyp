@@ -1,10 +1,10 @@
-import {Component, Input, Output, EventEmitter, inject,} from '@angular/core';
+import { Component, Input, Output, EventEmitter, inject, } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import {ExerciseService} from '../exercise-service';
-import {AuthService} from '../../auth/auth.service';
-import {BeginnerCourseService} from '../../beginnerCourse/beginner-course.service';
-import {CheckSingleChoiceDTO} from '../../interfaces/CheckSingleChoiceDTO';
+import { ExerciseService } from '../exercise-service';
+import { AuthService } from '../../auth/auth.service';
+import { BeginnerCourseService } from '../../beginnerCourse/beginner-course.service';
+import { CheckSingleChoiceDTO } from '../../interfaces/CheckSingleChoiceDTO';
 
 @Component({
   selector: 'app-single-choice',
@@ -21,12 +21,17 @@ import {CheckSingleChoiceDTO} from '../../interfaces/CheckSingleChoiceDTO';
   Imports: String zuUbersetzen, String loesungsWort, String[] falscheAntworten
 */
 
-export class SingleChoice{
+export class SingleChoice {
 
-  private exerciseService= inject(ExerciseService);
-  private  authService = inject(AuthService);
-  private aufgabenService = inject(BeginnerCourseService);
+  private exerciseService = inject(ExerciseService);
+  private authService = inject(AuthService);
+  private defaultService = inject(BeginnerCourseService);
 
+  @Input() service: any;
+
+  get aufgabenService() {
+    return this.service || this.defaultService;
+  }
 
   userId = this.authService.getUserId();
 
@@ -81,7 +86,7 @@ export class SingleChoice{
     this.saveProgress();
 
     // SÄUBERUNG: Wir stellen sicher, dass JEDES Element im clicked-Array ein String ist
-    const cleanedClicked = this.aufgabenService.clicked().map(item => {
+    const cleanedClicked = this.aufgabenService.clicked().map((item: any) => {
       if (typeof item === 'string') return item;
       return "";
     });
