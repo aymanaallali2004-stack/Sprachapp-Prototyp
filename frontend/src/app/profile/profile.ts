@@ -6,11 +6,10 @@ import { FormsModule } from '@angular/forms';
 import { ProgressService } from '../progress/progress.service';
 import { RouterLink, Router } from '@angular/router';
 import { AchievementsComponent } from '../achievements/achievements';
-import {catchError} from 'rxjs/operators';
-import {concat, throwError} from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import { concat, throwError } from 'rxjs';
 import { ProfileService } from './profile.service';
 import { ProfileDto, VisitedCourseDto, CourseDto, SwitchCourseRequest, AddCourseRequest } from './profile.dto';
-import {FormsModule} from '@angular/forms';
 
 
 // interface erkaert wie JSON von backend aussieht, gleiche Felder wie ProfileDto

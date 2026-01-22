@@ -1,23 +1,28 @@
 // Importiert grundlegende Angular-Funktionen
-import {Component, inject} from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 // Router wird für Navigation benötigt
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 // RouterModule ermöglicht routerLink, routerLinkActive usw.
 import { RouterModule } from '@angular/router';
 // CommonModule enthält Direktiven wie *ngIf, *ngFor usw.
 import { CommonModule } from '@angular/common';
-import {BeginnerCourseService} from '../beginnerCourse/beginner-course.service';
+import { FormsModule } from '@angular/forms';
+import { BeginnerCourseService } from '../beginnerCourse/beginner-course.service';
+import { AuthService } from '../auth/auth.service';
+import { AdvancedCourseService } from '../advancedCourse/advanced-course.service';
 
 @Component({
   standalone: true,
   selector: 'app-lektionsauswahl',
   templateUrl: './lektionsauswahl.html',
   styleUrls: ['./lektionsauswahl.css'],
-  imports: [CommonModule, RouterModule]
+  imports: [CommonModule, RouterModule, FormsModule]
 })
 
 export class Lektionsauswahl implements OnInit {
   selectedLanguage: string = 'English';
+  private beginnerHost = inject(BeginnerCourseService);
+  private advancedHost = inject(AdvancedCourseService);
 
   constructor(private router: Router, private authService: AuthService, private route: ActivatedRoute) {
   }
@@ -32,11 +37,7 @@ export class Lektionsauswahl implements OnInit {
       // Fallback
       this.selectedLanguage = localStorage.getItem('selectedLanguage') || 'English';
     }
-  }
-  private beginnerHost = inject(BeginnerCourseService);
-  private advancedHost = inject(AdvancedCourseService);
 
-  ngOnInit(): void {
     // Sicherstellen, dass die Daten geladen sind, um den Fortschritt anzuzeigen
     this.beginnerHost.loadTasks();
     this.advancedHost.loadTasks();
@@ -109,11 +110,11 @@ export class Lektionsauswahl implements OnInit {
   satzbau_checked = false;
   freitext_checked = false;
 
-  allDifficultiesUnchecked(){
+  allDifficultiesUnchecked() {
     return !this.anfaenger_checked && !this.fortgeschritten_checked && !this.experte_checked && !this.testkurse_checked;
   }
 
-  allTasktypesUnchecked(){
+  allTasktypesUnchecked() {
     return !this.singleChoice_checked && !this.multipleChoice_checked && !this.satzbau_checked && !this.freitext_checked;
   }
 }
