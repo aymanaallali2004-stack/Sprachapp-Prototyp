@@ -5,7 +5,7 @@ import { RouterModule } from '@angular/router';
 // CommonModule enthält Direktiven wie *ngIf, *ngFor usw.
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-
+import {Router} from '@angular/router';
 import { AuthService } from '../auth/auth.service';
 
 @Component({
@@ -31,7 +31,8 @@ export class Navbar implements OnInit, OnDestroy {
   // URL vom Spring-Boot Backend
   private readonly apiUrl = 'http://localhost:8080/api/profile/image';
 
-  constructor(public auth: AuthService, private http: HttpClient) {}
+  constructor(public auth: AuthService, private http: HttpClient,
+              protected router: Router) {}
 
   ngOnInit(): void {
     // Beim Start einmal laden
@@ -131,4 +132,6 @@ export class Navbar implements OnInit, OnDestroy {
       this.isMobileDropdownOpen = false;
     }
   }
+
+    protected readonly RouterModule = RouterModule;
 }
