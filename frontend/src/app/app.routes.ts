@@ -19,8 +19,6 @@ export const routes: Routes = [
   { path: 'auth/login', component: Login },
   // Startseite (geschützt)
   { path: 'homepage', component: HomePage },
-  // Multiple-Choice-Link (geschützt)
-  { path: 'multipleChoice', component: VokabularMc },
   // Dialog-Lernen (geschützt)
   { path: 'dialogLearning', component: DialogLearning, canActivate: [authGuard] },
   // Profil (geschützt)
