@@ -25,7 +25,7 @@ public class CourseInitializer {
      *
      */
     @Bean
-    @Order(2)
+    @Order(1)
     CommandLineRunner courseInit(CourseRepository courseRepository,
                            CourseVocabularyRepository courseVocabularyRepository,
                            VocabularyRepository vocabularyRepository) {

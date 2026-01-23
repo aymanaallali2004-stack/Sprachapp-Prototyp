@@ -61,25 +61,8 @@ public class UserService {
         // Für jeden User/Nutzer bei der Registrierung wird er automatisch mit der
         // UserVocabularyEntity verbunden
         // und erhält Zugriff auf seine eigenen Vokabeln.
-        List<Vocabulary> Vocabularies = vocabularyRepository.findVocabularyByDifficulty("easy");
-
-        for (Vocabulary vocs : Vocabularies) {
-            UserVocabulary userVocabulary = new UserVocabulary();
-            userVocabulary.setUser(savedUser);
-            userVocabulary.setVocabulary(vocs);
-            userVocabulary.setLearned(false);
-            userVocabularyRepository.save(userVocabulary);
-        }
-
-
-        List<Course> Courses = courseRepository.findAll();
-        for (Course course : Courses) {
-            VisitedCourse visitedCourse = new VisitedCourse();
-            visitedCourse.setCourse(course);
-            visitedCourse.setUser(savedUser);
-            visitedCourse.setCompleted(false);
-            visitedCourseRepository.save(visitedCourse);
-        }
+        this.createUserVocabularyEntry(savedUser);
+        this.createVisitedCourseEntry(savedUser);
 
         // 4. Speichern
         return savedUser;
@@ -118,5 +101,37 @@ public class UserService {
                         user.getLevel(),
                         user.getCurrentXp()))
                 .collect(Collectors.toList());
+    }
+
+    /**
+     * Diese Methode erstellt einen userVocabulary-Eintrag.
+     * Also sie setzt jede Vokabel initial auf nicht gelernt.
+     * @param user user --erstellter User
+     */
+    public void createUserVocabularyEntry(User user) {
+        List<Vocabulary> vocabularies = vocabularyRepository.findAll();
+        for(Vocabulary vocabulary: vocabularies) {
+            UserVocabulary userVocabulary = new UserVocabulary();
+            userVocabulary.setUser(user);
+            userVocabulary.setVocabulary(vocabulary);
+            userVocabulary.setLearned(false);
+            userVocabularyRepository.save(userVocabulary);
+        }
+    }
+
+    /**
+     * Diese Methode erstellt einen VisitedCourse-Eintrag.
+     * Also sie setzt jeden Kurs initial auf nicht abgeschlossen.
+     * @param user user --erstellter User
+     */
+    public void createVisitedCourseEntry(User user) {
+        List<Course> courses = courseRepository.findAll();
+        for(Course course: courses) {
+            VisitedCourse visitedCourse = new VisitedCourse();
+            visitedCourse.setUser(user);
+            visitedCourse.setCourse(course);
+            visitedCourse.setCompleted(false);
+            visitedCourseRepository.save(visitedCourse);
+        }
     }
 }
