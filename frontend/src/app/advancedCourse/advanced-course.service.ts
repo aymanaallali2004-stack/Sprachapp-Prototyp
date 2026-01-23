@@ -151,6 +151,7 @@ export class AdvancedCourseService {
         }
         else {
             this.completed.set(true);
+            this.index.set(this.index() + 1);
 
             this.setCompleted(userID, courseID, true).subscribe({
                 next: () => console.log("Advanced Course abgeschlossen -> completed=true gespeichert"),
@@ -174,7 +175,6 @@ export class AdvancedCourseService {
 
     reset() {
         this.index.set(0);
-        this.maxIndex = 0;
         this.completed.set(false);
         this.isCorrect.set([]);
         this.clicked.set([]);
