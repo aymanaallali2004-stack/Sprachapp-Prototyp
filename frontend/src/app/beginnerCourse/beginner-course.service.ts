@@ -171,28 +171,6 @@ export class BeginnerCourseService {
     }
   }
 
-  // Lädt den Fortschritt aus dem Backend
-  private loadBackendProgress() {
-    const userID = this.authService.getUserId();
-    const courseID = 1; // Beginner Course ID
-
-    if (userID) {
-      this.http.get<number>(`http://localhost:8080/api/exercises/${userID}/${courseID}/progress`)
-        .subscribe({
-          next: (index) => {
-            if (index > this.index()) {
-              this.index.set(index);
-              if (index > this.maxIndex) {
-                this.maxIndex = index;
-              }
-              this.saveGameState();
-            }
-          },
-          error: (err) => console.error('Fehler beim Laden des Fortschritts:', err)
-        });
-    }
-  }
-
   // Berechnet den Fortschritt von den geladenen Aufgaben.
   calculateProgress(): number {
     const progress = Math.floor((this.index()) / this.tasks().length * 100);
@@ -221,10 +199,6 @@ export class BeginnerCourseService {
     this.saveGameState();
   }
 
-  logout() {
-    this.resetCompletely();
-    localStorage.clear();
-  }
   resetCompletely() {
     this.tasks.set([]);
     this.index.set(0);
