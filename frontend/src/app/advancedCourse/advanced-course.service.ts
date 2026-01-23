@@ -202,28 +202,6 @@ export class AdvancedCourseService {
         }
     }
 
-    // Lädt den Fortschritt aus dem Backend
-    private loadBackendProgress() {
-        const userID = this.authService.getUserId();
-        const courseID = 2; // Advanced Course ID
-
-        if (userID) {
-            this.http.get<number>(`http://localhost:8080/api/exercises/${userID}/${courseID}/progress`)
-                .subscribe({
-                    next: (index) => {
-                        if (index > this.index()) {
-                            this.index.set(index);
-                            if (index > this.maxIndex) {
-                                this.maxIndex = index;
-                            }
-                            this.saveGameState();
-                        }
-                    },
-                    error: (err) => console.error('Fehler beim Laden des Fortschritts:', err)
-                });
-        }
-    }
-
     calculateProgress(): number {
         const progress = Math.floor((this.index()) / this.tasks().length * 100);
         if (!progress) {
@@ -247,11 +225,6 @@ export class AdvancedCourseService {
         arr[this.index()] = true;
         this.isCorrect.set(arr);
         this.saveGameState();
-    }
-
-    logout() {
-        this.resetCompletely();
-        localStorage.clear();
     }
 
     resetCompletely() {
