@@ -1,5 +1,6 @@
 /**
- * Response für das Prüfen einer Antwort.
+ * Response-DTO für das Prüfen einer Antwort.
+ * Enthält, ob die Antwort korrekt war, sowie die richtige Option und Feedback.
  */
 package com.sep.sep_backend.dialog;
 
@@ -12,7 +13,14 @@ public class CheckAnswerResponse {
 
     public CheckAnswerResponse() {
     }
-
+    /**
+     * Erstellt eine CheckAnswerResponse mit allen Werten.
+     *
+     * @param correct           ob die Antwort korrekt ist
+     * @param correctOptionId   ID der korrekten Option
+     * @param correctOptionText Text der korrekten Option
+     * @param feedback          Feedback/Erklärung
+     */
     public CheckAnswerResponse(boolean correct, String correctOptionId, String correctOptionText, String feedback) {
         this.correct = correct;
         this.correctOptionId = correctOptionId;
@@ -20,6 +28,11 @@ public class CheckAnswerResponse {
         this.feedback = feedback;
     }
 
+    /**
+     * Gibt zurück, ob die Antwort korrekt ist.
+     *
+     * @return true, wenn korrekt
+     */
     public boolean isCorrect() {
         return correct;
     }
