@@ -34,6 +34,7 @@
     * Diese wurde visuell komplett neu aufgesetzt um sich stilistisch den anderen Aufgabentypen anzupassen
 * Erstellung von Dummy Accounts bei jedem Start
     * Damit Funktionen wie die Rangliste vernünftig getestet werden können, werden nun bei jedem Start weitere Accounts erstellt
+* "Absolvierte Lektionen" anzeige & Progress bar auf der Startseite funktionieren
 
 ### Minor Fixes
 * Logout Button auf der Profilseite funktioniert
