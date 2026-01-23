@@ -5,6 +5,7 @@
     * Addition eines Aufgabenservices & -hosts, der bei aufruf einer Lektion alle Aufgaben inklusive einer Progress Bar, sowie Vor- und Zurück Buttons darstellt
     * _Anfängerkurs_: Hier werden nur Single Choice Fragen gestellt
     * _Fortgeschrittener Kurs_: Hier müssen alle Aufgabentypen bearbeitet werden
+    * _Testkurse_: Hier können alle Aufgabentypen für sich getestet werden 
 * Addition von XP & Leveln
     * Beim beantworten von Fragen, sowie bei Abschluss einer Lektion erhält der Nutzer Experience Points, mit denen er Level aufsteigen kann - einsehbar im Profil
 * Addition einer Rangliste
@@ -29,10 +30,17 @@
     * Sollte die breite des Bildschirms zu klein sein um die Navbar anzeigen zu können, so erscheint fortan ein ">" Symbol neben dem   Lingua Icon, welcher beim anklicken ein Dropdown Menu aller Funktionen öffnet
 * Accountinformationen können vollständig auf der Profilseite angepasst werden  
     * Falls ein Nutzername z.B. vergeben sein sollte wird dies dem Nutzer direkt angezeigt
+* Erneuerung der Multiple Choice Klasse
+    * Diese wurde visuell komplett neu aufgesetzt um sich stilistisch den anderen Aufgabentypen anzupassen
+* Erstellung von Dummy Accounts bei jedem Start
+    * Damit Funktionen wie die Rangliste vernünftig getestet werden können, werden nun bei jedem Start weitere Accounts erstellt
 
 ### Minor Fixes
 * Logout Button auf der Profilseite funktioniert
-* Navbar an vonrhandene Features angepasst 
+* Navbar an vorhandene Features angepasst & umbenennung von 'Lernen' auf 'Startseite'
+* Lingua ist auf der Startseite nicht mehr klickbar, da dies nur zur Startseite verleitet
+* Beim nutzen der Streak werden jetzt auch die Achievements blau pulsierend angezeigt 
+* Kurse auf der Homepage sind jetzt anklickbar
     
 # Version 1.0.15
 
