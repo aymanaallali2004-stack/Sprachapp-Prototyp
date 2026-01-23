@@ -64,66 +64,61 @@
       <div class="p-4 mt-6">
         <h2 class="text-[22px] font-bold pb-3 pt-5">Meine Kurse</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          <!-- Karte 1 -->
-          <div
-            class="flex flex-col gap-3 pb-3 bg-white dark:bg-slate-800 rounded-xl shadow-sm overflow-hidden transition-transform hover:scale-[1.02]"
-          >
-            <button routerLink="/aufgaben">
+
+          <!-- Anfänger karte -->
+          <div class = "rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1" (click)="navigateTo('/beginner-course')">
             <div
-              class="w-full bg-center bg-cover aspect-video"
-              style="
-                background-image: url('https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?q=80&w=1200&auto=format&fit=crop');
-              "
-            ></div>
-            <div class="p-4">
-              <p class="text-lg font-bold">Englisch für Anfänger</p>
-              <div class="flex flex-col gap-2 mt-2">
-                <div class="rounded-full bg-slate-200 dark:bg-slate-700">
-                  <div class="h-2 rounded-full bg-secondary" [style.width.%]="calculateProgressForBeginnerCourse()">      </div>
-                </div>
-                <p class="text-sm opacity-80"> {{calculateProgressForBeginnerCourse()}}% abgeschlossen</p>
-              </div>
+              class="aspect-video bg-cover bg-center"
+              style='background-image:url("https://c.pxhere.com/photos/0a/24/test_testing_bubble_form_test_form_exam_exam_form_bubble_sheet_pencil-685238.jpg!d")'>
             </div>
-            </button>
-          </div>
-          <!-- Karte 2 -->
-          <div
-            class="flex flex-col gap-3 pb-3 bg-white dark:bg-slate-800 rounded-xl shadow-sm overflow-hidden transition-transform hover:scale-[1.02]"
-          >
-            <div
-              class="w-full bg-center bg-cover aspect-video"
-              style="
-                background-image: url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=1200&auto=format&fit=crop');
-              "
-            ></div>
-            <div class="p-4">
-              <p class="text-lg font-bold">Englisch für Fortgeschrittene</p>
-              <div class="flex flex-col gap-2 mt-2">
-                <div class="rounded-full bg-slate-200 dark:bg-slate-700">
-                  <div class="h-2 rounded-full bg-secondary" style="width: 75%"></div>
-                </div>
-                <p class="text-sm opacity-80">75% abgeschlossen</p>
+
+            <div class="p-4 flex flex-col h-full">
+              <p class="text-lg font-bold mt-1">Einführung in das Vokabel Training</p>
+              <p class="text-sm text-gray-500 mt-1">Anfänger</p>
+
+              <div class="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                <div class="bg-primary h-2 rounded-full" [style.width.%]="calculateProgressForBeginner()"></div>
               </div>
+
+              <p class="text-sm text-gray-500 mt-1"> {{calculateProgressForBeginner()}} % abgeschlossen </p>
             </div>
           </div>
-          <!-- Karte 3 -->
-          <div
-            class="flex flex-col gap-3 pb-3 bg-white dark:bg-slate-800 rounded-xl shadow-sm overflow-hidden transition-transform hover:scale-[1.02]"
-          >
+
+          <!-- Fortgeschritten Karte -->
+          <div class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition" (click)="navigateTo('/advanced-course')">
             <div
-              class="w-full bg-center bg-cover aspect-video"
-              style="
-                background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200&auto=format&fit=crop');
-              "
-            ></div>
-            <div class="p-4">
-              <p class="text-lg font-bold">Englisch für Experten</p>
-              <div class="flex flex-col gap-2 mt-2">
-                <div class="rounded-full bg-slate-200 dark:bg-slate-700">
-                  <div class="h-2 rounded-full bg-secondary" style="width: 50%"></div>
-                </div>
-                <p class="text-sm opacity-80">50% abgeschlossen</p>
+              class="aspect-video bg-cover bg-center"
+              style='background-image:url("https://c.pxhere.com/photos/cb/65/highlighter_coloring_fluorescent_marking_the_phrase_study_notes-668063.jpg!d")'>
+            </div>
+
+            <div class="p-4 flex flex-col h-full">
+              <p class="text-lg font-bold mt-1">Weitergehende Vokabeln & erste Sätze </p>
+              <p class="text-sm text-gray-500 mt-1">Fortgeschritten</p>
+
+              <div class="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                <div class="bg-primary h-2 rounded-full" [style.width.%]="calculateProgressForAdvanced()"></div>
               </div>
+
+              <p class="text-sm text-gray-500 mt-1"> {{calculateProgressForAdvanced()}} % abgeschlossen </p>
+            </div>
+          </div>
+
+          <!-- Experten Karte -->
+          <div class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
+            <div
+              class="aspect-video bg-cover bg-center"
+              style='background-image:url("https://c.pxhere.com/photos/80/2b/balloon_dialogue_discussion_communicate_message_communication_post-863328.jpg!d")'>
+            </div>
+
+            <div class="p-4 flex flex-col h-full">
+              <p class="text-lg font-bold mt-1">Alltagstaugliche Vokabeln & Sätze</p>
+              <p class="text-sm text-gray-500 mt-1">Experte</p>
+
+              <div class="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                <div class="bg-primary h-2 rounded-full" [style.width.%]="0"></div>
+              </div>
+
+              <p class="text-sm text-gray-500 mt-1"> 0% abgeschlossen </p>
             </div>
           </div>
         </div>
