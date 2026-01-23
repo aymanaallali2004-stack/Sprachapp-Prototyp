@@ -48,6 +48,14 @@
                    [class.bg-slate-200.dark:bg-slate-700]="i >= filledBars">
               </div>
             }
+            <div class="relative group">
+              <svg class="w-[18px] h-[18px] text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 11h2v5m-2 0h4m-2.592-8.5h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+              </svg>
+              <div class="absolute left-full ml-2 top-1/2 -translate-y-1/2 hidden w-60 rounded-lg bg-gray-300 px-5 text-s text-white text-center group-hover:block">
+                Keine echten Daten
+              </div>
+            </div>
           </div>
         </div>
 
@@ -57,6 +65,14 @@
             <span class="text-slate-700 dark:text-slate-200 italic font-serif">/{{ task }}/</span>
             <button class="text-primary hover:scale-110 transition-transform active:scale-95">
               <span class="material-symbols-outlined">volume_up</span>
+              <div class="relative group">
+                <svg class="w-[20px] h-[20px] text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.5 8.43A4.985 4.985 0 0 1 17 12a4.984 4.984 0 0 1-1.43 3.5m2.794 2.864A8.972 8.972 0 0 0 21 12a8.972 8.972 0 0 0-2.636-6.364M12 6.135v11.73a1 1 0 0 1-1.64.768L6 15H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h2l4.36-3.633a1 1 0 0 1 1.64.768Z"/>
+                </svg>
+                <div class="absolute left-full ml-2 top-1/2 -translate-y-1/2 hidden w-60 rounded-lg bg-gray-300 px-5 text-s text-white text-center group-hover:block">
+                  Noch nicht verfügbar
+                </div>
+              </div>
             </button>
           </div>
         </div>

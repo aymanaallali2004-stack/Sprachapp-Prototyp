@@ -121,6 +121,7 @@ export class BeginnerCourseService {
     }
     else {
       this.completed.set(true);
+      this.index.set(this.index() + 1);
 
       this.setCompleted(userID, courseID, true).subscribe({
         next: () => console.log("Lektion abgeschlossen -> completed=true gespeichert"),
