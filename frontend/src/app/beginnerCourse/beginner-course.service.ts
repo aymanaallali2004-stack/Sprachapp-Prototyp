@@ -80,8 +80,6 @@ export class BeginnerCourseService {
           this.saveGameState(); // Sofort speichern, damit die Sortierung fix bleibt
         }
       });
-    } else {
-      this.loadBackendProgress(); // Auch wenn lokal geladen, checken wir das Backend
     }
   }
 
@@ -108,9 +106,9 @@ export class BeginnerCourseService {
     const nextIndex = this.index() + 1;
     const courseID = 1;
     const userID = this.authService.getUserId();
+
     if (nextIndex < this.tasks().length) {
       if (nextIndex > this.maxIndex) { this.maxIndex = nextIndex }
-
       this.index.set(nextIndex);
       this.updateBackendProgress(nextIndex); // Speichern im Backend
       this.clicked.update(aktuellesArray => {
