@@ -143,19 +143,4 @@ public class VisitedCourseService {
     public List<VisitedCourse> getCompletedCourse(Long userID) {
         return visitedCourseRepository.findAllByUser_IdAndCompletedTrue(userID);
     }
-
-    /**
-     * Gibt alle abgeschlossenen Kurse eines bestimmten Nutzers zurück.
-     * <p>
-     * Funktional entspricht diese Methode der {@link #getCompletedCourse(Long)} Methode.
-     * Sie ruft das Repository auf und filtert nach allen Einträgen,
-     * die {@code completed=true} besitzen.
-     * </p>
-     *
-     * @param userID ID des Benutzers
-     * @return List<VisitedCourse> Liste der abgeschlossenen Kurse
-     */
-    public List<VisitedCourse> findAllByUser_IdAndCompletedTrue(Long userID) {
-        return visitedCourseRepository.findAllByUser_IdAndCompletedTrue(userID);
-    }
 }
