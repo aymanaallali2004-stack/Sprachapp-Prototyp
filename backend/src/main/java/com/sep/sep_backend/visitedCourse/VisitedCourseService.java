@@ -5,8 +5,10 @@ import com.sep.sep_backend.levelsystem.LevelSystemService;
 import com.sep.sep_backend.user.User;
 import com.sep.sep_backend.user.UserRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@Transactional
 public class VisitedCourseService {
     private final VisitedCourseRepository visitedCourseRepository;
 
@@ -34,6 +36,7 @@ public class VisitedCourseService {
             int xpToAdd = 0;
             if (courseID == 1) { // Beginner
                 xpToAdd = 50;
+                visitedCourse.setCurrentIndex(0); // Reset progress for Beginner Course
             } else if (courseID == 2) { // Advanced
                 xpToAdd = 100;
             }
