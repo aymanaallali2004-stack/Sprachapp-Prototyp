@@ -10,7 +10,6 @@ import { StreakService } from '../streak/streak.service';
 import {VocabularyDTO} from '../interfaces/VocabularyDTO';
 import { AchievementsComponent } from '../achievements/achievements';
 import { BeginnerCourseService} from '../beginnerCourse/beginner-course.service';
-import {AufgabenService} from '../aufgabenservice/aufgabenservice';
 
 @Component({
   selector: 'app-home-page',
@@ -136,5 +135,4 @@ export class HomePage implements OnInit {
     });
   }
 
-  protected readonly AufgabenService = AufgabenService;
 }
