@@ -5,6 +5,7 @@ import com.sep.sep_backend.levelsystem.LevelSystemService;
 import com.sep.sep_backend.user.User;
 import com.sep.sep_backend.user.UserRepository;
 import org.springframework.stereotype.Service;
+import java.util.List;
 
 /**
  * Service-Klasse zur Verwaltung von besuchten Kursen ({@link VisitedCourse}).
@@ -127,5 +128,19 @@ public class VisitedCourseService {
                 .findByUser_IdAndCourse_CourseId(userID, courseID)
                 .map(VisitedCourse::getCurrentIndex)
                 .orElse(0);
+    }
+
+    /**
+     * Gibt alle abgeschlossenen Kurse eines bestimmten Nutzers zurück.
+     * <p>
+     * Es werden nur {@link VisitedCourse}-Einträge zurückgegeben, bei denen {@code completed=true} ist.
+     * Diese Methode kann z. B. genutzt werden, um auf der Startseite abgeschlossene Kurse anzuzeigen.
+     * </p>
+     *
+     * @param userID ID des Benutzers
+     * @return List<VisitedCourse> Liste der abgeschlossenen Kurse
+     */
+    public List<VisitedCourse> getCompletedCourse(Long userID) {
+        return visitedCourseRepository.findAllByUser_IdAndCompletedTrue(userID);
     }
 }
