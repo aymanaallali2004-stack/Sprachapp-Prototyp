@@ -25,6 +25,7 @@ export class HomePage implements OnInit {
   progress?: ProgressDto;
   profile?: ProfileDto;
   errorMsg: string = '';
+  protected snackbarVisible = false;
 
   learnedVocabulary: VocabularyDTO [] | null = null;
 
@@ -130,5 +131,12 @@ export class HomePage implements OnInit {
   // Sobald das auf einen Button geklickt wird "navigateTo('/..')" aufgerufen, der die Route schon bereitstellt
   navigateTo(route: string) {
     this.router.navigate([route]);
+  }
+
+  showSnackbar() {
+    {
+      this.snackbarVisible = true;
+      setTimeout(() => this.snackbarVisible = false, 2000);
+    }
   }
 }
