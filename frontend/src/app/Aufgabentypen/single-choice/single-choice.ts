@@ -41,7 +41,7 @@ export class SingleChoice {
   correctAnswer!: string;
   allSolutions: string[] = [];
   selectedAnswer: string | null = null;
-  filledBars: number = Math.floor(Math.random() * 5) + 1; // developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Math/random
+  filledBars: number = 0;
 
 
   snackbarVisible = false;
@@ -53,6 +53,8 @@ export class SingleChoice {
     this.task = d.question;
     this.correctAnswer = d.answer;
     this.allSolutions = d.allSolutions;
+
+    this.filledBars = Math.floor(Math.random() * 5) + 1;
 
     const currentIndex = this.aufgabenService.index();
     const savedAnswers = this.aufgabenService.clicked();

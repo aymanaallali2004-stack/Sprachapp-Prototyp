@@ -111,7 +111,7 @@
 
           <!-- Experten Karte -->
           <div *ngIf="(this.allDifficultiesUnchecked() || experte_checked) && (this.allTasktypesUnchecked() || singleChoice_checked || satzbau_checked || freitext_checked || multipleChoice_checked)"
-                class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
+                class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition" (click)="showSnackbar()">
             <div
               class="aspect-video bg-cover bg-center"
               style='background-image:url("https://c.pxhere.com/photos/80/2b/balloon_dialogue_discussion_communicate_message_communication_post-863328.jpg!d")'>
@@ -210,5 +210,12 @@
         </a>
       </div>
     </div>
+
+    @if (snackbarVisible) {
+      <div class="fixed bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-3 bg-primary text-white px-8 py-4 rounded-2xl shadow-2xl animate-in fade-in slide-in-from-bottom-5 duration-300 z-[9999]">
+        <span class="font-bold text-lg">Noch nicht verfügbar!</span>
+      </div>
+    }
+
   </div>
 </div>

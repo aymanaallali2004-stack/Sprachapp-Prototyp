@@ -21,9 +21,9 @@
           <div class="flex gap-1.5">
             @for (i of [0, 1, 2, 3, 4]; track i) {
               <div class="w-10 h-2 rounded-full transition-all duration-500"
-                   [class.bg-primary]="i < filledBars"
-                   [class.shadow-[0_0_8px_rgba(var(--primary-rgb),0.5)]]="i < filledBars"
-                   [class.bg-slate-200.dark:bg-slate-700]="i >= filledBars">
+                   [class]="i < filledBars
+                   ? 'bg-primary shadow-[0_0_8px_rgba(var(--primary-rgb),0.5)]'
+                   : 'bg-slate-200 dark:bg-slate-700'">
               </div>
             }
             <div class="relative group">

@@ -1,14 +1,13 @@
-/**
- * Interner Dialog-Schritt.
- *
- * Ein Schritt ist entweder eine normale Textzeile (LINE) oder ein Auswahlpunkt (CHOICE).
- */
 package com.sep.sep_backend.dialog;
 
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
-
+/**
+ * Interner Dialog-Schritt.
+ *
+ * <p>Ein Schritt ist entweder eine normale Textzeile (LINE) oder ein Auswahlpunkt (CHOICE).</p>
+ */
 public class DialogStep {
 
     private final String id;
@@ -18,6 +17,16 @@ public class DialogStep {
     private final List<DialogOption> options;
     private final String correctOptionId;
 
+    /**
+     * Privater Konstruktor, damit nur die Factory-Methoden verwendet werden.
+     *
+     * @param id              Schritt-ID
+     * @param type            Schritt-Typ
+     * @param speakerId       Sprecher-ID
+     * @param text            Text (bei LINE)
+     * @param options         Optionen (bei CHOICE)
+     * @param correctOptionId ID der korrekten Option (bei CHOICE)
+     */
     private DialogStep(
             String id,
             DialogStepType type,
@@ -34,12 +43,27 @@ public class DialogStep {
         this.correctOptionId = correctOptionId;
     }
 
-    // Factory für normale Dialogzeile
+    /**
+     * Factory-Methode für eine normale Dialogzeile.
+     *
+     * @param id        Schritt-ID
+     * @param speakerId Sprecher-ID
+     * @param text      Text der Dialogzeile
+     * @return DialogStep vom Typ LINE
+     */
     public static DialogStep line(String id, String speakerId, String text) {
         return new DialogStep(id, DialogStepType.LINE, speakerId, text, Collections.emptyList(), null);
     }
 
-    // Factory für Choice-Schritt
+    /**
+     * Factory-Methode für einen Auswahl-Schritt (Choice).
+     *
+     * @param id              Schritt-ID
+     * @param speakerId       Sprecher-ID
+     * @param options         Antwortoptionen
+     * @param correctOptionId ID der korrekten Option
+     * @return DialogStep vom Typ CHOICE
+     */
     public static DialogStep choice(String id, String speakerId, List<DialogOption> options, String correctOptionId) {
         return new DialogStep(id, DialogStepType.CHOICE, speakerId, null, options, correctOptionId);
     }
@@ -64,7 +88,11 @@ public class DialogStep {
         return options;
     }
 
-    // Liefert die korrekte Option (falls vorhanden)
+    /**
+     * Liefert die korrekte Option (falls vorhanden).
+     *
+     * @return Optional mit korrekter Option, sonst Optional.empty()
+     */
     public Optional<DialogOption> getCorrectOption() {
         if (correctOptionId == null || correctOptionId.isBlank()) {
             return Optional.empty();

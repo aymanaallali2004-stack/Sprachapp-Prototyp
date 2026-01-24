@@ -1,9 +1,4 @@
-/**
- * Dieser Service kapselt die Logik für die Dialog-Lektionen.
- *
- * Aktuell werden die Lektionen als In-Memory-Daten bereitgestellt.
- * Dadurch kann das Frontend die Inhalte über REST laden und muss keine Logik hardcoden.
- */
+
 package com.sep.sep_backend.dialog;
 
 import org.springframework.http.HttpStatus;
@@ -12,18 +7,31 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.*;
 
+/**
+ * Service für die Logik rund um Dialog-Lektionen.
+ *
+ * <p>Aktuell werden die Lektionen als In-Memory-Daten bereitgestellt.
+ * Das Frontend lädt die Inhalte über REST und muss nichts hardcoden.</p>
+ */
 @Service
 public class DialogLessonService {
 
     // Map für schnellen Zugriff auf Lektionen
     private final Map<String, DialogLesson> lessons = new LinkedHashMap<>();
 
+    /**
+     * Erstellt den Service und befüllt die In-Memory-Lektionen mit Beispieldaten.
+     */
     public DialogLessonService() {
         // Dummy-Daten für 10 einfache Englisch-Dialoge
         seedLessons();
     }
 
-    // Gibt Metadaten für alle Level zurück
+    /**
+     * Gibt Metadaten für alle Level zurück (ohne Schritte/Lösungen).
+     *
+     * @return Liste der Level-Metadaten
+     */
     public List<DialogLessonLevelDto> getLevels() {
         List<DialogLessonLevelDto> result = new ArrayList<>();
         for (DialogLesson lesson : lessons.values()) {
@@ -37,7 +45,14 @@ public class DialogLessonService {
         return result;
     }
 
-    // Gibt eine Lektion als DTO zurück (ohne korrekte Option)
+    /**
+     * Gibt eine Lektion als DTO zurück (inkl. Teilnehmer und Schritte),
+     * aber ohne die korrekte Lösung im Klartext.
+     *
+     * @param lessonId ID der Lektion
+     * @return Lektion als DTO
+     * @throws ResponseStatusException 404, wenn die Lektion nicht existiert
+     */
     public DialogLessonDto getLessonDto(String lessonId) {
         DialogLesson lesson = requireLesson(lessonId);
 
@@ -70,7 +85,14 @@ public class DialogLessonService {
         );
     }
 
-    // Prüft die Antwort für einen Choice-Step
+    /**
+     * Prüft die Antwort für einen Choice-Step und liefert Feedback zurück.
+     *
+     * @param lessonId          ID der Lektion
+     * @param stepId            ID des Schritts
+     * @param selectedOptionId  ID der ausgewählten Option
+     * @return Ergebnis der Prüfung inkl. korrekter Option und Feedback
+     */
     public CheckAnswerResponse checkAnswer(String lessonId, String stepId, String selectedOptionId) {
         DialogLesson lesson = requireLesson(lessonId);
         DialogStep step = lesson.findStep(stepId)
@@ -100,7 +122,13 @@ public class DialogLessonService {
         );
     }
 
-    // Holt eine Lektion oder wirft 404
+    /**
+     * Holt eine Lektion anhand der ID oder wirft 404.
+     *
+     * @param lessonId ID der Lektion
+     * @return gefundene Lektion
+     * @throws ResponseStatusException 404, wenn nicht gefunden
+     */
     private DialogLesson requireLesson(String lessonId) {
         DialogLesson lesson = lessons.get(lessonId);
         if (lesson == null) {
@@ -109,7 +137,9 @@ public class DialogLessonService {
         return lesson;
     }
 
-    // Erstellt 10 einfache Level (Englisch)
+    /**
+     * Befüllt die In-Memory-Map mit Beispieldaten (10 einfache Level).
+     */
     private void seedLessons() {
         // Level 1: Ankunft in New York und Kollege treffen
         lessons.put("easy-01", new DialogLesson(

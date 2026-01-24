@@ -50,11 +50,12 @@
 
   <!-- Abgabe Button -->
   <div class="mb-4"></div>
-  <button class=" w-full bg-primary text-white text-3xl font-bold py-3 rounded-lg shadow-md
-         hover:bg-opacity-90 flex items-center justify-center gap-2
-         hover:scale-[1.09] transition duration-200"
-          (click)="checkSolution()"> >
-  </button>
+  <button (click)="checkSolution()"
+    class="w-full bg-primary hover:bg-primary-dark text-white text-xl font-black py-5 rounded-2xl shadow-xl shadow-primary/20
+    hover:shadow-primary/40 hover:-translate-y-1 active:translate-y-0.5 active:shadow-inner transition-all duration-200
+    flex items-center justify-center gap-3 uppercase tracking-widest">
+    <span class="material-symbols-outlined font-bold">check_circle</span>
+    Überprüfung  </button>
 
   <!-- Snackbar für Antwort -->
   <div

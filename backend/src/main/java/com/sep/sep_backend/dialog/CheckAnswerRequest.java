@@ -1,5 +1,6 @@
 /**
- * Request-Body für das Prüfen einer Antwort.
+ * Request-DTO für das Prüfen einer Antwort.
+ * Enthält die vom Nutzer ausgewählte Antwortoption.
  */
 package com.sep.sep_backend.dialog;
 

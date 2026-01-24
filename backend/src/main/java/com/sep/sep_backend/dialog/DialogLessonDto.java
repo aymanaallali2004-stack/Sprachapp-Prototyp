@@ -1,10 +1,11 @@
-/**
- * DTO für eine vollständige Dialog-Lektion.
- */
 package com.sep.sep_backend.dialog;
 
 import java.util.List;
 
+/**
+ * DTO für eine vollständige Dialog-Lektion.
+ * Enthält Metadaten (Titel/Szenario) sowie Teilnehmer und Dialogschritte.
+ */
 public class DialogLessonDto {
 
     private String id;
@@ -17,6 +18,16 @@ public class DialogLessonDto {
     public DialogLessonDto() {
     }
 
+    /**
+     * Erstellt ein DialogLessonDto mit allen Werten.
+     *
+     * @param id           Lektion-ID
+     * @param levelNumber  Level-Nummer
+     * @param title        Titel
+     * @param scenario     Szenario/Beschreibung
+     * @param participants Teilnehmer (DTOs)
+     * @param steps        Dialogschritte (DTOs)
+     */
     public DialogLessonDto(String id, int levelNumber, String title, String scenario,
                            List<DialogParticipantDto> participants, List<DialogStepDto> steps) {
         this.id = id;

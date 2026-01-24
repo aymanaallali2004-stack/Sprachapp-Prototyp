@@ -1,4 +1,4 @@
-import {Component, OnInit, inject} from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { ProgressService } from '../progress/progress.service';
@@ -7,10 +7,10 @@ import { ProgressDto } from '../progress/progress.dto';
 import { ProfileDto } from '../profile/profile.dto';
 import { StreakComponent } from '../streak/streak';
 import { StreakService } from '../streak/streak.service';
-import {VocabularyDTO} from '../interfaces/VocabularyDTO';
+import { VocabularyDTO } from '../interfaces/VocabularyDTO';
 import { AchievementsComponent } from '../achievements/achievements';
-import {BeginnerCourseService} from '../beginnerCourse/beginner-course.service';
-import {AdvancedCourseService} from '../advancedCourse/advanced-course.service';
+import { BeginnerCourseService } from '../beginnerCourse/beginner-course.service';
+import { AdvancedCourseService } from '../advancedCourse/advanced-course.service';
 
 @Component({
   selector: 'app-home-page',
@@ -25,9 +25,11 @@ export class HomePage implements OnInit {
   progress?: ProgressDto;
   profile?: ProfileDto;
   errorMsg: string = '';
+  protected snackbarVisible = false;
 
-  learnedVocabulary: VocabularyDTO [] | null = null;
+  learnedVocabulary: VocabularyDTO[] | null = null;
 
+  completedCoursesCount = 0;
 
   showStreakWarning = false;
 
@@ -36,7 +38,7 @@ export class HomePage implements OnInit {
     private profileService: ProfileService,
     private streakService: StreakService,
     private router: Router,
-) { }
+  ) { }
 
   private beginnerHost = inject(BeginnerCourseService);
   private advancedHost = inject(AdvancedCourseService);
@@ -54,6 +56,7 @@ export class HomePage implements OnInit {
     console.log('Homepage checking userId from localStorage:', localStorage.getItem('userId'));
     console.log('Homepage parsed userId:', this.userId);
     this.loadData();
+    this.loadCompletedCoursesCount();
     this.getLearnedWords();
   }
 
@@ -81,7 +84,8 @@ export class HomePage implements OnInit {
     this.progressService.getLearnedWords(this.userId).subscribe(data => {
       // Die geladenen Vokabeln werden auf 10 Elemente geschnitten, damit der User nicht im schlimmsten Fall von 100
       // Vokabeln überschwemmt wird, die er gelernt hat.
-      this.learnedVocabulary = data.slice(0, 10)})
+      this.learnedVocabulary = data.slice(0, 10)
+    })
   }
 
   loadData(): void {
@@ -131,4 +135,21 @@ export class HomePage implements OnInit {
   navigateTo(route: string) {
     this.router.navigate([route]);
   }
+
+  showSnackbar() {
+    {
+      this.snackbarVisible = true;
+      setTimeout(() => this.snackbarVisible = false, 2000);
+    }
+  }
+
+  loadCompletedCoursesCount() {
+    this.beginnerHost.getCompletedCourses(this.userId).subscribe({
+      next: (courses: any[]) => {
+        this.completedCoursesCount = Array.isArray(courses) ? courses.length : 0;
+      },
+      error: (err: any) => console.error('Fehler beim Laden completed count', err)
+    });
+  }
+
 }
