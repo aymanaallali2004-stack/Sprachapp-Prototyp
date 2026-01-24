@@ -196,8 +196,8 @@ export class BeginnerCourseService {
     }
   }
 
-  getCompletedCourses(userId: number): Observable<number> {
-    return this.http.get<number>(
+  getCompletedCourses(userId: number): Observable<any[]> {
+    return this.http.get<any[]>(
       `http://localhost:8080/api/exercises/${userId}/completedCourses`
     );
   }

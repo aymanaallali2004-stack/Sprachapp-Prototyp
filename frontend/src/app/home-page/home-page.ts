@@ -1,4 +1,4 @@
-import {Component, OnInit, inject} from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { ProgressService } from '../progress/progress.service';
@@ -7,10 +7,10 @@ import { ProgressDto } from '../progress/progress.dto';
 import { ProfileDto } from '../profile/profile.dto';
 import { StreakComponent } from '../streak/streak';
 import { StreakService } from '../streak/streak.service';
-import {VocabularyDTO} from '../interfaces/VocabularyDTO';
+import { VocabularyDTO } from '../interfaces/VocabularyDTO';
 import { AchievementsComponent } from '../achievements/achievements';
-import {BeginnerCourseService} from '../beginnerCourse/beginner-course.service';
-import {AdvancedCourseService} from '../advancedCourse/advanced-course.service';
+import { BeginnerCourseService } from '../beginnerCourse/beginner-course.service';
+import { AdvancedCourseService } from '../advancedCourse/advanced-course.service';
 
 @Component({
   selector: 'app-home-page',
@@ -27,7 +27,7 @@ export class HomePage implements OnInit {
   errorMsg: string = '';
   protected snackbarVisible = false;
 
-  learnedVocabulary: VocabularyDTO [] | null = null;
+  learnedVocabulary: VocabularyDTO[] | null = null;
 
   completedCoursesCount = 0;
 
@@ -38,7 +38,7 @@ export class HomePage implements OnInit {
     private profileService: ProfileService,
     private streakService: StreakService,
     private router: Router,
-) { }
+  ) { }
 
   private beginnerHost = inject(BeginnerCourseService);
   private advancedHost = inject(AdvancedCourseService);
@@ -144,11 +144,11 @@ export class HomePage implements OnInit {
   }
 
   loadCompletedCoursesCount() {
-    this.host.getCompletedCourses(this.userId).subscribe({
-      next: (courses) => {
+    this.beginnerHost.getCompletedCourses(this.userId).subscribe({
+      next: (courses: any[]) => {
         this.completedCoursesCount = Array.isArray(courses) ? courses.length : 0;
       },
-      error: (err) => console.error('Fehler beim Laden completed count', err)
+      error: (err: any) => console.error('Fehler beim Laden completed count', err)
     });
   }
 
