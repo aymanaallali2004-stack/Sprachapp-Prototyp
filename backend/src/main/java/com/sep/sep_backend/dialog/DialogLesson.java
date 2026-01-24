@@ -18,6 +18,16 @@ public class DialogLesson {
     private final List<DialogParticipant> participants;
     private final List<DialogStep> steps;
 
+    /**
+     * Erstellt eine neue Dialog-Lektion.
+     *
+     * @param id           eindeutige ID
+     * @param levelNumber  Level-Nummer
+     * @param title        Titel
+     * @param scenario     Szenario/Beschreibung
+     * @param participants Teilnehmer
+     * @param steps        Dialogschritte
+     */
     public DialogLesson(
             String id,
             int levelNumber,
@@ -58,7 +68,12 @@ public class DialogLesson {
         return steps;
     }
 
-    // Sucht einen Schritt in der Lektion
+    /**
+     * Sucht einen Schritt in der Lektion anhand der Schritt-ID.
+     *
+     * @param stepId ID des gesuchten Schritts
+     * @return Optional mit DialogStep, falls gefunden
+     */
     public Optional<DialogStep> findStep(String stepId) {
         if (stepId == null) {
             return Optional.empty();
