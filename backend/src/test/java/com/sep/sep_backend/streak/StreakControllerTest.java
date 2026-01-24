@@ -18,6 +18,11 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+/**
+ * Integrationstests für den {@link StreakController}.
+ * Nutzt {@link MockMvc}, um HTTP-Anfragen zu simulieren und die
+ * Controller-Logik isoliert zu testen.
+ */
 @WebMvcTest(controllers = StreakController.class, excludeFilters = @ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE, classes = com.sep.sep_backend.user.AuthTokenFilter.class))
 @AutoConfigureMockMvc(addFilters = false) // Disable security filters
 class StreakControllerTest {
@@ -28,6 +33,11 @@ class StreakControllerTest {
     @MockitoBean
     private StreakService streakService;
 
+    /**
+     * Testet den GET-Endpunkt zum Abrufen eines Streaks.
+     * Erwartet Status 200 OK und korrekte JSON-Werte für currentStreak und
+     * longestStreak.
+     */
     @Test
     void testGetStreak() throws Exception {
         Long userId = 1L;
@@ -41,6 +51,10 @@ class StreakControllerTest {
                 .andExpect(jsonPath("$.longestStreak").value(10));
     }
 
+    /**
+     * Testet den POST-Endpunkt zum Registrieren täglicher Aktivität.
+     * Erwartet Status 200 OK und den aktualisierten Streak im Body.
+     */
     @Test
     void testRegisterDaily() throws Exception {
         Long userId = 1L;
