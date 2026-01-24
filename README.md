@@ -39,4 +39,7 @@ Nutzer schreiben sich ein, indem sie ihren Vor- & Nachnamen angeben, ein einziga
 
 Falls Accountinformationen angepasst werden sollen, ist dies stehts unter dem Reiter 'Profil' möglich.
 
+## Tests
 
+* [VisitedCourseServiceTest.java](wikis/Testmethoden#visitedcourseservicetestjava)
+    * Der Test prüft automatisch, ob dein Code das tut, was er soll, ohne dass eine echte Datenbank benötigt wird
