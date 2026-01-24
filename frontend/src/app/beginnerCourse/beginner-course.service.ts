@@ -198,6 +198,10 @@ export class BeginnerCourseService {
     this.isCorrect.set(arr);
     this.saveGameState();
   }
+  logout() {
+    this.resetCompletely();
+    localStorage.clear();
+  }
 
   resetCompletely() {
     this.tasks.set([]);

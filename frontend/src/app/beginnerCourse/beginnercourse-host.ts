@@ -12,7 +12,7 @@ import {MultipleChoice} from '../Aufgabentypen/multiple-choice/multiple-choice';
   imports: [CommonModule, SingleChoice, Satzbau, Freitext, MultipleChoice],
   templateUrl: './beginnercourse-host.html'
 })
-export class BeginnerCourseHost implements OnInit{
+export class BeginnerCourseHost implements OnInit {
   constructor(public service: BeginnerCourseService) {}
   snackbarVisible = false;
   userID = 1;
