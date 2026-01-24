@@ -9,6 +9,7 @@ import { Lektionsauswahl } from './lektionsauswahl/lektionsauswahl';
 import { LearnedWords } from './home-page/learnedWords/learnedWords';
 import { Leaderboard } from './leaderboard/leaderboard';
 import {Satzbau} from './Aufgabentypen/satzbau/satzbau';
+import {Shop} from './shop/shop';
 
 export const routes: Routes = [
   // Startseite → Redirect zu /auth/register
@@ -37,6 +38,8 @@ export const routes: Routes = [
   { path: 'einzelaufgaben', loadComponent: () => import('./einzel-aufgabenservice/aufgabenhost').then(m => m.AufgabenHostComponent), canActivate: [authGuard]},
   // Rangliste (geschützt)
   { path: 'leaderboard', component: Leaderboard, canActivate: [authGuard] },
+  // Shop
+  { path: 'shop', component: Shop, canActivate: [authGuard]},
   // Fallback
   { path: '**', redirectTo: '' },
 ];
