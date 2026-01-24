@@ -18,6 +18,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
+/**
+ * Unit-Tests für den {@link StreakService}.
+ * Diese Klasse testet die Geschäftslogik der Streak-Berechnung ohne
+ * Datenbankabhängigkeit.
+ */
 class StreakServiceTest {
 
     @Mock
@@ -35,12 +40,20 @@ class StreakServiceTest {
     @InjectMocks
     private StreakService streakService;
 
+    /**
+     * Initialisiert die Mocks vor jedem Test.
+     * Simuliert einen existierenden Nutzer.
+     */
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
         when(userRepository.findById(anyLong())).thenReturn(Optional.of(new User()));
     }
 
+    /**
+     * Testet den Fall, dass ein Nutzer noch keinen Streak hat (neuer Nutzer).
+     * Erwartet: Ein neuer Streak mit Wert 1 wird erstellt.
+     */
     @Test
     void testRegisterDailyActivity_NewUser() {
         Long userId = 1L;
@@ -56,6 +69,11 @@ class StreakServiceTest {
         verify(achievementService).checkStreak(userId, 1);
     }
 
+    /**
+     * Testet, dass der Streak fortgesetzt wird, wenn der Nutzer gestern zuletzt
+     * aktiv war.
+     * Erwartet: CurrentStreak erhöht sich um 1.
+     */
     @Test
     void testRegisterDailyActivity_StreakContinue() {
         Long userId = 1L;
@@ -74,6 +92,11 @@ class StreakServiceTest {
         verify(achievementService).checkStreak(userId, 6);
     }
 
+    /**
+     * Testet, dass der Streak sich nicht ändert, wenn der Nutzer heute bereits
+     * aktiv war.
+     * Erwartet: Streak bleibt unverändert.
+     */
     @Test
     void testRegisterDailyActivity_SameDay_NoChange() {
         Long userId = 1L;
@@ -91,6 +114,11 @@ class StreakServiceTest {
         verify(achievementService).checkStreak(userId, 5);
     }
 
+    /**
+     * Testet den Reset des Streaks, wenn der Nutzer einen oder mehrere Tage inaktiv
+     * war.
+     * Erwartet: CurrentStreak wird auf 1 zurückgesetzt.
+     */
     @Test
     void testRegisterDailyActivity_Reset() {
         Long userId = 1L;
@@ -108,6 +136,11 @@ class StreakServiceTest {
         verify(achievementService).checkStreak(userId, 1);
     }
 
+    /**
+     * Testet, dass der Highscore (Biggest Streak) aktualisiert wird, wenn der
+     * aktuelle Streak diesen übertrifft.
+     * Erwartet: LongestStreak wächst mit dem CurrentStreak.
+     */
     @Test
     void testRegisterDailyActivity_NewLongestStreak() {
         Long userId = 1L;
