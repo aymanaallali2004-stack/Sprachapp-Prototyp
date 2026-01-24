@@ -41,5 +41,5 @@ Falls Accountinformationen angepasst werden sollen, ist dies stehts unter dem Re
 
 ## Tests
 
-* [VisitedCourseServiceTest.java](wikis/Testmethoden#visitedcourseservicetestjava)
+* [VisitedCourseServiceTest.java](https://git.uni-due.de/sep-winter-2025/team-t14/-/wikis/Testmethoden#visitedcourseservicetestjava)
     * Der Test prüft automatisch, ob dein Code das tut, was er soll, ohne dass eine echte Datenbank benötigt wird
