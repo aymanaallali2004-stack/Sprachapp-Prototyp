@@ -34,20 +34,77 @@ export class AufgabenService {
     ]
   };
 
+  private satzbau_daten = {
+    kursId: 'Satzbau_Kurs',
+    tasks: [
+      { eType: 'Satzbau', question: 'I am happy', answer: 'Ich bin glücklich', hint: '' },
+      { eType: 'Satzbau', question: 'The house is big', answer: 'Das Haus ist groß', hint: '' },
+      { eType: 'Satzbau', question: 'We learn German', answer: 'Wir lernen Deutsch', hint: '' },
+      { eType: 'Satzbau', question: 'He plays football', answer: 'Er spielt Fußball', hint: '' },
+      { eType: 'Satzbau', question: 'She drinks water', answer: 'Sie trinkt Wasser', hint: '' }
+    ]
+  };
+
+  private freitext_daten_fr = {
+    kursId: 'Freitext_Kurs_Fr',
+    tasks: [
+      { eType: 'Freitext', question: 'Argent', answer: 'Geld', hint: 'G-l-' },
+      { eType: 'Freitext', question: 'Révoquer', answer: 'Revoke', hint: 'Re--ke' },
+      { eType: 'Freitext', question: 'Plaisir', answer: 'Fun', hint: 'F-n' },
+      { eType: 'Freitext', question: 'Maison', answer: 'House', hint: 'Ho-se' },
+      { eType: 'Freitext', question: 'Voiture', answer: 'Car', hint: 'C-r' },
+      { eType: 'Freitext', question: 'Ami', answer: 'Friend', hint: 'Fr--nd' },
+      { eType: 'Freitext', question: 'Apprendre', answer: 'Learn', hint: 'Le--n' },
+      { eType: 'Freitext', question: 'Livre', answer: 'Book', hint: 'B--k' },
+      { eType: 'Freitext', question: 'Travailler', answer: 'Work', hint: 'Wo--' },
+      { eType: 'Freitext', question: 'Temps', answer: 'Time', hint: 'Ti--' },
+      { eType: 'Freitext', question: 'Manger', answer: 'Food', hint: 'Fo--' },
+      { eType: 'Freitext', question: 'Boire', answer: 'Drink', hint: 'Dr--k' }
+    ]
+  };
+
+  private mc_daten_fr = {
+    kursId: 'mc_Kurs_Fr',
+    tasks: [
+      { eType: 'MC', askIfCorrect: 'true', task: 'Que veut dire "Maison"?', answers: ['Haus', 'Heim'], falseAnswers: ['Maus', 'Schule'] },
+      { eType: 'MC', askIfCorrect: 'false', task: 'Quelles traductions pour "Chien" sont fausses?', answers: ['Katze', 'Vogel'], falseAnswers: ['Hund', 'Hündchen'] },
+      { eType: 'MC', askIfCorrect: 'true', task: 'Que veut dire "Voiture"?', answers: ['Auto', 'Wagen'], falseAnswers: ['Fahrrad', 'Buch'] },
+      { eType: 'MC', askIfCorrect: 'true', task: 'Que veut dire "Livre"?', answers: ['Buch', 'Heft'], falseAnswers: ['Tisch', 'Stuhl'] }
+    ]
+  };
+
+  private satzbau_daten_fr = {
+    kursId: 'Satzbau_Kurs_Fr',
+    tasks: [
+      { eType: 'Satzbau', question: 'Je suis heureux', answer: 'Ich bin glücklich', hint: '' },
+      { eType: 'Satzbau', question: 'La maison est grande', answer: 'Das Haus ist groß', hint: '' },
+      { eType: 'Satzbau', question: 'Nous apprenons l\'allemand', answer: 'Wir lernen Deutsch', hint: '' },
+      { eType: 'Satzbau', question: 'Il joue au football', answer: 'Er spielt Fußball', hint: '' },
+      { eType: 'Satzbau', question: 'Elle boit de l\'eau', answer: 'Sie trinkt Wasser', hint: '' }
+    ]
+  };
+
   private daten: any = this.freitext_daten;
 
   constructor(private router: Router) {
     this.router.events.subscribe(() => {
+      const url = this.router.url;
+      const isFrench = url.includes('fr-') || localStorage.getItem('selectedLanguage') === 'French';
+
       const aufgabentyp =
         this.router.parseUrl(this.router.url).queryParams['aufgabentyp'];
 
       switch (aufgabentyp) {
         case 'MC':
-          this.daten = this.mc_daten;
+          this.daten = isFrench ? this.mc_daten_fr : this.mc_daten;
           break;
 
         case 'Freitext':
-          this.daten = this.freitext_daten;
+          this.daten = isFrench ? this.freitext_daten_fr : this.freitext_daten;
+          break;
+
+        case 'Satzbau':
+          this.daten = isFrench ? this.satzbau_daten_fr : this.satzbau_daten;
           break;
 
         default:

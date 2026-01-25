@@ -3,9 +3,9 @@
   <!-- Leiste nebeneinander -->
   <div class="flex gap-8">
 
-    <!-- Auswahl Multiple Choice & Sidebar -->
+    <!-- Auswahl Sidebar -->
     <aside class="w-64">
-      <div class="rounded-xl bg-white dark:bg-background-dark/60 p-6 shadow-sm mb-6">
+      <div class="rounded-xl bg-white dark:bg-background-dark/60 p-6 shadow-sm">
         <h4 class="font-semibold mb-2">Schwierigkeit</h4>
 
         <div class="space-y-3">
@@ -30,117 +30,87 @@
             <span class="text-sm">Testkurse</span>
           </label>
         </div>
-      </div>
 
-      <!-- English Sidebar Content -->
-      <div *ngIf="selectedLanguage === 'English'">
-        <h1 class="text-3xl font-bold mb-3 text-left">English</h1>
+        <!-- Auswahl an Aufgabentypen -->
+        <div class="mb-2"></div>
+        <div class="border-b border-black/20 mb-2"></div>
 
-        <!-- Anfänger Button in Grün -->
-        <div
-          class="w-full bg-green-500 dark:bg-green-700 p-10 rounded-2xl shadow cursor-pointer hover:scale-[1.05] transition duration-800"
-          (click)="navigateTo('/aufgaben')">
-          <div class="flex justify-between items-center w-full text-green mb-4">
-            <span class="text-lg font-semibold">Anfänger</span>
-          </div>
+        <h4 class="font-semibold mb-2">Beinhaltet</h4>
 
-          <h4 class="font-semibold mb-2">Beinhaltet</h4>
+        <div class="space-y-3">
+          <label class="flex items-center gap-2">
+            <input type="checkbox" class="rounded text-primary focus:ring-primary/50"
+              [(ngModel)]="singleChoice_checked" />
+            <span class="text-sm">Single Choice</span>
+          </label>
 
-          <div class="space-y-3">
-            <label class="flex items-center gap-2">
-              <input type="checkbox" class="rounded text-primary focus:ring-primary/50"
-                [(ngModel)]="singleChoice_checked" />
-              <span class="text-sm">Single Choice</span>
-            </label>
+          <label class="flex items-center gap-2">
+            <input type="checkbox" class="rounded text-primary focus:ring-primary/50"
+              [(ngModel)]="multipleChoice_checked" />
+            <span class="text-sm">Multiple Choice</span>
+          </label>
 
-            <label class="flex items-center gap-2">
-              <input type="checkbox" class="rounded text-primary focus:ring-primary/50"
-                [(ngModel)]="multipleChoice_checked" />
-              <span class="text-sm">Multiple Choice</span>
-            </label>
+          <label class="flex items-center gap-2">
+            <input type="checkbox" class="rounded text-primary focus:ring-primary/50" [(ngModel)]="satzbau_checked" />
+            <span class="text-sm">Satzbau</span>
+          </label>
 
-            <label class="flex items-center gap-2">
-              <input type="checkbox" class="rounded text-primary focus:ring-primary/50" [(ngModel)]="satzbau_checked" />
-              <span class="text-sm">Satzbau</span>
-            </label>
-
-            <label class="flex items-center gap-2">
-              <input type="checkbox" class="rounded text-primary focus:ring-primary/50"
-                [(ngModel)]="freitext_checked" />
-              <span class="text-sm">Freitext</span>
-            </label>
-          </div>
-        </div>
-      </div>
-
-      <!-- French Sidebar Content -->
-      <div *ngIf="selectedLanguage === 'French'">
-        <h1 class="text-3xl font-bold mb-3 text-left">Français</h1>
-
-        <!-- Débutant Button -->
-        <div
-          class="w-full bg-green-500 dark:bg-green-700 p-10 rounded-2xl shadow cursor-pointer hover:scale-[1.05] transition duration-800 mb-4"
-          (click)="navigateTo('/aufgaben', 'French')">
-          <div class="flex justify-between items-center mb-2 text-green">
-            <span class="text-lg font-semibold">Débutant</span>
-            <span class="text-sm text-black-600"> {{calculateProgressForBeginner()}} %</span>
-          </div>
-          <div class="w-full bg-black rounded-full h-2">
-            <div class="bg-gray-300 h-2 rounded-full" [style.width.%]="calculateProgressForBeginner()"></div>
-          </div>
-        </div>
-
-        <!-- Avancé Button -->
-        <div
-          class="w-full bg-yellow-500 dark:bg-green-700 p-10 rounded-2xl shadow cursor-pointer hover:scale-[1.05] transition duration-800 mb-4"
-          (click)="navigateTo('/multipleChoice', 'French')">
-          <div class="flex justify-between items-center mb-2 text-green">
-            <span class="text-lg font-semibold">Avancé</span>
-            <span class="text-sm text-black-600">0/93</span>
-          </div>
-          <div class="w-full bg-black rounded-full h-2">
-            <div class="bg-gray-300 h-2 rounded-full" style="width: 0%;"></div>
-          </div>
-        </div>
-
-        <!-- Expert Button -->
-        <div
-          class="w-full bg-red-500 dark:bg-green-700 p-10 rounded-2xl shadow cursor-pointer hover:scale-[1.05] transition duration-800"
-          (click)="navigateTo('/multipleChoice', 'French')">
-          <div class="flex justify-between items-center mb-2 text-green">
-            <span class="text-lg font-semibold">Expert</span>
-            <span class="text-sm text-black-600">0/42</span>
-          </div>
-          <div class="w-full bg-black rounded-full h-2">
-            <div class="bg-gray-300 h-2 rounded-full" style="width: 0%;"></div>
-          </div>
+          <label class="flex items-center gap-2">
+            <input type="checkbox" class="rounded text-primary focus:ring-primary/50" [(ngModel)]="freitext_checked" />
+            <span class="text-sm">Freitext</span>
+          </label>
         </div>
       </div>
     </aside>
 
-    <!-- Navigation / Main Content -->
+    <!-- Lektionen -->
     <div class="flex-1">
       <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
-        <h1 class="text-3xl font-black tracking-tight">
+        <h1 class="text-3xl font-black tracking-tight" *ngIf="selectedLanguage === 'English'">
           Entdecke unsere Kurse!
+        </h1>
+        <h1 class="text-3xl font-black tracking-tight" *ngIf="selectedLanguage === 'French'">
+          Découvrez nos cours!
         </h1>
       </div>
 
-      <!-- Course Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+      <!-- ENGLISH COURSES -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6" *ngIf="selectedLanguage === 'English'">
 
         <!-- Anfänger Karte -->
         <div
           *ngIf="(allDifficultiesUnchecked() || anfaenger_checked) && (allTasktypesUnchecked() || singleChoice_checked)"
-          class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1"
+          class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition cursor-pointer"
           (click)="navigateTo('/beginner-course')">
           <div class="aspect-video bg-cover bg-center"
             style='background-image:url("https://c.pxhere.com/photos/0a/24/test_testing_bubble_form_test_form_exam_exam_form_bubble_sheet_pencil-685238.jpg!d")'>
           </div>
+
           <div class="p-4 flex flex-col h-full">
             <p class="text-sm font-bold text-primary">Single Choice</p>
             <p class="text-lg font-bold mt-1">Einführung in das Vokabel Training</p>
             <p class="text-sm text-gray-500 mt-1">Anfänger</p>
+
+            <div class="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+              <div class="bg-primary h-2 rounded-full" [style.width.%]="calculateProgressForAdvanced()"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fortgeschritten Karte -->
+        <div
+          *ngIf="(allDifficultiesUnchecked() || fortgeschritten_checked) && (allTasktypesUnchecked() || singleChoice_checked || satzbau_checked)"
+          class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition cursor-pointer"
+          (click)="navigateTo('/advanced-course')">
+          <div class="aspect-video bg-cover bg-center"
+            style='background-image:url("https://c.pxhere.com/photos/cb/65/highlighter_coloring_fluorescent_marking_the_phrase_study_notes-668063.jpg!d")'>
+          </div>
+
+          <div class="p-4 flex flex-col h-full">
+            <p class="text-sm font-bold text-primary">Single Choice, Satzbau</p>
+            <p class="text-lg font-bold mt-1">Weitergehende Vokabeln & erste Sätze </p>
+            <p class="text-sm text-gray-500 mt-1">Fortgeschritten</p>
+
             <div class="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
               <div class="bg-primary h-2 rounded-full" [style.width.%]="calculateProgressForAdvanced()"></div>
             </div>
@@ -150,102 +120,214 @@
         <!-- Experten Karte -->
         <div
           *ngIf="(allDifficultiesUnchecked() || experte_checked) && (allTasktypesUnchecked() || singleChoice_checked || satzbau_checked || freitext_checked || multipleChoice_checked)"
-          class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
+          class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition cursor-pointer"
+          (click)="navigateTo('/multipleChoice')">
           <div class="aspect-video bg-cover bg-center"
             style='background-image:url("https://c.pxhere.com/photos/80/2b/balloon_dialogue_discussion_communicate_message_communication_post-863328.jpg!d")'>
           </div>
+
           <div class="p-4 flex flex-col h-full">
             <p class="text-sm font-bold text-primary">Single Choice + 3 weitere </p>
             <p class="text-lg font-bold mt-1">Alltagstaugliche Vokabeln & Sätze</p>
             <p class="text-sm text-gray-500 mt-1">Experte</p>
+
+            <div class="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+              <div class="bg-primary h-2 rounded-full" [style.width.%]="0"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRENCH COURSES -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6" *ngIf="selectedLanguage === 'French'">
+
+        <!-- Débutant Karte -->
+        <div
+          *ngIf="(allDifficultiesUnchecked() || anfaenger_checked) && (allTasktypesUnchecked() || singleChoice_checked)"
+          class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition cursor-pointer"
+          (click)="navigateTo('/beginner-course')">
+          <div class="aspect-video bg-cover bg-center"
+            style='background-image:url("https://c.pxhere.com/photos/0a/24/test_testing_bubble_form_test_form_exam_exam_form_bubble_sheet_pencil-685238.jpg!d")'>
+          </div>
+
+          <div class="p-4 flex flex-col h-full">
+            <p class="text-sm font-bold text-primary">Single Choice</p>
+            <p class="text-lg font-bold mt-1">Introduction à l'entraînement de vocabulaire</p>
+            <p class="text-sm text-gray-500 mt-1">Débutant</p>
+
+            <div class="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+              <div class="bg-primary h-2 rounded-full" [style.width.%]="calculateProgressForBeginner()"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Avancé Karte -->
+        <div
+          *ngIf="(allDifficultiesUnchecked() || fortgeschritten_checked) && (allTasktypesUnchecked() || singleChoice_checked || satzbau_checked)"
+          class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition cursor-pointer"
+          (click)="navigateTo('/advanced-course')">
+          <div class="aspect-video bg-cover bg-center"
+            style='background-image:url("https://c.pxhere.com/photos/cb/65/highlighter_coloring_fluorescent_marking_the_phrase_study_notes-668063.jpg!d")'>
+          </div>
+
+          <div class="p-4 flex flex-col h-full">
+            <p class="text-sm font-bold text-primary">Single Choice, Phraséologie</p>
+            <p class="text-lg font-bold mt-1">Vocabulaire avancé & premières phrases</p>
+            <p class="text-sm text-gray-500 mt-1">Avancé</p>
+
             <div class="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
               <div class="bg-primary h-2 rounded-full" [style.width.%]="0"></div>
             </div>
           </div>
         </div>
 
-      </div>
+        <!-- Expert Karte -->
+        <div
+          *ngIf="(allDifficultiesUnchecked() || experte_checked) && (allTasktypesUnchecked() || singleChoice_checked || satzbau_checked || freitext_checked || multipleChoice_checked)"
+          class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition cursor-pointer"
+          (click)="navigateTo('/multipleChoice')">
+          <div class="aspect-video bg-cover bg-center"
+            style='background-image:url("https://c.pxhere.com/photos/80/2b/balloon_dialogue_discussion_communicate_message_communication_post-863328.jpg!d")'>
+          </div>
 
-      <!-- Divider -->
-      <div class="mt-10 border-b border-black/60 w-full"></div>
+          <div class="p-4 flex flex-col h-full">
+            <p class="text-sm font-bold text-primary">Single Choice + 3 autres</p>
+            <p class="text-lg font-bold mt-1">Vocabulaire & phrases de tous les jours</p>
+            <p class="text-sm text-gray-500 mt-1">Expert</p>
 
-      <!-- Single Task Types Section -->
-      <h1 class="text-3xl font-bold mb-3 text-left mt-10">Einzelne Aufgabentypen</h1>
-      <div
-        class="w-full bg-gray-400 p-10 rounded-2xl cursor-pointer hover:opacity-85 hover:scale-[1.05] transition duration-800 mb-10"
-        (click)="navigateTo('/aufgaben')">
-        <div class="flex justify-between items-center mb-2 text-black">
-          <span class="text-lg font-semibold">Single Choice</span>
+            <div class="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+              <div class="bg-primary h-2 rounded-full" [style.width.%]="0"></div>
+            </div>
+          </div>
         </div>
       </div>
 
 
-      <!-- Testklassen Grid -->
-      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+      <!-- Divider -->
+      <div class="mt-10 border-b border-black/60 w-full"></div>
+
+      <!-- Testklassen (Test Courses) - English -->
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6" *ngIf="selectedLanguage === 'English'">
 
         <!-- Single Choice Testklasse -->
-        <a [routerLink]="['/beginner-course']">
-          <div
-            *ngIf="(allDifficultiesUnchecked() || testkurse_checked) && (allTasktypesUnchecked() || singleChoice_checked)"
-            class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
-            <div class="aspect-video bg-cover bg-center"
-              style='background-image:url("https://c.pxhere.com/photos/51/5d/duden_magazine_bag_read_pen_newspaper-1364283.jpg!d")'>
-            </div>
-            <div class="p-4 flex flex-col h-full">
-              <p class="text-sm font-bold text-primary">Single Choice</p>
-              <p class="text-lg font-bold mt-1">Single Choice</p>
-              <p class="text-sm text-gray-500 mt-1">Testkurs</p>
-            </div>
+        <div
+          *ngIf="(allDifficultiesUnchecked() || testkurse_checked) && (allTasktypesUnchecked() || singleChoice_checked)"
+          class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition cursor-pointer"
+          (click)="navigateTo('/single-choice')">
+          <div class="aspect-video bg-cover bg-center"
+            style='background-image:url("https://c.pxhere.com/photos/51/5d/duden_magazine_bag_read_pen_newspaper-1364283.jpg!d")'>
           </div>
-        </a>
+          <div class="p-4 flex flex-col h-full">
+            <p class="text-sm font-bold text-primary">Single Choice</p>
+            <p class="text-lg font-bold mt-1">Single Choice</p>
+            <p class="text-sm text-gray-500 mt-1">Testkurs</p>
+          </div>
+        </div>
 
         <!-- Multiple Choice Testklasse -->
-        <a [routerLink]="['/einzelaufgaben']" [queryParams]="{ aufgabentyp: 'MC' }">
-          <div
-            *ngIf="(allDifficultiesUnchecked() || testkurse_checked) && (allTasktypesUnchecked() || multipleChoice_checked)"
-            class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
-            <div class="aspect-video bg-cover bg-center"
-              style='background-image:url("https://c.pxhere.com/photos/cb/7c/stack_letters_letter_handwriting_family_letters_written_pen_ink-1093448.jpg!d")'>
-            </div>
-            <div class="p-4 flex flex-col h-full">
-              <p class="text-sm font-bold text-primary">Multiple Choice</p>
-              <p class="text-lg font-bold mt-1">Multiple Choice</p>
-              <p class="text-sm text-gray-500 mt-1">Testkurs</p>
-            </div>
+        <div
+          *ngIf="(allDifficultiesUnchecked() || testkurse_checked) && (allTasktypesUnchecked() || multipleChoice_checked)"
+          class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition cursor-pointer"
+          (click)="navigateTo('/einzelaufgaben', { aufgabentyp: 'MC' })">
+          <div class="aspect-video bg-cover bg-center"
+            style='background-image:url("https://c.pxhere.com/photos/cb/7c/stack_letters_letter_handwriting_family_letters_written_pen_ink-1093448.jpg!d")'>
           </div>
-        </a>
+          <div class="p-4 flex flex-col h-full">
+            <p class="text-sm font-bold text-primary">Multiple Choice</p>
+            <p class="text-lg font-bold mt-1">Multiple Choice</p>
+            <p class="text-sm text-gray-500 mt-1">Testkurs</p>
+          </div>
+        </div>
 
         <!-- Freitext Testklasse -->
-        <a [routerLink]="['/einzelaufgaben']" [queryParams]="{ aufgabentyp: 'Freitext' }">
-          <div
-            *ngIf="(allDifficultiesUnchecked() || testkurse_checked) && (allTasktypesUnchecked() || freitext_checked)"
-            class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
-            <div class="aspect-video bg-cover bg-center"
-              style='background-image:url("https://c.pxhere.com/photos/fa/e5/blank_book_business_concept_creative_creativity_design_diary-914529.jpg!d")'>
-            </div>
-            <div class="p-4 flex flex-col h-full">
-              <p class="text-sm font-bold text-primary">Freitext</p>
-              <p class="text-lg font-bold mt-1">Freitext</p>
-              <p class="text-sm text-gray-500 mt-1">Testkurs</p>
-            </div>
+        <div *ngIf="(allDifficultiesUnchecked() || testkurse_checked) && (allTasktypesUnchecked() || freitext_checked)"
+          class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition cursor-pointer"
+          (click)="navigateTo('/einzelaufgaben', { aufgabentyp: 'Freitext' })">
+          <div class="aspect-video bg-cover bg-center"
+            style='background-image:url("https://c.pxhere.com/photos/fa/e5/blank_book_business_concept_creative_creativity_design_diary-914529.jpg!d")'>
           </div>
-        </a>
+          <div class="p-4 flex flex-col h-full">
+            <p class="text-sm font-bold text-primary">Freitext</p>
+            <p class="text-lg font-bold mt-1">Freitext</p>
+            <p class="text-sm text-gray-500 mt-1">Testkurs</p>
+          </div>
+        </div>
 
         <!-- Satzbau Testklasse -->
-        <a [routerLink]="['/beginner-course']">
-          <div *ngIf="(allDifficultiesUnchecked() || testkurse_checked) && (allTasktypesUnchecked() || satzbau_checked)"
-            class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition">
-            <div class="aspect-video bg-cover bg-center"
-              style='background-image:url("https://c.pxhere.com/photos/65/d3/paper_ream_stack_tiered_white_note_writing_composition-1002313.jpg!d")'>
-            </div>
-            <div class="p-4 flex flex-col h-full">
-              <p class="text-sm font-bold text-primary">Satzbau</p>
-              <p class="text-lg font-bold mt-1">Satzbau</p>
-              <p class="text-sm text-gray-500 mt-1">Testkurs</p>
-            </div>
+        <div *ngIf="(allDifficultiesUnchecked() || testkurse_checked) && (allTasktypesUnchecked() || satzbau_checked)"
+          class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition cursor-pointer"
+          (click)="navigateTo('/einzelaufgaben', { aufgabentyp: 'Satzbau' })">
+          <div class="aspect-video bg-cover bg-center"
+            style='background-image:url("https://c.pxhere.com/photos/65/d3/paper_ream_stack_tiered_white_note_writing_composition-1002313.jpg!d")'>
           </div>
-        </a>
+          <div class="p-4 flex flex-col h-full">
+            <p class="text-sm font-bold text-primary">Satzbau</p>
+            <p class="text-lg font-bold mt-1">Satzbau</p>
+            <p class="text-sm text-gray-500 mt-1">Testkurs</p>
+          </div>
+        </div>
+      </div>
 
+      <!-- Testklassen (Test Courses) - French -->
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6" *ngIf="selectedLanguage === 'French'">
+
+        <!-- Single Choice Testklasse -->
+        <div
+          *ngIf="(allDifficultiesUnchecked() || testkurse_checked) && (allTasktypesUnchecked() || singleChoice_checked)"
+          class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition cursor-pointer"
+          (click)="navigateTo('/single-choice')">
+          <div class="aspect-video bg-cover bg-center"
+            style='background-image:url("https://c.pxhere.com/photos/51/5d/duden_magazine_bag_read_pen_newspaper-1364283.jpg!d")'>
+          </div>
+          <div class="p-4 flex flex-col h-full">
+            <p class="text-sm font-bold text-primary">Single Choice</p>
+            <p class="text-lg font-bold mt-1">Single Choice</p>
+            <p class="text-sm text-gray-500 mt-1">Cours de test</p>
+          </div>
+        </div>
+
+        <!-- Multiple Choice Testklasse -->
+        <div
+          *ngIf="(allDifficultiesUnchecked() || testkurse_checked) && (allTasktypesUnchecked() || multipleChoice_checked)"
+          class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition cursor-pointer"
+          (click)="navigateTo('/einzelaufgaben', { aufgabentyp: 'MC' })">
+          <div class="aspect-video bg-cover bg-center"
+            style='background-image:url("https://c.pxhere.com/photos/cb/7c/stack_letters_letter_handwriting_family_letters_written_pen_ink-1093448.jpg!d")'>
+          </div>
+          <div class="p-4 flex flex-col h-full">
+            <p class="text-sm font-bold text-primary">Choix Multiple</p>
+            <p class="text-lg font-bold mt-1">Choix Multiple</p>
+            <p class="text-sm text-gray-500 mt-1">Cours de test</p>
+          </div>
+        </div>
+
+        <!-- Freitext Testklasse -->
+        <div *ngIf="(allDifficultiesUnchecked() || testkurse_checked) && (allTasktypesUnchecked() || freitext_checked)"
+          class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition cursor-pointer"
+          (click)="navigateTo('/einzelaufgaben', { aufgabentyp: 'Freitext' })">
+          <div class="aspect-video bg-cover bg-center"
+            style='background-image:url("https://c.pxhere.com/photos/fa/e5/blank_book_business_concept_creative_creativity_design_diary-914529.jpg!d")'>
+          </div>
+          <div class="p-4 flex flex-col h-full">
+            <p class="text-sm font-bold text-primary">Texte Libre</p>
+            <p class="text-lg font-bold mt-1">Texte Libre</p>
+            <p class="text-sm text-gray-500 mt-1">Cours de test</p>
+          </div>
+        </div>
+
+        <!-- Satzbau Testklasse -->
+        <div *ngIf="(allDifficultiesUnchecked() || testkurse_checked) && (allTasktypesUnchecked() || satzbau_checked)"
+          class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition cursor-pointer"
+          (click)="navigateTo('/einzelaufgaben', { aufgabentyp: 'Satzbau' })">
+          <div class="aspect-video bg-cover bg-center"
+            style='background-image:url("https://c.pxhere.com/photos/65/d3/paper_ream_stack_tiered_white_note_writing_composition-1002313.jpg!d")'>
+          </div>
+          <div class="p-4 flex flex-col h-full">
+            <p class="text-sm font-bold text-primary">Phraséologie</p>
+            <p class="text-lg font-bold mt-1">Phraséologie</p>
+            <p class="text-sm text-gray-500 mt-1">Cours de test</p>
+          </div>
+        </div>
       </div>
     </div>
   </div>

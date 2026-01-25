@@ -70,12 +70,19 @@ export class AdvancedCourseService {
 
     // Mappt Backend DTOs auf Frontend Format
     private mapExerciseToFrontend(task: any): any {
+        // Normalize type to match switch cases
+        let type = task.type;
+        if (type === 'SATZBAU') type = 'Satzbau';
+        if (type === 'MC' || type === 'MultipleChoice') type = 'MultipleChoice';
+        if (type === 'SC' || type === 'SingleChoice') type = 'SingleChoice';
+        if (type === 'FREITEXT') type = 'Freitext';
+
         const baseTask = {
             exerciseId: task.exerciseId,
-            eType: task.type === 'SingleChoice' ? 'SC' : task.type
+            eType: type === 'SingleChoice' ? 'SC' : (type === 'MultipleChoice' ? 'MC' : type)
         };
 
-        switch (task.type) {
+        switch (type) {
             case 'SingleChoice':
                 return {
                     ...baseTask,

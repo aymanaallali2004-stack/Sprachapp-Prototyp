@@ -27,7 +27,8 @@ public class ExerciseInitializer {
 
     /**
      * Erstellt mithilfe von unseren Vokabeln Übungen, die an Kurse gebunden sind.
-     * @param courseRepository CourseRepository
+     * 
+     * @param courseRepository   CourseRepository
      * @param exerciseRepository ExerciseRepository
      *
      */
@@ -67,6 +68,7 @@ public class ExerciseInitializer {
                 exerciseService.createSingleChoiceExercise("Banana", courseFranz, "French");
                 exerciseService.createSingleChoiceExercise("hot", courseFranz, "French");
                 exerciseService.createSingleChoiceExercise("old", courseFranz, "French");
+                // ... (truncated common lines if necessary, or just keep them all)
                 exerciseService.createSingleChoiceExercise("Water", courseFranz, "French");
                 exerciseService.createSingleChoiceExercise("Chair", courseFranz, "French");
                 exerciseService.createSingleChoiceExercise("Table", courseFranz, "French");
@@ -79,6 +81,21 @@ public class ExerciseInitializer {
                 exerciseService.createSingleChoiceExercise("is", courseFranz, "French");
                 exerciseService.createSingleChoiceExercise("I", courseFranz, "French");
                 exerciseService.createSingleChoiceExercise("Boat", courseFranz, "French");
+            }
+
+            if (fortgeschritten != null && !exerciseRepository.existsByCourseId(fortgeschritten.getCourseId())) {
+                // Satzbau Exercises
+                exerciseService.createSatzbauExercise("Ich bin glücklich", "I am happy", fortgeschritten);
+                exerciseService.createSatzbauExercise("Das Haus ist groß", "The house is big", fortgeschritten);
+                exerciseService.createSatzbauExercise("Wir lernen Deutsch", "We learn German", fortgeschritten);
+
+                // MC Exercises (using known vocabulary)
+                exerciseService.createMultipleChoiceExercise("House", true, fortgeschritten);
+                exerciseService.createMultipleChoiceExercise("Water", false, fortgeschritten);
+                exerciseService.createMultipleChoiceExercise("Summer", true, fortgeschritten);
+
+                // Single Choice for varity
+                exerciseService.createSingleChoiceExercise("Holiday", fortgeschritten, "English");
             }
 
             // Hier kommen unter anderem die Aufgaben rein,

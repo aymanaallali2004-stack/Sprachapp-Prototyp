@@ -42,6 +42,15 @@ export const routes: Routes = [
   // Aufgaben werden geladen
   { path: 'aufgaben', loadComponent: () => import('./beginnerCourse/beginnercourse-host').then(m => m.BeginnerCourseHost), canActivate: [authGuard], data: { language: 'English' } },
   { path: 'fr-aufgaben', loadComponent: () => import('./beginnerCourse/beginnercourse-host').then(m => m.BeginnerCourseHost), canActivate: [authGuard], data: { language: 'French' } },
+  // Beginner Course Alias (for clearer linking)
+  { path: 'beginner-course', loadComponent: () => import('./beginnerCourse/beginnercourse-host').then(m => m.BeginnerCourseHost), canActivate: [authGuard], data: { language: 'English' } },
+  { path: 'fr-beginner-course', loadComponent: () => import('./beginnerCourse/beginnercourse-host').then(m => m.BeginnerCourseHost), canActivate: [authGuard], data: { language: 'French' } },
+  // Advanced Course
+  { path: 'advanced-course', loadComponent: () => import('./advancedCourse/advanced-course-host').then(m => m.AdvancedCourseHost), canActivate: [authGuard], data: { language: 'English' } },
+  { path: 'fr-advanced-course', loadComponent: () => import('./advancedCourse/advanced-course-host').then(m => m.AdvancedCourseHost), canActivate: [authGuard], data: { language: 'French' } },
+  // Einzelaufgaben Host (Freitext, MC Test)
+  { path: 'einzelaufgaben', loadComponent: () => import('./einzel-aufgabenservice/aufgabenhost').then(m => m.AufgabenHostComponent), canActivate: [authGuard], data: { language: 'English' } },
+  { path: 'fr-einzelaufgaben', loadComponent: () => import('./einzel-aufgabenservice/aufgabenhost').then(m => m.AufgabenHostComponent), canActivate: [authGuard], data: { language: 'French' } },
   // Rangliste (geschützt)
   { path: 'leaderboard', component: Leaderboard, canActivate: [authGuard] },
 

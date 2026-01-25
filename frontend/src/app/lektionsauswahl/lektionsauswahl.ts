@@ -44,15 +44,7 @@ export class Lektionsauswahl implements OnInit {
   }
 
 
-  navigateTo(route: string, language: string = 'English') {
-    // Determine the effective language (use argument if provided, otherwise current selection)
-    // Note: language arg default is 'English' but we really want to check our current state if not explicitly switching.
-    // However, the signature implies we might be switching language.
-    // Actually, existing usage in HTML is navigateTo('/route'). Language arg is default English?
-    // Let's rely on selectedLanguage if the arg matches default or is not provided?
-    // Wait, the original method had language arg.
-    // Let's stick to using this.selectedLanguage which is set by route data or localstorage.
-
+  navigateTo(route: string, queryParams: any = null) {
     // Save language just in case
     localStorage.setItem('selectedLanguage', this.selectedLanguage);
 
@@ -81,7 +73,7 @@ export class Lektionsauswahl implements OnInit {
       }
     }
 
-    this.router.navigate([targetRoute]);
+    this.router.navigate([targetRoute], { queryParams: queryParams });
   }
 
   calculateProgressForBeginner() {
