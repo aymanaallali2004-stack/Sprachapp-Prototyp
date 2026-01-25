@@ -83,10 +83,8 @@
                 <div class="rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
                   <div class="h-2 rounded-full bg-secondary" [style.width.%]="progress?.englishPercentage || 0"></div>
                 </div>
-                <p class="text-sm opacity-80">{{ progress?.englishPercentage || 0 }}% complete</p>
+                <p class="text-sm opacity-80">{{ progress?.englishPercentage || 0 }}% abgeschlossen</p>
               </div>
-
-              <p class="text-sm text-gray-500 mt-1"> {{calculateProgressForBeginner()}} % abgeschlossen </p>
             </div>
           </div>
           <!-- Karte 2: French -->
@@ -101,7 +99,7 @@
                 <div class="rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
                   <div class="h-2 rounded-full bg-secondary" [style.width.%]="progress?.frenchPercentage || 0"></div>
                 </div>
-                <p class="text-sm opacity-80">{{ progress?.frenchPercentage || 0 }}% complete</p>
+                <p class="text-sm opacity-80">{{ progress?.frenchPercentage || 0 }}% abgeschlossen</p>
               </div>
             </div>
           </div>
