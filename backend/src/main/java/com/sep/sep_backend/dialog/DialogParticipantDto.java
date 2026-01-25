@@ -1,8 +1,9 @@
-/**
- * DTO für Teilnehmer (Name + kleines Avatar-Symbol).
- */
 package com.sep.sep_backend.dialog;
 
+/**
+ * DTO für Teilnehmer eines Dialogs (Name + Avatar-Emoji).
+ * Wird an das Frontend übertragen.
+ */
 public class DialogParticipantDto {
 
     private String id;
@@ -12,6 +13,13 @@ public class DialogParticipantDto {
     public DialogParticipantDto() {
     }
 
+    /**
+     * Erstellt ein DialogParticipantDto.
+     *
+     * @param id          Teilnehmer-ID
+     * @param name        Name
+     * @param avatarEmoji Avatar-Emoji
+     */
     public DialogParticipantDto(String id, String name, String avatarEmoji) {
         this.id = id;
         this.name = name;

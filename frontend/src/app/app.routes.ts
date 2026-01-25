@@ -11,6 +11,7 @@ import { LearnedWords } from './home-page/learnedWords/learnedWords';
 import { SingleChoice } from './Aufgabentypen/single-choice/single-choice';
 import { Leaderboard } from './leaderboard/leaderboard';
 import { Satzbau } from './Aufgabentypen/satzbau/satzbau';
+import { NotImplementedComponent } from './not-implemented/not-implemented';
 
 export const routes: Routes = [
   // Startseite → Redirect zu /auth/register
@@ -55,5 +56,7 @@ export const routes: Routes = [
   { path: 'leaderboard', component: Leaderboard, canActivate: [authGuard] },
 
   // Fallback
+  { path: 'not-implemented', component: NotImplementedComponent },
+  { path: 'fr-not-implemented', component: NotImplementedComponent },
   { path: '**', redirectTo: '' },
 ];

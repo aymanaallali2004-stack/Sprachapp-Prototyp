@@ -27,6 +27,7 @@ export class HomePage implements OnInit {
 
   learnedVocabulary: VocabularyDTO[] | null = null;
 
+  completedCoursesCount = 0;
 
   showStreakWarning = false;
   snackbarVisible = false;
@@ -51,6 +52,7 @@ export class HomePage implements OnInit {
     console.log('Homepage checking userId from localStorage:', localStorage.getItem('userId'));
     console.log('Homepage parsed userId:', this.userId);
     this.loadData();
+    this.loadCompletedCoursesCount();
     this.getLearnedWords();
   }
 
@@ -140,4 +142,14 @@ export class HomePage implements OnInit {
   calculateMaxForBeginnerCourse() {
     return this.host.calculateMax();
   }
+
+  loadCompletedCoursesCount() {
+    this.host.getCompletedCourses(this.userId).subscribe({
+      next: (courses) => {
+        this.completedCoursesCount = Array.isArray(courses) ? courses.length : 0;
+      },
+      error: (err) => console.error('Fehler beim Laden completed count', err)
+    });
+  }
+
 }

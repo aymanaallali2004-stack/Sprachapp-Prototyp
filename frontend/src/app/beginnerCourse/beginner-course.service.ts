@@ -198,6 +198,12 @@ export class BeginnerCourseService {
     }
   }
 
+  getCompletedCourses(userId: number): Observable<number> {
+    return this.http.get<number>(
+      `http://localhost:8080/api/exercises/${userId}/completedCourses`
+    );
+  }
+
   // Berechnet den Fortschritt von den geladenen Aufgaben.
   calculateProgress(): number {
     const progress = Math.floor((this.index()) / this.tasks().length * 100);

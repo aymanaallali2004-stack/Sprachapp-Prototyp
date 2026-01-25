@@ -15,6 +15,16 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Service-Klasse zur Verwaltung von besuchten Kursen ({@link VisitedCourse}).
+ * <p>
+ * Diese Klasse übernimmt die Logik, um Kurs-Fortschritte und abgeschlossene
+ * Kurse
+ * für Benutzer zu speichern. Zusätzlich wird bei Abschluss eines Kurses
+ * (erstmalig)
+ * XP vergeben, wodurch sich das Level-System des Users aktualisieren kann.
+ * </p>
+ */
 @Service
 @Transactional
 public class VisitedCourseService {
@@ -161,5 +171,9 @@ public class VisitedCourseService {
                                 .findByUser_IdAndCourse_CourseId(userID, courseID)
                                 .map(VisitedCourse::getCurrentIndex)
                                 .orElse(0);
+        }
+
+        public List<VisitedCourse> getCompletedCourse(Long userID) {
+                return visitedCourseRepository.findAllByUser_IdAndCompletedTrue(userID);
         }
 }

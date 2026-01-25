@@ -165,13 +165,13 @@
         <div
           *ngIf="(allDifficultiesUnchecked() || fortgeschritten_checked) && (allTasktypesUnchecked() || singleChoice_checked || satzbau_checked)"
           class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition cursor-pointer"
-          (click)="navigateTo('/advanced-course')">
+          (click)="navigateTo('/fr-multipleChoice')">
           <div class="aspect-video bg-cover bg-center"
             style='background-image:url("https://c.pxhere.com/photos/cb/65/highlighter_coloring_fluorescent_marking_the_phrase_study_notes-668063.jpg!d")'>
           </div>
 
           <div class="p-4 flex flex-col h-full">
-            <p class="text-sm font-bold text-primary">Single Choice, Phraséologie</p>
+            <p class="text-sm font-bold text-primary">Choix multiple</p>
             <p class="text-lg font-bold mt-1">Vocabulaire avancé & premières phrases</p>
             <p class="text-sm text-gray-500 mt-1">Avancé</p>
 
@@ -185,7 +185,7 @@
         <div
           *ngIf="(allDifficultiesUnchecked() || experte_checked) && (allTasktypesUnchecked() || singleChoice_checked || satzbau_checked || freitext_checked || multipleChoice_checked)"
           class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition cursor-pointer"
-          (click)="navigateTo('/multipleChoice')">
+          (click)="navigateTo('/not-implemented')">
           <div class="aspect-video bg-cover bg-center"
             style='background-image:url("https://c.pxhere.com/photos/80/2b/balloon_dialogue_discussion_communicate_message_communication_post-863328.jpg!d")'>
           </div>
@@ -275,7 +275,7 @@
         <div
           *ngIf="(allDifficultiesUnchecked() || testkurse_checked) && (allTasktypesUnchecked() || singleChoice_checked)"
           class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition cursor-pointer"
-          (click)="navigateTo('/single-choice')">
+          (click)="navigateTo('/fr-beginner-course')">
           <div class="aspect-video bg-cover bg-center"
             style='background-image:url("https://c.pxhere.com/photos/51/5d/duden_magazine_bag_read_pen_newspaper-1364283.jpg!d")'>
           </div>
@@ -304,7 +304,7 @@
         <!-- Freitext Testklasse -->
         <div *ngIf="(allDifficultiesUnchecked() || testkurse_checked) && (allTasktypesUnchecked() || freitext_checked)"
           class="rounded-xl bg-white dark:bg-background-dark/60 shadow-sm overflow-hidden hover:-translate-y-1 transition cursor-pointer"
-          (click)="navigateTo('/einzelaufgaben', { aufgabentyp: 'Freitext' })">
+          (click)="navigateTo('/not-implemented')">
           <div class="aspect-video bg-cover bg-center"
             style='background-image:url("https://c.pxhere.com/photos/fa/e5/blank_book_business_concept_creative_creativity_design_diary-914529.jpg!d")'>
           </div>
