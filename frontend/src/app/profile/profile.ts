@@ -10,6 +10,7 @@ import { catchError } from 'rxjs/operators';
 import { concat, throwError } from 'rxjs';
 import { ProfileService } from './profile.service';
 import { ProfileDto, VisitedCourseDto, CourseDto, SwitchCourseRequest, AddCourseRequest } from './profile.dto';
+import { AuthService } from '../auth/auth.service';
 
 
 // interface erkaert wie JSON von backend aussieht, gleiche Felder wie ProfileDto
@@ -44,6 +45,7 @@ export class Profile implements OnInit, OnDestroy {
   wordLevels: number[] = [50, 100, 150, 200, 300];  //achievements array mit Schwellenwerte
   private http = inject(HttpClient);
   private profileService = inject(ProfileService);
+  private authService = inject(AuthService);
   // URL von Spring-Boot-Backend um backend aufzurufen
   private apiUrl = 'http://localhost:8080/api/profile';
 
@@ -539,5 +541,9 @@ export class Profile implements OnInit, OnDestroy {
         this.showSnackbar('Fehler beim Hinzufügen von XP.');
       }
     });
+  }
+
+  logout() {
+    this.authService.logout();
   }
 }

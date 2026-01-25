@@ -123,9 +123,7 @@
             <div class="flex flex-col md:col-span-2">
               <label class="text-gray-800 dark:text-gray-300 text-base font-medium pb-2">Bio</label>
               <div class="flex items-start rounded-lg bg-gray-100 dark:bg-gray-700">
-                <textarea
-                  name="bio"
-                  [(ngModel)]="profile.bio"
+                <textarea name="bio" [(ngModel)]="profile.bio"
                   class="form-textarea w-full bg-transparent border-none text-gray-800 dark:text-white p-3 focus:ring-0 resize-none"
                   rows="3">{{ profile?.bio }}</textarea>
 
@@ -264,14 +262,11 @@
             <div class="w-full max-w-4xl px-6">
               <button type="button" class="w-full flex min-w-[84px] items-center justify-center rounded-lg h-10 px-4
                 bg-blue-500 text-white text-sm font-bold
-                dark:bg-blue-500"
-                  aria-label="View vocabulary<"
-                  routerLink="/learnedWords"
-                >
-                  <span class="truncate">Vokabeln einsehen</span>
-                </button>
-              </div>
+                dark:bg-blue-500" aria-label="View vocabulary<" routerLink="/learnedWords">
+                <span class="truncate">Vokabeln einsehen</span>
+              </button>
             </div>
+          </div>
         </div>
         <!-- xp level -->
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 mt-6">
@@ -298,30 +293,14 @@
 
       </div>
 
-      <!-- Logout button, TODO: logged-out state + weiterleitung zu login page -->
       <div class="flex justify-center mt-6">
         <div class="w-full max-w-4xl px-6">
-          <button
+          <button (click)="logout()"
             class="w-full h-12 rounded-lg bg-red-500 text-white text-sm font-semibold tracking-wide
              flex items-center justify-center gap-3 shadow-md focus-visible:ring-4 focus-visible:ring-red-300 dark:focus-visible:ring-red-700"
             aria-label="Logout">
             <span class="material-symbols-outlined text-base">logout</span>
             <span>Ausloggen</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Test XP Button -->
-      <div class="flex justify-center mt-4">
-        <div class="w-full max-w-4xl px-6">
-          <button
-            (click)="onTestXp()"
-            class="w-full h-12 rounded-lg bg-green-500 text-white text-sm font-semibold tracking-wide
-             flex items-center justify-center gap-3 shadow-md hover:bg-green-600 transition-colors
-             focus-visible:ring-4 focus-visible:ring-green-300 dark:focus-visible:ring-green-700"
-            aria-label="Add 5 XP (Test)">
-            <span class="material-symbols-outlined text-base">add</span>
-            <span>Test: +5 XP</span>
           </button>
         </div>
       </div>
