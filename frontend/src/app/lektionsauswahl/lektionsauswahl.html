@@ -91,11 +91,11 @@
             <p class="text-lg font-bold mt-1">Einführung in das Vokabel Training</p>
             <p class="text-sm text-gray-500 mt-1">Anfänger</p>
 
-            <div class="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-              <div class="bg-primary h-2 rounded-full" [style.width.%]="calculateProgressForAdvanced()"></div>
-            </div>
+                <div class="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                  <div class="bg-primary h-2 rounded-full" [style.width.%]="calculateProgressForBeginner()"></div>
+                </div>
+              </div>
           </div>
-        </div>
 
         <!-- Fortgeschritten Karte -->
         <div
@@ -111,11 +111,11 @@
             <p class="text-lg font-bold mt-1">Weitergehende Vokabeln & erste Sätze </p>
             <p class="text-sm text-gray-500 mt-1">Fortgeschritten</p>
 
-            <div class="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-              <div class="bg-primary h-2 rounded-full" [style.width.%]="calculateProgressForAdvanced()"></div>
+              <div class="mt-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                <div class="bg-primary h-2 rounded-full" [style.width.%]="calculateProgressForAdvanced()"></div>
+              </div>
             </div>
           </div>
-        </div>
 
         <!-- Experten Karte -->
         <div
@@ -202,7 +202,6 @@
         </div>
       </div>
 
-
       <!-- Divider -->
       <div class="mt-10 border-b border-black/60 w-full"></div>
 
@@ -232,6 +231,7 @@
           <div class="aspect-video bg-cover bg-center"
             style='background-image:url("https://c.pxhere.com/photos/cb/7c/stack_letters_letter_handwriting_family_letters_written_pen_ink-1093448.jpg!d")'>
           </div>
+
           <div class="p-4 flex flex-col h-full">
             <p class="text-sm font-bold text-primary">Multiple Choice</p>
             <p class="text-lg font-bold mt-1">Multiple Choice</p>
@@ -330,5 +330,12 @@
         </div>
       </div>
     </div>
+
+    @if (snackbarVisible) {
+      <div class="fixed bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-3 bg-primary text-white px-8 py-4 rounded-2xl shadow-2xl animate-in fade-in slide-in-from-bottom-5 duration-300 z-[9999]">
+        <span class="font-bold text-lg">Noch nicht verfügbar!</span>
+      </div>
+    }
+
   </div>
 </div>

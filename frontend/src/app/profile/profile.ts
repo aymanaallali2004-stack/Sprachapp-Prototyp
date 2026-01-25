@@ -13,20 +13,6 @@ import { ProfileDto, VisitedCourseDto, CourseDto, SwitchCourseRequest, AddCourse
 import { AuthService } from '../auth/auth.service';
 
 
-// interface erkaert wie JSON von backend aussieht, gleiche Felder wie ProfileDto
-export interface Profile {
-  id: number; // Add ID field
-  firstName: string;
-  lastName: string;
-  username: string;
-  bio: string;
-  level: number;
-  currentXp: number;
-  levelXp: number;
-  totalXp: number;
-  learnedWords: number;
-}
-
 @Component({
   // component name
   selector: 'app-profile',
@@ -125,8 +111,8 @@ export class Profile implements OnInit, OnDestroy {
     });
   }
   loadProfile(): void {
-    this.http.get<Profile>(this.apiUrl).subscribe({
-      next: (data: Profile) => {
+    this.http.get<ProfileDto>(this.apiUrl).subscribe({
+      next: (data: ProfileDto) => {
         this.profile = data;
         this.loadLearnedWords();
       },
@@ -482,7 +468,7 @@ export class Profile implements OnInit, OnDestroy {
           return throwError(() => err);
         })
       ),
-      this.profileService.changeBio(this.profile.bio),
+      this.profileService.changeBio(this.profile.bio)
     ];
 
     concat(...jobs).subscribe({
@@ -543,6 +529,8 @@ export class Profile implements OnInit, OnDestroy {
   }
 
   logout() {
+    console.log("Nutzer loggt sich aus.");
     this.authService.logout();
+    this.setProfileImageUrl(undefined);
   }
 }

@@ -112,6 +112,7 @@ export class BeginnerCourseService {
     const nextIndex = this.index() + 1;
     const courseID = 1;
     const userID = this.authService.getUserId();
+
     if (nextIndex < this.tasks().length) {
       if (nextIndex > this.maxIndex) { this.maxIndex = nextIndex }
 
@@ -125,6 +126,7 @@ export class BeginnerCourseService {
     }
     else {
       this.completed.set(true);
+      this.index.set(this.index() + 1);
 
       this.setCompleted(userID, courseID, true).subscribe({
         next: () => console.log("Lektion abgeschlossen -> completed=true gespeichert"),
@@ -198,8 +200,8 @@ export class BeginnerCourseService {
     }
   }
 
-  getCompletedCourses(userId: number): Observable<number> {
-    return this.http.get<number>(
+  getCompletedCourses(userId: number): Observable<any[]> {
+    return this.http.get<any[]>(
       `http://localhost:8080/api/exercises/${userId}/completedCourses`
     );
   }
@@ -236,6 +238,7 @@ export class BeginnerCourseService {
     this.resetCompletely();
     localStorage.clear();
   }
+
   resetCompletely() {
     this.tasks.set([]);
     this.index.set(0);

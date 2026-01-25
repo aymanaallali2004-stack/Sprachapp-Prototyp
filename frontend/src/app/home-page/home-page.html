@@ -1,11 +1,9 @@
-<!-- Wurzel: identisch zu deinem Body -->
 <div class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark min-h-screen">
   <!-- Main -->
   <main class="px-4 md:px-10 lg:px-20 py-8">
 
     <!-- Error Message -->
-    <div *ngIf="errorMsg" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4"
-      role="alert">
+    <div *ngIf="errorMsg" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
       <strong class="font-bold">Error: </strong>
       <span class="block sm:inline">{{ errorMsg }}</span>
     </div>
@@ -56,7 +54,7 @@
               <p class="text-sm mt-1">Gelernte Wörter</p>
 
               <button class="mt-3 text-xs bg-secondary text-white py-1 px-3 rounded-full"
-                routerLink="/learnedWords">Vokabeln einsehen</button>
+                      routerLink="/learnedWords">Vokabeln einsehen</button>
 
             </div>
 
@@ -71,7 +69,7 @@
 
       <!-- My Courses -->
       <div class="p-4 mt-6">
-        <h2 class="text-[22px] font-bold pb-3 pt-5">Meine Kurse</h2>
+        <h2 class="text-[22px] font-bold pb-3 pt-5">Meine Sprachen</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           <!-- Karte 1 -->
           <div
@@ -87,6 +85,8 @@
                 </div>
                 <p class="text-sm opacity-80">{{ progress?.englishPercentage || 0 }}% complete</p>
               </div>
+
+              <p class="text-sm text-gray-500 mt-1"> {{calculateProgressForBeginner()}} % abgeschlossen </p>
             </div>
           </div>
           <!-- Karte 2: French -->
@@ -105,29 +105,13 @@
               </div>
             </div>
           </div>
-          <!-- Karte 3: Italian -->
-          <div
-            class="flex flex-col gap-3 pb-3 bg-white dark:bg-slate-800 rounded-xl shadow-sm overflow-hidden transition-transform hover:scale-[1.02]">
-            <div class="w-full bg-center bg-cover aspect-video" style="
-                background-image: url('https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?q=80&w=1200&auto=format&fit=crop');
-              "></div>
-            <div class="p-4">
-              <p class="text-lg font-bold">Italienisch</p>
-              <div class="flex flex-col gap-2 mt-2">
-                <div class="rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-                  <div class="h-2 rounded-full bg-secondary" style="width: 0"></div>
-                </div>
-                <p class="text-sm opacity-80">0% complete</p>
-              </div>
-            </div>
-          </div>
         </div>
 
         <!-- Course Achievements -->
-        <div class="mt-8">
-          <h3 class="text-lg font-bold mb-4">Course Achievements</h3>
-          <app-achievements [userId]="userId"></app-achievements>
-        </div>
+         <div class="mt-8">
+            <h3 class="text-lg font-bold mb-4">Kurserfolge</h3>
+            <app-achievements [userId]="userId"></app-achievements>
+         </div>
       </div>
 
       <!-- Review Time -->
@@ -138,7 +122,9 @@
         <div class="flex flex-wrap gap-3">
           @for(option of learnedVocabulary; track option.englishWord) {
           <span
-            class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full">{{option.englishWord}}</span>
+            class="bg-primary/10 dark:bg-primary/20 text-primary font-medium py-2 px-4 rounded-full"
+            >{{option.englishWord}}</span
+          >
           }
         </div>
         } @else {
@@ -146,6 +132,12 @@
         <p class="mb-4 opacity-80">Versuch doch einer unsere Aufgaben, um dein Vokabular zu füllen!</p>
         }
       </div>
+
+      @if (snackbarVisible) {
+        <div class="fixed bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-3 bg-primary text-white px-8 py-4 rounded-2xl shadow-2xl animate-in fade-in slide-in-from-bottom-5 duration-300 z-[9999]">
+          <span class="font-bold text-lg">Noch nicht verfügbar!</span>
+        </div>
+      }
 
     </div>
   </main>

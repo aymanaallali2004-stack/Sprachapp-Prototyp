@@ -10,7 +10,8 @@ import { Lektionsauswahl } from './lektionsauswahl/lektionsauswahl';
 import { LearnedWords } from './home-page/learnedWords/learnedWords';
 import { SingleChoice } from './Aufgabentypen/single-choice/single-choice';
 import { Leaderboard } from './leaderboard/leaderboard';
-import { Satzbau } from './Aufgabentypen/satzbau/satzbau';
+import {Satzbau} from './Aufgabentypen/satzbau/satzbau';
+import {Shop} from './shop/shop';
 import { NotImplementedComponent } from './not-implemented/not-implemented';
 
 export const routes: Routes = [
@@ -54,7 +55,8 @@ export const routes: Routes = [
   { path: 'fr-einzelaufgaben', loadComponent: () => import('./einzel-aufgabenservice/aufgabenhost').then(m => m.AufgabenHostComponent), canActivate: [authGuard], data: { language: 'French' } },
   // Rangliste (geschützt)
   { path: 'leaderboard', component: Leaderboard, canActivate: [authGuard] },
-
+  // Shop
+  { path: 'shop', component: Shop, canActivate: [authGuard]},
   // Fallback
   { path: 'not-implemented', component: NotImplementedComponent },
   { path: 'fr-not-implemented', component: NotImplementedComponent },

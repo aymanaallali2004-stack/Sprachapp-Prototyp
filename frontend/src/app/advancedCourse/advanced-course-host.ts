@@ -3,13 +3,13 @@ import { CommonModule } from '@angular/common';
 import { AdvancedCourseService } from './advanced-course.service';
 import { SingleChoice } from '../Aufgabentypen/single-choice/single-choice';
 import { Satzbau } from '../Aufgabentypen/satzbau/satzbau';
-import { Freitext } from '../Aufgabentypen/freitext/freitext';
-import { MultipleChoice } from '../Aufgabentypen/multiple-choice/multiple-choice';
+import {Freitext} from '../Aufgabentypen/freitext/freitext';
+import {MultipleChoice} from '../Aufgabentypen/multiple-choice/multiple-choice';
 
 @Component({
     selector: 'app-advanced-course-host',
     standalone: true,
-    imports: [CommonModule, SingleChoice, Satzbau, Freitext, MultipleChoice],
+  imports: [CommonModule, SingleChoice, Satzbau, Freitext, MultipleChoice],
     templateUrl: './advanced-course-host.html'
 })
 export class AdvancedCourseHost implements OnInit {

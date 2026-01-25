@@ -45,6 +45,8 @@ export class AuthService {
 
           const advancedCourseService = this.injector.get(AdvancedCourseService);
           advancedCourseService.loadTasks();
+
+          window.dispatchEvent(new Event('profile-image-updated'));
         })
       );
   }
@@ -61,13 +63,14 @@ export class AuthService {
           { headers: { 'X-Auth-Token': token } }
         )
         .subscribe({
-          next: () => { },
-          error: () => { },
+          next: () => {},
+          error: () => {},
         });
     }
 
     this.clearAuth();
     this.router.navigate(['/auth/login']);
+    window.dispatchEvent(new Event('profile-image-updated'));
   }
 
   clearAuth(): void {

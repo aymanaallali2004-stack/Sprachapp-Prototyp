@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { VokabularMc } from './vokabular-mc';
+import { Shop } from './shop';
 
-describe('VokabularMc', () => {
-  let component: VokabularMc;
-  let fixture: ComponentFixture<VokabularMc>;
+describe('Shop', () => {
+  let component: Shop;
+  let fixture: ComponentFixture<Shop>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [VokabularMc]
+      imports: [Shop]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(VokabularMc);
+    fixture = TestBed.createComponent(Shop);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -23,6 +23,7 @@ export class Lektionsauswahl implements OnInit {
   selectedLanguage: string = 'English';
   private beginnerHost = inject(BeginnerCourseService);
   private advancedHost = inject(AdvancedCourseService);
+  protected snackbarVisible = false;
 
   constructor(private router: Router, private authService: AuthService, private route: ActivatedRoute) {
   }
@@ -108,5 +109,12 @@ export class Lektionsauswahl implements OnInit {
 
   allTasktypesUnchecked() {
     return !this.singleChoice_checked && !this.multipleChoice_checked && !this.satzbau_checked && !this.freitext_checked;
+  }
+
+  showSnackbar() {
+    {
+      this.snackbarVisible = true;
+      setTimeout(() => this.snackbarVisible = false, 2000);
+    }
   }
 }

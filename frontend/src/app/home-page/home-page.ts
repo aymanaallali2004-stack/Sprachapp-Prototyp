@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import {Component, OnInit, inject} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { ProgressService } from '../progress/progress.service';
@@ -7,9 +7,10 @@ import { ProgressDto } from '../progress/progress.dto';
 import { ProfileDto } from '../profile/profile.dto';
 import { StreakComponent } from '../streak/streak';
 import { StreakService } from '../streak/streak.service';
-import { VocabularyDTO } from '../interfaces/VocabularyDTO';
+import {VocabularyDTO} from '../interfaces/VocabularyDTO';
 import { AchievementsComponent } from '../achievements/achievements';
 import { BeginnerCourseService } from '../beginnerCourse/beginner-course.service';
+import { AdvancedCourseService } from '../advancedCourse/advanced-course.service';
 
 @Component({
   selector: 'app-home-page',
@@ -25,7 +26,7 @@ export class HomePage implements OnInit {
   profile?: ProfileDto;
   errorMsg: string = '';
 
-  learnedVocabulary: VocabularyDTO[] | null = null;
+  learnedVocabulary: VocabularyDTO [] | null = null;
 
   completedCoursesCount = 0;
 
@@ -40,7 +41,8 @@ export class HomePage implements OnInit {
     private router: Router,
   ) { }
 
-  private host = inject(BeginnerCourseService);
+  private beginnerHost = inject(BeginnerCourseService);
+  private advancedHost = inject(AdvancedCourseService);
 
   ngOnInit(): void {
     if (!this.userId || isNaN(this.userId)) {
@@ -48,6 +50,9 @@ export class HomePage implements OnInit {
       this.router.navigate(['/auth/login']);
       return;
     }
+    // Sicherstellen, dass die Daten geladen sind, um den Fortschritt anzuzeigen
+    this.beginnerHost.loadTasks();
+    this.advancedHost.loadTasks();
 
     console.log('Homepage checking userId from localStorage:', localStorage.getItem('userId'));
     console.log('Homepage parsed userId:', this.userId);
@@ -135,20 +140,36 @@ export class HomePage implements OnInit {
     });
   }
 
-  calculateProgressForBeginnerCourse() {
-    return this.host.calculateProgress();
+  calculateProgressForBeginner() {
+    return this.beginnerHost.calculateProgress();
+  }
+
+  calculateProgressForAdvanced() {
+    return this.advancedHost.calculateProgress();
   }
 
   calculateMaxForBeginnerCourse() {
-    return this.host.calculateMax();
+    return this.beginnerHost.calculateMax();
+  }
+
+  // Sobald das auf einen Button geklickt wird "navigateTo('/..')" aufgerufen, der die Route schon bereitstellt
+  navigateTo(route: string) {
+    this.router.navigate([route]);
+  }
+
+  showSnackbar() {
+    {
+      this.snackbarVisible = true;
+      setTimeout(() => this.snackbarVisible = false, 2000);
+    }
   }
 
   loadCompletedCoursesCount() {
-    this.host.getCompletedCourses(this.userId).subscribe({
-      next: (courses) => {
+    this.beginnerHost.getCompletedCourses(this.userId).subscribe({
+      next: (courses: any[]) => {
         this.completedCoursesCount = Array.isArray(courses) ? courses.length : 0;
       },
-      error: (err) => console.error('Fehler beim Laden completed count', err)
+      error: (err: any) => console.error('Fehler beim Laden completed count', err)
     });
   }
 
