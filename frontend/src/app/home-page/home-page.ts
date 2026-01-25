@@ -25,7 +25,6 @@ export class HomePage implements OnInit {
   progress?: ProgressDto;
   profile?: ProfileDto;
   errorMsg: string = '';
-  protected snackbarVisible = false;
 
   learnedVocabulary: VocabularyDTO [] | null = null;
 

@@ -9,8 +9,6 @@ import { AchievementsComponent } from '../achievements/achievements';
 import { catchError } from 'rxjs/operators';
 import { concat, throwError } from 'rxjs';
 import { ProfileService } from './profile.service';
-import {FormsModule} from '@angular/forms';
-import {AuthService} from '../auth/auth.service';
 import { ProfileDto, VisitedCourseDto, CourseDto, SwitchCourseRequest, AddCourseRequest } from './profile.dto';
 import { AuthService } from '../auth/auth.service';
 

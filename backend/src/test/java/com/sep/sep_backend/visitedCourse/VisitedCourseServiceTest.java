@@ -1,9 +1,11 @@
 package com.sep.sep_backend.visitedCourse;
 
+import com.sep.sep_backend.course.CourseRepository;
 import com.sep.sep_backend.levelsystem.LevelProgress;
 import com.sep.sep_backend.levelsystem.LevelSystemService;
 import com.sep.sep_backend.user.User;
 import com.sep.sep_backend.user.UserRepository;
+import com.sep.sep_backend.userVocabulary.UserVocabularyRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
@@ -27,13 +29,17 @@ class VisitedCourseServiceTest {
 
     private VisitedCourseService visitedCourseService;
 
+    private UserVocabularyRepository userVocabularyRepository;
+
+    private CourseRepository courseRepository;
+
     // Diese Methode wird vor jedem Test ausgeführt.
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this); // Initialisiert die @Mock Felder
         // Wir erstellen den Service und übergeben ihm unsere simulierten Abhängigkeiten
         // (Mocks)
-        visitedCourseService = new VisitedCourseService(visitedCourseRepository, levelSystemService, userRepository);
+        visitedCourseService = new VisitedCourseService(visitedCourseRepository, levelSystemService, userRepository, userVocabularyRepository, courseRepository);
     }
 
     // Testet, ob der Fortschritt (Index) auf 0 zurückgesetzt wird, wenn der

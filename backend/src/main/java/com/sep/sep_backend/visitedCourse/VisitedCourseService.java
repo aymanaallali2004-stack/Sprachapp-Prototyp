@@ -58,7 +58,7 @@ public class VisitedCourseService {
      * @param userRepository Repository für User-Datenbankoperationen
      */
     public VisitedCourseService(VisitedCourseRepository visitedCourseRepository, LevelSystemService levelSystemService,
-                                UserRepository userRepository, UserVocabulary userVocabularyRepository,
+                                UserRepository userRepository, UserVocabularyRepository userVocabularyRepository,
                                 CourseRepository courseRepository) {
         this.visitedCourseRepository = visitedCourseRepository;
         this.levelSystemService = levelSystemService;
