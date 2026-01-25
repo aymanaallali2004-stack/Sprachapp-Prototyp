@@ -43,3 +43,9 @@ Falls Accountinformationen angepasst werden sollen, ist dies stehts unter dem Re
 
 * [VisitedCourseServiceTest.java](https://git.uni-due.de/sep-winter-2025/team-t14/-/wikis/Testmethoden#visitedcourseservicetestjava)
     * Der Test prüft automatisch, ob dein Code das tut, was er soll, ohne dass eine echte Datenbank benötigt wird
+* [AchievementServiceTest.java](https://git.uni-due.de/sep-winter-2025/team-t14/-/wikis/Testmethoden#achievementservicetestjava)
+    * Überprüft, ob Achievements korrekt freigeschaltet und XP richtig vergeben werden. Sie verwendet Mocks, um Datenbankzugriffe zu simulieren.
+* [StreakControllerTest.java](https://git.uni-due.de/sep-winter-2025/team-t14/-/wikis/Testmethoden#streakcontrollertestjava)
+    * Die Klasse StreakControllerTest führt Integrationstests für den StreakController durch. Sie nutzt MockMvc, um HTTP-Anfragen zu simulieren, ohne den gesamten Server zu starten
+* [StreakServiceTest.java] (https://git.uni-due.de/sep-winter-2025/team-t14/-/wikis/Testmethoden#streakservicetestjava)
+    * Überprüft Streaks auf funktionsfähigkeit
