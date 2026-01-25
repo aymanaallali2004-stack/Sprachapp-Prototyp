@@ -37,10 +37,10 @@ public class ExerciseService {
     private ObjectMapper objectMapper; // Verwandelt JSON-Strings in Java-Objekte
 
     public ExerciseService(UserVocabularyService userVocabularyService,
-                           ExerciseRepository exerciseRepository,
-                           VocabularyRepository vocabularyRepository,
-                           CourseRepository courseRepository,
-                           VocabularyService vocabularyService) {
+            ExerciseRepository exerciseRepository,
+            VocabularyRepository vocabularyRepository,
+            CourseRepository courseRepository,
+            VocabularyService vocabularyService) {
 
         this.userVocabularyService = userVocabularyService;
         this.exerciseRepository = exerciseRepository;
@@ -52,27 +52,42 @@ public class ExerciseService {
     /**
      * Erstellt anhand eines String(Vokabel) und des Kurses eine SingleChoiceDTO,
      * war nötig um den Initializer übersichtlich zu halten.
+     * 
      * @param englishWord String
-     * @param course Course
+     * @param course      Course
      */
     @Transactional
-    public void createSingleChoiceExercise(String englishWord, Course course) {
-        Vocabulary voc = vocabularyRepository.findByEnglishWord(englishWord);
-        if (voc == null) {
+    public void createSingleChoiceExercise(String englishWord, Course course, String language) {
+        java.util.Optional<Vocabulary> vocOptional = vocabularyRepository.findByEnglishWord(englishWord);
+        if (vocOptional.isEmpty()) {
             System.out.println("WARNUNG: Vokabel " + englishWord + " fehlt!");
             return;
         }
+        Vocabulary voc = vocOptional.get();
         List<Vocabulary> list = vocabularyService.loadVocabularyForSingleChoice(voc.getEnglishWord(),
                 voc.getDifficulty(), false);
 
         List<String> falseAnswers = new ArrayList<>();
         for (Vocabulary v : list) {
-            falseAnswers.add(v.getEnglishWord());
+            if ("French".equalsIgnoreCase(language)) {
+                String french = v.getFrenchWord();
+                // Fallback to English if French word is missing, to avoid nulls
+                falseAnswers.add(french != null ? french : v.getEnglishWord());
+            } else {
+                falseAnswers.add(v.getEnglishWord());
+            }
         }
         // Hier wird das SingleChoiceDTO erstellt.
         SingleChoiceDTO dto = new SingleChoiceDTO();
         dto.setVocabularyId(voc.getVocabularyId());
-        dto.setAnswer(voc.getEnglishWord());
+
+        if ("French".equalsIgnoreCase(language)) {
+            String ans = voc.getFrenchWord();
+            dto.setAnswer(ans != null ? ans : voc.getEnglishWord());
+        } else {
+            dto.setAnswer(voc.getEnglishWord());
+        }
+
         dto.setQuestion(voc.getGermanWord());
         dto.setFalseAnswers(falseAnswers);
 
@@ -92,21 +107,30 @@ public class ExerciseService {
     }
 
     /**
-     * In dieser Methode werden die Exercises, die vom Typ SingleChoice sind auf die DTO gemappt,
+     * In dieser Methode werden die Exercises, die vom Typ SingleChoice sind auf die
+     * DTO gemappt,
      * damit man sie an das Frontend senden kann.
+     * 
      * @return List<SingleChoiceDTO>
      */
-    public List<SingleChoiceDTO> loadOnlySingleChoiceExercises() {
-        Course anfaenger = courseRepository.findByCourseName("Anfängerkurs");
-        // 1. Hole alle Exercises vom Typ 'SingleChoice' und die, die mit Anfängerkurs verbunden sind.
-        List<Exercise> exercises = exerciseRepository.findByTypeAndCourse("SingleChoice", anfaenger);
+    // Hier werden die eigentlichen SingleChoiceDTOs geladen.
+    public List<SingleChoiceDTO> loadOnlySingleChoiceExercises(String courseName) {
+        Course course = courseRepository.findByCourseName(courseName);
+        if (course == null) {
+            return new ArrayList<>();
+        }
+        // 1. Hole alle Exercises vom Typ 'SingleChoice' und die, die mit dem Kurs
+        // verbunden sind.
+        List<Exercise> exercises = exerciseRepository.findByTypeAndCourse("SingleChoice", course);
         return exercises.stream()
                 .map(this::toSingleChoiceDTO)
                 .toList();
     }
 
     /**
-     * Diese Methode lädt alle Aufgaben, die dem Typen Fortgeschrittenenkurs angehören.
+     * Diese Methode lädt alle Aufgaben, die dem Typen Fortgeschrittenenkurs
+     * angehören.
+     * 
      * @return List<ExerciseContentDTO>
      */
     public List<ExerciseContentDTO> loadAdvancedCourseExercises() {
@@ -132,8 +156,11 @@ public class ExerciseService {
     }
 
     /**
-     * Da aus der Datenbank nur die Exercises geladen werden können und nicht die ExerciseContents,
-     * mappt diese Methode die Exercises vom Typ SingleChoice auf die SingleChoiceDTO um.
+     * Da aus der Datenbank nur die Exercises geladen werden können und nicht die
+     * ExerciseContents,
+     * mappt diese Methode die Exercises vom Typ SingleChoice auf die
+     * SingleChoiceDTO um.
+     * 
      * @param exercise Exercise
      * @return SingleChoiceDto
      */
@@ -154,7 +181,9 @@ public class ExerciseService {
     }
 
     /**
-     * Diese Methode überprüft die Eingabe des Nutzers aus dem Frontend für die SingleChoiceDTOs.
+     * Diese Methode überprüft die Eingabe des Nutzers aus dem Frontend für die
+     * SingleChoiceDTOs.
+     * 
      * @param dto CheckSingleChoiceDTO
      * @return boolean
      */
@@ -178,26 +207,33 @@ public class ExerciseService {
                 SingleChoiceDTO.class);
 
         if (content.getAnswer().equals(selectedAnswer)) {
-            this.userVocabularyService.markVocabularyAsLearned(dto.getUserId(), dto.getVocabularyId());
+            String language = "English";
+            if (exercise.getCourse() != null && exercise.getCourse().getCourseName().contains("Französisch")) {
+                language = "French";
+            }
+            this.userVocabularyService.markVocabularyAsLearned(dto.getUserId(), dto.getVocabularyId(), language);
             return true;
         }
         return false;
     }
 
     /**
-     * Diese Methode nimmt einen String für das Wort und einen anderen String für den Hinweis,
+     * Diese Methode nimmt einen String für das Wort und einen anderen String für
+     * den Hinweis,
      * sowie ein Kurs-Objekt, um eine Freitext-Aufgabe zu erstellen.
+     * 
      * @param englishWord String
-     * @param hint String
-     * @param course Course
+     * @param hint        String
+     * @param course      Course
      */
     @Transactional
     public void createFreitextExercise(String englishWord, String hint, Course course) {
-        Vocabulary voc = vocabularyRepository.findByEnglishWord(englishWord);
-        if (voc == null) {
+        java.util.Optional<Vocabulary> vocOptional = vocabularyRepository.findByEnglishWord(englishWord);
+        if (vocOptional.isEmpty()) {
             System.out.println("WARNUNG: Vokabel " + englishWord + " fehlt!");
             return;
         }
+        Vocabulary voc = vocOptional.get();
 
         FreitextDTO dto = new FreitextDTO();
         dto.setVocabularyId(voc.getVocabularyId());
@@ -221,12 +257,14 @@ public class ExerciseService {
     }
 
     /**
-     * Diese Methode nimmt einen String für den deutschen Satz und einen String für den englischen Satz
+     * Diese Methode nimmt einen String für den deutschen Satz und einen String für
+     * den englischen Satz
      * und ein Objekt vom Typ Course,
      * um eine Satzbau-Aufgabe zu erstellen.
-     * @param germanSentence String
+     * 
+     * @param germanSentence  String
      * @param englishSentence String
-     * @param course Course
+     * @param course          Course
      */
     @Transactional
     public void createSatzbauExercise(String germanSentence, String englishSentence, Course course) {
@@ -250,18 +288,21 @@ public class ExerciseService {
     }
 
     /**
-     * Diese Methode erstellt eine MultipleChoice-Aufgabe, anhand des englischen Wortes und dem Kurs.
-     * @param englishWord String
+     * Diese Methode erstellt eine MultipleChoice-Aufgabe, anhand des englischen
+     * Wortes und dem Kurs.
+     * 
+     * @param englishWord  String
      * @param askIfCorrect boolean
-     * @param course Course
+     * @param course       Course
      */
     @Transactional
     public void createMultipleChoiceExercise(String englishWord, boolean askIfCorrect, Course course) {
-        Vocabulary voc = vocabularyRepository.findByEnglishWord(englishWord);
-        if (voc == null) {
+        java.util.Optional<Vocabulary> vocOptional = vocabularyRepository.findByEnglishWord(englishWord);
+        if (vocOptional.isEmpty()) {
             System.out.println("WARNUNG: Vokabel " + englishWord + " fehlt!");
             return;
         }
+        Vocabulary voc = vocOptional.get();
 
         // Lade ähnliche Vokabeln für falsche Antworten
         List<Vocabulary> similarVocs = vocabularyService.loadVocabularyForSingleChoice(voc.getEnglishWord(),

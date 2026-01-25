@@ -22,6 +22,9 @@ public class ProgressDto {
     private String firstName;
     private String lastName;
 
+    private int englishPercentage;
+    private int frenchPercentage;
+
     public ProgressDto(int overallPercentage,
             int lessonsCompleted,
             int wordsLearned,
@@ -29,7 +32,9 @@ public class ProgressDto {
             int longestStreak,
             int xp,
             String firstName,
-            String lastName) {
+            String lastName,
+            int englishPercentage,
+            int frenchPercentage) {
         this.overallPercentage = overallPercentage;
         this.lessonsCompleted = lessonsCompleted;
         this.wordsLearned = wordsLearned;
@@ -38,5 +43,7 @@ public class ProgressDto {
         this.xp = xp;
         this.firstName = firstName;
         this.lastName = lastName;
+        this.englishPercentage = englishPercentage;
+        this.frenchPercentage = frenchPercentage;
     }
 }

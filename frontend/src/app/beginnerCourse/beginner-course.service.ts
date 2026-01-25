@@ -64,7 +64,10 @@ export class BeginnerCourseService {
     const wasRestored = this.restoreGameState();
 
     if (!wasRestored || this.tasks().length === 0) {
-      this.http.get<any[]>(this.apiUrl).subscribe({
+      const language = localStorage.getItem('selectedLanguage') || 'English';
+      const courseName = language === 'French' ? 'Französisch Anfängerkurs' : 'Anfängerkurs';
+
+      this.http.get<any[]>(this.apiUrl, { params: { courseName } }).subscribe({
         next: (data) => {
           const mappedTasks = data.map(task => ({
             exerciseId: task.exerciseId,
@@ -101,7 +104,8 @@ export class BeginnerCourseService {
   // Es ist wichtig, um den Zwischen-Fortschritt für einen Nutzer zu speichern.
   getStorageKey() {
     const userID = this.authService.getUserId();
-    return userID ? `quiz_state_user_${userID}` : 'quiz_state_guest';
+    const language = localStorage.getItem('selectedLanguage') || 'English';
+    return userID ? `quiz_state_user_${userID}_${language}` : `quiz_state_guest_${language}`;
   }
 
   next() {

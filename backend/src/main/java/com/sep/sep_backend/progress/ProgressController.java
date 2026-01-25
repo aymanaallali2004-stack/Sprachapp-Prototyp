@@ -40,7 +40,8 @@ public class ProgressController {
     }
 
     @GetMapping("/learnedVocabularies")
-    public List<Vocabulary> getLearnedWords(@RequestParam Long userId) {
-        return userVocabularyService.getLearnedVocabularies(userId);
+    public List<Vocabulary> getLearnedWords(@RequestParam Long userId,
+            @RequestParam(required = false) String language) {
+        return userVocabularyService.getLearnedVocabularies(userId, language);
     }
 }

@@ -88,7 +88,7 @@
         <!-- Personal Information Block -->
 
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 mt-6">
-          <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-6">Accountinformationen</h2>
+          <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-6">Personal Information</h2>
           @if(profile) {
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="flex flex-col">
@@ -96,17 +96,16 @@
               <div class="flex items-center rounded-lg bg-gray-100 dark:bg-gray-700">
                 <input
                   class="form-input w-full bg-transparent border-none text-gray-800 dark:text-white h-12 p-3 focus:ring-0"
-                  [(ngModel)]="profile.firstName"/>
+                  [value]="profile?.firstName ?? '' " />
                 <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3">edit</span>
               </div>
             </div>
-
             <div class="flex flex-col">
               <label class="text-gray-800 dark:text-gray-300 text-base font-medium pb-2">Username</label>
               <div class="flex items-center rounded-lg bg-gray-100 dark:bg-gray-700">
                 <input
                   class="form-input w-full bg-transparent border-none text-gray-800 dark:text-white h-12 p-3 focus:ring-0"
-                  [(ngModel)]="profile.username" />
+                  [value]="profile?.username ?? '' " />
                 <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3">edit</span>
               </div>
             </div>
@@ -116,7 +115,7 @@
               <div class="flex items-center rounded-lg bg-gray-100 dark:bg-gray-700">
                 <input
                   class="form-input w-full bg-transparent border-none text-gray-800 dark:text-white h-12 p-3 focus:ring-0"
-                  [(ngModel)]="profile.lastName" />
+                  [value]="profile?.lastName ?? '' " />
                 <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3">edit</span>
               </div>
             </div>
@@ -124,11 +123,10 @@
             <div class="flex flex-col md:col-span-2">
               <label class="text-gray-800 dark:text-gray-300 text-base font-medium pb-2">Bio</label>
               <div class="flex items-start rounded-lg bg-gray-100 dark:bg-gray-700">
-                <textarea
-                  name="bio"
-                  [(ngModel)]="profile.bio"
+                <textarea name="bio" [(ngModel)]="profile.bio"
                   class="form-textarea w-full bg-transparent border-none text-gray-800 dark:text-white p-3 focus:ring-0 resize-none"
-                  rows="3"></textarea>
+                  rows="3">{{ profile?.bio }}</textarea>
+
                 <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3">edit</span>
               </div>
             </div>
@@ -152,6 +150,107 @@
           </div>
         </div>
 
+        <!-- Languages Section -->
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 mt-6">
+          <div class="space-y-4">
+            <!-- Static English Card -->
+            <div class="flex items-center justify-between p-4 rounded-lg bg-gray-50 dark:bg-gray-700">
+              <div>
+                <h3 class="font-bold text-gray-800 dark:text-white">English</h3>
+                <span class="text-sm text-gray-500 dark:text-gray-400">Sprache</span>
+              </div>
+              <button (click)="setLanguage('English')"
+                class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition font-medium text-sm">
+                Auswählen
+              </button>
+            </div>
+
+            <!-- Static French Card -->
+            <div class="flex items-center justify-between p-4 rounded-lg bg-gray-50 dark:bg-gray-700">
+              <div>
+                <h3 class="font-bold text-gray-800 dark:text-white">Français</h3>
+                <span class="text-sm text-gray-500 dark:text-gray-400">Langue</span>
+              </div>
+              <button (click)="setLanguage('French')"
+                class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition font-medium text-sm">
+                Auswählen
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Switch/Add Modal -->
+        @if (showSwitchModal) {
+        <div
+          class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in">
+          <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-md overflow-hidden">
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-4 text-gray-800 dark:text-white">
+                {{ modalMode === 'ADD' ? 'Neue Sprache lernen' : 'Sprache wechseln' }}
+              </h3>
+              <p class="mb-4 text-gray-600 dark:text-gray-300">
+                {{ modalMode === 'ADD' ? 'Welche Sprache möchtest du hinzufügen?' : 'Zu welcher Sprache möchtest du
+                wechseln?' }}
+              </p>
+
+              <select [(ngModel)]="selectedNewCourseId"
+                class="w-full p-3 rounded-lg border border-gray-300 dark:bg-gray-700 dark:border-gray-600 dark:text-white mb-4 focus:ring-2 focus:ring-blue-500 outline-none">
+                <option [ngValue]="undefined" disabled selected>Wähle eine Sprache</option>
+                @for (course of availableCourses; track course.courseId) {
+                @if (!isCourseActive(course.courseId)) {
+                <option [ngValue]="course.courseId">{{ course.courseName }}</option>
+                }
+                }
+              </select>
+
+              @if (switchError) {
+              <div class="mb-4 p-3 bg-red-100 text-red-700 rounded-lg text-sm">
+                {{ switchError }}
+              </div>
+              }
+
+              <div class="flex justify-end gap-3 mt-6">
+                <button (click)="closeSwitchModal()"
+                  class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg dark:text-gray-300 dark:hover:bg-gray-700 font-medium text-sm">Abbrechen</button>
+
+                <button (click)="initiateAction()" [disabled]="!selectedNewCourseId"
+                  class="px-4 py-2 text-white rounded-lg hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed font-bold text-sm"
+                  [ngClass]="modalMode === 'ADD' ? 'bg-green-600' : 'bg-blue-500'">
+                  {{ modalMode === 'ADD' ? 'Hinzufügen' : 'Wechseln' }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        }
+
+        <!-- Confirm Modal -->
+        @if (showConfirmModal) {
+        <div
+          class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in">
+          <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-md p-6">
+            <h3 class="text-xl font-bold mb-4 text-gray-800 dark:text-white">Wirklich wechseln?</h3>
+            <div
+              class="p-4 bg-yellow-50 text-yellow-800 rounded-lg mb-6 border border-yellow-200 dark:bg-yellow-900/30 dark:text-yellow-200 dark:border-yellow-800">
+              <p class="font-bold flex items-center gap-2">
+                <span class="material-symbols-outlined">warning</span>
+                Fortschritt vorhanden
+              </p>
+              <p class="text-sm mt-2 leading-relaxed">Du hast in dieser Sprache bereits Fortschritte erzielt. Wenn du
+                wechselst, wird der aktuelle Kursstand entfernt.</p>
+            </div>
+
+            <div class="flex justify-end gap-3">
+              <button (click)="closeConfirmModal()"
+                class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg dark:text-gray-300 dark:hover:bg-gray-700 font-medium text-sm">Abbrechen</button>
+              <button (click)="confirmSwitch()"
+                class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 font-bold text-sm">Ja, trotzdem
+                wechseln</button>
+            </div>
+          </div>
+        </div>
+        }
+
 
         <!-- Vokabel einsehen Karte -->
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 mt-6">
@@ -163,14 +262,11 @@
             <div class="w-full max-w-4xl px-6">
               <button type="button" class="w-full flex min-w-[84px] items-center justify-center rounded-lg h-10 px-4
                 bg-blue-500 text-white text-sm font-bold
-                dark:bg-blue-500"
-                  aria-label="View vocabulary<"
-                  routerLink="/learnedWords"
-                >
-                  <span class="truncate">Vokabeln einsehen</span>
-                </button>
-              </div>
+                dark:bg-blue-500" aria-label="View vocabulary<" routerLink="/learnedWords">
+                <span class="truncate">Vokabeln einsehen</span>
+              </button>
             </div>
+          </div>
         </div>
         <!-- xp level -->
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 mt-6">
@@ -197,30 +293,14 @@
 
       </div>
 
-      <!-- Logout button, TODO: logged-out state + weiterleitung zu login page -->
       <div class="flex justify-center mt-6">
         <div class="w-full max-w-4xl px-6">
-          <button
+          <button (click)="logout()"
             class="w-full h-12 rounded-lg bg-red-500 text-white text-sm font-semibold tracking-wide
              flex items-center justify-center gap-3 shadow-md focus-visible:ring-4 focus-visible:ring-red-300 dark:focus-visible:ring-red-700"
             aria-label="Logout">
             <span class="material-symbols-outlined text-base">logout</span>
             <span>Ausloggen</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Test XP Button -->
-      <div class="flex justify-center mt-4">
-        <div class="w-full max-w-4xl px-6">
-          <button
-            (click)="onTestXp()"
-            class="w-full h-12 rounded-lg bg-green-500 text-white text-sm font-semibold tracking-wide
-             flex items-center justify-center gap-3 shadow-md hover:bg-green-600 transition-colors
-             focus-visible:ring-4 focus-visible:ring-green-300 dark:focus-visible:ring-green-700"
-            aria-label="Add 5 XP (Test)">
-            <span class="material-symbols-outlined text-base">add</span>
-            <span>Test: +5 XP</span>
           </button>
         </div>
       </div>

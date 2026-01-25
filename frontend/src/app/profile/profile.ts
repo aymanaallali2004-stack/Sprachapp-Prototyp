@@ -1,16 +1,16 @@
 import { Component, OnDestroy, OnInit, ViewChild, ElementRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 // backend mit HttpClient aufrufen, HTTP requests (GET, POST)
-import { HttpClient } from '@angular/common/http';
-import {ProgressService} from '../progress/progress.service';
-import {RouterLink} from '@angular/router';
-import { HttpResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpResponse } from '@angular/common/http';
+import { FormsModule } from '@angular/forms';
+import { ProgressService } from '../progress/progress.service';
+import { RouterLink, Router } from '@angular/router';
 import { AchievementsComponent } from '../achievements/achievements';
-import {catchError} from 'rxjs/operators';
-import {concat, throwError} from 'rxjs';
-import { ProfileDto } from './profile.dto';
+import { catchError } from 'rxjs/operators';
+import { concat, throwError } from 'rxjs';
 import { ProfileService } from './profile.service';
-import {FormsModule} from '@angular/forms';
+import { ProfileDto, VisitedCourseDto, CourseDto, SwitchCourseRequest, AddCourseRequest } from './profile.dto';
+import { AuthService } from '../auth/auth.service';
 
 
 // interface erkaert wie JSON von backend aussieht, gleiche Felder wie ProfileDto
@@ -45,10 +45,25 @@ export class Profile implements OnInit, OnDestroy {
   wordLevels: number[] = [50, 100, 150, 200, 300];  //achievements array mit Schwellenwerte
   private http = inject(HttpClient);
   private profileService = inject(ProfileService);
+  private authService = inject(AuthService);
   // URL von Spring-Boot-Backend um backend aufzurufen
   private apiUrl = 'http://localhost:8080/api/profile';
 
-  constructor(private progressService: ProgressService) {
+  // Language Management
+  userLanguages: VisitedCourseDto[] = [];
+  availableCourses: CourseDto[] = [];
+
+  // Modals state
+  showSwitchModal = false;
+  showConfirmModal = false;
+  modalMode: 'ADD' | 'SWITCH' = 'SWITCH';
+
+  selectedOldCourseId?: number;
+  selectedNewCourseId?: number;
+
+  switchError?: string;
+
+  constructor(private progressService: ProgressService, private router: Router) {
   }
 
   // Snackbar (Template erwartet diese Felder)
@@ -82,6 +97,8 @@ export class Profile implements OnInit, OnDestroy {
     }
     this.loadProfile();
     this.loadProfileImage();
+    this.loadUserLanguages();
+    this.loadAllCourses();
   }
 
   ngOnDestroy(): void {
@@ -278,6 +295,10 @@ export class Profile implements OnInit, OnDestroy {
     });
   }
 
+  closeSnackbar(): void {
+    this.snackbarVisible = false;
+  }
+
   private showSnackbar(message: string): void {
     this.snackbarMessage = message;
     this.snackbarVisible = true;
@@ -321,6 +342,125 @@ export class Profile implements OnInit, OnDestroy {
     }
   }
 
+  // Language Logic
+  loadUserLanguages() {
+    this.profileService.getUserLanguages().subscribe({
+      next: (langs) => this.userLanguages = langs,
+      error: (err) => console.error('Failed to load user languages', err)
+    });
+  }
+
+  loadAllCourses() {
+    this.profileService.getAllCourses().subscribe({
+      next: (courses) => this.availableCourses = courses,
+      error: (err) => console.error('Failed to load all courses', err)
+    });
+  }
+
+  openSwitchModal(oldCourseId: number) {
+    this.modalMode = 'SWITCH';
+    this.selectedOldCourseId = oldCourseId;
+    this.selectedNewCourseId = undefined;
+    this.switchError = undefined;
+    this.showSwitchModal = true;
+  }
+
+  openAddModal() {
+    this.modalMode = 'ADD';
+    this.selectedNewCourseId = undefined;
+    this.switchError = undefined;
+    this.showSwitchModal = true;
+  }
+
+  initiateAction() {
+    if (this.modalMode === 'ADD') {
+      this.tryAddLanguage();
+    } else {
+      this.initiateSwitch();
+    }
+  }
+
+  closeSwitchModal() {
+    this.showSwitchModal = false;
+    this.selectedOldCourseId = undefined;
+    this.selectedNewCourseId = undefined;
+  }
+
+  closeConfirmModal() {
+    this.showConfirmModal = false;
+  }
+
+  initiateSwitch() {
+    if (!this.selectedNewCourseId || !this.selectedOldCourseId) return;
+    this.trySwitchLanguage(false);
+  }
+
+  confirmSwitch() {
+    this.trySwitchLanguage(true);
+  }
+
+  private tryAddLanguage() {
+    if (!this.selectedNewCourseId) return;
+    this.switchError = undefined;
+
+    const req: AddCourseRequest = {
+      courseId: this.selectedNewCourseId
+    };
+
+    this.profileService.addLanguage(req).subscribe({
+      next: (updatedLangs) => {
+        this.userLanguages = updatedLangs;
+        this.showSwitchModal = false;
+        this.showSnackbar('Sprache erfolgreich hinzugefügt!');
+        this.loadProfile();
+      },
+      error: (err) => {
+        console.error('Add failed', err);
+        if (err.status === 409) {
+          this.switchError = err.error?.message || 'Diese Sprache hast du bereits.';
+        } else {
+          this.switchError = 'Fehler beim Hinzufügen der Sprache.';
+        }
+      }
+    });
+  }
+
+  private trySwitchLanguage(confirmed: boolean) {
+    if (!this.selectedNewCourseId || !this.selectedOldCourseId) return;
+
+    this.switchError = undefined;
+
+    const req: SwitchCourseRequest = {
+      fromCourseId: this.selectedOldCourseId,
+      toCourseId: this.selectedNewCourseId,
+      confirmed: confirmed
+    };
+
+    this.profileService.switchLanguage(req).subscribe({
+      next: (updatedLangs) => {
+        this.userLanguages = updatedLangs;
+        this.showSwitchModal = false;
+        this.showConfirmModal = false;
+        this.showSnackbar('Sprache erfolgreich gewechselt!');
+
+        // Reload profile stats if needed (words learned might change)
+        this.loadProfile();
+      },
+      error: (err) => {
+        console.error('Switch failed', err);
+        // Check for 409 Conflict
+        if (err.status === 409 && err.error?.message === 'Confirmation required') {
+          this.showSwitchModal = false;
+          this.showConfirmModal = true;
+        } else if (err.status === 409) {
+          this.switchError = err.error?.message || 'Diese Sprache hast du bereits.';
+        } else {
+          this.switchError = 'Fehler beim Wechseln der Sprache.';
+        }
+      }
+    });
+  }
+
   //  für XP Balken
   get xpPercent(): number {
     if (!this.profile || this.profile.levelXp === 0) {
@@ -356,6 +496,40 @@ export class Profile implements OnInit, OnDestroy {
     });
   }
 
+  isCourseActive(courseId: number): boolean {
+    return this.userLanguages.some(l => l.courseId === courseId);
+  }
+
+  setLanguage(lang: string) {
+    localStorage.setItem('selectedLanguage', lang);
+    this.showSnackbar(`Sprache gewechselt zu: ${lang}`);
+
+    if (lang === 'French') {
+      this.router.navigate(['/fr-lektionsauswahl']);
+    } else {
+      this.router.navigate(['/lektionsauswahl']);
+    }
+  }
+  activateCourse(course: VisitedCourseDto) {
+    const lang = this.getLanguageFromCourseName(course.courseName);
+    localStorage.setItem('selectedLanguage', lang);
+    this.showSnackbar(`Sprache gewechselt zu: ${lang}`);
+
+    if (lang === 'French') {
+      this.router.navigate(['/fr-lektionsauswahl']);
+    } else {
+      this.router.navigate(['/lektionsauswahl']);
+    }
+  }
+
+  private getLanguageFromCourseName(name: string): string {
+    const frenchCourses = ['Débutant', 'Avancé', 'Expert'];
+    if (frenchCourses.includes(name)) {
+      return 'French';
+    }
+    return 'English';
+  }
+
   onTestXp() {
     this.profileService.addTestXp().subscribe({
       next: () => {
@@ -367,5 +541,9 @@ export class Profile implements OnInit, OnDestroy {
         this.showSnackbar('Fehler beim Hinzufügen von XP.');
       }
     });
+  }
+
+  logout() {
+    this.authService.logout();
   }
 }

@@ -27,7 +27,8 @@ public class ExerciseInitializer {
 
     /**
      * Erstellt mithilfe von unseren Vokabeln Übungen, die an Kurse gebunden sind.
-     * @param courseRepository CourseRepository
+     * 
+     * @param courseRepository   CourseRepository
      * @param exerciseRepository ExerciseRepository
      *
      */
@@ -45,38 +46,56 @@ public class ExerciseInitializer {
             Course experte = courseRepository.findByCourseName("Expertenkurs");
 
             if (!exerciseRepository.existsByCourseId(courseAnfaenger.getCourseId())) {
-                exerciseService.createSingleChoiceExercise("Banana", courseAnfaenger);
-                exerciseService.createSingleChoiceExercise("hot", courseAnfaenger);
-                exerciseService.createSingleChoiceExercise("old", courseAnfaenger);
-                exerciseService.createSingleChoiceExercise("Water", courseAnfaenger);
-                exerciseService.createSingleChoiceExercise("Chair", courseAnfaenger);
-                exerciseService.createSingleChoiceExercise("Table", courseAnfaenger);
-                exerciseService.createSingleChoiceExercise("Summer", courseAnfaenger);
-                exerciseService.createSingleChoiceExercise("Sun", courseAnfaenger);
-                exerciseService.createSingleChoiceExercise("House", courseAnfaenger);
-                exerciseService.createSingleChoiceExercise("Holiday", courseAnfaenger);
-                exerciseService.createSingleChoiceExercise("Food", courseAnfaenger);
-                exerciseService.createSingleChoiceExercise("Breakfast", courseAnfaenger);
-                exerciseService.createSingleChoiceExercise("is", courseAnfaenger);
-                exerciseService.createSingleChoiceExercise("I", courseAnfaenger);
-                exerciseService.createSingleChoiceExercise("Boat", courseAnfaenger);
+                exerciseService.createSingleChoiceExercise("Banana", courseAnfaenger, "English");
+                exerciseService.createSingleChoiceExercise("hot", courseAnfaenger, "English");
+                exerciseService.createSingleChoiceExercise("old", courseAnfaenger, "English");
+                exerciseService.createSingleChoiceExercise("Water", courseAnfaenger, "English");
+                exerciseService.createSingleChoiceExercise("Chair", courseAnfaenger, "English");
+                exerciseService.createSingleChoiceExercise("Table", courseAnfaenger, "English");
+                exerciseService.createSingleChoiceExercise("Summer", courseAnfaenger, "English");
+                exerciseService.createSingleChoiceExercise("Sun", courseAnfaenger, "English");
+                exerciseService.createSingleChoiceExercise("House", courseAnfaenger, "English");
+                exerciseService.createSingleChoiceExercise("Holiday", courseAnfaenger, "English");
+                exerciseService.createSingleChoiceExercise("Food", courseAnfaenger, "English");
+                exerciseService.createSingleChoiceExercise("Breakfast", courseAnfaenger, "English");
+                exerciseService.createSingleChoiceExercise("is", courseAnfaenger, "English");
+                exerciseService.createSingleChoiceExercise("I", courseAnfaenger, "English");
+                exerciseService.createSingleChoiceExercise("Boat", courseAnfaenger, "English");
             }
 
-            // Fortgeschrittenenkurs (Advanced Course) - Nur Single Choice mit Medium
-            // Vokabeln
-            if (!exerciseRepository.existsByCourseId(fortgeschritten.getCourseId())) {
-                List<Vocabulary> mediumVocs = vocabularyRepository.findVocabularyByDifficulty("medium");
+            Course courseFranz = courseRepository.findByCourseName("Französisch Anfängerkurs");
+            if (courseFranz != null && !exerciseRepository.existsByCourseId(courseFranz.getCourseId())) {
+                exerciseService.createSingleChoiceExercise("Banana", courseFranz, "French");
+                exerciseService.createSingleChoiceExercise("hot", courseFranz, "French");
+                exerciseService.createSingleChoiceExercise("old", courseFranz, "French");
+                // ... (truncated common lines if necessary, or just keep them all)
+                exerciseService.createSingleChoiceExercise("Water", courseFranz, "French");
+                exerciseService.createSingleChoiceExercise("Chair", courseFranz, "French");
+                exerciseService.createSingleChoiceExercise("Table", courseFranz, "French");
+                exerciseService.createSingleChoiceExercise("Summer", courseFranz, "French");
+                exerciseService.createSingleChoiceExercise("Sun", courseFranz, "French");
+                exerciseService.createSingleChoiceExercise("House", courseFranz, "French");
+                exerciseService.createSingleChoiceExercise("Holiday", courseFranz, "French");
+                exerciseService.createSingleChoiceExercise("Food", courseFranz, "French");
+                exerciseService.createSingleChoiceExercise("Breakfast", courseFranz, "French");
+                exerciseService.createSingleChoiceExercise("is", courseFranz, "French");
+                exerciseService.createSingleChoiceExercise("I", courseFranz, "French");
+                exerciseService.createSingleChoiceExercise("Boat", courseFranz, "French");
+            }
 
-                for (Vocabulary voc : mediumVocs) {
-                    // Erstelle nur Übungen für Einzelwörter (keine Sätze), da
-                    // createSingleChoiceExercise darauf ausgelegt ist
-                    if (voc.isPhrase()) {
-                        exerciseService.createSatzbauExercise(voc.getGermanWord(), voc.getEnglishWord(),
-                                fortgeschritten);
-                    } else {
-                        exerciseService.createSingleChoiceExercise(voc.getEnglishWord(), fortgeschritten);
-                    }
-                }
+            if (fortgeschritten != null && !exerciseRepository.existsByCourseId(fortgeschritten.getCourseId())) {
+                // Satzbau Exercises
+                exerciseService.createSatzbauExercise("Ich bin glücklich", "I am happy", fortgeschritten);
+                exerciseService.createSatzbauExercise("Das Haus ist groß", "The house is big", fortgeschritten);
+                exerciseService.createSatzbauExercise("Wir lernen Deutsch", "We learn German", fortgeschritten);
+
+                // MC Exercises (using known vocabulary)
+                exerciseService.createMultipleChoiceExercise("House", true, fortgeschritten);
+                exerciseService.createMultipleChoiceExercise("Water", false, fortgeschritten);
+                exerciseService.createMultipleChoiceExercise("Summer", true, fortgeschritten);
+
+                // Single Choice for varity
+                exerciseService.createSingleChoiceExercise("Holiday", fortgeschritten, "English");
             }
 
             // Hier kommen unter anderem die Aufgaben rein,
