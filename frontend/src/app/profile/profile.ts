@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild, ElementRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 // backend mit HttpClient aufrufen, HTTP requests (GET, POST)
-import { HttpClient, HttpErrorResponse, HttpResponse } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { ProgressService } from '../progress/progress.service';
 import { RouterLink, Router } from '@angular/router';
@@ -473,7 +473,6 @@ export class Profile implements OnInit, OnDestroy {
   onSaveChanges() {
     if (!this.profile) return;
 
-    // Wir definieren die Jobs einzeln, um beim Usernamen eine Sonderbehandlung einzubauen
     const jobs = [
       this.profileService.changeFirstname(this.profile.firstName),
       this.profileService.changeLastname(this.profile.lastName),
@@ -483,7 +482,7 @@ export class Profile implements OnInit, OnDestroy {
           return throwError(() => err);
         })
       ),
-      this.profileService.changeBio(this.profile.bio)
+      this.profileService.changeBio(this.profile.bio),
     ];
 
     concat(...jobs).subscribe({

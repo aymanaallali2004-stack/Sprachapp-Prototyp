@@ -94,18 +94,18 @@
             <div class="flex flex-col">
               <label class="text-gray-800 dark:text-gray-300 text-base font-medium pb-2">Vorname</label>
               <div class="flex items-center rounded-lg bg-gray-100 dark:bg-gray-700">
-                <input
+                <input [(ngModel)]="profile.firstName"
                   class="form-input w-full bg-transparent border-none text-gray-800 dark:text-white h-12 p-3 focus:ring-0"
-                  [value]="profile?.firstName ?? '' " />
+                  [value]="profile.firstName " />
                 <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3">edit</span>
               </div>
             </div>
             <div class="flex flex-col">
               <label class="text-gray-800 dark:text-gray-300 text-base font-medium pb-2">Username</label>
               <div class="flex items-center rounded-lg bg-gray-100 dark:bg-gray-700">
-                <input
+                <input [(ngModel)]="profile.username"
                   class="form-input w-full bg-transparent border-none text-gray-800 dark:text-white h-12 p-3 focus:ring-0"
-                  [value]="profile?.username ?? '' " />
+                  [value]="profile.username " />
                 <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3">edit</span>
               </div>
             </div>
@@ -113,9 +113,9 @@
             <div class="flex flex-col">
               <label class="text-gray-800 dark:text-gray-300 text-base font-medium pb-2">Nachname</label>
               <div class="flex items-center rounded-lg bg-gray-100 dark:bg-gray-700">
-                <input
+                <input [(ngModel)]="profile.lastName"
                   class="form-input w-full bg-transparent border-none text-gray-800 dark:text-white h-12 p-3 focus:ring-0"
-                  [value]="profile?.lastName ?? '' " />
+                  [value]="profile.lastName " />
                 <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3">edit</span>
               </div>
             </div>
@@ -125,7 +125,7 @@
               <div class="flex items-start rounded-lg bg-gray-100 dark:bg-gray-700">
                 <textarea name="bio" [(ngModel)]="profile.bio"
                   class="form-textarea w-full bg-transparent border-none text-gray-800 dark:text-white p-3 focus:ring-0 resize-none"
-                  rows="3">{{ profile?.bio }}</textarea>
+                  rows="3">{{ profile.bio }}</textarea>
 
                 <span class="material-symbols-outlined text-gray-500 dark:text-gray-400 p-3">edit</span>
               </div>
@@ -189,8 +189,7 @@
                 {{ modalMode === 'ADD' ? 'Neue Sprache lernen' : 'Sprache wechseln' }}
               </h3>
               <p class="mb-4 text-gray-600 dark:text-gray-300">
-                {{ modalMode === 'ADD' ? 'Welche Sprache möchtest du hinzufügen?' : 'Zu welcher Sprache möchtest du
-                wechseln?' }}
+                {{ modalMode === 'ADD' ? 'Welche Sprache möchtest du hinzufügen?' : 'Zu welcher Sprache möchtest du wechseln?' }}
               </p>
 
               <select [(ngModel)]="selectedNewCourseId"
