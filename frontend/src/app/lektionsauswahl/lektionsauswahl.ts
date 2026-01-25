@@ -1,13 +1,14 @@
 // Importiert grundlegende Angular-Funktionen
-import {Component, inject, OnInit} from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 // Router wird für Navigation benötigt
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 // RouterModule ermöglicht routerLink, routerLinkActive usw.
 import { RouterModule } from '@angular/router';
 // CommonModule enthält Direktiven wie *ngIf, *ngFor usw.
 import { CommonModule } from '@angular/common';
-import {BeginnerCourseService} from '../beginnerCourse/beginner-course.service';
-import {FormsModule} from '@angular/forms';
+import { FormsModule } from '@angular/forms';
+import { BeginnerCourseService } from '../beginnerCourse/beginner-course.service';
+import { AuthService } from '../auth/auth.service';
 import { AdvancedCourseService } from '../advancedCourse/advanced-course.service';
 
 @Component({
@@ -19,21 +20,61 @@ import { AdvancedCourseService } from '../advancedCourse/advanced-course.service
 })
 
 export class Lektionsauswahl implements OnInit {
-  constructor(private router: Router) { }
-
+  selectedLanguage: string = 'English';
   private beginnerHost = inject(BeginnerCourseService);
   private advancedHost = inject(AdvancedCourseService);
   protected snackbarVisible = false;
 
+  constructor(private router: Router, private authService: AuthService, private route: ActivatedRoute) {
+  }
+
   ngOnInit(): void {
+    // Prioritize route data
+    const routeLang = this.route.snapshot.data['language'];
+    if (routeLang) {
+      this.selectedLanguage = routeLang;
+      localStorage.setItem('selectedLanguage', routeLang);
+    } else {
+      // Fallback
+      this.selectedLanguage = localStorage.getItem('selectedLanguage') || 'English';
+    }
+
     // Sicherstellen, dass die Daten geladen sind, um den Fortschritt anzuzeigen
     this.beginnerHost.loadTasks();
     this.advancedHost.loadTasks();
   }
 
-  // Sobald das auf einen Button geklickt wird "navigateTo('/..')" aufgerufen, der die Route schon bereitstellt
-  navigateTo(route: string) {
-    this.router.navigate([route]);
+
+  navigateTo(route: string, queryParams: any = null) {
+    // Save language just in case
+    localStorage.setItem('selectedLanguage', this.selectedLanguage);
+
+    // Cache leeren
+    const userId = this.authService.getUserId();
+    if (userId) {
+      localStorage.removeItem(`quiz_state_user_${userId}`);
+    } else {
+      localStorage.removeItem('quiz_state_guest');
+    }
+
+    let targetRoute = route;
+
+    // Handle French routing prefix
+    if (this.selectedLanguage === 'French') {
+      // Assuming route comes in as '/route', we want '/fr-route'
+      // Only modify if it doesn't already start with /fr- (just in case)
+      if (route.startsWith('/')) {
+        if (!route.startsWith('/fr-')) {
+          targetRoute = '/fr-' + route.substring(1);
+        }
+      } else {
+        if (!route.startsWith('fr-')) {
+          targetRoute = 'fr-' + route;
+        }
+      }
+    }
+
+    this.router.navigate([targetRoute], { queryParams: queryParams });
   }
 
   calculateProgressForBeginner() {
@@ -62,11 +103,11 @@ export class Lektionsauswahl implements OnInit {
   satzbau_checked = false;
   freitext_checked = false;
 
-  allDifficultiesUnchecked(){
+  allDifficultiesUnchecked() {
     return !this.anfaenger_checked && !this.fortgeschritten_checked && !this.experte_checked && !this.testkurse_checked;
   }
 
-  allTasktypesUnchecked(){
+  allTasktypesUnchecked() {
     return !this.singleChoice_checked && !this.multipleChoice_checked && !this.satzbau_checked && !this.freitext_checked;
   }
 

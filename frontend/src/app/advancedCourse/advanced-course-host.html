@@ -15,6 +15,13 @@
         <p class="text-sm">+100XP</p>
     </div>
 
+    <!-- Loading / Empty State -->
+    <div *ngIf="service.tasks().length === 0" class="text-center mt-20">
+        <p class="text-xl font-semibold mb-2">Lade Kursdaten...</p>
+        <p class="text-gray-500">Falls nichts erscheint, ist der Kurs noch nicht verfügbar oder das Backend muss neu
+            gestartet werden.</p>
+    </div>
+
     <!-- Switch Methode die je nach Aufgabentyp die verschiedenen Komponenten anspricht -->
     <ng-container [ngSwitch]="service.currentTask().eType">
 

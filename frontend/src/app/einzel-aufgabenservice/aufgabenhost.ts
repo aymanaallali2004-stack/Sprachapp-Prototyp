@@ -3,15 +3,16 @@ import { CommonModule } from '@angular/common';
 import { AufgabenService } from './aufgabenservice';
 import { Freitext } from '../Aufgabentypen/freitext/freitext';
 import { MultipleChoice } from '../Aufgabentypen/multiple-choice/multiple-choice';
+import { Satzbau } from '../Aufgabentypen/satzbau/satzbau';
 
 @Component({
   selector: 'app-aufgaben-host',
   standalone: true,
-  imports: [CommonModule, Freitext, MultipleChoice],
+  imports: [CommonModule, Freitext, MultipleChoice, Satzbau],
   templateUrl: './aufgabenhost.html'
 })
 export class AufgabenHostComponent {
-  constructor(public service: AufgabenService) {}
+  constructor(public service: AufgabenService) { }
   snackbarVisible = false;
 
   // Wenn korrekt, Service aufrufen
@@ -23,13 +24,13 @@ export class AufgabenHostComponent {
     }, 2000); // disappear after 2 sec
   }
 
-  onBackwards(){
+  onBackwards() {
     this.service.back();
   }
 
-  onForwards(){
-    const nextIndex = this.service.index() +1;
-    if (nextIndex <= this.service.maxIndex){
+  onForwards() {
+    const nextIndex = this.service.index() + 1;
+    if (nextIndex <= this.service.maxIndex) {
       this.service.next();
     }
   }

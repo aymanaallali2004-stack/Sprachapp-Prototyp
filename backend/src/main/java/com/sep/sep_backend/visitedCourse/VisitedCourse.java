@@ -10,6 +10,7 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
+@Table(uniqueConstraints = { @UniqueConstraint(columnNames = { "userID", "courseID" }) })
 public class VisitedCourse {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

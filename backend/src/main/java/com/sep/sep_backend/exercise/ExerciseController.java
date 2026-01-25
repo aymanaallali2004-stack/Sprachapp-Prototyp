@@ -34,10 +34,13 @@ public class ExerciseController {
      */
     // Ruft den Service für das Laden von SingleChoice Aufgaben auf.
     @GetMapping("/beginnerCourse")
-    public List<SingleChoiceDTO> loadOnlySingleChoiceExercises() {
-        return exerciseService.loadOnlySingleChoiceExercises();
+    public List<SingleChoiceDTO> loadOnlySingleChoiceExercises(
+            @RequestParam(defaultValue = "Anfängerkurs") String courseName) {
+        return exerciseService.loadOnlySingleChoiceExercises(courseName);
     }
 
+    // Nimmt ein RequestBody entgegen, indem Daten enthalten sind für die
+    // Überprüfung einer Antwortmöglichkeit.
     // Lädt alle Aufgabentypen für den Fortgeschrittenenkurs
     @GetMapping("/advancedCourse")
     public List<ExerciseContentDTO> loadAdvancedCourseExercises() {

@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ActivatedRoute } from '@angular/router';
 import { BeginnerCourseService } from './beginner-course.service';
 import { SingleChoice } from '../Aufgabentypen/single-choice/single-choice';
 import { Satzbau } from '../Aufgabentypen/satzbau/satzbau';
@@ -13,12 +14,16 @@ import {MultipleChoice} from '../Aufgabentypen/multiple-choice/multiple-choice';
   templateUrl: './beginnercourse-host.html'
 })
 export class BeginnerCourseHost implements OnInit {
-  constructor(public service: BeginnerCourseService) {}
+  constructor(public service: BeginnerCourseService, private route: ActivatedRoute) { }
   snackbarVisible = false;
   userID = 1;
   courseID = 1;
 
   ngOnInit(): void {
+    const routeLang = this.route.snapshot.data['language'];
+    if (routeLang) {
+      localStorage.setItem('selectedLanguage', routeLang);
+    }
     this.service.loadTasks();
   }
   // Wenn korrekt, Service aufrufen
@@ -30,13 +35,13 @@ export class BeginnerCourseHost implements OnInit {
     }, 2000); // disappear after 2 sec
   }
 
-  onBackwards(){
+  onBackwards() {
     this.service.back();
   }
 
-  onForwards(){
-    const nextIndex = this.service.index() +1;
-    if (nextIndex <= this.service.maxIndex){
+  onForwards() {
+    const nextIndex = this.service.index() + 1;
+    if (nextIndex <= this.service.maxIndex) {
       this.service.next();
     }
   }

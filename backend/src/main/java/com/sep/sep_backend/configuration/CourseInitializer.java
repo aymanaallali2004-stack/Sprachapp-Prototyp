@@ -35,23 +35,27 @@ public class CourseInitializer {
                                  UserService userService, UserRepository userRepository) {
         return args -> {
 
-            //Kurse
-            if(!courseRepository.existsByCourseName("Anfängerkurs")) {
+            // Kurse
+            if (!courseRepository.existsByCourseName("Anfängerkurs")) {
                 courseRepository.saveAndFlush(new Course("Anfängerkurs"));
             }
             if (!courseRepository.existsByCourseName("Fortgeschrittenenkurs")) {
                 courseRepository.saveAndFlush(new Course("Fortgeschrittenenkurs"));
             }
-            if(!courseRepository.existsByCourseName("Expertenkurs")) {
+            if (!courseRepository.existsByCourseName("Expertenkurs")) {
                 courseRepository.saveAndFlush(new Course("Expertenkurs"));
             }
+            if (!courseRepository.existsByCourseName("Französisch Anfängerkurs")) {
+                courseRepository.saveAndFlush(new Course("Französisch Anfängerkurs"));
+            }
 
-
-            //Hier wird die Join-Tabelle erstellt von CourseVocabulary erstellt. Erstmal nur für Anfänge,
-            // weil ich nur einfache Vokabeln erstellt habe. Zuerst wird Anfängerkurs gesucht und in Course Objekt gespeichert,
+            // Hier wird die Join-Tabelle erstellt von CourseVocabulary erstellt. Erstmal
+            // nur für Anfänge,
+            // weil ich nur einfache Vokabeln erstellt habe. Zuerst wird Anfängerkurs
+            // gesucht und in Course Objekt gespeichert,
             // anschließend wird mittels einer Schleife alle Vokabeln auf den Kurs gejoint.
 
-            if(courseVocabularyRepository.findAll().isEmpty()) {
+            if (courseVocabularyRepository.findAll().isEmpty()) {
                 Optional<Course> beginner = Optional.ofNullable(courseRepository.findByCourseName("Anfängerkurs"));
                 if (beginner.isPresent()) {
                     Course course = beginner.get();

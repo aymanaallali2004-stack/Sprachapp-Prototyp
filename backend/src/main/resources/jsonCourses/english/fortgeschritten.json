@@ -1,0 +1,40 @@
+{
+    "kursId": "EN_fortgeschritten",
+    "aufgaben": [
+        {
+            "aufgabentyp": "SATZBAU",
+            "aufgabe": "Advanced programming requires practice",
+            "antwort": "Fortgeschrittenes Programmieren erfordert Übung"
+        },
+        {
+            "aufgabentyp": "SATZBAU",
+            "aufgabe": "The architecture of this software is complex",
+            "antwort": "Die Architektur dieser Software ist komplex"
+        },
+        {
+            "aufgabentyp": "MC",
+            "frage": "Was bedeutet 'Compiler'?",
+            "aufgabe": "Compiler",
+            "optionen": [
+                "Jemand der compiliert",
+                "Ein Programm das Code übersetzt",
+                "Eine Kaffeesorte",
+                "Ein Betriebssystem"
+            ],
+            "antwort": [
+                "Ein Programm das Code übersetzt"
+            ]
+        },
+        {
+            "aufgabentyp": "SC",
+            "frage": "Was heißt 'Database'?",
+            "aufgabe": "Database",
+            "optionen": [
+                "Datenbasis",
+                "Datenbank",
+                "Basislager"
+            ],
+            "antwort": "Datenbank"
+        }
+    ]
+}

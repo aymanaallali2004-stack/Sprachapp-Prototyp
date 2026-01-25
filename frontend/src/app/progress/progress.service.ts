@@ -2,8 +2,8 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ProgressDto } from './progress.dto';
-import {VocabularyDTO} from '../interfaces/VocabularyDTO';
-import {HttpHeaders} from '@angular/common/http';
+import { VocabularyDTO } from '../interfaces/VocabularyDTO';
+import { HttpHeaders } from '@angular/common/http';
 
 
 /**
@@ -29,11 +29,15 @@ export class ProgressService {
 
   //Diese Methode holt sich für einen bestimmten User die gelernten Vokabeln aus dem Backend und gibt sie in Form eines
   //Arrays wieder, dass einen VocabularyDTO Type hat.
-  getLearnedWords(userId: number): Observable<VocabularyDTO []> {
+  getLearnedWords(userId: number, language?: string): Observable<VocabularyDTO[]> {
     const token = localStorage.getItem('token');
-    const headers = new HttpHeaders({'X-Auth-Token': token || ''});
+    const headers = new HttpHeaders({ 'X-Auth-Token': token || '' });
 
-    return this.http.get<VocabularyDTO []>(`${this.baseUrl}/learnedVocabularies?userId=${userId}`,
-      {headers});
+    let url = `${this.baseUrl}/learnedVocabularies?userId=${userId}`;
+    if (language) {
+      url += `&language=${language}`;
+    }
+
+    return this.http.get<VocabularyDTO[]>(url, { headers });
   }
 }
